@@ -537,6 +537,14 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .hcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.hct{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px}.hct b{font-size:15.5px}.hct span{font-size:12.5px;color:var(--muted)}.hct em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--line)}
 .hcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px}.hcard dt{color:var(--muted)}.hcard dd{margin:0}
 .sclose{display:grid;gap:8px;margin-top:10px}.sclose .btn{width:100%;min-height:46px;text-align:center}
+
+.rall{display:grid;grid-template-columns:1fr 84px auto;gap:8px;align-items:center}.rall span{font-size:13.5px}.rall input{min-height:42px;font:inherit;font-size:15px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;background:transparent;color:inherit}.rall .btn{min-height:42px;padding:0 12px;font-size:13.5px}
+#rList{overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;gap:8px;max-height:52vh}
+.rrow{display:grid;grid-template-columns:1fr 92px;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.rrow.on{border-color:var(--good);background:rgba(47,122,74,.06)}
+.rck{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.rck input{width:22px;height:22px;flex:0 0 auto}.rck span{display:grid;min-width:0}.rck b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}.rck small{font-size:12px;color:var(--muted)}
+.rmm{min-height:42px;font:inherit;font-size:16px;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;background:transparent;color:inherit}
+.rinf{grid-column:1/-1;font-size:12px;color:var(--muted)}.rinf b{color:var(--ink)}
+.cbias{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.035)}
 </style>
 </head>
 <body>
@@ -577,6 +585,18 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div id="hList"></div>
 </div></div>
 
+<div class="dlg" id="dlgRain" hidden><form class="dbox hbox" id="fRain" novalidate>
+  <div class="hhead"><h2>Chuva do pluviômetro</h2><button type="button" class="btn ghost" id="rClose">Fechar</button></div>
+  <div class="frow"><label class="fl">Data da chuva<input id="rDate" type="date"></label>
+    <label class="fl">Tipo de leitura<select id="rMode"><option value="1">Chuva de 1 dia</option><option value="n">Acumulado desde a última leitura</option></select></label></div>
+  <div class="hint" id="rHint"></div>
+  <div class="rall"><span>Mesmo valor para os marcados</span><input id="rAllV" type="number" inputmode="decimal" min="0" max="300" step="0.1" placeholder="mm" aria-label="Valor em mm para os marcados"><button type="button" class="btn ghost" id="rAllSet">Aplicar</button></div>
+  <button type="button" class="btn ghost" id="rAllOn" style="min-height:40px">Marcar todos</button>
+  <div id="rList"></div>
+  <p class="ferr" id="rErr" role="alert"></p>
+  <div class="fbtn"><button type="submit" class="btn" id="rSave">Salvar leituras</button></div>
+</form></div>
+
 <div class="dlg" id="dlgP2" hidden><form class="dbox" id="fP2" novalidate>
   <h2>Chuva do pluviômetro</h2>
   <div class="hint" id="fPWho"></div>
@@ -613,6 +633,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <a href="#safras" class="sback" id="pSafraLink"></a>
   <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
+  <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
   <div class="cards" id="pCards"></div>
   <button type="button" class="newp" id="newP" style="margin-top:12px">+ Nova fazenda</button>
@@ -639,6 +660,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewClima" hidden>
   <div class="lhead"><div><h1>Clima</h1><div class="sub">Dados diários da Open-Meteo e do pluviômetro, por local</div></div></div>
+  <button type="button" class="btn" data-rain="1" style="width:100%;min-height:48px;margin:4px 0 12px">Lançar chuva dos pluviômetros</button>
   <div class="clist" id="cList"></div>
   <p class="note" style="margin-top:14px">O clima é buscado sozinho e vale para todos os talhões a até 2 km uns dos outros. Importe de novo de tempos em tempos (a cada visita ou uma vez por semana) para trazer a chuva que caiu e a previsão nova.</p>
 </div>
@@ -2062,11 +2084,21 @@ function run(inp){
   // Chuva do pluviômetro (registro rápido) substitui a chuva da Open-Meteo naquele dia
   function wxFor(id){ var t = talhoes[id]; if (!t) return null; var c = clima[wxKey(id)] || clima[id]; if (!c || (!c.d && !c.p)) return null;
     var pp = {}; wxGroup(id).concat([wxKey(id)]).forEach(function(k){ if (clima[k] && clima[k].p) Object.assign(pp, clima[k].p); }); if (c.p) Object.assign(pp, c.p);
-    if (!Object.keys(pp).length) return c.d; var d = Object.assign({}, c.d || {});
-    c = { p: pp };
-    Object.keys(c.p).forEach(function(k){ var o = d[k] ? d[k].slice() : [null, null, null, null, 0]; o[0] = +c.p[k]; o[4] = 0; o[5] = 'p'; d[k] = o; });
+    var bz = c.corr ? wxBias(c.d, pp) : null, useC = bz && bz.ok;
+    if (!Object.keys(pp).length && !useC) return c.d; var d = Object.assign({}, c.d || {});
+    // Correção aprendida (opcional, só com 10+ leituras): dias sem leitura do pluviômetro, inclusive previsão.
+    if (useC) Object.keys(d).forEach(function(k){ if (pp[k] != null || !d[k] || d[k][0] == null) return; var o = d[k].slice(), om = +o[0]; o[0] = om < bz.thr && bz.zeroRate >= 0.7 ? 0 : Math.round(om * bz.ratio * 10) / 10; o[5] = 'c'; d[k] = o; });
+    Object.keys(pp).forEach(function(k){ var o = d[k] ? d[k].slice() : [null, null, null, null, 0]; o[0] = +pp[k]; o[4] = 0; o[5] = 'p'; d[k] = o; });
     return d; }
-  function wxInfo(id){ var t = talhoes[id]; if (!t) return null; return clima[areaOf(t) || id] || clima[id] || null; }
+  // Pluviômetro × Open-Meteo: compara os dias com leitura (só dias já observados, não previsão).
+  var BIAS_MIN = 10, DRIZ = 2;
+  function wxBias(d, p){
+    var n = 0, sp = 0, so = 0, nz = 0, nzOk = 0, over = 0;
+    Object.keys(p || {}).forEach(function(k){ var v = d && d[k]; if (!v || v[0] == null || v[4] || k > state.today) return; var om = +v[0], pv = +p[k]; n++; sp += pv; so += om; if (om > 0 && om < DRIZ){ nz++; if (pv < 0.5) nzOk++; } if (om >= pv + 2) over++; });
+    var ratio = so > 1 ? Math.max(0.3, Math.min(1.5, sp / so)) : 1;
+    return { n: n, sp: sp, so: so, ratio: ratio, pct: so > 1 ? (so - sp) / so * 100 : null, thr: DRIZ, nz: nz, zeroRate: nz ? nzOk / nz : 0, over: over, ok: n >= BIAS_MIN };
+  }
+  function wxInfo(id){ var t = talhoes[id]; if (!t) return null; return clima[wxKey(id)] || clima[id] || null; }
   function areaOf(t){ return t && t.areaId && areas[t.areaId] ? t.areaId : null; }
   function siblings(id){ var t = talhoes[id]; if (!t) return []; var a = areaOf(t); if (a) return Object.keys(talhoes).filter(function(k){ return k !== id && talhoes[k].areaId === a; }); return wxGroup(id).filter(function(k){ return k !== id && talhoes[k] && !areaOf(talhoes[k]); }); }
   function areaTalhoes(aid){ return Object.keys(talhoes).filter(function(k){ return talhoes[k].areaId === aid; }); }
@@ -2276,6 +2308,7 @@ function run(inp){
     closeSafra(+c.dataset.pclose); location.hash = 'relatorio-' + c.dataset.pclose; });
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#pFilt [data-f]'); if (!b) return; pFilt = b.dataset.f; renderProjects(); });
   function renderProjects(){ try { updBadge(); } catch(e){}
+    $('pRain').hidden = safraFechada(curSafra) || !Object.keys(talhoes).length;
     autoWx(null, function(){ try { updBadge(); } catch(e){} });
     (function(){ var ids = Object.keys(talhoes), nC = ids.filter(function(k){ return talhoes[k].colheita; }).length, fe = safraFechada(curSafra);
       $('pCloseT').textContent = fe ? 'Safra '+safraNome(curSafra)+' encerrada' : 'Encerrar a safra '+safraNome(curSafra);
@@ -2754,6 +2787,76 @@ function run(inp){
     $('dlgS').hidden = true; setSafra(y); renderSafras();
   });
   function renderGAnd(){ renderAndamento(Object.keys(talhoes), 'g'); }
+
+  // ===== Chuva dos pluviômetros em lote (checklist por local de clima) =====
+  function rainLocs(){
+    var gs = {}, ord = [];
+    Object.keys(talhoes).forEach(function(k){ var t = talhoes[k]; if (t.colheita) return; var L = wxLoc(k); if (!L || !isFinite(+L.lat)) return; var g = wxKey(k); if (!gs[g]){ gs[g] = { key: g, tids: [] }; ord.push(g); } gs[g].tids.push(k); });
+    return ord.map(function(g){ var o = gs[g]; o.nome = o.tids.map(function(k){ return talhoes[k].nome; }).join(', '); o.faz = projData(projOf(talhoes[o.tids[0]])).nome; return o; })
+      .sort(function(a, b){ return a.faz.localeCompare(b.faz, 'pt-BR') || a.nome.localeCompare(b.nome, 'pt-BR'); });
+  }
+  function rainPP(o){ var pp = {}; o.tids.forEach(function(k){ wxGroup(k).concat([o.key]).forEach(function(q){ if (clima[q] && clima[q].p) Object.assign(pp, clima[q].p); }); }); return pp; }
+  function rainLast(pp, before){ var ks = Object.keys(pp).filter(function(k){ return k < before; }).sort(); return ks.length ? ks[ks.length - 1] : null; }
+  function addDays(iso, n){ var ms = isoToMs(iso) + n * 864e5, d = new Date(ms); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); }
+  var rChk = {};
+  function renderRain(){
+    var dt = $('rDate').value, mode = $('rMode').value, L = rainLocs();
+    $('rHint').textContent = mode === 'n'
+      ? 'Para quando a leitura juntou vários dias. O total é dividido entre os dias desde a última leitura de cada local, seguindo o desenho da chuva da Open-Meteo. Se ela não marcou chuva no período, tudo vai para a data escolhida.'
+      : 'A leitura das 8-9 h mede a chuva de ontem, por isso a data já vem como ontem (mesmo que você lance mais tarde). Zero também é leitura: corrige as garoas que a Open-Meteo marca e não caem.';
+    $('rList').innerHTML = L.length ? L.map(function(o){
+      var c = clima[o.key] || {}, pp = rainPP(o), om = c.d && c.d[dt] && c.d[dt][0] != null ? +c.d[dt][0] : null, has = pp[dt] != null, last = rainLast(pp, dt), bz = wxBias(c.d, pp);
+      var on = rChk[o.key] != null ? rChk[o.key].on : false, val = rChk[o.key] != null ? rChk[o.key].v : (has ? String(pp[dt]) : '');
+      var info = [om != null ? 'Open-Meteo: '+fmt(om, 1)+' mm' : 'Open-Meteo: sem dado', has ? '<b>já lançado: '+fmt(+pp[dt], 1)+' mm</b>' : 'sem leitura nesta data'];
+      if (mode === 'n') info.push(last ? 'última leitura: '+fdt(isoToMs(last))+' ('+Math.round((isoToMs(dt) - isoToMs(last)) / 864e5)+' dias)' : 'sem leitura anterior: vale só para a data');
+      if (bz.n >= 3 && bz.pct != null) info.push('Open-Meteo '+(bz.pct >= 0 ? 'acima' : 'abaixo')+' do pluviômetro em '+fmt(Math.abs(bz.pct), 0)+'% ('+bz.n+' leituras)');
+      return '<div class="rrow'+(on ? ' on' : '')+'" data-rk="'+esc(o.key)+'"><label class="rck"><input type="checkbox" data-rc="'+esc(o.key)+'"'+(on ? ' checked' : '')+'><span><b>'+esc(o.nome)+'</b><small>'+esc(o.faz)+'</small></span></label>'
+        + '<input class="rmm" type="number" inputmode="decimal" min="0" max="300" step="0.1" placeholder="mm" data-rv="'+esc(o.key)+'" value="'+esc(val)+'" aria-label="Chuva em mm para '+esc(o.nome)+'">'
+        + '<div class="rinf">'+info.join(' · ')+'</div></div>';
+    }).join('') : '<p class="cmeta">Nenhum talhão em andamento com localização nesta safra.</p>';
+    $('rErr').textContent = '';
+  }
+  function openRain(){
+    if (safraFechada(curSafra)) return;
+    var y = addDays(state.today, -1);
+    $('rDate').value = y; $('rDate').max = state.today; $('rMode').value = '1'; $('rAllV').value = ''; rChk = {};
+    renderRain(); $('dlgRain').hidden = false;
+  }
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('[data-rain]')){ e.preventDefault(); openRain(); } });
+  $('rClose').addEventListener('click', function(){ $('dlgRain').hidden = true; });
+  $('rDate').addEventListener('change', function(){ rChk = {}; renderRain(); });
+  $('rMode').addEventListener('change', function(){ keepRain(); renderRain(); });
+  function keepRain(){ document.querySelectorAll('#rList .rrow').forEach(function(r){ var k = r.dataset.rk; rChk[k] = { on: r.querySelector('[data-rc]').checked, v: r.querySelector('[data-rv]').value }; }); }
+  $('rList').addEventListener('change', function(e){ var c = e.target.closest('[data-rc]'); if (c) c.closest('.rrow').classList.toggle('on', c.checked); });
+  $('rList').addEventListener('input', function(e){ var v = e.target.closest('[data-rv]'); if (v && v.value !== ''){ var r = v.closest('.rrow'), c = r.querySelector('[data-rc]'); c.checked = true; r.classList.add('on'); } });
+  $('rAllOn').addEventListener('click', function(){ var all = Array.prototype.every.call(document.querySelectorAll('#rList [data-rc]'), function(c){ return c.checked; });
+    document.querySelectorAll('#rList [data-rc]').forEach(function(c){ c.checked = !all; c.closest('.rrow').classList.toggle('on', !all); }); $('rAllOn').textContent = all ? 'Marcar todos' : 'Desmarcar todos'; });
+  $('rAllSet').addEventListener('click', function(){ var v = $('rAllV').value; if (v === ''){ $('rErr').textContent = 'Digite o valor em mm para aplicar.'; return; } $('rErr').textContent = '';
+    document.querySelectorAll('#rList .rrow').forEach(function(r){ if (r.querySelector('[data-rc]').checked) r.querySelector('[data-rv]').value = v; }); });
+  $('fRain').addEventListener('submit', function(e){
+    e.preventDefault(); var dt = $('rDate').value, mode = $('rMode').value, L = rainLocs(), byK = {}, done = 0, bad = '';
+    if (!dt || dt > state.today){ $('rErr').textContent = 'Escolha uma data até hoje.'; return; }
+    L.forEach(function(o){ byK[o.key] = o; });
+    document.querySelectorAll('#rList .rrow').forEach(function(r){
+      var k = r.dataset.rk, on = r.querySelector('[data-rc]').checked, raw = r.querySelector('[data-rv]').value; if (!on) return;
+      var mm = parseFloat(String(raw).replace(',', '.')); if (raw === '' || !(mm >= 0 && mm <= 300)){ bad = byK[k] ? byK[k].nome : k; return; }
+      var o = byK[k], c = clone(clima[k] || {}); c.p = c.p || {};
+      if (!c.lat && o){ var L0 = wxLoc(o.tids[0]); c.lat = L0.lat; c.lon = L0.lon; }
+      var last = mode === 'n' ? rainLast(rainPP(o), dt) : null;
+      if (last){
+        var days = [], tot = 0; for (var q = addDays(last, 1); q <= dt; q = addDays(q, 1)) days.push(q);
+        var w = days.map(function(q){ var v = c.d && c.d[q] ? +c.d[q][0] || 0 : 0; tot += v; return v; });
+        var acc = 0; days.forEach(function(q, i){ var v = tot > 0 ? Math.round(mm * w[i] / tot * 10) / 10 : (i === days.length - 1 ? mm : 0); if (i === days.length - 1) v = Math.round((mm - acc) * 10) / 10; acc += v; c.p[q] = Math.max(0, v); });
+      } else c.p[dt] = Math.round(mm * 10) / 10;
+      putC(k, c); done++;
+    });
+    if (bad){ $('rErr').textContent = 'Confira o valor de ' + bad + ' (0 a 300 mm).'; return; }
+    if (!done){ $('rErr').textContent = 'Marque pelo menos um local e preencha os mm.'; return; }
+    $('dlgRain').hidden = true;
+    if (curId && talhoes[curId]) state.wx = wxFor(curId);
+    try { if (!$('viewClima').hidden) renderClima(); if (!$('viewProj').hidden) renderProjects(); if (!$('viewDetail').hidden) render(); } catch(err){}
+    var n = $('syncNote'); if (n) n.textContent = done + (done === 1 ? ' local atualizado' : ' locais atualizados') + ' com a chuva do pluviômetro.';
+  });
   function renderClima(){
     autoWx(null, function(n){ if (!$('viewClima').hidden) renderClima(); });
     var html = [];
@@ -2793,8 +2896,14 @@ function run(inp){
       + (function(){ var L = (ts && ts.length ? ts : (tid ? [tid] : [])); if (!L.length) return '';
           return '<div class="ccyc"><div class="wl1">Chuva acumulada no ciclo</div>'+L.map(function(k){ var rc = rainCycle(k); return '<div class="ccl">'+(L.length > 1 ? '<b>'+esc(rc ? rc.nome : '')+':</b> ' : '')+(rc && rc.n && !rc.antes ? '<span class="cmm num">'+fmt(rc.mm,0)+' mm</span> ' : '')+'<span class="cs">'+esc(rainCycleTxt(rc).replace(/^\d[\d.]* mm /, ''))+'</span></div>'; }).join('')+'</div>'; })()
       + '<div class="cs">'+esc(st)+'</div>'
+      + (tid ? (function(){ var key = wxKey(tid), cc = clima[key] || {}, pp = {}; wxGroup(tid).concat([key]).forEach(function(q){ if (clima[q] && clima[q].p) Object.assign(pp, clima[q].p); }); var bz = wxBias(cc.d, pp);
+          if (!bz.n) return '<div class="cbias cs">Sem leituras do pluviômetro ainda. Com 10 ou mais, o app mostra o erro da Open-Meteo neste local e pode corrigi-lo.</div>';
+          var t1 = 'Pluviômetro: '+bz.n+(bz.n === 1 ? ' leitura' : ' leituras')+' · '+fmt(bz.sp, 0)+' mm medidos contra '+fmt(bz.so, 0)+' mm da Open-Meteo'+(bz.pct != null ? ' ('+(bz.pct >= 0 ? 'ela marcou '+fmt(bz.pct, 0)+'% a mais' : 'ela marcou '+fmt(-bz.pct, 0)+'% a menos')+')' : '')+'.'
+            + (bz.nz ? ' Garoas abaixo de '+DRIZ+' mm que não caíram: '+Math.round(bz.zeroRate * 100)+'% ('+bz.nz+' dias).' : '');
+          return '<div class="cbias"><div class="cs">'+t1+'</div>'+(bz.ok ? '<label class="hnb"><input type="checkbox" data-corr="'+esc(key)+'"'+(cc.corr ? ' checked' : '')+'> Corrigir os dias sem leitura e a previsão com esse erro</label>' : '<div class="cs">A correção automática libera com '+BIAS_MIN+' leituras (faltam '+(BIAS_MIN - bz.n)+').</div>')+'</div>'; })() : '')
       + (tid && !safraFechada(curSafra) ? '<button type="button" class="btn'+(c && c.d && fut >= 3 ? ' ghost' : '')+'" data-ct="'+esc(tid)+'">'+(c && c.d ? 'Atualizar clima' : 'Importar clima')+'</button>' : '')+'</div>';
   }
+  $('cList').addEventListener('change', function(e){ var c = e.target.closest('[data-corr]'); if (!c) return; var k = c.dataset.corr, cc = clone(clima[k] || {}); if (c.checked) cc.corr = 1; else delete cc.corr; putC(k, cc); renderClima(); });
   $('cList').addEventListener('click', function(e){ var b = e.target.closest('[data-ct]'); if (!b) return; pendingWx = true; location.hash = 't-' + b.dataset.ct; });
   function bkData(){ return { app: 'Glycine Lab', versao: 1, exportado: new Date().toISOString(), safras: safras, projetos: projetos, areas: areas, talhoes: allT, clima: clima }; }
   $('bkExp').addEventListener('click', function(){
@@ -3204,7 +3313,7 @@ function run(inp){
       n++;
     });
     // a previsão antiga que já virou passado é substituída pelo dado novo; nada além disso é apagado
-    var nc = { lat: L.lat, lon: L.lon, fonte: 'Open-Meteo', atualizado: new Date().toISOString(), d: old }; if (prev.p) nc.p = prev.p;
+    var nc = { lat: L.lat, lon: L.lon, fonte: 'Open-Meteo', atualizado: new Date().toISOString(), d: old }; if (prev.p) nc.p = prev.p; if (prev.corr) nc.corr = 1;
     putC(key, nc);
     return n;
   }
