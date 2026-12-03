@@ -443,13 +443,14 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 #splash .glogo { width: 132px; height: 132px; }
 #splash .sw { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: #f3f6f2; animation: glw .5s ease .8s both; }
 #splash .st { font-size: 14px; color: #a9c7b2; animation: glw .5s ease 1s both; }
+#splash .sv { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #7fa38a; padding: 3px 10px; border: 1px solid rgba(169,199,178,.35); border-radius: 999px; animation: glw .5s ease 1.15s both; }
 #splash .ga { stroke-dashoffset: 0; animation: gla .8s cubic-bezier(.3,.7,.3,1) .1s both; }
 #splash .gf { transform-origin: 62px 70px; animation: glp .45s cubic-bezier(.3,1.4,.5,1) .5s both; }
 #splash .gp { transform-origin: 60px 62px; animation: glp .45s cubic-bezier(.3,1.4,.5,1) .65s both; }
 @keyframes gla { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
 @keyframes glp { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes glw { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { #splash .sw, #splash .st, #splash .ga, #splash .gf, #splash .gp { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #splash .sw, #splash .st, #splash .sv, #splash .ga, #splash .gf, #splash .gp { animation: none; } }
 .vin-f { animation: vinf .24s ease both; }
 .vin-b { animation: vinb .24s ease both; }
 .vin-0 { animation: vin0 .2s ease both; }
@@ -545,6 +546,9 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .rmm{min-height:42px;font:inherit;font-size:16px;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;background:transparent;color:inherit}
 .rinf{grid-column:1/-1;font-size:12px;color:var(--muted)}.rinf b{color:var(--ink)}
 .cbias{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.035)}
+.lhead .verb{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+@keyframes swl{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-36px);opacity:.4}to{transform:none;opacity:1}}
+.lv.swl{animation:swl .24s ease-out}.lv.swr{animation:swr .24s ease-out}
 </style>
 </head>
 <body>
@@ -560,7 +564,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
-<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div></div>
+<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 20</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -631,7 +635,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v20</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -666,7 +670,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab</div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 20 · 02/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2196,17 +2200,28 @@ function run(inp){
   } else { clearTimeout(loadTimer); startLocal('Salvando só neste aparelho: Firebase ainda não configurado (arquivo config.js).'); }
   window.glLogout = function(){ if (window.firebase && firebase.apps && firebase.apps.length) firebase.auth().signOut().then(function(){ location.reload(); }); };
 
-  // gesto de voltar: arrastar da borda esquerda para a direita (o app instalado no iPhone não tem botão de voltar do navegador)
+  // Gestos de deslizar (o app instalado no iPhone não tem botão de voltar do navegador):
+  //  - nas abas de baixo (Fazendas, Andamento, Variedades, Clima, Ajustes): deslizar para a esquerda/direita troca de aba;
+  //  - nas telas internas (talhão, fazenda, desempenho, relatório): deslizar para a direita volta;
+  //  - da borda esquerda: fecha a janela aberta ou volta, como antes.
   (function(){
-    var sx = 0, sy = 0, on = false;
-    document.addEventListener('touchstart', function(e){ var t = e.touches[0]; on = t.clientX < 28; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    var TABS = [['viewProj','projetos'],['viewAnd','andamento'],['viewVar','variedades'],['viewClima','clima'],['viewAj','ajustes']];
+    var sx = 0, sy = 0, st = 0, edge = false, ok = false;
+    function blocked(el){ return !!(el && el.closest && el.closest('input,select,textarea,button.seg,.seg,.pfilt,.rsec,.rtab,table,.cols,.chart,.slider,[data-noswipe],.dlg:not([hidden]),#sheet:not([hidden])')); }
+    function curTab(){ for (var i = 0; i < TABS.length; i++) if (!$(TABS[i][0]).hidden) return i; return -1; }
+    function anim(dir){ var v = document.querySelector('.lv:not([hidden])'); if (!v || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; v.classList.remove('swl','swr'); void v.offsetWidth; v.classList.add(dir < 0 ? 'swl' : 'swr'); setTimeout(function(){ v.classList.remove('swl','swr'); }, 260); }
+    document.addEventListener('touchstart', function(e){ if (e.touches.length !== 1) { ok = false; return; } var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); edge = t.clientX < 28; ok = edge || !blocked(e.target); }, { passive: true });
     document.addEventListener('touchend', function(e){
-      if (!on) return; on = false; var t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
-      if (dx > 70 && dy < 60){
+      if (!ok) return; ok = false; var t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy), dt = Date.now() - st;
+      if (Math.abs(dx) < 70 || dy > 60 || Math.abs(dx) < 2 * dy || dt > 700) return;
+      if (edge && dx > 0){
         if (!$('sheet').hidden){ closeSheet(); return; }
         var dl = document.querySelector('.dlg:not([hidden])'); if (dl){ dl.hidden = true; return; }
-        if (!$('viewDetail').hidden || !$('viewList').hidden || !$('viewDes').hidden || !$('viewProj').hidden) history.back();
       }
+      if (!$('sheet').hidden || document.querySelector('.dlg:not([hidden])')) return;
+      var i = curTab();
+      if (i >= 0 && !edge){ var n = i + (dx < 0 ? 1 : -1); if (n < 0 || n >= TABS.length) return; location.hash = TABS[n][1]; setTimeout(function(){ anim(dx < 0 ? -1 : 1); }, 0); return; }
+      if (dx > 0 && (!$('viewDetail').hidden || !$('viewList').hidden || !$('viewDes').hidden || !$('viewRel').hidden || (edge && !$('viewProj').hidden))) history.back();
     }, { passive: true });
   })();
   // telas
