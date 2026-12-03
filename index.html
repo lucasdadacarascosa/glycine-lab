@@ -334,7 +334,7 @@ a.arow:hover { border-color: var(--accent); }
 .card, .panel, .kpis div, .risk, .tile, .hsplit, .wcard, .arow, .ltot div, .rcard:not(.first), .dbox { border-color: transparent; }
 .card, .arow, .wcard, .risk, .hsplit, .ltot div { border-radius: 18px; }
 body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(10px + env(safe-area-inset-bottom)); }
+.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(10px + env(safe-area-inset-bottom)); }
 .bnav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: var(--muted); text-decoration: none; font-size: 11.5px; border-radius: 12px; }
 .bnav a svg { width: 22px; height: 22px; }
 .bnav a[aria-current="page"] { color: var(--good); font-weight: 700; }
@@ -560,6 +560,35 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .mktoast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;border:0;background:#123321;color:#fff;font:inherit;font-size:14px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
 .mktoast span{margin-left:auto;font-weight:700;text-decoration:underline}
 .mktoast[hidden]{display:none}
+.mkl{flex-direction:column;align-items:stretch}.mkr{display:flex;align-items:center;gap:8px}.mkr a{flex:1 1 auto;min-width:0}
+.mkfix{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:600;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--crit,#c0392b);color:var(--crit,#c0392b);background:transparent;cursor:pointer}
+.mkhl{outline:3px solid var(--crit,#c0392b);outline-offset:4px;border-radius:10px;transition:outline-color .4s}
+
+#viewMapa .lhead{align-items:flex-start}.mpimp{position:relative;font-size:13px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;cursor:pointer}
+.mpmodes{margin:8px 0;flex-wrap:nowrap;overflow-x:auto}.mpmodes button{font-size:13px;padding:0 11px;min-height:36px;white-space:nowrap}
+.mpwrap{position:relative}
+.mpmap{position:relative;height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#24312a;touch-action:none;user-select:none;-webkit-user-select:none}
+.mptiles img{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none}
+.mpsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mplabs{position:absolute;inset:0;pointer-events:none}
+.mplab{position:absolute;left:0;top:0;margin:-14px 0 0 0;display:grid;justify-items:center;transform-origin:0 0;white-space:nowrap;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;font-size:12px;line-height:1.15;translate:-50% 0}
+.mplab b{font-size:13.5px}.mplab span{font-size:11px;opacity:.92}.mplab.on b{font-size:15px}
+.mpctl{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.mpctl button{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.94);color:#123321;font-size:20px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.mpattr{position:absolute;left:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 1px 2px #000;opacity:.85}
+.mpnone{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px}
+.mpleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 2px;font-size:12.5px}.mpleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.mpcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;background:var(--surface)}
+.mpch{display:flex;align-items:center;justify-content:space-between}.mpch b{font-size:16px}.mpx{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.mpcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:13.5px}.mpcard dt{color:var(--muted)}.mpcard dd{margin:0}
+.mpbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mpbt .btn{min-height:44px;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.mpdraw{margin-top:8px;border:2px solid var(--good);border-radius:14px;padding:10px 12px;display:grid;gap:8px}.mpdh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mpdb{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.mpdb .btn{min-height:44px;font-size:13.5px;padding:0 8px}
+.improw{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.improw b{display:block}.improw span{font-size:12px;color:var(--muted)}.improw select{min-height:40px;font:inherit}
+.trw{display:flex;gap:6px;align-items:stretch}.trw .trow{flex:1 1 auto;min-width:0}
+.tmap{flex:0 0 44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}.tmap svg{width:20px;height:20px}
+.pmapb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:var(--good);background:transparent;border:0;padding:4px 0;min-height:36px;cursor:pointer}.pmapb svg{width:18px;height:18px}
+.bnav a{font-size:11px}
 </style>
 </head>
 <body>
@@ -575,7 +604,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
-<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 23</div></div>
+<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 25</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -592,6 +621,28 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <button type="button" class="mktoast" id="mkToast" hidden></button>
+<div class="lv" id="viewMapa" hidden>
+  <div class="lhead"><div><h1>Mapa</h1><div class="sub">Talhões da safra no satélite</div></div>
+    <label class="btn ghost mpimp" id="mpImpL">Importar KML<input type="file" id="mpFile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden></label></div>
+  <div class="sortp mpmodes" id="mpModes"><button type="button" data-mm="var">Variedade</button><button type="button" data-mm="st">Estádio</button><button type="button" data-mm="pot">Potencial</button><button type="button" data-mm="mk">Marcos</button></div>
+  <div class="mpwrap">
+    <div class="mpmap" id="mpMap" data-noswipe="1" role="application" aria-label="Mapa dos talhões. Arraste para mover, pinça para zoom, toque num talhão para ver a ficha.">
+      <div class="mptiles" id="mpTiles"></div><svg class="mpsvg" id="mpSvg" aria-hidden="true"></svg><div class="mplabs" id="mpLabs"></div>
+      <div class="mpctl"><button type="button" data-mp="zin" aria-label="Aproximar">+</button><button type="button" data-mp="zout" aria-label="Afastar">−</button><button type="button" data-mp="all" aria-label="Ver todos os talhões">⤢</button><button type="button" data-mp="me" aria-label="Minha localização">◎</button></div>
+      <div class="mpattr">Imagem: Esri, Maxar, Earthstar Geographics</div>
+      <div class="mpnone" id="mpNone" hidden>Nenhum talhão com localização ainda.</div>
+    </div>
+    <div class="mpdraw" id="mpDraw" hidden><div class="mpdh"><b id="mpDrawT">Contorno</b><span id="mpDrawInfo" class="cs"></span></div><div class="cs" id="mpDrawHint"></div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="here">Ponto onde estou</button><button type="button" class="btn ghost" data-mp="undo">Desfazer</button><button type="button" class="btn ghost" data-mp="clear">Limpar</button></div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="cancel">Cancelar</button><button type="button" class="btn" data-mp="save">Salvar contorno</button></div></div>
+  </div>
+  <div class="mpleg" id="mpLeg"></div>
+  <div class="mpcard" id="mpCard" hidden></div>
+  <p class="cs" id="mpMsg" style="margin-top:8px"></p>
+</div>
+<div class="dlg" id="dlgImp" hidden><div class="dbox hbox"><div class="hhead"><h2>Importar contornos</h2><button type="button" class="btn ghost" data-mp="impx">Fechar</button></div>
+  <div class="cs">Escolha a qual talhão cada contorno do arquivo pertence. Nomes iguais já vêm ligados. O centro do contorno passa a ser a coordenada do talhão.</div>
+  <div id="impList"></div><div class="fbtn"><button type="button" class="btn" data-mp="impok">Importar</button></div></div></div>
 <div class="lv" id="viewRel" hidden><div id="relBody"></div></div>
 
 <div class="dlg" id="dlgHist" hidden><div class="dbox hbox" role="dialog" aria-labelledby="hTitle">
@@ -648,7 +699,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v23</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v25</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -684,7 +735,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 23 · 03/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 25 · 03/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -698,6 +749,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <nav class="bnav" id="bnav" aria-label="Navegação principal" hidden>
   <a href="#projetos" data-v="viewProj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Fazendas</a>
   <a href="#andamento" data-v="viewAnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Andamento</a>
+  <a href="#mapa" data-v="viewMapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
   <a href="#variedades" data-v="viewVar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8M12 12c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zM12 15c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/></svg>Variedades</a>
   <a href="#clima" data-v="viewClima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3.5 3.5 0 0 1 0 7zM9 19v2M13 19v2"/></svg>Clima</a>
   <a href="#ajustes" data-v="viewAj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.4-1.4M5.6 18.4L7 17M17 17l1.4 1.4M5.6 5.6L7 7"/></svg>Ajustes</a>
@@ -810,7 +862,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div class="top">
     <div class="tbar"><button type="button" class="back" id="toList">← Talhões</button><span class="sync" id="syncNote"></span></div>
     <div class="thead"><div><h1 class="tname" id="tName">Talhão</h1><div class="tmeta" id="tMeta"></div></div>
-      <div class="tact"><button type="button" class="btn ghost icon" hidden id="themeBtn" aria-label="Modo campo: tema escuro" aria-pressed="false"></button><button type="button" class="btn ghost" id="tDup">Duplicar</button><button type="button" class="btn ghost" id="tEdit">Editar</button><button type="button" class="btn ghost danger" id="tDel">Excluir</button></div></div>
+      <div class="tact"><button type="button" class="btn ghost icon" hidden id="themeBtn" aria-label="Modo campo: tema escuro" aria-pressed="false"></button><button type="button" class="btn ghost" id="tMap">Mapa</button><button type="button" class="btn ghost" id="tDup">Duplicar</button><button type="button" class="btn ghost" id="tEdit">Editar</button><button type="button" class="btn ghost danger" id="tDel">Excluir</button></div></div>
   </div>
 
   <section class="hud" id="hud">
@@ -2242,9 +2294,9 @@ function run(inp){
   //  - nas telas internas (talhão, fazenda, desempenho, relatório): deslizar para a direita volta;
   //  - da borda esquerda: fecha a janela aberta ou volta, como antes.
   (function(){
-    var TABS = [['viewProj','projetos'],['viewAnd','andamento'],['viewVar','variedades'],['viewClima','clima'],['viewAj','ajustes']];
+    var TABS = [['viewProj','projetos'],['viewAnd','andamento'],['viewMapa','mapa'],['viewVar','variedades'],['viewClima','clima'],['viewAj','ajustes']];
     var sx = 0, sy = 0, st = 0, edge = false, ok = false;
-    function blocked(el){ return !!(el && el.closest && el.closest('input,select,textarea,button.seg,.seg,.pfilt,.rsec,.rtab,table,.cols,.chart,.slider,[data-noswipe],.dlg:not([hidden]),#sheet:not([hidden])')); }
+    function blocked(el){ return !!(el && el.closest && el.closest('input,select,textarea,button.seg,.seg,.pfilt,.rsec,.rtab,table,.cols,.chart,.slider,[data-noswipe],#mpMap,.mpdraw,.dlg:not([hidden]),#sheet:not([hidden])')); }
     function curTab(){ for (var i = 0; i < TABS.length; i++) if (!$(TABS[i][0]).hidden) return i; return -1; }
     function anim(dir){ var v = document.querySelector('.lv:not([hidden])'); if (!v || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; v.classList.remove('swl','swr'); void v.offsetWidth; v.classList.add(dir < 0 ? 'swl' : 'swr'); setTimeout(function(){ v.classList.remove('swl','swr'); }, 260); }
     document.addEventListener('touchstart', function(e){ if (e.touches.length !== 1) { ok = false; return; } var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); edge = t.clientX < 28; ok = edge || !blocked(e.target); }, { passive: true });
@@ -2286,10 +2338,10 @@ function run(inp){
     var allow = projCult(projOf(t)), kids = $('vari').children;
     for (var i=0;i<kids.length;i++) kids[i].hidden = allow.indexOf(i) < 0 && i !== state.vari;
   }
-  var VDEPTH = { viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
+  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
   function show(view){
     var dir = curView == null || curView === view ? 0 : VDEPTH[view] > VDEPTH[curView] ? 1 : VDEPTH[view] < VDEPTH[curView] ? -1 : 0;
-    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewAj','viewRel'].forEach(function(v){ $(v).hidden = v !== view; });
+    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
     var nav = view !== 'viewDetail' && view !== 'viewRel', top = view === 'viewList' || view === 'viewSafras' || view === 'viewDes' ? 'viewProj' : view;
     $('bnav').hidden = !nav; document.body.classList.toggle('hasnav', nav);
     Array.prototype.forEach.call($('bnav').children, function(a){ if (a.dataset.v === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -2329,8 +2381,9 @@ function run(inp){
     return '<div class="mkbox" role="status"><div class="mkh"><span class="mkdot"></span><b>Próximos marcos</b><span class="cs">até '+MK_DAYS+' dias</span></div>'
       + ord.map(function(k){ var L = g[k], x = L[0], when = x.dd === 0 ? 'hoje' : x.dd === 1 ? 'amanhã' : 'em '+x.dd+' dias';
           return '<div class="mki"><div class="mkt"><b>'+x.m[1]+' ('+x.m[2]+')</b> <span>'+when+' · '+fdt(x.ms)+'</span></div><div class="mkl">'
-            + L.map(function(y){ return '<a href="#t-'+esc(y.id)+'">'+esc(shortV(y.vi))+' · '+esc(y.nome)+(y.anc ? ' <small>(ajustado na visita)</small>' : '')+'</a>'; }).join('') + '</div></div>'; }).join('')
-      + '<div class="cs mknote">Datas pelo modelo. Se no campo o estádio estiver diferente, registre o estádio observado numa visita: o app recalibra as próximas datas.</div></div>';
+            + L.map(function(y){ return '<div class="mkr"><a href="#t-'+esc(y.id)+'">'+esc(shortV(y.vi))+' · '+esc(y.nome)+(y.anc ? ' <small>(ajustado na visita)</small>' : '')+'</a>'
+                + '<button type="button" class="mkfix" data-mkfix="'+esc(y.id)+'">Calibrar estádio</button></div>'; }).join('') + '</div></div>'; }).join('')
+      + '<div class="cs mknote">Datas pelo modelo. Se no campo o estádio estiver diferente, toque em Calibrar estádio e informe o que você viu: o app recalibra as próximas datas.</div></div>';
   }
   function updMkBadge(){
     var n = 0; try { n = marcos(MK_DAYS).length; } catch(e){}
@@ -2367,6 +2420,9 @@ function run(inp){
     else if (h === 'desempenho') showSimple('viewDes', renderDes);
     else if ((m = h.match(/^relatorio-(\d{4})$/))) showSimple('viewRel', function(){ renderRel(+m[1]); });
     else if (h === 'andamento') showSimple('viewAnd', renderGAnd);
+    else if (h === 'mapa') showSimple('viewMapa', function(){ renderMapa(); });
+    else if ((m = h.match(/^mapa-t-(.+)$/)) && talhoes[m[1]]) showSimple('viewMapa', function(){ renderMapa({ t: m[1] }); });
+    else if ((m = h.match(/^mapa-p-(.+)$/))) showSimple('viewMapa', function(){ renderMapa({ p: m[1] }); });
     else if (h === 'variedades') showSimple('viewVar', renderVar);
     else if (h === 'clima') showSimple('viewClima', renderClima);
     else if (h === 'ajustes') showSimple('viewAj', renderAj);
@@ -2390,7 +2446,15 @@ function run(inp){
   }
 
   // tela 1: projetos
+  // Calibrar estádio a partir do aviso: abre o talhão e a visita já no campo "Estádio observado"
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-mkfix]'); if (!b) return; e.preventDefault();
+    var id = b.dataset.mkfix, tries = 0; location.hash = 't-' + id;
+    (function wait(){ if (curId === id && !$('viewDetail').hidden){ openVisit(); setTimeout(function(){ var f = $('fVSt'); var fs = f.closest('label') || f; fs.scrollIntoView({ block: 'center' }); fs.classList.add('mkhl'); setTimeout(function(){ fs.classList.remove('mkhl'); }, 2200); f.focus(); }, 80); }
+      else if (tries++ < 30) setTimeout(wait, 50); })();
+  });
   $('mkToast').addEventListener('click', function(){ $('mkToast').hidden = true; location.hash = 'andamento'; });
+  var MAPI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
   var pFilt = 'all';
   document.addEventListener('click', function(e){ var c = e.target.closest && e.target.closest('[data-pclose]'); if (!c) return; e.preventDefault();
     if (c.dataset.arm !== '1'){ c.dataset.arm = '1'; c.textContent = 'Toque de novo para confirmar: encerra a safra e abre o relatório final'; return; }
@@ -2427,7 +2491,7 @@ function run(inp){
       var row = function(k){ var t = talhoes[k], e = evalT(t), rt = e.r.retained*100, lv = lvl(rt), st = e.s.stage, lastV = (t.visitas || []).reduce(function(m, x){ return Math.max(m, isoToMs(x.d)); }, 0),
           dsow = Math.round((isoToMs(state.today) - (DAY0 + sowRng(e.s)[0] * 864e5)) / 864e5), dv = lastV ? Math.round((isoToMs(state.today) - lastV) / 864e5) : null,
           nxt = t.colheita ? 'colhido em '+fdt(isoToMs(t.colheita.data))+' · proj. '+fmt(e.r.yield,1) : dsow < 0 ? 'semeadura em '+(-dsow)+(dsow === -1 ? ' dia' : ' dias') : dv == null ? 'sem visita ainda' : dv >= 10 ? 'última visita há '+dv+' dias' : dv === 0 ? 'visitado hoje' : 'visita há '+dv+(dv === 1 ? ' dia' : ' dias');
-        return '<a class="trow state-'+lv+'" href="#t-'+esc(k)+'"><span class="tl"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(e.s.vari))+' · '+(dsow < 0 ? 'a semear · ' : t.colheita ? '' : STAGES[st].k+' · ')+''+fmt(+t.area || 0, 1)+' ha</span><span class="tx'+(dv != null && dv >= 10 && !t.colheita ? ' late' : '')+'">'+nxt+'</span></span><span class="tr">'+(t.colheita ? '<b class="num">'+fmt(+t.colheita.sc,1)+'</b><span>sc/ha colhidas</span>' : '<b class="num">'+fmt(rt,0)+'%</b><span>'+fmt(e.r.yield,1)+' sc/ha</span>')+'</span></a>'; };
+        return '<div class="trw"><a class="trow state-'+lv+'" href="#t-'+esc(k)+'"><span class="tl"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(e.s.vari))+' · '+(dsow < 0 ? 'a semear · ' : t.colheita ? '' : STAGES[st].k+' · ')+''+fmt(+t.area || 0, 1)+' ha</span><span class="tx'+(dv != null && dv >= 10 && !t.colheita ? ' late' : '')+'">'+nxt+'</span></span><span class="tr">'+(t.colheita ? '<b class="num">'+fmt(+t.colheita.sc,1)+'</b><span>sc/ha colhidas</span>' : '<b class="num">'+fmt(rt,0)+'%</b><span>'+fmt(e.r.yield,1)+' sc/ha</span>')+'</span></a><button type="button" class="tmap" data-tomap="mapa-t-'+esc(k)+'" aria-label="Ver '+esc(t.nome)+' no mapa">'+MAPI+'</button></div>'; };
       var shown = tids.filter(function(k){ return pFilt === 'all' || +talhoes[k].inputs.vari === +pFilt; });
       if (pFilt !== 'all' && !shown.length) return '';
       var rows = shown.map(row);
@@ -2436,7 +2500,7 @@ function run(inp){
       return '<div class="card pcard">'
         + '<a class="plink" href="#p-'+esc(pid)+'"><span><h2>'+esc(p.nome)+'</h2><span class="cmeta">'+meta+'</span></span>'
         + (tids.length ? '<span class="pr"><b class="num">'+fmt(o.area ? o.prod/o.area : 0,1)+'</b><span>sc/ha · '+fmt(ret,0)+'%</span></span>' : '')+'</a>'
-        + (tids.length ? '<div class="tlist">'+rows.join('')+'</div>' : '<div class="pnone">Sem talhões ainda. Toque no nome da fazenda para cadastrar talhões.</div>')
+        + (tids.length ? '<button type="button" class="pmapb" data-tomap="mapa-p-'+esc(pid)+'">'+MAPI+' Ver a fazenda no mapa</button><div class="tlist">'+rows.join('')+'</div>' : '<div class="pnone">Sem talhões ainda. Toque no nome da fazenda para cadastrar talhões.</div>')
         + '</div>';
     }).join('') + (allA ? '<div class="pleg"><span><i style="background:var(--good)"></i>preservado</span><span><i style="background:var(--warn)"></i>atenção</span><span><i style="background:var(--crit)"></i>risco</span></div>' : '');
     $('pSum').textContent = ids.length+(ids.length === 1 ? ' fazenda' : ' fazendas')+(allA ? ' · '+fmt(allA,0)+' ha · '+fmt(allP,0)+' sc projetadas' : '');
@@ -2818,6 +2882,244 @@ function run(inp){
     $('relBody').innerHTML = head + h;
     var pb = $('relPrint'); if (pb) pb.addEventListener('click', function(){ document.title = 'Glycine Lab - Relatorio safra ' + safraNome(y).replace('/', '-'); window.print(); setTimeout(function(){ document.title = 'Glycine Lab'; }, 1500); });
   }
+  // ===================== MAPA DOS TALHÕES =====================
+  // Mapa próprio (sem bibliotecas): imagem de satélite Esri em blocos + contornos em SVG.
+  // Contornos ficam em talhão.poly = [[lat, lon], ...]; o centro do contorno vira a coordenada do talhão.
+  // O Firestore não aceita lista dentro de lista: o contorno é gravado como [{y: lat, x: lon}].
+  function tPoly(t){ var P = t && t.poly; if (!P || !P.length) return null; return P.map(function(q){ return Array.isArray(q) ? q : [ +q.y, +q.x ]; }); }
+  var MP = { lat: -21.79, lon: -48.18, z: 13, mode: 'var', sel: null, draw: null, me: null, inited: false, tiles: {} };
+  var MP_TILE = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+  var VCOL = ['#e8b22d','#e2513b','#4fa3e0','#9b6bd6','#3cc08a','#f07ac0','#f2902f','#b8d34a','#6fd3d8','#c9c9c9'];
+  function mpW(){ return 256 * Math.pow(2, MP.z); }
+  function mpPx(lat, lon){ var s = mpW(), r = Math.max(-85, Math.min(85, lat)) * Math.PI / 180; return [ (lon + 180) / 360 * s, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * s ]; }
+  function mpLL(x, y){ var s = mpW(), lon = x / s * 360 - 180, n = Math.PI - 2 * Math.PI * y / s; return [ 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lon ]; }
+  function mpBox(){ var el = $('mpMap'); return { w: el.clientWidth || 360, h: el.clientHeight || 480 }; }
+  function mpScr(lat, lon){ var c = mpPx(MP.lat, MP.lon), p = mpPx(lat, lon), b = mpBox(); return [ p[0] - c[0] + b.w / 2, p[1] - c[1] + b.h / 2 ]; }
+  function mpFromScr(sx, sy){ var c = mpPx(MP.lat, MP.lon), b = mpBox(); return mpLL(c[0] + sx - b.w / 2, c[1] + sy - b.h / 2); }
+  // geometria: área (ha) e centro em plano local (precisão boa para talhões)
+  function polyInfo(P){
+    if (!P || P.length < 3) return null; var la0 = P[0][0], lo0 = P[0][1], k = Math.cos(la0 * Math.PI / 180), R = 6371000, pts = P.map(function(q){ return [ (q[1] - lo0) * Math.PI / 180 * R * k, (q[0] - la0) * Math.PI / 180 * R ]; });
+    var a = 0, cx = 0, cy = 0; for (var i = 0; i < pts.length; i++){ var p = pts[i], q = pts[(i + 1) % pts.length], f = p[0] * q[1] - q[0] * p[1]; a += f; cx += (p[0] + q[0]) * f; cy += (p[1] + q[1]) * f; }
+    a /= 2; if (Math.abs(a) < 1e-6) return null; cx /= (6 * a); cy /= (6 * a);
+    return { ha: Math.abs(a) / 1e4, lat: la0 + cy / R * 180 / Math.PI, lon: lo0 + cx / (R * k) * 180 / Math.PI };
+  }
+  function tCenter(t){ var pi = tPoly(t) ? polyInfo(tPoly(t)) : null; return pi ? [pi.lat, pi.lon] : (isFinite(+t.lat) && isFinite(+t.lon) ? [+t.lat, +t.lon] : null); }
+  function mpFit(ids, pad){
+    var la = [], lo = []; ids.forEach(function(k){ var t = talhoes[k]; if (!t) return; (tPoly(t) && tPoly(t).length > 2 ? tPoly(t) : [tCenter(t)]).forEach(function(q){ if (q){ la.push(q[0]); lo.push(q[1]); } }); });
+    if (!la.length) return false; var b = mpBox(), a0 = Math.min.apply(null, la), a1 = Math.max.apply(null, la), o0 = Math.min.apply(null, lo), o1 = Math.max.apply(null, lo);
+    MP.lat = (a0 + a1) / 2; MP.lon = (o0 + o1) / 2; pad = pad || 60;
+    for (var z = 18; z >= 3; z--){ MP.z = z; var p0 = mpPx(a1, o0), p1 = mpPx(a0, o1); if (p1[0] - p0[0] <= b.w - pad * 2 && p1[1] - p0[1] <= b.h - pad * 2) break; }
+    if (la.length === 1 || (a1 - a0 < 1e-4 && o1 - o0 < 1e-4)) MP.z = 16; return true;
+  }
+  // cores
+  function mpInfoT(k){ var t = talhoes[k], e = evalT(t), s = e.s, dv = e.dv, r = e.r; return { t: t, e: e, s: s, dv: dv, r: r, rt: r.retained * 100 }; }
+  function mpNextMk(k){ var L = marcos(400).filter(function(x){ return x.id === k; }); return L[0] || null; }
+  function mpColor(k){
+    var I = mpInfoT(k), m = MP.mode;
+    if (m === 'var') return VCOL[+I.s.vari % VCOL.length];
+    if (m === 'pot') return I.t.colheita ? '#8aa0b5' : ({ good: '#3cc08a', warn: '#f2b02f', crit: '#e2513b' })[lvl(I.rt)];
+    if (m === 'mk'){ var x = mpNextMk(k); return !x ? '#8aa0b5' : x.dd <= 3 ? '#e2513b' : x.dd <= 7 ? '#f2902f' : x.dd <= 15 ? '#f2d34a' : '#8aa0b5'; }
+    if (I.t.colheita || I.dv.phase === 'fim') return '#8a6a4a'; if (I.dv.phase === 'antes') return '#9aa5ad';
+    var st = I.s.stage; return st < 4 ? '#6fd36a' : st < 6 ? '#f2e14a' : st < 8 ? '#f2a03a' : st < 10 ? '#e2713b' : '#b07a4a';
+  }
+  function mpLegend(){
+    var m = MP.mode, h = [];
+    if (m === 'var'){ var used = {}; Object.keys(talhoes).forEach(function(k){ used[+talhoes[k].inputs.vari] = 1; }); Object.keys(used).forEach(function(vi){ h.push([VCOL[vi % VCOL.length], shortV(+vi)]); }); }
+    else if (m === 'pot') h = [['#3cc08a','85% ou mais'],['#f2b02f','65 a 85%'],['#e2513b','abaixo de 65%'],['#8aa0b5','colhido']];
+    else if (m === 'mk') h = [['#e2513b','marco em até 3 dias'],['#f2902f','4 a 7 dias'],['#f2d34a','8 a 15 dias'],['#8aa0b5','mais tarde']];
+    else h = [['#9aa5ad','a semear'],['#6fd36a','vegetativo'],['#f2e14a','R1–R2 flor'],['#f2a03a','R3–R4 vagens'],['#e2713b','R5–R6 grãos'],['#b07a4a','R7 / fim']];
+    $('mpLeg').innerHTML = h.map(function(x){ return '<span><i style="background:'+x[0]+'"></i>'+esc(x[1])+'</span>'; }).join('');
+  }
+  // desenho dos blocos de imagem
+  var mpRaf = 0;
+  function mpRender(){ if (mpRaf) return; mpRaf = requestAnimationFrame(function(){ mpRaf = 0; mpDraw(); }); }
+  function mpDraw(){
+    var el = $('mpTiles'), b = mpBox(), zi = Math.max(1, Math.min(19, Math.floor(MP.z))), sc = Math.pow(2, MP.z - zi), c = mpPx(MP.lat, MP.lon);
+    var cz = [ c[0] / sc, c[1] / sc ], ts = 256 * sc, x0 = Math.floor((cz[0] - b.w / 2 / sc) / 256), x1 = Math.floor((cz[0] + b.w / 2 / sc) / 256), y0 = Math.floor((cz[1] - b.h / 2 / sc) / 256), y1 = Math.floor((cz[1] + b.h / 2 / sc) / 256), n = Math.pow(2, zi), keep = {};
+    for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++){
+      if (y < 0 || y >= n) continue; var xx = ((x % n) + n) % n, key = zi + '/' + xx + '/' + y; keep[key] = 1; var im = MP.tiles[key];
+      if (!im){ im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = MP_TILE.replace('{z}', zi).replace('{x}', xx).replace('{y}', y); MP.tiles[key] = im; el.appendChild(im); }
+      im.style.transform = 'translate(' + (x * ts - c[0] + b.w / 2).toFixed(1) + 'px,' + (y * ts - c[1] + b.h / 2).toFixed(1) + 'px)'; im.style.width = im.style.height = ts.toFixed(2) + 'px';
+    }
+    Object.keys(MP.tiles).forEach(function(k){ if (!keep[k]){ MP.tiles[k].remove(); delete MP.tiles[k]; } });
+    mpOverlay();
+  }
+  function mpOverlay(){
+    var b = mpBox(), svg = '', lab = '';
+    Object.keys(talhoes).forEach(function(k){
+      var t = talhoes[k]; if (MP.draw && MP.draw.id === k) return; var col = mpColor(k), sel = MP.sel === k, c = tCenter(t); if (!c) return;
+      if (tPoly(t) && tPoly(t).length > 2){ var pts = tPoly(t).map(function(q){ return mpScr(q[0], q[1]).map(function(v){ return v.toFixed(1); }).join(','); }).join(' ');
+        svg += '<polygon points="'+pts+'" fill="'+col+'" fill-opacity="'+(sel ? .55 : .38)+'" stroke="'+(sel ? '#fff' : col)+'" stroke-width="'+(sel ? 3 : 2)+'"/>'; }
+      else { var p = mpScr(c[0], c[1]); svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel ? 11 : 8)+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/>'; }
+      var q = mpScr(c[0], c[1]); if (q[0] > -60 && q[0] < b.w + 60 && q[1] > -30 && q[1] < b.h + 30 && MP.z >= 10)
+        lab += '<div class="mplab'+(sel ? ' on' : '')+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(+t.inputs.vari))+'</span></div>';
+    });
+    if (MP.draw){ var D = MP.draw.pts, sp = D.map(function(q){ return mpScr(q[0], q[1]); });
+      if (sp.length > 1) svg += '<polygon points="'+sp.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="#ffffff" fill-opacity=".22" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>';
+      sp.forEach(function(p, i){ svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i === sp.length - 1 ? 10 : 8)+'" fill="'+(i === sp.length - 1 ? '#e2513b' : '#fff')+'" stroke="#123321" stroke-width="2.5"/>'; });
+      var pi = polyInfo(D); $('mpDrawInfo').textContent = D.length + (D.length === 1 ? ' ponto' : ' pontos') + (pi ? ' · ' + fmt(pi.ha, 2) + ' ha' : '') + ' · cadastrado: ' + fmt(+talhoes[MP.draw.id].area || 0, 1) + ' ha'; }
+    if (MP.me){ var m = mpScr(MP.me[0], MP.me[1]); svg += '<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="'+Math.max(8, Math.min(60, MP.me[2] / (156543 * Math.cos(MP.me[0] * Math.PI / 180) / Math.pow(2, MP.z))))+'" fill="#4fa3e0" fill-opacity=".18" stroke="none"/><circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="7" fill="#2f7fe0" stroke="#fff" stroke-width="3"/>'; }
+    $('mpSvg').setAttribute('viewBox', '0 0 ' + b.w + ' ' + b.h); $('mpSvg').innerHTML = svg; $('mpLabs').innerHTML = lab;
+  }
+  // gestos: arrastar, pinça, duplo toque, roda do mouse; toque = selecionar talhão ou pôr ponto
+  (function(){
+    var P = {}, start = null, pinch = null, lastTap = 0, dragV = -1;
+    function pts(){ return Object.keys(P).map(function(k){ return P[k]; }); }
+    function local(e){ var r = $('mpMap').getBoundingClientRect(); return [ e.clientX - r.left, e.clientY - r.top ]; }
+    function zoomAt(nz, sx, sy){ var b = mpBox(), ll = mpFromScr(sx, sy); MP.z = Math.max(3, Math.min(19.5, nz)); var p = mpPx(ll[0], ll[1]); var c = mpLL(p[0] - sx + b.w / 2, p[1] - sy + b.h / 2); MP.lat = c[0]; MP.lon = c[1]; mpRender(); }
+    document.addEventListener('pointerdown', function(e){
+      if (!e.target.closest || !e.target.closest('#mpMap') || e.target.closest('.mpctl')) return;
+      $('mpMap').setPointerCapture && $('mpMap').setPointerCapture(e.pointerId); P[e.pointerId] = local(e);
+      var L = pts(); if (L.length === 1){ start = { p: L[0], t: Date.now(), lat: MP.lat, lon: MP.lon, moved: false };
+        dragV = -1; if (MP.draw) MP.draw.pts.forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - L[0][0], s[1] - L[0][1]) < 24) dragV = i; }); }
+      else if (L.length === 2){ pinch = { d: Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]), z: MP.z }; if (start) start.moved = true; }
+    });
+    document.addEventListener('pointermove', function(e){
+      if (!(e.pointerId in P)) return; var prev = P[e.pointerId]; P[e.pointerId] = local(e); var L = pts();
+      if (L.length === 2 && pinch){ var d = Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]); zoomAt(pinch.z + Math.log2(d / pinch.d), (L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2); return; }
+      if (L.length !== 1 || !start) return; var dx = L[0][0] - start.p[0], dy = L[0][1] - start.p[1];
+      if (Math.hypot(dx, dy) > 6) start.moved = true; if (!start.moved) return;
+      if (dragV >= 0){ MP.draw.pts[dragV] = mpFromScr(L[0][0], L[0][1]); mpRender(); return; }
+      var c = mpPx(MP.lat, MP.lon), m = mpLL(c[0] - (L[0][0] - prev[0]), c[1] - (L[0][1] - prev[1])); MP.lat = m[0]; MP.lon = m[1]; mpRender();
+    });
+    function up(e){
+      if (!(e.pointerId in P)) return; var p = P[e.pointerId]; delete P[e.pointerId]; var L = pts();
+      if (L.length < 2) pinch = null;
+      if (!L.length && start){ var tap = !start.moved && Date.now() - start.t < 450; start = null;
+        if (tap){ var now = Date.now(); if (now - lastTap < 300 && !MP.draw){ zoomAt(MP.z + 1, p[0], p[1]); lastTap = 0; return; } lastTap = now; mpTap(p[0], p[1]); }
+        if (dragV >= 0) dragV = -1; }
+      else if (L.length === 1 && start){ start.p = L[0]; start.moved = true; }
+    }
+    document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    document.addEventListener('wheel', function(e){ if (!e.target.closest || !e.target.closest('#mpMap')) return; e.preventDefault(); var l = local(e); zoomAt(MP.z - e.deltaY / 300, l[0], l[1]); }, { passive: false });
+  })();
+  function pip(x, y, poly){ var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){ var a = poly[i], b = poly[j]; if (((a[1] > y) !== (b[1] > y)) && (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
+  function mpTap(sx, sy){
+    if (MP.draw){ MP.draw.pts.push(mpFromScr(sx, sy)); mpRender(); return; }
+    var hit = null, best = 1e9;
+    Object.keys(talhoes).forEach(function(k){ var t = talhoes[k];
+      if (tPoly(t) && tPoly(t).length > 2){ if (pip(sx, sy, tPoly(t).map(function(q){ return mpScr(q[0], q[1]); }))) hit = k; }
+      else { var c = tCenter(t); if (!c) return; var s = mpScr(c[0], c[1]), d = Math.hypot(s[0] - sx, s[1] - sy); if (d < 26 && d < best){ best = d; hit = hit || k; } } });
+    MP.sel = hit; mpCard(); mpRender();
+  }
+  // ficha do talhão escolhido
+  function mpCard(){
+    var box = $('mpCard'), k = MP.sel; if (!k || !talhoes[k] || MP.draw){ box.hidden = true; return; }
+    var I = mpInfoT(k), t = I.t, s = I.s, dv = I.dv, sow = DAY0 + s.sow * 864e5, harv = sow + dv.cyc * 864e5, pi = tPoly(t) ? polyInfo(tPoly(t)) : null, c = tCenter(t), nb = null, x = mpNextMk(k);
+    Object.keys(talhoes).forEach(function(q){ if (q === k) return; var cq = tCenter(talhoes[q]); if (!cq || !c) return; var d = kmBetween({ lat: c[0], lon: c[1] }, { lat: cq[0], lon: cq[1] }); if (!nb || d < nb.d) nb = { d: d, n: talhoes[q].nome }; });
+    var lastV = (t.visitas || []).reduce(function(m, v){ return Math.max(m, isoToMs(v.d)); }, 0), sib = siblings(k);
+    var rows = [
+      ['Fazenda', projData(projOf(t)).nome], ['Cultivar', VARIETIES[s.vari] ? VARIETIES[s.vari].nome : '—'],
+      ['Fase', t.colheita ? 'colhido em ' + fdt(isoToMs(t.colheita.data)) + ' · ' + fmt(+t.colheita.sc, 1) + ' sc/ha' : dv.phase === 'antes' ? 'a semear' : dv.phase === 'fim' ? 'ciclo concluído' : STAGES[s.stage].k + ' · dia ' + (Math.floor(dv.das) + 1) + ' de ' + Math.round(dv.cyc)],
+      ['Semeadura', sowLbl(s, state.today).replace('Semeadura em ', '').replace('Semeadura ', '')], ['Colheita prevista', '~' + fdt(harv)],
+      ['Potencial', fmt(I.rt, 0) + '% · ' + fmt(I.r.yield, 1) + ' sc/ha'],
+      x ? ['Próximo marco', x.m[1] + ' ' + (x.dd === 0 ? 'hoje' : x.dd === 1 ? 'amanhã' : 'em ' + x.dd + ' dias') + ' (' + fdt(x.ms) + ')'] : null,
+      ['Área', fmt(+t.area || 0, 1) + ' ha cadastrados' + (pi ? ' · ' + fmt(pi.ha, 1) + ' ha no contorno' + (Math.abs(pi.ha - (+t.area || 0)) > Math.max(1, 0.1 * (+t.area || 0)) ? ' ⚠' : '') : ' · sem contorno')],
+      nb ? ['Vizinho mais próximo', nb.n + ' a ' + (nb.d < 1 ? fmt(nb.d * 1000, 0) + ' m' : fmt(nb.d, 1) + ' km')] : null,
+      sib.length ? ['Mesmo clima', sib.map(function(q){ return talhoes[q].nome; }).join(', ')] : null,
+      ['Última visita', lastV ? fdt(lastV) : 'nenhuma']
+    ].filter(Boolean);
+    box.innerHTML = '<div class="mpch"><b>' + esc(t.nome) + '</b><button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
+      + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
+      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tPoly(t) ? 'Editar contorno' : 'Desenhar contorno') + '</button>') + '</div>';
+    box.hidden = false;
+  }
+  // desenho
+  function mpStartDraw(k){
+    var t = talhoes[k]; if (!t) return; MP.sel = k; MP.draw = { id: k, pts: tPoly(t) ? tPoly(t).map(function(q){ return q.slice(); }) : [] };
+    if (tPoly(t)) mpFit([k], 50); else { var c = tCenter(t); if (c){ MP.lat = c[0]; MP.lon = c[1]; MP.z = Math.max(MP.z, 16); } }
+    $('mpDraw').hidden = false; $('mpCard').hidden = true; $('mpModes').hidden = true; $('mpDrawT').textContent = 'Contorno de ' + t.nome;
+    var mt = $('mpMap').getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: Math.max(0, mt), behavior: 'smooth' });
+    $('mpDrawHint').textContent = 'Toque nos cantos do talhão, em ordem. Arraste um ponto para corrigir. No campo, use "Ponto onde estou" em cada canto.'; mpRender();
+  }
+  function mpEndDraw(save){
+    var D = MP.draw; if (!D) return;
+    if (save){ if (D.pts.length && D.pts.length < 3){ $('mpDrawHint').textContent = 'O contorno precisa de pelo menos 3 pontos.'; return; }
+      var t = clone(talhoes[D.id]); if (D.pts.length >= 3){ var pi = polyInfo(D.pts); t.poly = D.pts.map(function(q){ return { y: +q[0].toFixed(6), x: +q[1].toFixed(6) }; }); t.lat = +pi.lat.toFixed(5); t.lon = +pi.lon.toFixed(5); } else delete t.poly; putT(D.id, t); }
+    MP.draw = null; $('mpDraw').hidden = true; $('mpModes').hidden = false; mpCard(); mpLegend(); mpRender();
+  }
+  // localização do aparelho
+  function mpLocate(cb){ if (!navigator.geolocation){ cb && cb(null); return; } $('mpMsg').textContent = 'Buscando sua localização…';
+    navigator.geolocation.getCurrentPosition(function(p){ MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; $('mpMsg').textContent = 'Precisão de ±' + fmt(p.coords.accuracy, 0) + ' m.'; cb && cb(MP.me); mpRender(); },
+      function(){ $('mpMsg').textContent = 'Não foi possível pegar a localização. Confira a permissão de localização do app.'; cb && cb(null); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }); }
+  // ---------- importar KML / KMZ ----------
+  function kmlParse(txt){
+    var doc = new DOMParser().parseFromString(txt, 'application/xml'), out = [];
+    Array.prototype.forEach.call(doc.getElementsByTagName('Placemark'), function(pm){
+      var nm = (pm.getElementsByTagName('name')[0] || {}).textContent || 'Sem nome', cs = pm.getElementsByTagName('outerBoundaryIs'), raw = null;
+      if (cs.length) raw = (cs[0].getElementsByTagName('coordinates')[0] || {}).textContent; else { var ls = pm.getElementsByTagName('LineString'); if (ls.length) raw = (ls[0].getElementsByTagName('coordinates')[0] || {}).textContent; }
+      if (!raw) return; var pts = raw.trim().split(/\s+/).map(function(c){ var a = c.split(','); return [ +a[1], +a[0] ]; }).filter(function(q){ return isFinite(q[0]) && isFinite(q[1]); });
+      if (pts.length > 3 && Math.abs(pts[0][0] - pts[pts.length - 1][0]) < 1e-9 && Math.abs(pts[0][1] - pts[pts.length - 1][1]) < 1e-9) pts.pop();
+      if (pts.length >= 3) out.push({ nome: nm.trim(), pts: pts });
+    });
+    return out;
+  }
+  function kmzKml(buf){ // lê o .kml de dentro do .kmz (zip) com o descompactador do próprio navegador
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), eocd = -1; for (var i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--){ if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; } }
+    if (eocd < 0) return Promise.reject('zip'); var n = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), pick = null;
+    for (var j = 0; j < n; j++){ var nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true), name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nl));
+      var ent = { m: dv.getUint16(off + 10, true), cs: dv.getUint32(off + 20, true), lo: dv.getUint32(off + 42, true), name: name };
+      if (/\.kml$/i.test(name) && (!pick || /doc\.kml$/i.test(name))) pick = ent; off += 46 + nl + el + cl; }
+    if (!pick) return Promise.reject('nokml'); var lo = pick.lo, start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), data = u8.subarray(start, start + pick.cs);
+    if (pick.m === 0) return Promise.resolve(new TextDecoder().decode(data));
+    if (typeof DecompressionStream === 'undefined') return Promise.reject('dec');
+    return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  var mpImp = [];
+  function normN(x){ return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, ''); }
+  function mpImport(file){
+    var isKmz = /\.kmz$/i.test(file.name), rd = new FileReader();
+    rd.onload = function(){ (isKmz ? kmzKml(rd.result) : Promise.resolve(rd.result)).then(function(txt){ mpImp = kmlParse(txt); mpImpShow(); })
+      .catch(function(){ $('mpMsg').textContent = 'Não consegui ler o arquivo. Se for .kmz, tente exportar como .kml.'; }); };
+    if (isKmz) rd.readAsArrayBuffer(file); else rd.readAsText(file);
+  }
+  function mpImpShow(){
+    if (!mpImp.length){ $('mpMsg').textContent = 'Nenhum contorno (polígono) encontrado no arquivo.'; return; }
+    var ids = Object.keys(talhoes).sort(function(a, b){ return talhoes[a].nome.localeCompare(talhoes[b].nome, 'pt-BR'); });
+    $('impList').innerHTML = mpImp.map(function(o, i){ var pi = polyInfo(o.pts), nn = normN(o.nome), auto = ids.filter(function(k){ return normN(talhoes[k].nome) === nn; })[0] || '';
+      return '<div class="improw"><div><b>' + esc(o.nome) + '</b><span>' + (pi ? fmt(pi.ha, 1) + ' ha' : '') + '</span></div><select data-imp="' + i + '" aria-label="Talhão para ' + esc(o.nome) + '"><option value="">Ignorar</option>'
+        + ids.map(function(k){ return '<option value="' + esc(k) + '"' + (k === auto ? ' selected' : '') + '>' + esc(talhoes[k].nome) + (tPoly(talhoes[k]) ? ' (substitui contorno)' : '') + '</option>'; }).join('') + '</select></div>'; }).join('');
+    $('dlgImp').hidden = false;
+  }
+  function mpImpSave(){
+    var n = 0, used = {};
+    document.querySelectorAll('#impList [data-imp]').forEach(function(sel){ var k = sel.value; if (!k || used[k]) return; used[k] = 1; var o = mpImp[+sel.dataset.imp], pi = polyInfo(o.pts); if (!pi) return;
+      var t = clone(talhoes[k]); t.poly = o.pts.map(function(q){ return { y: +q[0].toFixed(6), x: +q[1].toFixed(6) }; }); t.lat = +pi.lat.toFixed(5); t.lon = +pi.lon.toFixed(5); putT(k, t); n++; });
+    $('dlgImp').hidden = true; $('mpMsg').textContent = n ? n + (n === 1 ? ' contorno importado.' : ' contornos importados.') : 'Nada importado.'; mpFit(Object.keys(talhoes)); mpLegend(); mpRender();
+  }
+  // tela
+  function renderMapa(focus){
+    if (!MP.inited){ MP.inited = true; if (!focus) mpFit(Object.keys(talhoes)); }
+    if (focus && focus.t && talhoes[focus.t]){ mpFit([focus.t], 70); MP.sel = focus.t; }
+    else if (focus && focus.p){ var ids = Object.keys(talhoes).filter(function(k){ return projOf(talhoes[k]) === focus.p; }); if (ids.length) mpFit(ids); MP.sel = null; }
+    Array.prototype.forEach.call(document.querySelectorAll('#mpModes [data-mm]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.mm === MP.mode)); });
+    $('mpNone').hidden = Object.keys(talhoes).some(function(k){ return tCenter(talhoes[k]); });
+    var np = Object.keys(talhoes).filter(function(k){ return !tPoly(talhoes[k]); }).length;
+    $('mpMsg').textContent = np ? np + (np === 1 ? ' talhão ainda sem contorno (aparece como ponto). Toque nele e em Desenhar contorno, ou importe um KML/KMZ.' : ' talhões ainda sem contorno (aparecem como pontos). Toque num deles e em Desenhar contorno, ou importe um KML/KMZ.') : '';
+    $('mpImpL').hidden = safraFechada(curSafra);
+    mpLegend(); mpCard(); setTimeout(mpDraw, 30);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-mp],[data-mm],[data-tomap]'); if (!b) return;
+    if (b.dataset.tomap){ e.preventDefault(); e.stopPropagation(); location.hash = b.dataset.tomap; return; }
+    if (b.dataset.mm){ MP.mode = b.dataset.mm; renderMapa(); return; }
+    var a = b.dataset.mp;
+    if (a === 'close'){ MP.sel = null; mpCard(); mpRender(); }
+    else if (a === 'draw' && MP.sel) mpStartDraw(MP.sel);
+    else if (a === 'zin') { MP.z = Math.min(19.5, MP.z + 1); mpRender(); }
+    else if (a === 'zout') { MP.z = Math.max(3, MP.z - 1); mpRender(); }
+    else if (a === 'all'){ mpFit(Object.keys(talhoes)); mpRender(); }
+    else if (a === 'me') mpLocate(function(m){ if (m){ MP.lat = m[0]; MP.lon = m[1]; MP.z = Math.max(MP.z, 16); mpRender(); } });
+    else if (a === 'undo' && MP.draw){ MP.draw.pts.pop(); mpRender(); }
+    else if (a === 'clear' && MP.draw){ MP.draw.pts = []; mpRender(); }
+    else if (a === 'here' && MP.draw) mpLocate(function(m){ if (m){ MP.draw.pts.push([m[0], m[1]]); MP.lat = m[0]; MP.lon = m[1]; mpRender(); } });
+    else if (a === 'save') mpEndDraw(true);
+    else if (a === 'cancel') mpEndDraw(false);
+    else if (a === 'impok') mpImpSave();
+    else if (a === 'impx') $('dlgImp').hidden = true;
+  });
+  $('mpFile').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; if (f) mpImport(f); e.target.value = ''; });
+  window.addEventListener('resize', function(){ if (!$('viewMapa').hidden) mpRender(); });
   function safraIds(){
     var ys = {}; ys[2026] = 1; Object.keys(allT).forEach(function(k){ ys[tSafra(allT[k])] = 1; }); Object.keys(safras).forEach(function(k){ if (safras[k] && safras[k].ano) ys[+safras[k].ano] = 1; });
     return Object.keys(ys).map(Number).sort(function(a, b){ return b - a; });
@@ -3304,6 +3606,7 @@ function run(inp){
   $('newT').addEventListener('click', function(){ openForm(null); });
   $('toList').addEventListener('click', function(){ location.hash = 'p-' + (curProj || SEM); });
   $('tEdit').addEventListener('click', function(){ if (curId) openForm(curId); });
+  $('tMap').addEventListener('click', function(){ if (curId){ saveNow(); location.hash = 'mapa-t-' + curId; } });
   $('tDup').addEventListener('click', function(){ if (curId){ saveNow(); openDup(curId); } });
   function disarm(){ if (delArm){ clearTimeout(delArm); delArm = null; } $('tDel').classList.remove('armed'); $('tDel').textContent = 'Excluir'; }
   $('tDel').addEventListener('click', function(){
