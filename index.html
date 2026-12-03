@@ -589,6 +589,8 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .tmap{flex:0 0 44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}.tmap svg{width:20px;height:20px}
 .pmapb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:var(--good);background:transparent;border:0;padding:4px 0;min-height:36px;cursor:pointer}.pmapb svg{width:18px;height:18px}
 .bnav a{font-size:11px}
+.mpparts{display:flex;gap:6px;overflow-x:auto}.mpparts button{font:inherit;font-size:13px;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.mpparts button[aria-pressed="true"]{background:var(--good);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -604,7 +606,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
-<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 25</div></div>
+<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 26</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -633,7 +635,9 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
       <div class="mpnone" id="mpNone" hidden>Nenhum talhão com localização ainda.</div>
     </div>
     <div class="mpdraw" id="mpDraw" hidden><div class="mpdh"><b id="mpDrawT">Contorno</b><span id="mpDrawInfo" class="cs"></span></div><div class="cs" id="mpDrawHint"></div>
-      <div class="mpdb"><button type="button" class="btn ghost" data-mp="here">Ponto onde estou</button><button type="button" class="btn ghost" data-mp="undo">Desfazer</button><button type="button" class="btn ghost" data-mp="clear">Limpar</button></div>
+      <div class="mpparts" id="mpParts"></div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="undo">Apagar último ponto</button><button type="button" class="btn ghost" data-mp="delsel" id="mpDelSel" hidden>Apagar ponto marcado</button><button type="button" class="btn ghost" data-mp="here">Ponto onde estou</button></div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="delpart" id="mpDelPart">Apagar este polígono</button></div>
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="cancel">Cancelar</button><button type="button" class="btn" data-mp="save">Salvar contorno</button></div></div>
   </div>
   <div class="mpleg" id="mpLeg"></div>
@@ -699,7 +703,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v25</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v26</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -735,7 +739,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 25 · 03/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 26 · 03/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2886,7 +2890,11 @@ function run(inp){
   // Mapa próprio (sem bibliotecas): imagem de satélite Esri em blocos + contornos em SVG.
   // Contornos ficam em talhão.poly = [[lat, lon], ...]; o centro do contorno vira a coordenada do talhão.
   // O Firestore não aceita lista dentro de lista: o contorno é gravado como [{y: lat, x: lon}].
-  function tPoly(t){ var P = t && t.poly; if (!P || !P.length) return null; return P.map(function(q){ return Array.isArray(q) ? q : [ +q.y, +q.x ]; }); }
+  // Um talhão pode ter vários polígonos (glebas). Gravado como polys = [{p: [{y, x}, ...]}, ...]; o formato antigo (poly) continua lido.
+  function ptsOf(P){ return (P || []).map(function(q){ return Array.isArray(q) ? q : [ +q.y, +q.x ]; }); }
+  function tParts(t){ if (!t) return []; if (t.polys && t.polys.length) return t.polys.map(function(o){ return ptsOf(o.p); }).filter(function(p){ return p.length >= 3; }); return t.poly && t.poly.length >= 3 ? [ptsOf(t.poly)] : []; }
+  function tPoly(t){ var P = tParts(t); return P.length ? P[0] : null; }
+  function multiInfo(parts){ var ha = 0, la = 0, lo = 0; (parts || []).forEach(function(p){ var pi = polyInfo(p); if (!pi) return; ha += pi.ha; la += pi.lat * pi.ha; lo += pi.lon * pi.ha; }); return ha > 0 ? { ha: ha, lat: la / ha, lon: lo / ha, n: parts.length } : null; }
   var MP = { lat: -21.79, lon: -48.18, z: 13, mode: 'var', sel: null, draw: null, me: null, inited: false, tiles: {} };
   var MP_TILE = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   var VCOL = ['#e8b22d','#e2513b','#4fa3e0','#9b6bd6','#3cc08a','#f07ac0','#f2902f','#b8d34a','#6fd3d8','#c9c9c9'];
@@ -2903,9 +2911,9 @@ function run(inp){
     a /= 2; if (Math.abs(a) < 1e-6) return null; cx /= (6 * a); cy /= (6 * a);
     return { ha: Math.abs(a) / 1e4, lat: la0 + cy / R * 180 / Math.PI, lon: lo0 + cx / (R * k) * 180 / Math.PI };
   }
-  function tCenter(t){ var pi = tPoly(t) ? polyInfo(tPoly(t)) : null; return pi ? [pi.lat, pi.lon] : (isFinite(+t.lat) && isFinite(+t.lon) ? [+t.lat, +t.lon] : null); }
+  function tCenter(t){ var pi = multiInfo(tParts(t)); return pi ? [pi.lat, pi.lon] : (isFinite(+t.lat) && isFinite(+t.lon) ? [+t.lat, +t.lon] : null); }
   function mpFit(ids, pad){
-    var la = [], lo = []; ids.forEach(function(k){ var t = talhoes[k]; if (!t) return; (tPoly(t) && tPoly(t).length > 2 ? tPoly(t) : [tCenter(t)]).forEach(function(q){ if (q){ la.push(q[0]); lo.push(q[1]); } }); });
+    var la = [], lo = []; ids.forEach(function(k){ var t = talhoes[k]; if (!t) return; (tParts(t).length ? [].concat.apply([], tParts(t)) : [tCenter(t)]).forEach(function(q){ if (q){ la.push(q[0]); lo.push(q[1]); } }); });
     if (!la.length) return false; var b = mpBox(), a0 = Math.min.apply(null, la), a1 = Math.max.apply(null, la), o0 = Math.min.apply(null, lo), o1 = Math.max.apply(null, lo);
     MP.lat = (a0 + a1) / 2; MP.lon = (o0 + o1) / 2; pad = pad || 60;
     for (var z = 18; z >= 3; z--){ MP.z = z; var p0 = mpPx(a1, o0), p1 = mpPx(a0, o1); if (p1[0] - p0[0] <= b.w - pad * 2 && p1[1] - p0[1] <= b.h - pad * 2) break; }
@@ -2948,16 +2956,19 @@ function run(inp){
     var b = mpBox(), svg = '', lab = '';
     Object.keys(talhoes).forEach(function(k){
       var t = talhoes[k]; if (MP.draw && MP.draw.id === k) return; var col = mpColor(k), sel = MP.sel === k, c = tCenter(t); if (!c) return;
-      if (tPoly(t) && tPoly(t).length > 2){ var pts = tPoly(t).map(function(q){ return mpScr(q[0], q[1]).map(function(v){ return v.toFixed(1); }).join(','); }).join(' ');
-        svg += '<polygon points="'+pts+'" fill="'+col+'" fill-opacity="'+(sel ? .55 : .38)+'" stroke="'+(sel ? '#fff' : col)+'" stroke-width="'+(sel ? 3 : 2)+'"/>'; }
+      if (tParts(t).length){ tParts(t).forEach(function(P){ var pts = P.map(function(q){ return mpScr(q[0], q[1]).map(function(v){ return v.toFixed(1); }).join(','); }).join(' ');
+        svg += '<polygon points="'+pts+'" fill="'+col+'" fill-opacity="'+(sel ? .55 : .38)+'" stroke="'+(sel ? '#fff' : col)+'" stroke-width="'+(sel ? 3 : 2)+'"/>'; }); }
       else { var p = mpScr(c[0], c[1]); svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel ? 11 : 8)+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/>'; }
       var q = mpScr(c[0], c[1]); if (q[0] > -60 && q[0] < b.w + 60 && q[1] > -30 && q[1] < b.h + 30 && MP.z >= 10)
         lab += '<div class="mplab'+(sel ? ' on' : '')+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(+t.inputs.vari))+'</span></div>';
     });
-    if (MP.draw){ var D = MP.draw.pts, sp = D.map(function(q){ return mpScr(q[0], q[1]); });
+    if (MP.draw){
+      MP.draw.parts.forEach(function(P, pi){ if (pi === MP.draw.cur || P.length < 2) return; svg += '<polygon points="'+P.map(function(q){ var p = mpScr(q[0], q[1]); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="#ffffff" fill-opacity=".12" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4"/>'; });
+      var D = MP.draw.parts[MP.draw.cur], sp = D.map(function(q){ return mpScr(q[0], q[1]); });
       if (sp.length > 1) svg += '<polygon points="'+sp.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="#ffffff" fill-opacity=".22" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>';
-      sp.forEach(function(p, i){ svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i === sp.length - 1 ? 10 : 8)+'" fill="'+(i === sp.length - 1 ? '#e2513b' : '#fff')+'" stroke="#123321" stroke-width="2.5"/>'; });
-      var pi = polyInfo(D); $('mpDrawInfo').textContent = D.length + (D.length === 1 ? ' ponto' : ' pontos') + (pi ? ' · ' + fmt(pi.ha, 2) + ' ha' : '') + ' · cadastrado: ' + fmt(+talhoes[MP.draw.id].area || 0, 1) + ' ha'; }
+      var hs = MP.draw.hist || [], lastObj = null; for (var hj = hs.length - 1; hj >= 0; hj--){ if (D.indexOf(hs[hj]) >= 0){ lastObj = hs[hj]; break; } }
+      sp.forEach(function(p, i){ var last = lastObj ? D[i] === lastObj : i === sp.length - 1, sel = i === MP.draw.sel; svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel ? 13 : last ? 10 : 8)+'" fill="'+(sel ? '#f2d34a' : last ? '#e2513b' : '#fff')+'" stroke="#123321" stroke-width="2.5"/>'; });
+      mpDrawUI(); }
     if (MP.me){ var m = mpScr(MP.me[0], MP.me[1]); svg += '<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="'+Math.max(8, Math.min(60, MP.me[2] / (156543 * Math.cos(MP.me[0] * Math.PI / 180) / Math.pow(2, MP.z))))+'" fill="#4fa3e0" fill-opacity=".18" stroke="none"/><circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="7" fill="#2f7fe0" stroke="#fff" stroke-width="3"/>'; }
     $('mpSvg').setAttribute('viewBox', '0 0 ' + b.w + ' ' + b.h); $('mpSvg').innerHTML = svg; $('mpLabs').innerHTML = lab;
   }
@@ -2971,7 +2982,7 @@ function run(inp){
       if (!e.target.closest || !e.target.closest('#mpMap') || e.target.closest('.mpctl')) return;
       $('mpMap').setPointerCapture && $('mpMap').setPointerCapture(e.pointerId); P[e.pointerId] = local(e);
       var L = pts(); if (L.length === 1){ start = { p: L[0], t: Date.now(), lat: MP.lat, lon: MP.lon, moved: false };
-        dragV = -1; if (MP.draw) MP.draw.pts.forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - L[0][0], s[1] - L[0][1]) < 24) dragV = i; }); }
+        dragV = -1; if (MP.draw) MP.draw.parts[MP.draw.cur].forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - L[0][0], s[1] - L[0][1]) < 24) dragV = i; }); }
       else if (L.length === 2){ pinch = { d: Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]), z: MP.z }; if (start) start.moved = true; }
     });
     document.addEventListener('pointermove', function(e){
@@ -2979,7 +2990,7 @@ function run(inp){
       if (L.length === 2 && pinch){ var d = Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]); zoomAt(pinch.z + Math.log2(d / pinch.d), (L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2); return; }
       if (L.length !== 1 || !start) return; var dx = L[0][0] - start.p[0], dy = L[0][1] - start.p[1];
       if (Math.hypot(dx, dy) > 6) start.moved = true; if (!start.moved) return;
-      if (dragV >= 0){ MP.draw.pts[dragV] = mpFromScr(L[0][0], L[0][1]); mpRender(); return; }
+      if (dragV >= 0){ MP.draw.parts[MP.draw.cur][dragV] = mpFromScr(L[0][0], L[0][1]); MP.draw.sel = -1; mpRender(); return; }
       var c = mpPx(MP.lat, MP.lon), m = mpLL(c[0] - (L[0][0] - prev[0]), c[1] - (L[0][1] - prev[1])); MP.lat = m[0]; MP.lon = m[1]; mpRender();
     });
     function up(e){
@@ -2993,19 +3004,34 @@ function run(inp){
     document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
     document.addEventListener('wheel', function(e){ if (!e.target.closest || !e.target.closest('#mpMap')) return; e.preventDefault(); var l = local(e); zoomAt(MP.z - e.deltaY / 300, l[0], l[1]); }, { passive: false });
   })();
+  function mpDrawUI(){
+    var Dr = MP.draw; if (!Dr) return; var D = Dr.parts[Dr.cur], pi = polyInfo(D), tot = multiInfo(Dr.parts.filter(function(p){ return p.length >= 3; }));
+    $('mpDrawInfo').textContent = (Dr.parts.length > 1 ? 'Polígono ' + (Dr.cur + 1) + ': ' : '') + D.length + (D.length === 1 ? ' ponto' : ' pontos') + (pi ? ' · ' + fmt(pi.ha, 2) + ' ha' : '')
+      + (Dr.parts.length > 1 && tot ? ' · total ' + fmt(tot.ha, 2) + ' ha' : '') + ' · cadastrado: ' + fmt(+talhoes[Dr.id].area || 0, 1) + ' ha';
+    $('mpParts').innerHTML = Dr.parts.map(function(P, i){ return '<button type="button" data-mppart="' + i + '" aria-pressed="' + (i === Dr.cur) + '">Polígono ' + (i + 1) + (P.length >= 3 ? '' : ' ·') + '</button>'; }).join('')
+      + '<button type="button" data-mp="newpart">+ Novo polígono</button>';
+    $('mpDelSel').hidden = Dr.sel < 0; $('mpDelPart').hidden = Dr.parts.length < 2 && !D.length;
+  }
   function pip(x, y, poly){ var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){ var a = poly[i], b = poly[j]; if (((a[1] > y) !== (b[1] > y)) && (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
   function mpTap(sx, sy){
-    if (MP.draw){ MP.draw.pts.push(mpFromScr(sx, sy)); mpRender(); return; }
+    if (MP.draw){ var D = MP.draw.parts[MP.draw.cur], near = -1;
+      D.forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - sx, s[1] - sy) < 22) near = i; });
+      if (near >= 0) MP.draw.sel = MP.draw.sel === near ? -1 : near;
+      else { // com 3+ pontos, o novo ponto entra no lado do polígono mais próximo (não cruza as linhas)
+        var np = mpFromScr(sx, sy), at = D.length;
+        if (D.length >= 3){ var S = D.map(function(q){ return mpScr(q[0], q[1]); }), best = 1e12; for (var i = 0; i < S.length; i++){ var A = S[i], B = S[(i + 1) % S.length], c = Math.hypot(A[0] - sx, A[1] - sy) + Math.hypot(B[0] - sx, B[1] - sy) - Math.hypot(A[0] - B[0], A[1] - B[1]); if (c < best){ best = c; at = i + 1; } } }
+        D.splice(at, 0, np); (MP.draw.hist = MP.draw.hist || []).push(np); MP.draw.sel = -1; }
+      mpRender(); return; }
     var hit = null, best = 1e9;
     Object.keys(talhoes).forEach(function(k){ var t = talhoes[k];
-      if (tPoly(t) && tPoly(t).length > 2){ if (pip(sx, sy, tPoly(t).map(function(q){ return mpScr(q[0], q[1]); }))) hit = k; }
+      if (tParts(t).length){ tParts(t).forEach(function(P){ if (pip(sx, sy, P.map(function(q){ return mpScr(q[0], q[1]); }))) hit = k; }); }
       else { var c = tCenter(t); if (!c) return; var s = mpScr(c[0], c[1]), d = Math.hypot(s[0] - sx, s[1] - sy); if (d < 26 && d < best){ best = d; hit = hit || k; } } });
     MP.sel = hit; mpCard(); mpRender();
   }
   // ficha do talhão escolhido
   function mpCard(){
     var box = $('mpCard'), k = MP.sel; if (!k || !talhoes[k] || MP.draw){ box.hidden = true; return; }
-    var I = mpInfoT(k), t = I.t, s = I.s, dv = I.dv, sow = DAY0 + s.sow * 864e5, harv = sow + dv.cyc * 864e5, pi = tPoly(t) ? polyInfo(tPoly(t)) : null, c = tCenter(t), nb = null, x = mpNextMk(k);
+    var I = mpInfoT(k), t = I.t, s = I.s, dv = I.dv, sow = DAY0 + s.sow * 864e5, harv = sow + dv.cyc * 864e5, pi = multiInfo(tParts(t)), c = tCenter(t), nb = null, x = mpNextMk(k);
     Object.keys(talhoes).forEach(function(q){ if (q === k) return; var cq = tCenter(talhoes[q]); if (!cq || !c) return; var d = kmBetween({ lat: c[0], lon: c[1] }, { lat: cq[0], lon: cq[1] }); if (!nb || d < nb.d) nb = { d: d, n: talhoes[q].nome }; });
     var lastV = (t.visitas || []).reduce(function(m, v){ return Math.max(m, isoToMs(v.d)); }, 0), sib = siblings(k);
     var rows = [
@@ -3014,28 +3040,34 @@ function run(inp){
       ['Semeadura', sowLbl(s, state.today).replace('Semeadura em ', '').replace('Semeadura ', '')], ['Colheita prevista', '~' + fdt(harv)],
       ['Potencial', fmt(I.rt, 0) + '% · ' + fmt(I.r.yield, 1) + ' sc/ha'],
       x ? ['Próximo marco', x.m[1] + ' ' + (x.dd === 0 ? 'hoje' : x.dd === 1 ? 'amanhã' : 'em ' + x.dd + ' dias') + ' (' + fdt(x.ms) + ')'] : null,
-      ['Área', fmt(+t.area || 0, 1) + ' ha cadastrados' + (pi ? ' · ' + fmt(pi.ha, 1) + ' ha no contorno' + (Math.abs(pi.ha - (+t.area || 0)) > Math.max(1, 0.1 * (+t.area || 0)) ? ' ⚠' : '') : ' · sem contorno')],
+      ['Área', fmt(+t.area || 0, 1) + ' ha cadastrados' + (pi ? ' · ' + fmt(pi.ha, 1) + ' ha ' + (pi.n > 1 ? 'em ' + pi.n + ' polígonos' : 'no contorno') + (Math.abs(pi.ha - (+t.area || 0)) > Math.max(1, 0.1 * (+t.area || 0)) ? ' ⚠' : '') : ' · sem contorno')],
       nb ? ['Vizinho mais próximo', nb.n + ' a ' + (nb.d < 1 ? fmt(nb.d * 1000, 0) + ' m' : fmt(nb.d, 1) + ' km')] : null,
       sib.length ? ['Mesmo clima', sib.map(function(q){ return talhoes[q].nome; }).join(', ')] : null,
       ['Última visita', lastV ? fdt(lastV) : 'nenhuma']
     ].filter(Boolean);
     box.innerHTML = '<div class="mpch"><b>' + esc(t.nome) + '</b><button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
       + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
-      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tPoly(t) ? 'Editar contorno' : 'Desenhar contorno') + '</button>') + '</div>';
+      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button>') + '</div>';
     box.hidden = false;
   }
   // desenho
   function mpStartDraw(k){
-    var t = talhoes[k]; if (!t) return; MP.sel = k; MP.draw = { id: k, pts: tPoly(t) ? tPoly(t).map(function(q){ return q.slice(); }) : [] };
-    if (tPoly(t)) mpFit([k], 50); else { var c = tCenter(t); if (c){ MP.lat = c[0]; MP.lon = c[1]; MP.z = Math.max(MP.z, 16); } }
+    var t = talhoes[k]; if (!t) return; MP.sel = k; var ps = tParts(t).map(function(P){ return P.map(function(q){ return q.slice(); }); });
+    MP.draw = { id: k, parts: ps.length ? ps : [[]], cur: 0, sel: -1 };
+    if (ps.length) mpFit([k], 50); else { var c = tCenter(t); if (c){ MP.lat = c[0]; MP.lon = c[1]; MP.z = Math.max(MP.z, 16); } }
     $('mpDraw').hidden = false; $('mpCard').hidden = true; $('mpModes').hidden = true; $('mpDrawT').textContent = 'Contorno de ' + t.nome;
     var mt = $('mpMap').getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: Math.max(0, mt), behavior: 'smooth' });
-    $('mpDrawHint').textContent = 'Toque nos cantos do talhão, em ordem. Arraste um ponto para corrigir. No campo, use "Ponto onde estou" em cada canto.'; mpRender();
+    $('mpDrawHint').textContent = 'Toque nos cantos em ordem. Arraste um ponto para mover; toque num ponto para marcá-lo e apagar. Para outra gleba do mesmo talhão, use + Novo polígono.'; mpRender();
   }
   function mpEndDraw(save){
-    var D = MP.draw; if (!D) return;
-    if (save){ if (D.pts.length && D.pts.length < 3){ $('mpDrawHint').textContent = 'O contorno precisa de pelo menos 3 pontos.'; return; }
-      var t = clone(talhoes[D.id]); if (D.pts.length >= 3){ var pi = polyInfo(D.pts); t.poly = D.pts.map(function(q){ return { y: +q[0].toFixed(6), x: +q[1].toFixed(6) }; }); t.lat = +pi.lat.toFixed(5); t.lon = +pi.lon.toFixed(5); } else delete t.poly; putT(D.id, t); }
+    var Dr = MP.draw; if (!Dr) return;
+    if (save){
+      if (Dr.parts.some(function(P){ return P.length && P.length < 3; })){ $('mpDrawHint').textContent = 'Cada polígono precisa de pelo menos 3 pontos (ou apague o polígono incompleto).'; return; }
+      var ok = Dr.parts.filter(function(P){ return P.length >= 3; }), t = clone(talhoes[Dr.id]); delete t.poly;
+      if (ok.length){ var mi = multiInfo(ok); t.polys = ok.map(function(P){ return { p: P.map(function(q){ return { y: +q[0].toFixed(6), x: +q[1].toFixed(6) }; }) }; }); t.lat = +mi.lat.toFixed(5); t.lon = +mi.lon.toFixed(5); }
+      else delete t.polys;
+      putT(Dr.id, t);
+    }
     MP.draw = null; $('mpDraw').hidden = true; $('mpModes').hidden = false; mpCard(); mpLegend(); mpRender();
   }
   // localização do aparelho
@@ -3046,11 +3078,12 @@ function run(inp){
   function kmlParse(txt){
     var doc = new DOMParser().parseFromString(txt, 'application/xml'), out = [];
     Array.prototype.forEach.call(doc.getElementsByTagName('Placemark'), function(pm){
-      var nm = (pm.getElementsByTagName('name')[0] || {}).textContent || 'Sem nome', cs = pm.getElementsByTagName('outerBoundaryIs'), raw = null;
-      if (cs.length) raw = (cs[0].getElementsByTagName('coordinates')[0] || {}).textContent; else { var ls = pm.getElementsByTagName('LineString'); if (ls.length) raw = (ls[0].getElementsByTagName('coordinates')[0] || {}).textContent; }
-      if (!raw) return; var pts = raw.trim().split(/\s+/).map(function(c){ var a = c.split(','); return [ +a[1], +a[0] ]; }).filter(function(q){ return isFinite(q[0]) && isFinite(q[1]); });
-      if (pts.length > 3 && Math.abs(pts[0][0] - pts[pts.length - 1][0]) < 1e-9 && Math.abs(pts[0][1] - pts[pts.length - 1][1]) < 1e-9) pts.pop();
-      if (pts.length >= 3) out.push({ nome: nm.trim(), pts: pts });
+      var nm = (pm.getElementsByTagName('name')[0] || {}).textContent || 'Sem nome', raws = [], parts = [];
+      Array.prototype.forEach.call(pm.getElementsByTagName('outerBoundaryIs'), function(ob){ raws.push((ob.getElementsByTagName('coordinates')[0] || {}).textContent); });
+      if (!raws.length) Array.prototype.forEach.call(pm.getElementsByTagName('LineString'), function(ls){ raws.push((ls.getElementsByTagName('coordinates')[0] || {}).textContent); });
+      raws.forEach(function(raw){ if (!raw) return; var pts = raw.trim().split(/\s+/).map(function(c){ var a = c.split(','); return [ +a[1], +a[0] ]; }).filter(function(q){ return isFinite(q[0]) && isFinite(q[1]); });
+        if (pts.length > 3 && Math.abs(pts[0][0] - pts[pts.length - 1][0]) < 1e-9 && Math.abs(pts[0][1] - pts[pts.length - 1][1]) < 1e-9) pts.pop(); if (pts.length >= 3) parts.push(pts); });
+      if (parts.length) out.push({ nome: nm.trim(), parts: parts });
     });
     return out;
   }
@@ -3076,16 +3109,17 @@ function run(inp){
   function mpImpShow(){
     if (!mpImp.length){ $('mpMsg').textContent = 'Nenhum contorno (polígono) encontrado no arquivo.'; return; }
     var ids = Object.keys(talhoes).sort(function(a, b){ return talhoes[a].nome.localeCompare(talhoes[b].nome, 'pt-BR'); });
-    $('impList').innerHTML = mpImp.map(function(o, i){ var pi = polyInfo(o.pts), nn = normN(o.nome), auto = ids.filter(function(k){ return normN(talhoes[k].nome) === nn; })[0] || '';
-      return '<div class="improw"><div><b>' + esc(o.nome) + '</b><span>' + (pi ? fmt(pi.ha, 1) + ' ha' : '') + '</span></div><select data-imp="' + i + '" aria-label="Talhão para ' + esc(o.nome) + '"><option value="">Ignorar</option>'
-        + ids.map(function(k){ return '<option value="' + esc(k) + '"' + (k === auto ? ' selected' : '') + '>' + esc(talhoes[k].nome) + (tPoly(talhoes[k]) ? ' (substitui contorno)' : '') + '</option>'; }).join('') + '</select></div>'; }).join('');
+    $('impList').innerHTML = mpImp.map(function(o, i){ var pi = multiInfo(o.parts), nn = normN(o.nome), auto = ids.filter(function(k){ return normN(talhoes[k].nome) === nn; })[0] || '';
+      return '<div class="improw"><div><b>' + esc(o.nome) + '</b><span>' + (pi ? fmt(pi.ha, 1) + ' ha' + (o.parts.length > 1 ? ' · ' + o.parts.length + ' polígonos' : '') : '') + '</span></div><select data-imp="' + i + '" aria-label="Talhão para ' + esc(o.nome) + '"><option value="">Ignorar</option>'
+        + ids.map(function(k){ return '<option value="' + esc(k) + '"' + (k === auto ? ' selected' : '') + '>' + esc(talhoes[k].nome) + (tParts(talhoes[k]).length ? ' (substitui contorno)' : '') + '</option>'; }).join('') + '</select></div>'; }).join('');
     $('dlgImp').hidden = false;
   }
   function mpImpSave(){
-    var n = 0, used = {};
-    document.querySelectorAll('#impList [data-imp]').forEach(function(sel){ var k = sel.value; if (!k || used[k]) return; used[k] = 1; var o = mpImp[+sel.dataset.imp], pi = polyInfo(o.pts); if (!pi) return;
-      var t = clone(talhoes[k]); t.poly = o.pts.map(function(q){ return { y: +q[0].toFixed(6), x: +q[1].toFixed(6) }; }); t.lat = +pi.lat.toFixed(5); t.lon = +pi.lon.toFixed(5); putT(k, t); n++; });
-    $('dlgImp').hidden = true; $('mpMsg').textContent = n ? n + (n === 1 ? ' contorno importado.' : ' contornos importados.') : 'Nada importado.'; mpFit(Object.keys(talhoes)); mpLegend(); mpRender();
+    var byT = {}, n = 0; // vários contornos do arquivo podem ir para o mesmo talhão: viram polígonos dele
+    document.querySelectorAll('#impList [data-imp]').forEach(function(sel){ var k = sel.value; if (!k) return; (byT[k] = byT[k] || []).push.apply(byT[k], mpImp[+sel.dataset.imp].parts); });
+    Object.keys(byT).forEach(function(k){ var parts = byT[k], mi = multiInfo(parts); if (!mi) return; var t = clone(talhoes[k]); delete t.poly;
+      t.polys = parts.map(function(P){ return { p: P.map(function(q){ return { y: +q[0].toFixed(6), x: +q[1].toFixed(6) }; }) }; }); t.lat = +mi.lat.toFixed(5); t.lon = +mi.lon.toFixed(5); putT(k, t); n++; });
+    $('dlgImp').hidden = true; $('mpMsg').textContent = n ? n + (n === 1 ? ' talhão recebeu contorno.' : ' talhões receberam contorno.') : 'Nada importado.'; mpFit(Object.keys(talhoes)); mpLegend(); mpRender();
   }
   // tela
   function renderMapa(focus){
@@ -3094,12 +3128,13 @@ function run(inp){
     else if (focus && focus.p){ var ids = Object.keys(talhoes).filter(function(k){ return projOf(talhoes[k]) === focus.p; }); if (ids.length) mpFit(ids); MP.sel = null; }
     Array.prototype.forEach.call(document.querySelectorAll('#mpModes [data-mm]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.mm === MP.mode)); });
     $('mpNone').hidden = Object.keys(talhoes).some(function(k){ return tCenter(talhoes[k]); });
-    var np = Object.keys(talhoes).filter(function(k){ return !tPoly(talhoes[k]); }).length;
+    var np = Object.keys(talhoes).filter(function(k){ return !tParts(talhoes[k]).length; }).length;
     $('mpMsg').textContent = np ? np + (np === 1 ? ' talhão ainda sem contorno (aparece como ponto). Toque nele e em Desenhar contorno, ou importe um KML/KMZ.' : ' talhões ainda sem contorno (aparecem como pontos). Toque num deles e em Desenhar contorno, ou importe um KML/KMZ.') : '';
     $('mpImpL').hidden = safraFechada(curSafra);
     mpLegend(); mpCard(); setTimeout(mpDraw, 30);
   }
   document.addEventListener('click', function(e){
+    var pb = e.target.closest && e.target.closest('[data-mppart]'); if (pb && MP.draw){ MP.draw.cur = +pb.dataset.mppart; MP.draw.sel = -1; mpRender(); return; }
     var b = e.target.closest && e.target.closest('[data-mp],[data-mm],[data-tomap]'); if (!b) return;
     if (b.dataset.tomap){ e.preventDefault(); e.stopPropagation(); location.hash = b.dataset.tomap; return; }
     if (b.dataset.mm){ MP.mode = b.dataset.mm; renderMapa(); return; }
@@ -3110,9 +3145,12 @@ function run(inp){
     else if (a === 'zout') { MP.z = Math.max(3, MP.z - 1); mpRender(); }
     else if (a === 'all'){ mpFit(Object.keys(talhoes)); mpRender(); }
     else if (a === 'me') mpLocate(function(m){ if (m){ MP.lat = m[0]; MP.lon = m[1]; MP.z = Math.max(MP.z, 16); mpRender(); } });
-    else if (a === 'undo' && MP.draw){ MP.draw.pts.pop(); mpRender(); }
-    else if (a === 'clear' && MP.draw){ MP.draw.pts = []; mpRender(); }
-    else if (a === 'here' && MP.draw) mpLocate(function(m){ if (m){ MP.draw.pts.push([m[0], m[1]]); MP.lat = m[0]; MP.lon = m[1]; mpRender(); } });
+    else if (a === 'undo' && MP.draw){ var Du = MP.draw, Pu = Du.parts[Du.cur], H = Du.hist || [], done = false; for (var hi = H.length - 1; hi >= 0; hi--){ var ix = Pu.indexOf(H[hi]); if (ix >= 0){ Pu.splice(ix, 1); H.splice(hi, 1); done = true; break; } } if (!done) Pu.pop(); Du.sel = -1; mpRender(); }
+    else if (a === 'delsel' && MP.draw && MP.draw.sel >= 0){ MP.draw.parts[MP.draw.cur].splice(MP.draw.sel, 1); MP.draw.sel = -1; mpRender(); }
+    else if (a === 'delpart' && MP.draw){ var Dr = MP.draw; if (b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Toque de novo para apagar'; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Apagar este polígono'; }, 3000); return; }
+      b.dataset.arm = ''; b.textContent = 'Apagar este polígono'; Dr.parts.splice(Dr.cur, 1); if (!Dr.parts.length) Dr.parts = [[]]; Dr.cur = Math.min(Dr.cur, Dr.parts.length - 1); Dr.sel = -1; mpRender(); }
+    else if (a === 'newpart' && MP.draw){ var Dn = MP.draw, lastP = Dn.parts[Dn.parts.length - 1]; if (lastP.length) Dn.parts.push([]); Dn.cur = Dn.parts.length - 1; Dn.sel = -1; mpRender(); }
+    else if (a === 'here' && MP.draw) mpLocate(function(m){ if (m){ var hp = [m[0], m[1]]; MP.draw.parts[MP.draw.cur].push(hp); (MP.draw.hist = MP.draw.hist || []).push(hp); MP.lat = m[0]; MP.lon = m[1]; mpRender(); } });
     else if (a === 'save') mpEndDraw(true);
     else if (a === 'cancel') mpEndDraw(false);
     else if (a === 'impok') mpImpSave();
