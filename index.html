@@ -613,6 +613,11 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .mptiles img.ld{opacity:0}.mptiles img{transition:opacity .2s}
 .mpmap{overscroll-behavior:contain}
 .mptiles{position:absolute;inset:0;z-index:0;overflow:hidden}.mpsvg{z-index:1}.mplabs{z-index:2}.mpctl{z-index:3}.mpattr,.mplaytip,.mpnone{z-index:3}
+.rhk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 6px}.rhk div{background:rgba(0,0,0,.04);border-radius:10px;padding:7px 9px}.rhk b{display:block;font-size:16px}.rhk span{font-size:11.5px;color:var(--muted)}
+.rhchart{width:100%;height:auto;margin-top:8px;color:var(--ink)}.rhleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted)}.rhleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#rhList{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:42vh}.rhtab{width:100%;border-collapse:collapse;font-size:13px}.rhtab th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:4px 6px;position:sticky;top:0;background:var(--surface)}
+.rhtab td{padding:6px;border-top:1px solid var(--line);vertical-align:top}.rhtab small{color:var(--muted)}.rhtab tr.rhp td:first-child{border-left:3px solid #2f7fe0}.rhtab tr.rhn{opacity:.6}
+#rhF{margin:8px 0 4px}
 </style>
 </head>
 <body>
@@ -628,7 +633,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
-<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 35</div></div>
+<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 36</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -676,6 +681,13 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div class="cs">Escolha a qual talhão cada contorno do arquivo pertence. Nomes iguais já vêm ligados. O centro do contorno passa a ser a coordenada do talhão.</div>
   <div id="impList"></div><div class="fbtn"><button type="button" class="btn" data-mp="impok">Importar</button></div></div></div>
 <div class="lv" id="viewRel" hidden><div id="relBody"></div></div>
+
+<div class="dlg" id="dlgRainH" hidden><div class="dbox hbox" role="dialog" aria-labelledby="rhTitle">
+  <div class="hhead"><h2 id="rhTitle">Histórico de chuva</h2><button type="button" class="btn ghost" id="rhClose">Fechar</button></div>
+  <div id="rhSum"></div>
+  <div class="sortp" id="rhF" role="group" aria-label="Filtrar dias"><button type="button" data-rhf="all" aria-pressed="true">Todos os dias</button><button type="button" data-rhf="rain">Só com chuva</button><button type="button" data-rhf="p">Só pluviômetro</button></div>
+  <div id="rhList"></div>
+</div></div>
 
 <div class="dlg" id="dlgHist" hidden><div class="dbox hbox" role="dialog" aria-labelledby="hTitle">
   <div class="hhead"><h2 id="hTitle">Histórico de visitas</h2><button type="button" class="btn ghost" id="hClose">Fechar</button></div>
@@ -731,7 +743,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v35</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v36</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -768,13 +780,13 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 35 · 04/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 36 · 04/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
     <div class="ccard" id="bkCard"><h2>Backup dos dados</h2><div class="cs">Exporta todas as safras, fazendas, áreas, talhões, visitas, colheitas e clima num arquivo. Importar junta o arquivo aos dados atuais (registros com o mesmo código são substituídos pelos do arquivo).</div>
       <div class="sfoot"><button type="button" class="btn ghost" id="bkExp">Exportar backup</button><button type="button" class="btn ghost" id="bkImpB">Importar backup</button><input type="file" id="bkImp" accept="application/json,.json" hidden></div><div class="cs" id="bkMsg" role="status"></div></div>
-    <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
+    <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
     <div class="ccard"><h2>Sobre o modelo</h2><div class="cs">Protótipo de uso pessoal. Os coeficientes de perda são ilustrativos e não foram calibrados; os ciclos seguem as fichas das cultivares e o ensaio de Fernandópolis-SP. Use os números para ver o comportamento do modelo, não para decidir manejo. Clima diário: Open-Meteo, gratuito para uso não comercial.</div></div>
   </div>
 </div>
@@ -921,6 +933,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn ghost" id="openVisit" style="min-height:52px;font-size:15px">Registrar visita</button><button type="button" class="btn" id="openSheet" style="min-height:52px;font-size:15px">Atualizar condições</button></div>
     <button type="button" class="btn ghost" id="openPerda" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Registrar perda de plantas no estande</button>
     <button type="button" class="btn ghost" id="openHist" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de visitas</button>
+    <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
     <button type="button" class="btn ghost" id="openHarv" style="min-height:48px;font-size:15px;margin-top:8px;width:100%">Registrar colheita</button>
   </section>
 
@@ -2309,7 +2322,7 @@ function run(inp){
       var fdb = firebase.firestore();
       fdb.enablePersistence({ synchronizeTabs: true }).catch(function(){});
       firebase.auth().onAuthStateChanged(function(u){
-        if (u){ document.getElementById('login').hidden = true; fbSubscribe(fdb); }
+        if (u){ document.getElementById('login').hidden = true; var am = document.getElementById('acctMail'); if (am) am.textContent = 'Conectado como ' + (u.email || 'usuário') + '. Use a mesma conta em todos os aparelhos.'; fbSubscribe(fdb); }
         else if (!subscribed){ clearTimeout(loadTimer); document.getElementById('login').hidden = false; }
       });
       document.getElementById('fLogin').addEventListener('submit', function(e){
@@ -4017,6 +4030,56 @@ function run(inp){
   $('openVisit').addEventListener('click', openVisit);
   $('openPerda').addEventListener('click', function(){ openVisit(); setTimeout(function(){ var f = $('fVPerda'); f.closest('fieldset').scrollIntoView({ block: 'center' }); f.focus(); }, 60); });
 
+
+  // ===== Histórico de chuva do talhão: dia a dia desde a semeadura, com a origem de cada valor =====
+  var rhF = 'all';
+  function renderRainH(){
+    var t = talhoes[curId]; if (!t) return;
+    var d = wxFor(curId) || {}, key = wxKey(curId), c = clima[key] || {}, pt = {}, s0 = Object.assign({}, DEF, t.inputs || {}), a = DAY0 + sowRng(s0)[0] * 864e5, t0 = isoToMs(state.today), end = t0;
+    wxGroup(curId).concat([key]).forEach(function(q){ if (clima[q] && clima[q].pt) Object.assign(pt, clima[q].pt); });
+    if (t.colheita && t.colheita.data) end = Math.min(end, isoToMs(t.colheita.data));
+    var days = [], acc = 0, tot = { p: 0, om: 0, nP: 0, nOm: 0, rainDays: 0, max: null, dry: 0, dryRun: 0 };
+    for (var ms = a; ms <= end; ms += 864e5){
+      var k = isoOfMs(ms), v = d[k], today = ms === t0;
+      if (!v || v[0] == null){ days.push({ k: k, ms: ms, none: true }); continue; }
+      var src = v[5] === 'p' ? 'p' : v[5] === 'c' ? 'c' : (v[4] || today) ? 'prev' : 'om', mm = +v[0] || 0;
+      if (src === 'prev' && !today) { days.push({ k: k, ms: ms, mm: mm, src: src }); continue; }
+      if (today && src !== 'p'){ days.push({ k: k, ms: ms, mm: mm, src: 'hoje' }); continue; }
+      acc += mm; if (src === 'p'){ tot.p += mm; tot.nP++; } else { tot.om += mm; tot.nOm++; }
+      if (mm >= 1){ tot.rainDays++; if (!tot.max || mm > tot.max.mm) tot.max = { mm: mm, ms: ms }; tot.dryRun = 0; } else tot.dryRun++;
+      days.push({ k: k, ms: ms, mm: mm, src: src, acc: acc, om: c.d && c.d[k] && c.d[k][0] != null ? +c.d[k][0] : null });
+    }
+    var nd = Math.round((end - a) / 864e5) + 1;
+    $('rhTitle').textContent = 'Histórico de chuva · ' + t.nome;
+    if (a > t0){ $('rhSum').innerHTML = '<p class="cs">A contagem começa na semeadura (' + fdt(a) + ').</p>'; $('rhList').innerHTML = ''; return; }
+    // gráfico: barras diárias coloridas pela origem + linha do acumulado
+    var D = days.filter(function(x){ return x.acc != null; }), W = 340, H = 120, mx = Math.max(10, Math.max.apply(null, D.map(function(x){ return x.mm; }).concat([0]))), bw = W / Math.max(1, days.length);
+    var mxA = Math.max(1, acc), line = [];
+    var bars = days.map(function(x, i){ if (x.acc == null) return ''; var h = x.mm / mx * (H - 18), col = x.src === 'p' ? '#2f7fe0' : x.src === 'c' ? '#7fb0e6' : '#9aa5ad'; line.push((i * bw + bw / 2).toFixed(1) + ',' + (H - 2 - x.acc / mxA * (H - 18)).toFixed(1));
+      return '<rect x="' + (i * bw + bw * 0.12).toFixed(1) + '" y="' + (H - 2 - h).toFixed(1) + '" width="' + Math.max(1, bw * 0.76).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"/>'; }).join('');
+    var chart = '<svg class="rhchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chuva diária desde a semeadura e acumulado do ciclo">' + bars
+      + (line.length > 1 ? '<polyline points="' + line.join(' ') + '" fill="none" stroke="#e2903b" stroke-width="2"/>' : '')
+      + '<text x="2" y="11" font-size="10" fill="currentColor" opacity=".7">máx ' + fmt(mx, 0) + ' mm/dia</text><text x="' + (W - 2) + '" y="11" font-size="10" text-anchor="end" fill="#e2903b">acumulado ' + fmt(acc, 0) + ' mm</text></svg>'
+      + '<div class="rhleg"><span><i style="background:#2f7fe0"></i>pluviômetro</span><span><i style="background:#9aa5ad"></i>Open-Meteo</span>' + (D.some(function(x){ return x.src === 'c'; }) ? '<span><i style="background:#7fb0e6"></i>Open-Meteo corrigida</span>' : '') + '<span><i style="background:#e2903b;height:3px"></i>acumulado</span></div>';
+    $('rhSum').innerHTML = '<div class="rhk"><div><b>' + fmt(acc, 0) + ' mm</b><span>no ciclo (' + nd + ' dias desde ' + fdt(a) + ')</span></div>'
+      + '<div><b>' + tot.rainDays + '</b><span>dias com chuva (1 mm ou mais)</span></div>'
+      + '<div><b>' + (tot.max ? fmt(tot.max.mm, 0) + ' mm' : '—') + '</b><span>' + (tot.max ? 'maior chuva (' + fdt(tot.max.ms) + ')' : 'maior chuva') + '</span></div>'
+      + '<div><b>' + tot.dryRun + (tot.dryRun === 1 ? ' dia' : ' dias') + '</b><span>sem chuva até hoje</span></div></div>'
+      + '<div class="cs">Pluviômetro: ' + tot.nP + (tot.nP === 1 ? ' dia' : ' dias') + ' (' + fmt(tot.p, 0) + ' mm) · Open-Meteo: ' + tot.nOm + (tot.nOm === 1 ? ' dia' : ' dias') + ' (' + fmt(tot.om, 0) + ' mm). Local de clima: ' + esc(wxLoc(curId).nome) + '.</div>' + chart;
+    var SRC = { p: 'pluviômetro', c: 'Open-Meteo corrigida', om: 'Open-Meteo', prev: 'previsão antiga', hoje: 'hoje (parcial, não conta)' };
+    var WD = ['dom','seg','ter','qua','qui','sex','sáb'];
+    var L = days.slice().reverse().filter(function(x){ return rhF === 'all' ? true : rhF === 'rain' ? (x.mm >= 1 && x.acc != null) : x.src === 'p'; });
+    $('rhList').innerHTML = L.length ? '<table class="rhtab"><thead><tr><th>Dia</th><th>Chuva</th><th>Origem</th><th>Acum.</th></tr></thead><tbody>' + L.map(function(x){
+        var w = WD[new Date(x.ms).getUTCDay()];
+        if (x.none) return '<tr class="rhn"><td>' + fdt(x.ms) + ' <small>' + w + '</small></td><td>—</td><td>sem dados</td><td></td></tr>';
+        return '<tr class="' + (x.src === 'p' ? 'rhp' : x.acc == null ? 'rhn' : '') + '"><td>' + fdt(x.ms) + ' <small>' + w + '</small></td><td><b>' + fmt(x.mm, x.mm < 10 ? 1 : 0) + '</b> mm</td><td>' + SRC[x.src]
+          + (x.src === 'p' && x.om != null ? '<br><small>Open-Meteo marcou ' + fmt(x.om, 1) + '</small>' : '') + (x.src === 'p' && pt[x.k] ? '<br><small>lançado ' + whenTxt(pt[x.k]) + '</small>' : '') + '</td><td>' + (x.acc != null ? fmt(x.acc, 0) : '') + '</td></tr>'; }).join('') + '</tbody></table>'
+      : '<p class="cs">Nenhum dia neste filtro.</p>';
+  }
+  $('openRainH').addEventListener('click', function(){ rhF = 'all'; document.querySelectorAll('#rhF [data-rhf]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.rhf === 'all')); }); renderRainH(); $('dlgRainH').hidden = false; });
+  $('rhF').addEventListener('click', function(e){ var b = e.target.closest('[data-rhf]'); if (!b) return; rhF = b.dataset.rhf; document.querySelectorAll('#rhF [data-rhf]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); renderRainH(); });
+  $('rhClose').addEventListener('click', function(){ $('dlgRainH').hidden = true; });
+  $('dlgRainH').addEventListener('click', function(e){ if (e.target === $('dlgRainH')) $('dlgRainH').hidden = true; });
   // Histórico de visitas: uma ficha por visita, com data, dias desde a semeadura, estádio e todos os parâmetros registrados.
   function visitRows(t, v, asc, sow){
     var i = asc.indexOf(v), a = i > 0 ? isoToMs(asc[i-1].d) : sow, n = Math.max(1, Math.round((isoToMs(v.d) - a)/864e5)), R = [];
