@@ -591,6 +591,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .bnav a{font-size:11px}
 .mpparts{display:flex;gap:6px;overflow-x:auto}.mpparts button{font:inherit;font-size:13px;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .mpparts button[aria-pressed="true"]{background:var(--good);color:#fff;border-color:transparent}
+.mpbt .mpmv{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -606,7 +607,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
-<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 26</div></div>
+<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 27</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -634,6 +635,9 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
       <div class="mpattr">Imagem: Esri, Maxar, Earthstar Geographics</div>
       <div class="mpnone" id="mpNone" hidden>Nenhum talhão com localização ainda.</div>
     </div>
+    <div class="mpdraw" id="mpMove" hidden><div class="mpdh"><b id="mpMoveT">Mover</b></div><div class="cs" id="mpMoveInfo"></div><div class="cs" id="mpMoveHint"></div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="mvhere">Usar onde estou</button></div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="mvcancel">Cancelar</button><button type="button" class="btn" data-mp="mvsave">Salvar localização</button></div></div>
     <div class="mpdraw" id="mpDraw" hidden><div class="mpdh"><b id="mpDrawT">Contorno</b><span id="mpDrawInfo" class="cs"></span></div><div class="cs" id="mpDrawHint"></div>
       <div class="mpparts" id="mpParts"></div>
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="undo">Apagar último ponto</button><button type="button" class="btn ghost" data-mp="delsel" id="mpDelSel" hidden>Apagar ponto marcado</button><button type="button" class="btn ghost" data-mp="here">Ponto onde estou</button></div>
@@ -703,7 +707,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v26</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v27</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -739,7 +743,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 26 · 03/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 27 · 04/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2956,6 +2960,7 @@ function run(inp){
     var b = mpBox(), svg = '', lab = '';
     Object.keys(talhoes).forEach(function(k){
       var t = talhoes[k]; if (MP.draw && MP.draw.id === k) return; var col = mpColor(k), sel = MP.sel === k, c = tCenter(t); if (!c) return;
+      if (MP.move && MP.move.id === k){ var dLa = MP.move.lat - MP.move.lat0, dLo = MP.move.lon - MP.move.lon0; tParts(t).forEach(function(P){ svg += '<polygon points="'+P.map(function(q){ var p = mpScr(q[0] + dLa, q[1] + dLo); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="'+col+'" fill-opacity=".45" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>'; }); return; }
       if (tParts(t).length){ tParts(t).forEach(function(P){ var pts = P.map(function(q){ return mpScr(q[0], q[1]).map(function(v){ return v.toFixed(1); }).join(','); }).join(' ');
         svg += '<polygon points="'+pts+'" fill="'+col+'" fill-opacity="'+(sel ? .55 : .38)+'" stroke="'+(sel ? '#fff' : col)+'" stroke-width="'+(sel ? 3 : 2)+'"/>'; }); }
       else { var p = mpScr(c[0], c[1]); svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel ? 11 : 8)+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/>'; }
@@ -2969,6 +2974,10 @@ function run(inp){
       var hs = MP.draw.hist || [], lastObj = null; for (var hj = hs.length - 1; hj >= 0; hj--){ if (D.indexOf(hs[hj]) >= 0){ lastObj = hs[hj]; break; } }
       sp.forEach(function(p, i){ var last = lastObj ? D[i] === lastObj : i === sp.length - 1, sel = i === MP.draw.sel; svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel ? 13 : last ? 10 : 8)+'" fill="'+(sel ? '#f2d34a' : last ? '#e2513b' : '#fff')+'" stroke="#123321" stroke-width="2.5"/>'; });
       mpDrawUI(); }
+    if (MP.move){ var pm = mpScr(MP.move.lat, MP.move.lon), x0 = pm[0].toFixed(1), y0 = pm[1].toFixed(1);
+      svg += '<g transform="translate('+x0+','+y0+')"><ellipse cx="0" cy="0" rx="7" ry="3" fill="#000" opacity=".35"/><path d="M0 0 C -4 -10 -14 -16 -14 -27 A 14 14 0 1 1 14 -27 C 14 -16 4 -10 0 0 Z" fill="#e2513b" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="-27" r="5" fill="#fff"/></g>';
+      var mt = talhoes[MP.move.id], dk = kmBetween({ lat: MP.move.lat0, lon: MP.move.lon0 }, { lat: MP.move.lat, lon: MP.move.lon });
+      $('mpMoveInfo').textContent = 'Novo local: ' + MP.move.lat.toFixed(5) + ', ' + MP.move.lon.toFixed(5) + ' · deslocado ' + (dk < 1 ? fmt(dk * 1000, 0) + ' m' : fmt(dk, 2) + ' km'); }
     if (MP.me){ var m = mpScr(MP.me[0], MP.me[1]); svg += '<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="'+Math.max(8, Math.min(60, MP.me[2] / (156543 * Math.cos(MP.me[0] * Math.PI / 180) / Math.pow(2, MP.z))))+'" fill="#4fa3e0" fill-opacity=".18" stroke="none"/><circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="7" fill="#2f7fe0" stroke="#fff" stroke-width="3"/>'; }
     $('mpSvg').setAttribute('viewBox', '0 0 ' + b.w + ' ' + b.h); $('mpSvg').innerHTML = svg; $('mpLabs').innerHTML = lab;
   }
@@ -2982,7 +2991,8 @@ function run(inp){
       if (!e.target.closest || !e.target.closest('#mpMap') || e.target.closest('.mpctl')) return;
       $('mpMap').setPointerCapture && $('mpMap').setPointerCapture(e.pointerId); P[e.pointerId] = local(e);
       var L = pts(); if (L.length === 1){ start = { p: L[0], t: Date.now(), lat: MP.lat, lon: MP.lon, moved: false };
-        dragV = -1; if (MP.draw) MP.draw.parts[MP.draw.cur].forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - L[0][0], s[1] - L[0][1]) < 24) dragV = i; }); }
+        dragV = -1; if (MP.move){ var ps = mpScr(MP.move.lat, MP.move.lon); if (Math.hypot(ps[0] - L[0][0], ps[1] - 18 - L[0][1]) < 34) dragV = 999; }
+        if (MP.draw) MP.draw.parts[MP.draw.cur].forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - L[0][0], s[1] - L[0][1]) < 24) dragV = i; }); }
       else if (L.length === 2){ pinch = { d: Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]), z: MP.z }; if (start) start.moved = true; }
     });
     document.addEventListener('pointermove', function(e){
@@ -2990,6 +3000,7 @@ function run(inp){
       if (L.length === 2 && pinch){ var d = Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]); zoomAt(pinch.z + Math.log2(d / pinch.d), (L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2); return; }
       if (L.length !== 1 || !start) return; var dx = L[0][0] - start.p[0], dy = L[0][1] - start.p[1];
       if (Math.hypot(dx, dy) > 6) start.moved = true; if (!start.moved) return;
+      if (dragV === 999 && MP.move){ var nl = mpFromScr(L[0][0], L[0][1]); MP.move.lat = nl[0]; MP.move.lon = nl[1]; mpRender(); return; }
       if (dragV >= 0){ MP.draw.parts[MP.draw.cur][dragV] = mpFromScr(L[0][0], L[0][1]); MP.draw.sel = -1; mpRender(); return; }
       var c = mpPx(MP.lat, MP.lon), m = mpLL(c[0] - (L[0][0] - prev[0]), c[1] - (L[0][1] - prev[1])); MP.lat = m[0]; MP.lon = m[1]; mpRender();
     });
@@ -2997,7 +3008,7 @@ function run(inp){
       if (!(e.pointerId in P)) return; var p = P[e.pointerId]; delete P[e.pointerId]; var L = pts();
       if (L.length < 2) pinch = null;
       if (!L.length && start){ var tap = !start.moved && Date.now() - start.t < 450; start = null;
-        if (tap){ var now = Date.now(); if (now - lastTap < 300 && !MP.draw){ zoomAt(MP.z + 1, p[0], p[1]); lastTap = 0; return; } lastTap = now; mpTap(p[0], p[1]); }
+        if (tap){ var now = Date.now(); if (now - lastTap < 300 && !MP.draw && !MP.move){ zoomAt(MP.z + 1, p[0], p[1]); lastTap = 0; return; } lastTap = now; mpTap(p[0], p[1]); }
         if (dragV >= 0) dragV = -1; }
       else if (L.length === 1 && start){ start.p = L[0]; start.moved = true; }
     }
@@ -3014,6 +3025,7 @@ function run(inp){
   }
   function pip(x, y, poly){ var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){ var a = poly[i], b = poly[j]; if (((a[1] > y) !== (b[1] > y)) && (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) c = !c; } return c; }
   function mpTap(sx, sy){
+    if (MP.move){ var tl = mpFromScr(sx, sy); MP.move.lat = tl[0]; MP.move.lon = tl[1]; mpRender(); return; }
     if (MP.draw){ var D = MP.draw.parts[MP.draw.cur], near = -1;
       D.forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - sx, s[1] - sy) < 22) near = i; });
       if (near >= 0) MP.draw.sel = MP.draw.sel === near ? -1 : near;
@@ -3030,7 +3042,7 @@ function run(inp){
   }
   // ficha do talhão escolhido
   function mpCard(){
-    var box = $('mpCard'), k = MP.sel; if (!k || !talhoes[k] || MP.draw){ box.hidden = true; return; }
+    var box = $('mpCard'), k = MP.sel; if (!k || !talhoes[k] || MP.draw || MP.move){ box.hidden = true; return; }
     var I = mpInfoT(k), t = I.t, s = I.s, dv = I.dv, sow = DAY0 + s.sow * 864e5, harv = sow + dv.cyc * 864e5, pi = multiInfo(tParts(t)), c = tCenter(t), nb = null, x = mpNextMk(k);
     Object.keys(talhoes).forEach(function(q){ if (q === k) return; var cq = tCenter(talhoes[q]); if (!cq || !c) return; var d = kmBetween({ lat: c[0], lon: c[1] }, { lat: cq[0], lon: cq[1] }); if (!nb || d < nb.d) nb = { d: d, n: talhoes[q].nome }; });
     var lastV = (t.visitas || []).reduce(function(m, v){ return Math.max(m, isoToMs(v.d)); }, 0), sib = siblings(k);
@@ -3047,7 +3059,7 @@ function run(inp){
     ].filter(Boolean);
     box.innerHTML = '<div class="mpch"><b>' + esc(t.nome) + '</b><button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
       + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
-      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button>') + '</div>';
+      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button><button type="button" class="btn ghost mpmv" data-mp="move">Mover localização</button>') + '</div>';
     box.hidden = false;
   }
   // desenho
@@ -3069,6 +3081,29 @@ function run(inp){
       putT(Dr.id, t);
     }
     MP.draw = null; $('mpDraw').hidden = true; $('mpModes').hidden = false; mpCard(); mpLegend(); mpRender();
+  }
+  // mover a localização (pin) de um talhão; com contorno, o contorno vai junto
+  function mpStartMove(k){
+    var t = talhoes[k], c = tCenter(t); if (!t) return; if (!c){ var b = mpBox(), cc = mpFromScr(b.w / 2, b.h / 2); c = cc; }
+    var ar = areaOf(t) ? areas[t.areaId] : null;
+    MP.move = { id: k, lat: c[0], lon: c[1], lat0: c[0], lon0: c[1] }; MP.lat = c[0]; MP.lon = c[1]; MP.z = Math.max(MP.z, 15);
+    $('mpMove').hidden = false; $('mpModes').hidden = true; $('mpCard').hidden = true; $('mpMoveT').textContent = 'Mover ' + t.nome;
+    var n = ar ? Object.keys(talhoes).filter(function(q){ return talhoes[q].areaId === t.areaId; }).length : 1;
+    $('mpMoveHint').textContent = 'Arraste o pin vermelho ou toque no mapa onde o talhão fica.' + (tParts(t).length ? ' O contorno se move junto.' : '') + (ar && n > 1 ? ' Atenção: este talhão está ligado à área ' + ar.nome + '; mover muda a localização dos ' + n + ' talhões dela.' : '');
+    var mt = $('mpMap').getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: Math.max(0, mt), behavior: 'smooth' }); mpRender();
+  }
+  function mpEndMove(save){
+    var M = MP.move; if (!M) return;
+    if (save){ var t = clone(talhoes[M.id]), dLa = M.lat - M.lat0, dLo = M.lon - M.lon0, dk = kmBetween({ lat: M.lat0, lon: M.lon0 }, { lat: M.lat, lon: M.lon }), oldKey = wxKey(M.id);
+      if (t.polys) t.polys = t.polys.map(function(o){ return { p: o.p.map(function(q){ return { y: +(+q.y + dLa).toFixed(6), x: +(+q.x + dLo).toFixed(6) }; }) }; });
+      if (t.poly) t.poly = t.poly.map(function(q){ return Array.isArray(q) ? [ +(q[0] + dLa).toFixed(6), +(q[1] + dLo).toFixed(6) ] : { y: +(+q.y + dLa).toFixed(6), x: +(+q.x + dLo).toFixed(6) }; });
+      if (areaOf(t)){ var a = clone(areas[t.areaId]); a.lat = +M.lat.toFixed(5); a.lon = +M.lon.toFixed(5); putA(t.areaId, a); }
+      t.lat = +M.lat.toFixed(5); t.lon = +M.lon.toFixed(5); putT(M.id, t);
+      // mudou mais de 1 km: busca de novo o clima do novo local (as leituras do pluviômetro ficam)
+      if (dk > 1){ var nk = wxKey(M.id), cc = clima[nk]; if (cc && nk === oldKey){ cc = clone(cc); cc.atualizado = null; putC(nk, cc); } if (typeof autoTry !== 'undefined' && autoTry) autoTry = {}; try { autoWx([M.id]); } catch(e){} }
+      $('mpMsg').textContent = 'Localização de ' + t.nome + ' atualizada' + (dk > 1 ? '; o clima será buscado de novo para o novo local.' : '.');
+    }
+    MP.move = null; $('mpMove').hidden = true; $('mpModes').hidden = false; mpCard(); mpRender();
   }
   // localização do aparelho
   function mpLocate(cb){ if (!navigator.geolocation){ cb && cb(null); return; } $('mpMsg').textContent = 'Buscando sua localização…';
@@ -3151,6 +3186,10 @@ function run(inp){
       b.dataset.arm = ''; b.textContent = 'Apagar este polígono'; Dr.parts.splice(Dr.cur, 1); if (!Dr.parts.length) Dr.parts = [[]]; Dr.cur = Math.min(Dr.cur, Dr.parts.length - 1); Dr.sel = -1; mpRender(); }
     else if (a === 'newpart' && MP.draw){ var Dn = MP.draw, lastP = Dn.parts[Dn.parts.length - 1]; if (lastP.length) Dn.parts.push([]); Dn.cur = Dn.parts.length - 1; Dn.sel = -1; mpRender(); }
     else if (a === 'here' && MP.draw) mpLocate(function(m){ if (m){ var hp = [m[0], m[1]]; MP.draw.parts[MP.draw.cur].push(hp); (MP.draw.hist = MP.draw.hist || []).push(hp); MP.lat = m[0]; MP.lon = m[1]; mpRender(); } });
+    else if (a === 'move' && MP.sel) mpStartMove(MP.sel);
+    else if (a === 'mvsave') mpEndMove(true);
+    else if (a === 'mvcancel') mpEndMove(false);
+    else if (a === 'mvhere') mpLocate(function(m){ if (m && MP.move){ MP.move.lat = m[0]; MP.move.lon = m[1]; MP.lat = m[0]; MP.lon = m[1]; mpRender(); } });
     else if (a === 'save') mpEndDraw(true);
     else if (a === 'cancel') mpEndDraw(false);
     else if (a === 'impok') mpImpSave();
