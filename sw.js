@@ -1,9 +1,9 @@
 // Glycine Lab: funciona offline. Página: rede primeiro (pega atualizações), cache se não houver sinal.
 // Arquivos estáticos, fontes e bibliotecas: cache primeiro. Firestore cuida dos próprios dados offline.
-const V = 'gl-v36';
+const V = 'gl-v40';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'gl-tiles').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'gl-tiles' && k !== 'gl-lib').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
@@ -13,6 +13,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open('gl-tiles').then(c => c.match(e.request).then(r => r || fetch(e.request).then(res => {
       if (res && (res.ok || res.type === 'opaque')){ c.put(e.request, res.clone()); c.keys().then(ks => { if (ks.length > 600) ks.slice(0, ks.length - 600).forEach(k => c.delete(k)); }); }
       return res; }))));
+    return;
+  }
+  // Bibliotecas externas (ex.: Three.js do modelo 3D): cache próprio que sobrevive às atualizações do app.
+  if (/cdnjs\.cloudflare\.com/.test(u.hostname)){
+    e.respondWith(caches.open('gl-lib').then(c => c.match(e.request).then(r => r || fetch(e.request).then(res => { if (res && (res.ok || res.type === 'opaque')) c.put(e.request, res.clone()); return res; }))));
     return;
   }
   const isPage = e.request.mode === 'navigate' || (u.origin === location.origin && /(\/|index\.html|config\.js)$/.test(u.pathname));

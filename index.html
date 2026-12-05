@@ -440,17 +440,33 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .glogo svg { display: block; width: 100%; height: 100%; }
 #splash { position: fixed; inset: 0; z-index: 100; background: #123321; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; cursor: pointer; transition: opacity .35s ease; }
 #splash.out { opacity: 0; pointer-events: none; }
-#splash .glogo { width: 132px; height: 132px; }
-#splash .sw { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: #f3f6f2; animation: glw .5s ease .8s both; }
-#splash .st { font-size: 14px; color: #a9c7b2; animation: glw .5s ease 1s both; }
-#splash .sv { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #7fa38a; padding: 3px 10px; border: 1px solid rgba(169,199,178,.35); border-radius: 999px; animation: glw .5s ease 1.15s both; }
-#splash .ga { stroke-dashoffset: 0; animation: gla .8s cubic-bezier(.3,.7,.3,1) .1s both; }
-#splash .gf { transform-origin: 62px 70px; animation: glp .45s cubic-bezier(.3,1.4,.5,1) .5s both; }
-#splash .gp { transform-origin: 60px 62px; animation: glp .45s cubic-bezier(.3,1.4,.5,1) .65s both; }
-@keyframes gla { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+#splash .gsp { overflow: visible; }
+#splash .sw { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: #f3f6f2; animation: glw .5s ease 2.05s both; }
+#splash .st { font-size: 14px; color: #a9c7b2; animation: glw .5s ease 2.2s both; }
+#splash .sv { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #7fa38a; padding: 3px 10px; border: 1px solid rgba(169,199,178,.35); border-radius: 999px; animation: glw .5s ease 2.35s both; }
+#splash .sd { animation: gsd .8s linear .1s both, gsx .4s ease 1.35s forwards; }
+#splash .rp { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: grp .6s ease-out .56s; }
+#splash .p1, #splash .p2, #splash .p3 { opacity: 0; }
+#splash .p1 { animation: gp1 .5s ease-out .56s; } #splash .p2 { animation: gp2 .5s ease-out .56s; } #splash .p3 { animation: gp3 .55s ease-out .56s; }
+#splash .rt { stroke-dasharray: 60; animation: gdr .5s ease-out .9s both; }
+#splash .stm { stroke-dasharray: 104; animation: gst .8s cubic-bezier(.4,.1,.3,1) 1.05s both; }
+#splash .ct1 { transform-box: fill-box; transform-origin: 100% 50%; animation: glp .4s cubic-bezier(.3,1.4,.5,1) 1.5s both; }
+#splash .ct2 { transform-box: fill-box; transform-origin: 0% 50%; animation: glp .4s cubic-bezier(.3,1.4,.5,1) 1.5s both; }
+#splash .lf { transform-box: fill-box; transform-origin: 50% 100%; animation: glp .42s cubic-bezier(.3,1.5,.5,1) both; }
+#splash .l1 { animation-delay: 1.78s; } #splash .l2 { animation-delay: 1.86s; } #splash .l3 { animation-delay: 1.94s; }
+#splash .pl { transform-box: fill-box; transform-origin: 50% 100%; animation: gsw 1.8s ease-in-out 2.3s infinite alternate; }
+@keyframes gsd { 0% { transform: translateY(-330px); animation-timing-function: cubic-bezier(.55,0,.9,.5); } 58% { transform: translateY(0); animation-timing-function: ease-out; } 72% { transform: translateY(-9px); animation-timing-function: ease-in; } 86% { transform: translateY(0); } 100% { transform: translateY(1px); } }
+@keyframes gsx { to { opacity: 0; transform: translateY(2px) scale(.7); } }
+@keyframes grp { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes gp1 { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(-12px,-16px); } }
+@keyframes gp2 { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(13px,-14px); } }
+@keyframes gp3 { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(-2px,-22px); } }
+@keyframes gdr { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+@keyframes gst { from { stroke-dashoffset: 104; } to { stroke-dashoffset: 0; } }
+@keyframes gsw { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 @keyframes glp { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes glw { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { #splash .sw, #splash .st, #splash .sv, #splash .ga, #splash .gf, #splash .gp { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #splash *, #splash .gsp * { animation: none !important; } #splash .sd { opacity: 0; } }
 .vin-f { animation: vinf .24s ease both; }
 .vin-b { animation: vinb .24s ease both; }
 .vin-0 { animation: vin0 .2s ease both; }
@@ -618,6 +634,14 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 #rhList{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:42vh}.rhtab{width:100%;border-collapse:collapse;font-size:13px}.rhtab th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:4px 6px;position:sticky;top:0;background:var(--surface)}
 .rhtab td{padding:6px;border-top:1px solid var(--line);vertical-align:top}.rhtab small{color:var(--muted)}.rhtab tr.rhp td:first-child{border-left:3px solid #2f7fe0}.rhtab tr.rhn{opacity:.6}
 #rhF{margin:8px 0 4px}
+.wst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}.wst div{background:rgba(0,0,0,.04);border-radius:10px;padding:6px 8px}.wst b{display:block;font-size:17px}.wst span{font-size:11px;color:var(--muted)}
+.cc2{display:grid;gap:6px}.cupd{font-size:12px;color:var(--muted)}.cupd.old{color:var(--warn);font-weight:600}
+.cauto{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);margin:2px 0 8px}.cauto .wup{white-space:nowrap}
+.vmorf{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;margin:2px 0}.vmorf svg{display:block}
+.vmb{display:grid;gap:6px;font-size:12.5px}.vmb .l{font-size:11px;color:var(--muted)}.vmb .bar{height:6px;border-radius:3px;background:var(--track);margin:2px 0}.vmb .bar i{display:block;height:6px;border-radius:3px;background:#5fa83f}
+.vmb .bar.na i{background:repeating-linear-gradient(90deg,#9db88f 0 5px,transparent 5px 9px)}.v3d{justify-self:start;min-height:36px;padding:0 14px;font-size:13px}
+.vstrip{overflow-x:auto}.vstrip svg{display:block;min-width:330px}.vleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.vleg i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1px solid #999}
+#v3c{display:block;width:100%;height:min(62vh,440px);touch-action:none;border-radius:12px;background:var(--track)}
 </style>
 </head>
 <body>
@@ -633,7 +657,28 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
-<div id="splash" hidden role="img" aria-label="Glycine Lab"><span class="glogo" data-dark="1"></span><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 36</div></div>
+<div id="splash" hidden role="img" aria-label="Glycine Lab"><svg class="gsp" viewBox="0 0 160 190" width="172" height="204" aria-hidden="true">
+<g class="bk">
+<path d="M45 128 Q80 121 115 128 V160 Q115 168 106 168 H54 Q45 168 45 160 Z" fill="#5b3d27"/>
+<path d="M45 128 Q80 121 115 128" fill="none" stroke="#7a5537" stroke-width="2"/>
+<circle cx="58" cy="146" r="1.6" fill="#7a5537"/><circle cx="96" cy="152" r="1.3" fill="#7a5537"/><circle cx="72" cy="160" r="1.2" fill="#7a5537"/><circle cx="104" cy="138" r="1.1" fill="#7a5537"/>
+<path class="rt" d="M80 127 C79 136 82 144 79 152 M80 138 C76 142 73 143 70 147 M80 144 C84 148 87 149 90 153" fill="none" stroke="#efe2bd" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M38 36 Q42 38 44 42 V160 Q44 170 54 170 H106 Q116 170 116 160 V42 Q118 38 122 36" fill="rgba(255,255,255,.05)" stroke="#cfe3d5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M50 52 V150" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
+<path d="M104 70 H112 M107 85 H112 M104 100 H112 M107 115 H112" stroke="#cfe3d5" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+<ellipse class="rp" cx="80" cy="125" rx="14" ry="2.6" fill="none" stroke="#a07a55" stroke-width="1.4"/>
+<circle class="p1" cx="74" cy="122" r="1.8" fill="#7a5537"/><circle class="p2" cx="86" cy="122" r="1.6" fill="#7a5537"/><circle class="p3" cx="80" cy="121" r="1.3" fill="#7a5537"/>
+<g class="pl">
+<path class="stm" d="M80 125 C79 108 82 96 80 82 C78 66 81 50 80 30" fill="none" stroke="#9ad15a" stroke-width="3.8" stroke-linecap="round"/>
+<path class="ct1" d="M80 84 C71 76 60 77 57 86 C65 91 74 91 80 84Z" fill="#c9d36b"/>
+<path class="ct2" d="M80 84 C89 76 100 77 103 86 C95 91 86 91 80 84Z" fill="#c9d36b"/>
+<g transform="translate(80 31) rotate(-58)"><path class="lf l1" d="M0 0 C-11 -9 -11 -28 0 -37 C11 -28 11 -9 0 0Z" fill="#5fb04a"/></g>
+<g transform="translate(80 31) rotate(58)"><path class="lf l2" d="M0 0 C-11 -9 -11 -28 0 -37 C11 -28 11 -9 0 0Z" fill="#5fb04a"/></g>
+<g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
+</g>
+<g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 40</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -682,6 +727,11 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div id="impList"></div><div class="fbtn"><button type="button" class="btn" data-mp="impok">Importar</button></div></div></div>
 <div class="lv" id="viewRel" hidden><div id="relBody"></div></div>
 
+<div class="dlg" id="dlg3d" hidden><div class="dbox hbox" role="dialog" aria-labelledby="v3Title">
+  <div class="hhead"><h2 id="v3Title">Planta em 3D</h2><button type="button" class="btn ghost" id="v3Close">Fechar</button></div>
+  <div style="position:relative"><canvas id="v3c"></canvas><div id="v3Msg" class="cs" style="position:absolute;left:12px;top:10px"></div><div class="cs" style="position:absolute;right:12px;bottom:8px;font-size:11px">arraste para girar</div></div>
+  <div class="cs" id="v3Info" style="margin-top:8px"></div>
+</div></div>
 <div class="dlg" id="dlgRainH" hidden><div class="dbox hbox" role="dialog" aria-labelledby="rhTitle">
   <div class="hhead"><h2 id="rhTitle">Histórico de chuva</h2><button type="button" class="btn ghost" id="rhClose">Fechar</button></div>
   <div id="rhSum"></div>
@@ -743,7 +793,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v36</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v40</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -772,7 +822,8 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewClima" hidden>
-  <div class="lhead"><div><h1>Clima</h1><div class="sub">Dados diários da Open-Meteo e do pluviômetro, por local</div></div></div>
+  <div class="lhead"><div><h1>Clima</h1><div class="sub">Chuva por local: pluviômetro quando há leitura, Open-Meteo no resto</div></div></div>
+  <div class="cauto"><span id="cAutoTx">A Open-Meteo atualiza sozinha ao abrir o app com internet.</span><button type="button" class="wup" id="cNow">Atualizar agora</button></div>
   <div class="rstat" id="cRainSt" hidden></div>
   <button type="button" class="btn" data-rain="1" style="width:100%;min-height:48px;margin:4px 0 12px">Lançar chuva dos pluviômetros</button>
   <div class="clist" id="cList"></div>
@@ -780,7 +831,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 36 · 04/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 40 · 05/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1221,6 +1272,16 @@ const VARIETIES = [
   { id: 'P95', nome: 'Pioneer 95Y95 IPRO', ciclo: 'precoce', gm: 5.9, ref: 107, est: true, curve: [122.5, 103.5, 88], late: 0.0050, tec: 'IPRO', emp: 'Corteva (Pioneer)',
     ficha: ['Precocidade, com amplitude geográfica e de época de plantio', 'Estabilidade produtiva', 'Tolerante ao nematoide de cisto (raça 3)', 'Tolerante a cancro da haste e fitóftora; suscetível a oídio'], pop: [220, 260] },
 ];
+// Arquitetura (fichas das obtentoras, revendas e descritores do RNC, buscado em dez/2026). Formato do folíolo não consta nas fichas.
+const VMORF = {
+  BAT: { pms: 170, flor: 'roxa', porte: null, ram: 'alta', pub: 'cinza', src: 'Sementes Butiá / Boa Safra (RNC)' },
+  FUR: { pms: 150, flor: 'branca', florObs: 'descritor oficial (RNC); uma revenda cita roxa', porte: 'alto', ram: 'alta', pub: 'cinza', src: 'Brasmax, Sementes Estrela, Boa Safra (RNC)' },
+  FIB: { pms: 156, flor: 'roxa', porte: 'alto', ram: 'alta', pub: 'cinza', src: 'Sementes Estrela, Agrolink' },
+  B61: { pms: 171, flor: 'roxa', porte: null, ram: null, pub: 'cinza', src: 'Agranda (ficha Embrapa)' },
+  IGU: { pms: 172, pmsTxt: '165 a 180', flor: 'roxa', porte: 'médio', cm: 74, porteObs: 'RNC 74 cm; uma revenda cita porte alto', ram: 'alta', pub: 'cinza', src: 'Agrolink (RNC), Sementes Tormenta, HO' },
+  S62: { pms: 155, flor: 'branca', porte: 'médio', porteObs: 'entrenós curtos', ram: null, pub: 'cinza', src: 'Stine Sementes' },
+  P95: { pms: 157, flor: null, porte: 'alto', cm: 97, ram: null, pub: null, src: 'Corteva (ficha Sul)' }
+};
 const VTEC = { BAT: ['Conkesta E3', 'GDM (Brasmax)'], FUR: ['Conkesta E3', 'GDM (Brasmax)'], FIB: ['IPRO', 'GDM (Brasmax)'], B61: ['IPRO', 'Embrapa'], IGU: ['IPRO', 'HO Genética'] };
 // Potencial de referência por cultivar = 90 sc/ha (base regional do app) × índice relativo de ensaios.
 // Índice de cada ensaio-safra = produtividade da cultivar ÷ média do ensaio (mesmo local, mesma safra).
@@ -1832,9 +1893,9 @@ function run(inp){
       h += '<div class="wlast"><span class="ic-rain">'+icoSvg(WX_ICO.rain, 2)+'</span><div>'
         + '<div class="wl1">Última chuva</div>'
         + (last ? '<div class="wl2"><b class="num">'+fmt(last.mm, last.mm < 10 ? 1 : 0)+' mm</b> '+agoTxt(last.ago)+' ('+fdt(last.ms)+')'+(last.pl ? ' <span class="wl3">· pluviômetro</span>' : last.cor ? ' <span class="wl3">· Open-Meteo corrigida</span>' : ' <span class="wl3">· Open-Meteo</span>')+(last.prev ? ' <span class="wl3">· era previsão: importe o clima para confirmar</span>' : '')+'</div>' : '<div class="wl2">Sem chuva acima de 1 mm nos dados importados</div>')
-        + (lastP ? '<div class="wl3"><b>Pluviômetro:</b> última leitura '+fdt(lastP.ms)+' · '+fmt(lastP.mm, lastP.mm < 10 ? 1 : 0)+' mm</div>' : '')
-        + (wx ? '<div class="wl3">Últimos 7 dias: '+fmt(s7, 0)+' mm · 30 dias: '+fmt(s30, 0)+' mm ('+srcTxt+')</div>' : '')
-        + (function(){ var rc = curId ? rainCycle(curId) : null; return rc && rc.n && !rc.antes ? '<div class="wl3"><b>No ciclo: '+fmt(rc.mm,0)+' mm</b> desde a semeadura'+(rc.closed ? (rc.why === 'colheita' ? ' (fechado na colheita)' : ' (fechado no encerramento)') : '')+'</div>' : ''; })()
+        + (function(){ var rc = curId ? rainCycle(curId) : null; if (!wx) return '';
+            return '<div class="wst"><div><b class="num">'+fmt(s7, 0)+'</b><span>mm · 7 dias</span></div><div><b class="num">'+fmt(s30, 0)+'</b><span>mm · 30 dias</span></div><div><b class="num">'+(rc && rc.n && !rc.antes ? fmt(rc.mm, 0) : '—')+'</b><span>mm · ciclo'+(rc && rc.closed ? ' (fechado)' : '')+'</span></div></div>'
+              + '<div class="wl3">'+(lastP ? 'Pluviômetro: última leitura '+fdt(lastP.ms)+' ('+fmt(lastP.mm, lastP.mm < 10 ? 1 : 0)+' mm)' : 'Sem leitura de pluviômetro: valores da Open-Meteo')+(nP && nP < n30 ? ' · mistura pluviômetro e Open-Meteo' : '')+'</div>'; })()
         + (lv ? '<div class="wl3">Pluviômetro na visita de '+fdt(isoToMs(lv.d))+': '+fmt(+lv.chuva, 0)+' mm no período</div>' : '')
         + (!safraFechada(curSafra) ? pluvBtn : '')
         + '</div></div>';
@@ -1843,7 +1904,7 @@ function run(inp){
     if (wx) for (var i = 0; i < 7; i++){ var ms = t0 + i*864e5, d = new Date(ms), iso = d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); if (wx[iso]) days.push([i === 0 ? 'hoje' : DW[d.getUTCDay()], wx[iso]]); }
     if (days.length >= 3){
       var last = Object.keys(wx).sort().pop();
-      h += '<div class="wt"><span>Próximos dias</span><button type="button" class="wup" data-wx="1">Atualizar clima</button></div><div class="wdays">' + days.map(function(x){
+      h += '<div class="wt"><span>Próximos dias</span></div><div class="wdays">' + days.map(function(x){
         var mm = +x[1][0] || 0, tx = x[1][1], k = mm >= 5 ? 'rain' : mm >= 1 ? 'cloud' : 'sun';
         return '<div><span class="d">'+x[0]+'</span><span class="ic-'+k+'">'+icoSvg(WX_ICO[k], 2)+'</span><span class="mm'+(mm >= 5 ? ' w' : '')+'">'+fmt(mm,0)+' mm</span><span class="t">'+(tx != null ? fmt(tx,0)+'°' : '')+'</span></div>';
       }).join('') + '</div>';
@@ -1851,7 +1912,8 @@ function run(inp){
       h += '<div class="wnone">'+(wx ? 'A previsão importada já passou. Importe de novo para ver os próximos dias.' : 'Sem previsão diária ainda. Importe da Open-Meteo para ver chuva e temperatura dos próximos dias e calcular a água no solo com dados reais.')+'</div><button type="button" class="btn wimp" data-wx="1">Importar clima</button>';
     }
     var kc = curId ? wxCheck(curId) : null, kt = wxCheckTxt(kc);
-    if (kt) h += '<div class="wchk '+wxCheckCls(kc)+'"><i></i><span>'+esc(kt)+'</span></div>';
+    // atualização automática: só avisa quando o dado está velho (sem internet há dias)
+    if (kt && kc && !kc.done && (kc.none || kc.ago >= 2)) h += '<div class="wchk warn"><i></i><span>Clima sem atualizar há '+(kc.none ? 'muito tempo' : kc.ago+' dias')+': abra o app com internet.</span></div>';
     var w = r.wat;
     if (w && w.ser && w.ser.length && phase === 'curso' && w.taw > 0){
       var idx = Math.max(0, Math.min(w.ser.length - 1, Math.floor(das))), pct = w.ser[idx], thr = 1 - w.raw / w.taw, msg;
@@ -2469,12 +2531,14 @@ function run(inp){
   }
   function updBadge(){
     try { updMkBadge(); } catch(e){}
-    var seen = {}, late = 0;
-    Object.keys(talhoes).forEach(function(k){ var key = areaOf(talhoes[k]) || k; if (seen[key]) return; seen[key] = 1; try { var c = wxCheck(k); if (c && !c.done && (c.none || c.left <= 0)) late++; } catch(e){} });
+    // Ponto na aba Clima: só quando falta a leitura de ontem de algum pluviômetro já usado ou a Open-Meteo está velha (2+ dias)
+    var late = 0, y = addDays(state.today, -1);
+    try { rainLocs().forEach(function(o){ var pp = rainPP(o), used = Object.keys(pp).length > 0, c = clima[o.key] || {}, up = c.atualizado ? Date.parse(c.atualizado) : 0;
+      if ((used && pp[y] == null) || (!up || Date.now() - up > 2 * 864e5)) late++; }); } catch(e){}
     var a = document.querySelector('#bnav a[data-v="viewClima"]'), b = a.querySelector('.bdg');
     if (late && !b){ b = document.createElement('span'); b.className = 'bdg'; a.appendChild(b); }
     if (!late && b) b.remove();
-    a.setAttribute('aria-label', 'Clima' + (late ? ': ' + late + (late === 1 ? ' checagem pendente' : ' checagens pendentes') : ''));
+    a.setAttribute('aria-label', 'Clima' + (late ? ': ' + late + (late === 1 ? ' local pendente' : ' locais pendentes') : ''));
   }
   function showSimple(view, fn){ saveNow(); closeSheet(true); curId = null; curProj = null; show(view); fn(); window.scrollTo(0, 0); }
   function showProjects(){ saveNow(); closeSheet(true); curId = null; curProj = null; show('viewProj'); renderProjects(); }
@@ -2682,6 +2746,100 @@ function run(inp){
   Array.prototype.forEach.call($('andBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderProject(); }); });
   Array.prototype.forEach.call($('gandBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderGAnd(); }); });
   Array.prototype.forEach.call($('gandSort').children, function(b){ b.addEventListener('click', function(){ andSort = b.dataset.v; renderGAnd(); }); });
+  // ===== Arquitetura das cultivares: esquema 2D e modelo 3D
+  var FLC = { roxa: '#9b6fd6', branca: '#ffffff' };
+  function vH(m){ return m.porte === 'alto' ? 1.05 : 0.85; }
+  function vLeaf(x, y, sc, rot){ return '<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot+')" d="M0 0 C'+(-5*sc)+' '+(-5*sc)+' '+(-5*sc)+' '+(-13*sc)+' 0 '+(-17*sc)+' C'+(5*sc)+' '+(-13*sc)+' '+(5*sc)+' '+(-5*sc)+' 0 0Z" fill="#6cbf4c"/>'; }
+  function vPlant(x, base, h, m, sc){
+    var top = base - h, dash = m.porte ? '' : ' stroke-dasharray="4 3"', g = '';
+    g += '<path d="M'+x+' '+base+' C'+(x-2)+' '+(base-h*.4)+' '+(x+2)+' '+(base-h*.7)+' '+x+' '+top+'" stroke="#4f9a34" stroke-width="'+(2.4*sc)+'" fill="none"'+dash+'/>';
+    var n = m.ram === 'alta' ? 3 : 2;
+    for (var i = 0; i < n; i++){ var y = base - h*(.22+i*.2), sd = i%2 ? 1 : -1, L = h*(.26-i*.03);
+      g += '<path d="M'+x+' '+y.toFixed(1)+' Q'+(x+sd*L*.5).toFixed(1)+' '+(y-L*.25).toFixed(1)+' '+(x+sd*L).toFixed(1)+' '+(y-L*.55).toFixed(1)+'" stroke="#4f9a34" stroke-width="'+(1.6*sc)+'" fill="none"'+dash+'/>';
+      g += vLeaf(x+sd*L, y-L*.55, sc*.8, sd*30);
+      if (i < 2) g += '<rect x="'+(x+sd*L*.45-1.6*sc).toFixed(1)+'" y="'+(y-L*.12).toFixed(1)+'" width="'+(3.2*sc)+'" height="'+(9*sc)+'" rx="'+(1.6*sc)+'" fill="#b7a35c"/>'; }
+    [-50, 0, 50].forEach(function(r){ g += vLeaf(x, top+2, sc, r); });
+    if (m.flor) g += '<circle cx="'+(x+3*sc)+'" cy="'+(base-h*.55).toFixed(1)+'" r="'+(2.6*sc)+'" fill="'+FLC[m.flor]+'" stroke="#8a8a8a" stroke-width=".6"/>';
+    return g;
+  }
+  function vGrain(cx, cy, pms, k){ var r = k*Math.sqrt(pms/150); return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+r.toFixed(2)+'" ry="'+(r*.82).toFixed(2)+'" fill="#e3c97f" stroke="#a88a43" stroke-width=".7"/>'; }
+  function vStrip(order){
+    var w = Math.max(330, order.length * 56), sv = '<svg viewBox="0 0 '+w+' 190" role="img" aria-label="Plantas das cultivares lado a lado"><line x1="0" y1="150" x2="'+w+'" y2="150" stroke="#8a6a45" stroke-width="2"/>';
+    order.forEach(function(i, j){ var v = VARIETIES[i], m = VMORF[v.id]; if (!m) return; var x = 28 + j*56;
+      sv += '<a href="#vc-'+v.id+'" data-vgo="'+v.id+'">' + vPlant(x, 150, m.porte === 'alto' ? 110 : 86, m, .8) + vGrain(x, 164, m.pms, 5)
+        + '<text x="'+x+'" y="184" text-anchor="middle" font-size="11" fill="currentColor">'+esc(shortV(i).replace('HO ','').replace('Stine ',''))+'</text></a>'; });
+    return sv + '</svg>';
+  }
+  function vScheme(v){
+    var m = VMORF[v.id]; if (!m) return '';
+    var pr = m.porte === 'alto' ? 85 : m.porte === 'médio' ? 58 : 0, rr = m.ram === 'alta' ? 85 : 0;
+    var pmsPos = Math.max(0, Math.min(100, (m.pms - 140) / 50 * 100)), gr = '';
+    for (var i = 0; i < 6; i++) gr += vGrain(10 + i*20, 14, m.pms, 7);
+    return '<div class="vmorf"><svg viewBox="0 0 104 150" width="104" role="img" aria-label="Esquema da planta"><line x1="4" y1="142" x2="100" y2="142" stroke="#8a6a45" stroke-width="2"/>'+vPlant(52, 142, 125*vH(m)/1.05, m, 1.35)+'</svg>'
+      + '<div class="vmb">'
+      + '<div><div class="l">Porte</div><div class="bar'+(pr ? '' : ' na')+'"><i style="width:'+(pr || 100)+'%"></i></div>'+(m.porte ? esc(m.porte)+(m.cm ? ' ('+m.cm+' cm)' : '') : 'sem dado na ficha')+' · indeterminado'+(m.porteObs ? '<div class="l">'+esc(m.porteObs)+'</div>' : '')+'</div>'
+      + '<div><div class="l">Ramificação</div><div class="bar'+(rr ? '' : ' na')+'"><i style="width:'+(rr || 100)+'%"></i></div>'+(m.ram ? esc(m.ram) : 'não informada')+'</div>'
+      + '<div><div class="l">Peso de mil grãos</div><svg viewBox="0 0 210 30" width="100%">'+gr+'<line x1="128" y1="14" x2="206" y2="14" stroke="#b9c2b5" stroke-width="1.5"/><circle cx="'+(128 + 78*pmsPos/100).toFixed(1)+'" cy="14" r="4.5" fill="#5fa83f"/><text x="128" y="28" font-size="9" fill="currentColor">140</text><text x="206" y="28" font-size="9" text-anchor="end" fill="currentColor">190 g</text></svg>'
+      + (m.pmsTxt || m.pms)+' g · '+(m.pms < 158 ? 'grão miúdo' : m.pms < 172 ? 'grão médio' : 'grão graúdo')+'</div>'
+      + '<div class="vchips">'+(m.flor ? '<span>flor '+m.flor+'</span>' : '<span>flor: sem dado</span>')+(m.pub ? '<span>pubescência '+m.pub+'</span>' : '')+'</div>'
+      + (m.florObs ? '<div class="l">Flor: '+esc(m.florObs)+'</div>' : '')
+      + '<button type="button" class="btn ghost v3d" data-v3d="'+v.id+'">Ver em 3D</button>'
+      + '</div></div><div class="cs" style="font-size:11px">Arquitetura: '+esc(m.src)+'. Esquema ilustrativo; o formato do folíolo não consta nas fichas.</div>';
+  }
+  // --- 3D sob demanda (Three.js carregado só ao abrir; o service worker guarda para uso offline)
+  var V3 = null;
+  function load3(cb){
+    if (window.THREE) return cb(true);
+    var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = function(){ cb(true); }; sc.onerror = function(){ cb(false); }; document.head.appendChild(sc);
+  }
+  function open3(id){
+    var vi = VARIETIES.findIndex(function(v){ return v.id === id; }), v = VARIETIES[vi], m = VMORF[id]; if (!m) return;
+    $('v3Title').textContent = v.nome; $('v3Msg').textContent = 'Carregando o modelo 3D…';
+    $('v3Info').textContent = 'Porte: '+(m.porte ? m.porte+(m.cm ? ' ('+m.cm+' cm)' : '') : 'sem dado')+' · ramificação: '+(m.ram || 'não informada')+' · flor: '+(m.flor || 'sem dado')+' · PMS: '+(m.pmsTxt || m.pms)+' g. Modelo ilustrativo gerado a partir da ficha.';
+    $('dlg3d').hidden = false;
+    load3(function(ok){
+      if (!ok){ $('v3Msg').textContent = 'Sem internet para baixar o 3D na primeira vez. Abra com conexão uma vez e depois funciona offline.'; return; }
+      $('v3Msg').textContent = ''; try { build3(m); } catch(e){ $('v3Msg').textContent = 'Este aparelho não conseguiu abrir o 3D.'; }
+    });
+  }
+  function build3(m){
+    var T = window.THREE, cv = $('v3c');
+    if (!V3){
+      var R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), S = new T.Scene(), C = new T.PerspectiveCamera(35, 1, .1, 50);
+      S.add(new T.HemisphereLight(0xffffff, 0x5a4630, .9)); var dl = new T.DirectionalLight(0xffffff, .8); dl.position.set(3, 5, 4); S.add(dl);
+      var soil = new T.Mesh(new T.CylinderGeometry(1.1, 1.1, .08, 40), new T.MeshLambertMaterial({ color: 0x6b4a2f })); soil.position.y = -.04; S.add(soil);
+      V3 = { R: R, S: S, C: C, P: null, yaw: .6, pit: .35, drag: null, run: false,
+        mS: new T.MeshLambertMaterial({ color: 0x4f9a34 }), mL: new T.MeshLambertMaterial({ color: 0x6cbf4c, side: T.DoubleSide }), mP: new T.MeshLambertMaterial({ color: 0xb7a35c }), mG: new T.MeshLambertMaterial({ color: 0xe3c97f }) };
+      cv.addEventListener('pointerdown', function(e){ V3.drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch(x){} });
+      cv.addEventListener('pointermove', function(e){ if (!V3.drag) return; V3.yaw -= (e.clientX - V3.drag[0]) * .01; V3.pit = Math.max(-.1, Math.min(1.2, V3.pit + (e.clientY - V3.drag[1]) * .006)); V3.drag = [e.clientX, e.clientY]; });
+      ['pointerup','pointercancel'].forEach(function(ev){ cv.addEventListener(ev, function(){ V3.drag = null; }); });
+    }
+    var S = V3.S; if (V3.P) S.remove(V3.P); var P = new T.Group(), H = 1.6 * vH(m);
+    function tube(pts, r){ return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, r, 8, false), V3.mS); }
+    function trif(pos, sz, yaw){ var g = new T.Group(); [-0.9, 0, 0.9].forEach(function(a, i){ var lf = new T.Mesh(new T.SphereGeometry(1, 14, 10), V3.mL); lf.scale.set(.09*sz, .012*sz, .17*sz); var L = i === 1 ? .2*sz : .16*sz; lf.position.set(Math.sin(a)*L, 0, Math.cos(a)*L); lf.rotation.y = a; g.add(lf); }); g.position.copy(pos); g.rotation.y = yaw; g.rotation.x = -.25; return g; }
+    function pod(pos, ang){ var pm = new T.Mesh(new T.CylinderGeometry(.025, .025, .12, 8), V3.mP); pm.position.copy(pos); pm.rotation.z = ang; return pm; }
+    P.add(tube([new T.Vector3(0,0,0), new T.Vector3(.03,H*.4,0), new T.Vector3(-.02,H*.75,.02), new T.Vector3(0,H,0)], .022));
+    var nb = m.ram === 'alta' ? 3 : 2;
+    for (var i = 0; i < nb; i++){ var y = H*(.25+i*.18), a = i*2.3, L = H*(.32-i*.04), dx = Math.cos(a), dz = Math.sin(a), end = new T.Vector3(dx*L, y+L*.55, dz*L);
+      P.add(tube([new T.Vector3(0,y,0), new T.Vector3(dx*L*.5, y+L*.2, dz*L*.5), end], .013)); P.add(trif(end, 1, a + Math.PI/2));
+      for (var j = 0; j < 3; j++) P.add(pod(new T.Vector3(dx*L*(.25+j*.15), y+L*(.1+j*.08)-.05, dz*L*(.25+j*.15)), .4)); }
+    for (i = 0; i < 5; i++){ var yy = H*(.2+i*.17), aa = i*2.4+1;
+      P.add(trif(new T.Vector3(Math.cos(aa)*.17, yy+.05, Math.sin(aa)*.17), .9, aa));
+      if (m.flor && i > 0 && i < 4){ var fl = new T.Mesh(new T.SphereGeometry(.03, 10, 8), new T.MeshLambertMaterial({ color: m.flor === 'roxa' ? 0x9b6fd6 : 0xffffff })); fl.position.set(Math.cos(aa+1)*.04, yy+.02, Math.sin(aa+1)*.04); P.add(fl); }
+      for (j = 0; j < 2; j++) P.add(pod(new T.Vector3(Math.cos(aa+.6)*(.05+j*.03), yy-.06-j*.05, Math.sin(aa+.6)*(.05+j*.03)), .2)); }
+    P.add(trif(new T.Vector3(0, H, 0), 1, 0));
+    var r = .06*Math.sqrt(m.pms/150); for (i = 0; i < 5; i++){ var gm = new T.Mesh(new T.SphereGeometry(r, 16, 12), V3.mG); gm.scale.y = .85; gm.position.set(.55+(i%3)*r*2.3, r*.85, .35+Math.floor(i/3)*r*2.3); P.add(gm); }
+    S.add(P); V3.P = P;
+    if (!V3.run){ V3.run = true; (function loop(){ if ($('dlg3d').hidden){ V3.run = false; return; }
+      var w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w*Math.min(2, devicePixelRatio))){ V3.R.setPixelRatio(Math.min(2, devicePixelRatio)); V3.R.setSize(w, h, false); V3.C.aspect = w/h; V3.C.updateProjectionMatrix(); }
+      if (!V3.drag) V3.yaw += .004; var D = 4.6; V3.C.position.set(Math.sin(V3.yaw)*Math.cos(V3.pit)*D, .9+Math.sin(V3.pit)*D, Math.cos(V3.yaw)*Math.cos(V3.pit)*D); V3.C.lookAt(0, .85, 0);
+      V3.R.render(S, V3.C); requestAnimationFrame(loop); })(); }
+  }
+  $('v3Close').addEventListener('click', function(){ $('dlg3d').hidden = true; });
+  $('dlg3d').addEventListener('click', function(e){ if (e.target === $('dlg3d')) $('dlg3d').hidden = true; });
+  $('vList').addEventListener('click', function(e){ var b = e.target.closest('[data-v3d]'); if (b) open3(b.dataset.v3d); });
+  $('vMode').addEventListener('click', function(e){ var a = e.target.closest('[data-vgo]'); if (!a) return; e.preventDefault(); var c = document.getElementById('vc-' + a.dataset.vgo); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   function renderVar(){
     var use = VARIETIES.map(function(v, i){ return { i: i, n: 0, ha: 0, ts: [] }; }), totHa = 0, totN = 0;
     Object.keys(talhoes).forEach(function(k){ var t = talhoes[k], vi = +t.inputs.vari, u = use[vi]; if (!u) return; u.n++; u.ha += +t.area || 0; u.ts.push(k); totHa += +t.area || 0; totN++; });
@@ -2694,11 +2852,13 @@ function run(inp){
     } else h += '<div class="vmode"><div class="pnone">Nenhum talhão cadastrado ainda.</div></div>';
     $('vMode').innerHTML = h;
     var order = used.map(function(u){ return u.i; }).concat(VARIETIES.map(function(v, i){ return i; }).filter(function(i){ return !use[i].n; }));
+    $('vMode').insertAdjacentHTML('beforeend', '<div class="vmode"><div class="mt">Arquitetura das cultivares</div><div class="vstrip">'+vStrip(order)+'</div><div class="vleg"><span><i style="background:#9b6fd6"></i>flor roxa</span><span><i style="background:#fff"></i>flor branca</span><span>tracejado: sem altura na ficha</span><span>grão maior: PMS maior</span></div></div>');
     $('vList').innerHTML = order.map(function(i, j){
       var v = VARIETIES[i], u = use[i];
       var head = (j === 0 && u.n ? '<div class="mt" style="font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 -2px">Em uso</div>' : '') + (j === used.length && !u.n ? '<div class="mt" style="font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 -2px">No banco, sem talhão</div>' : '');
-      return head + '<div class="ccard vcard"><div><h2>'+esc(v.nome)+'</h2><div class="cs">'+esc(v.emp || '')+'</div></div>'
+      return head + '<div class="ccard vcard" id="vc-'+v.id+'"><div><h2>'+esc(v.nome)+'</h2><div class="cs">'+esc(v.emp || '')+'</div></div>'
         + '<div class="vchips"><span>GM '+fmt(v.gm,1)+'</span><span>'+esc(v.ciclo)+'</span><span>ciclo ~'+v.ref+' dias'+(v.est ? ' (estimado)' : '')+'</span><span>'+v.pop[0]+'–'+v.pop[1]+' mil pl/ha'+(v.popGen ? ' (genérica)' : '')+'</span>'+(v.tec ? '<span>'+esc(v.tec)+'</span>' : '')+'<span>potencial ref. '+v.potRef+' sc/ha'+(v.potEst ? ' (sem ensaio)' : '')+'</span></div>'
+        + vScheme(v)
         + '<div class="cs" style="font-size:12px">Potencial: '+esc(v.potSrc)+'</div>'
         + (v.ficha && v.ficha.length ? '<ul>'+v.ficha.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>' : '')
         + (u.n ? '<div class="vuse">Em '+u.ts.map(function(k){ var t = talhoes[k], p = t.proj && projetos[t.proj] ? projetos[t.proj].nome : ''; return '<a href="#t-'+esc(k)+'">'+esc(t.nome)+'</a>'+(p ? ' ('+esc(p)+')' : ''); }).join(', ')+'</div>' : '')
@@ -3070,7 +3230,7 @@ function run(inp){
         svg += '<polygon points="'+pts+'" fill="'+col+'" fill-opacity="'+(MP_LAY === 1 ? 0 : sel ? .55 : dim ? .1 : .38)+'" stroke="'+(sel ? '#fff' : col)+'" stroke-opacity="'+(dim ? .35 : 1)+'" stroke-width="'+(sel ? 3 : MP_LAY === 1 ? 2.5 : 2)+'"/>'; }); }
       var pp = mpScr(c[0], c[1]); pins += mpPin(pp[0], pp[1], col, sel ? 1.15 : tParts(t).length && MP_LAY !== 2 ? .72 : .95, dim ? .35 : 1, false);
       var q = mpScr(c[0], c[1]), clash = placed.some(function(o){ return Math.abs(o[0] - q[0]) < 70 && Math.abs(o[1] - q[1]) < 30; }); if (!clash || sel) placed.push(q); if (!dim && (!clash || sel) && q[0] > -60 && q[0] < b.w + 60 && q[1] > -30 && q[1] < b.h + 30 && MP.z >= 10)
-        lab += '<div class="mplab'+(sel ? ' on' : '')+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(+t.inputs.vari))+'</span></div>';
+        lab += '<div class="mplab'+(sel ? ' on' : '')+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(+t.inputs.vari))+(function(){ var mi = multiInfo(tParts(t)); return mi ? ' · '+fmt(mi.ha, mi.ha < 10 ? 1 : 0)+' ha' : (+t.area ? ' · '+fmt(+t.area, 1)+' ha cad.' : ''); })()+'</span></div>';
     });
     svg += pins;
     if (MP.draw){
@@ -3489,6 +3649,8 @@ function run(inp){
     return '<div class="rsh"><b>Pluviômetros · chuva de ontem ('+fdt(isoToMs(y))+')</b><span class="'+(pend.length ? 'rwarn' : 'rok')+'">'+(pend.length ? pend.length+' de '+L.length+' sem leitura' : '✓ todos lançados')+'</span></div>'
       + (pend.length ? '<ul class="rpl">'+Object.keys(byF).sort().map(function(f){ return '<li><span>'+esc(f)+'</span> '+byF[f].map(esc).join(', ')+'</li>'; }).join('')+'</ul>' : '');
   }
+  $('cNow').addEventListener('click', function(){ autoTry = {}; $('cAutoTx').textContent = 'Buscando a Open-Meteo…'; autoWx(null, function(n){ $('cAutoTx').textContent = 'Atualizado agora (' + n + (n === 1 ? ' local' : ' locais') + ').'; renderClima(); }, true);
+    setTimeout(function(){ if (/Buscando/.test($('cAutoTx').textContent)) $('cAutoTx').textContent = navigator.onLine === false ? 'Sem internet agora: tente de novo com conexão.' : 'A Open-Meteo não respondeu; tente de novo em instantes.'; }, 12000); });
   function renderClima(){
     try { var hs = safraFechada(curSafra) ? '' : rainStatusHTML(); $('cRainSt').innerHTML = hs; $('cRainSt').hidden = !hs; } catch(e){ $('cRainSt').hidden = true; }
     autoWx(null, function(n){ if (!$('viewClima').hidden) renderClima(); });
@@ -3522,19 +3684,22 @@ function run(inp){
       + (rc.n < rc.tot ? ' · '+(rc.tot - rc.n)+((rc.tot - rc.n) === 1 ? ' dia sem dados' : ' dias sem dados') : '') + (rc.prev > 0.5 ? ' · '+fmt(rc.prev,0)+' mm vieram de previsão antiga' : '');
   }
   function cCard(nome, sub, tid, ts){
-    var c = tid ? wxInfo(tid) : null, st = !tid ? 'Sem talhões: cadastre um talhão para importar.' : wxStatus(tid);
-    var fut = c && c.d ? Object.keys(c.d).filter(function(k){ return k > state.today; }).length : 0;
-    return '<div class="ccard"><div class="chead"><div><h2>'+esc(nome)+'</h2><div class="cs">'+esc(sub)+'</div></div>'+(c && c.d ? '<span class="pill" style="color:'+(fut >= 3 ? 'var(--good)' : 'var(--warn)')+'">'+(fut >= 3 ? fut+' dias de previsão' : 'previsão vencida')+'</span>' : '')+'</div>'
-      + (tid ? (function(){ var k = wxCheck(tid), tx = wxCheckTxt(k); return tx ? '<div class="wchk '+wxCheckCls(k)+'"><i></i><span>'+esc(tx)+'</span></div>' : ''; })() : '')
-      + (function(){ var L = (ts && ts.length ? ts : (tid ? [tid] : [])); if (!L.length) return '';
-          return '<div class="ccyc"><div class="wl1">Chuva acumulada no ciclo</div>'+L.map(function(k){ var rc = rainCycle(k); return '<div class="ccl">'+(L.length > 1 ? '<b>'+esc(rc ? rc.nome : '')+':</b> ' : '')+(rc && rc.n && !rc.antes ? '<span class="cmm num">'+fmt(rc.mm,0)+' mm</span> ' : '')+'<span class="cs">'+esc(rainCycleTxt(rc).replace(/^\d[\d.]* mm /, ''))+'</span></div>'; }).join('')+'</div>'; })()
-      + '<div class="cs">'+esc(st)+'</div>'
-      + (tid ? (function(){ var key = wxKey(tid), cc = clima[key] || {}, pp = {}; wxGroup(tid).concat([key]).forEach(function(q){ if (clima[q] && clima[q].p) Object.assign(pp, clima[q].p); }); var bz = wxBias(cc.d, pp);
-          if (!bz.n) return '<div class="cbias cs">Sem leituras do pluviômetro ainda. Com 10 ou mais, o app mostra o erro da Open-Meteo neste local e pode corrigi-lo.</div>';
-          var t1 = 'Pluviômetro: '+bz.n+(bz.n === 1 ? ' leitura' : ' leituras')+' · '+fmt(bz.sp, 0)+' mm medidos contra '+fmt(bz.so, 0)+' mm da Open-Meteo'+(bz.pct != null ? ' ('+(bz.pct >= 0 ? 'ela marcou '+fmt(bz.pct, 0)+'% a mais' : 'ela marcou '+fmt(-bz.pct, 0)+'% a menos')+')' : '')+'.'
-            + (bz.nz ? ' Garoas abaixo de '+DRIZ+' mm que não caíram: '+Math.round(bz.zeroRate * 100)+'% ('+bz.nz+' dias).' : '');
-          return '<div class="cbias"><div class="cs">'+t1+'</div>'+(bz.ok ? '<label class="hnb"><input type="checkbox" data-corr="'+esc(key)+'"'+(cc.corr ? ' checked' : '')+'> Corrigir os dias sem leitura e a previsão com esse erro</label>' : '<div class="cs">A correção automática libera com '+BIAS_MIN+' leituras (faltam '+(BIAS_MIN - bz.n)+').</div>')+'</div>'; })() : '')
-      + (tid && !safraFechada(curSafra) ? '<button type="button" class="btn'+(c && c.d && fut >= 3 ? ' ghost' : '')+'" data-ct="'+esc(tid)+'">'+(c && c.d ? 'Atualizar clima' : 'Importar clima')+'</button>' : '')+'</div>';
+    if (!tid) return '<div class="ccard"><h2>'+esc(nome)+'</h2><div class="cs">Cadastre um talhão para ver o clima.</div></div>';
+    var d = wxFor(tid) || {}, key = wxKey(tid), c = clima[key] || {}, t0 = isoToMs(state.today), s7 = 0, f7 = 0, lastP = null, pp = {};
+    wxGroup(tid).concat([key]).forEach(function(q){ if (clima[q] && clima[q].p) Object.assign(pp, clima[q].p); });
+    Object.keys(d).forEach(function(k){ var v = d[k], ms = isoToMs(k), dd = Math.round((ms - t0) / 864e5); if (!v || v[0] == null) return;
+      if (dd < 0 && dd >= -7 && (!v[4] || v[5] === 'p')) s7 += +v[0] || 0; if (dd > 0 && dd <= 7) f7 += +v[0] || 0; });
+    Object.keys(pp).forEach(function(k){ if (k <= state.today && (!lastP || k > lastP.k)) lastP = { k: k, mm: +pp[k] }; });
+    var L = ts && ts.length ? ts : [tid], cyc = L.map(function(k){ var rc = rainCycle(k); return { n: talhoes[k].nome, rc: rc }; });
+    var upd = c.atualizado ? Date.parse(c.atualizado) : 0, age = upd ? Math.floor((Date.now() - upd) / 864e5) : null, hm = upd ? (function(){ var x = new Date(upd); return pad(x.getHours())+':'+pad(x.getMinutes()); })() : '';
+    var bz = wxBias(c.d, pp);
+    return '<div class="ccard cc2"><div class="chead"><div><h2>'+esc(nome)+'</h2><div class="cs">'+esc(sub)+'</div></div></div>'
+      + '<div class="wst"><div><b class="num">'+(cyc.length === 1 && cyc[0].rc && cyc[0].rc.n && !cyc[0].rc.antes ? fmt(cyc[0].rc.mm, 0) : cyc.length > 1 ? '·' : '—')+'</b><span>mm · ciclo</span></div><div><b class="num">'+fmt(s7, 0)+'</b><span>mm · últimos 7 dias</span></div><div><b class="num">'+fmt(f7, 0)+'</b><span>mm · próximos 7 (prev.)</span></div></div>'
+      + (cyc.length > 1 ? '<div class="cs">Ciclo: '+cyc.map(function(x){ return esc(x.n)+' '+(x.rc && x.rc.n && !x.rc.antes ? fmt(x.rc.mm, 0)+' mm' : '—'); }).join(' · ')+'</div>' : '')
+      + '<div class="cs">'+(lastP ? 'Pluviômetro: última leitura '+fdt(isoToMs(lastP.k))+' ('+fmt(lastP.mm, lastP.mm < 10 ? 1 : 0)+' mm)' : 'Sem leituras de pluviômetro: usa a Open-Meteo')+'</div>'
+      + (bz.n >= 3 && bz.pct != null ? '<div class="cbias"><div class="cs">Open-Meteo marcou <b>'+fmt(Math.abs(bz.pct), 0)+'% '+(bz.pct >= 0 ? 'a mais' : 'a menos')+'</b> que o pluviômetro ('+bz.n+' leituras'+(bz.nz ? '; '+Math.round(bz.zeroRate * 100)+'% das garoas não caíram' : '')+').</div>'
+          + (bz.ok ? '<label class="hnb"><input type="checkbox" data-corr="'+esc(key)+'"'+(c.corr ? ' checked' : '')+'> Corrigir os dias sem leitura e a previsão</label>' : '<div class="cs">Correção automática libera com '+BIAS_MIN+' leituras (faltam '+(BIAS_MIN - bz.n)+').</div>')+'</div>' : '')
+      + '<div class="cupd'+(age != null && age >= 2 ? ' old' : '')+'">'+(upd ? (age === 0 ? 'Open-Meteo atualizada hoje às '+hm : age === 1 ? 'Open-Meteo atualizada ontem às '+hm : 'Open-Meteo sem atualizar há '+age+' dias: abra com internet') : 'Open-Meteo ainda não buscada: abra o app com internet')+'</div></div>';
   }
   $('cList').addEventListener('change', function(e){ var c = e.target.closest('[data-corr]'); if (!c) return; var k = c.dataset.corr, cc = clone(clima[k] || {}); if (c.checked) cc.corr = 1; else delete cc.corr; putC(k, cc); renderClima(); });
   $('cList').addEventListener('click', function(e){ var b = e.target.closest('[data-ct]'); if (!b) return; pendingWx = true; location.hash = 't-' + b.dataset.ct; });
@@ -3955,14 +4120,14 @@ function run(inp){
   // Atualiza cada área no máximo a cada 6 horas; falhas são silenciosas (o copiar e colar continua valendo).
   var autoTry;
   function autoOk(){ return !(window.claude && typeof window.claude.use === 'function'); }
-  function autoWx(ids, done){
+  function autoWx(ids, done, force){
     autoTry = autoTry || {};
     if (!window.fetch || !autoOk() || navigator.onLine === false) return;
     var keys = {}; (ids || Object.keys(talhoes)).forEach(function(k){ var t = talhoes[k]; if (!t || t.colheita || safraFechada(tSafra(t))) return; var key = wxKey(k), L = wxLoc(k); if (!L || !isFinite(+L.lat) || !isFinite(+L.lon)) return; if (!keys[key]) keys[key] = k; });
     var pend = 0, got = 0;
     Object.keys(keys).forEach(function(key){
       var c = clima[key], age = c && c.atualizado ? Date.now() - Date.parse(c.atualizado) : 1e12;
-      if (age < 6 * 36e5 || (autoTry[key] && Date.now() - autoTry[key] < 30 * 6e4)) return;
+      if (!force && (age < 6 * 36e5 || (autoTry[key] && Date.now() - autoTry[key] < 30 * 6e4))) return;
       autoTry[key] = Date.now(); pend++;
       fetch(wxUrl(keys[key])).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
         if (j && j.daily && j.daily.time){ var n = wxMerge(keys[key], j); if (n) got++; }
@@ -4158,7 +4323,7 @@ function run(inp){
   var sp = document.getElementById('splash'), rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, d = new Date(), key = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), seen = null, off = false;
   var done = true; function out(){ if (done) return; done = true; sp.classList.add('out'); setTimeout(function(){ sp.hidden = true; }, 400); }
   sp.addEventListener('click', out);
-  window.glSplash = function(){ var c = sp.cloneNode(true); sp.parentNode.replaceChild(c, sp); sp = c; sp.classList.remove('out'); sp.hidden = false; done = false; sp.addEventListener('click', out); setTimeout(out, 1900); };
+  window.glSplash = function(){ var c = sp.cloneNode(true); sp.parentNode.replaceChild(c, sp); sp = c; sp.classList.remove('out'); sp.hidden = false; done = false; sp.addEventListener('click', out); setTimeout(out, rm ? 1400 : 3300); };
   try { off = localStorage.getItem('gl-splash-off') === '1'; } catch (e) {}
   if (!off) window.glSplash();
 })();
