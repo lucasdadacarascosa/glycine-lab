@@ -642,6 +642,14 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .vmb .bar.na i{background:repeating-linear-gradient(90deg,#9db88f 0 5px,transparent 5px 9px)}.v3d{justify-self:start;min-height:36px;padding:0 14px;font-size:13px}
 .vstrip{overflow-x:auto}.vstrip svg{display:block;min-width:330px}.vleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.vleg i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1px solid #999}
 #v3c{display:block;width:100%;height:min(62vh,440px);touch-action:none;border-radius:12px;background:var(--track)}
+.mpocbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mpocbar .btn{min-height:38px;padding:0 12px;font-size:13px}
+.mphere{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line,rgba(0,0,0,.08));border-radius:14px;padding:10px 12px;margin:0 0 8px}.mphere>div{flex:1 1 180px;display:grid}.mphere b{font-size:14px}.mphere span{font-size:12px;color:var(--muted)}.mphere .btn{min-height:36px;padding:0 10px;font-size:13px}
+.ocwhere{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.ocwhere .btn{min-height:36px;font-size:13px}.ocl{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.occh{display:flex;flex-wrap:wrap;gap:6px}.occh button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:var(--surface);font:inherit;font-size:13px;color:inherit;display:inline-flex;align-items:center;gap:6px}.occh button[aria-pressed="true"]{background:var(--ink,#123321);color:#fff;border-color:transparent}.occh i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ocinfo{background:var(--track);border-radius:12px;padding:8px 10px;font-size:12.5px;display:grid;gap:3px}.ocimp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ocfoto{display:flex;gap:8px;flex-wrap:wrap}.ocfoto .btn{min-height:40px;font-size:13px}#ocImg{max-width:100%;max-height:260px;border-radius:12px;display:block}#ocImg[hidden]{display:none}
+#ocHist{display:grid;gap:4px;margin-top:6px;font-size:13px}#ocEvObs{width:100%;box-sizing:border-box;margin-top:6px}
+.ocli{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:13.5px}.ocli>i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px}.ocli>div{flex:1;min-width:0}.ocli.res{opacity:.6}.oclb{display:flex;gap:6px;margin-top:6px}.oclb .btn{min-height:34px;font-size:12.5px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -678,7 +686,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 40</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 41</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -700,7 +708,9 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <label class="btn ghost mpimp" id="mpImpL">Importar KML<input type="file" id="mpFile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden></label></div>
   <div class="mpareas" id="mpAreas" role="group" aria-label="Escolher fazenda"></div>
   <div class="mptals" id="mpTals" role="group" aria-label="Escolher talhão"></div>
-  <div class="sortp mpmodes" id="mpModes"><span class="mplbl">Cor por</span><button type="button" data-mm="faz">Fazenda</button><button type="button" data-mm="tal">Talhão</button><button type="button" data-mm="var">Variedade</button><button type="button" data-mm="st">Estádio</button><button type="button" data-mm="pot">Potencial</button><button type="button" data-mm="mk">Marcos</button></div>
+  <div class="sortp mpmodes" id="mpModes"><span class="mplbl">Cor por</span><button type="button" data-mm="faz">Fazenda</button><button type="button" data-mm="tal">Talhão</button><button type="button" data-mm="var">Variedade</button><button type="button" data-mm="st">Estádio</button><button type="button" data-mm="pot">Potencial</button><button type="button" data-mm="mk">Marcos</button><button type="button" data-mm="oc">Ocorrências</button></div>
+  <div class="mpocbar"><button type="button" class="btn ghost" data-mp="oc" id="mpOcB">+ Ocorrência no mapa</button><button type="button" class="btn ghost" data-mp="ochere">Ocorrência onde estou</button><button type="button" class="btn ghost" data-mp="dl" id="mpDl">Baixar para offline</button></div>
+  <div class="mphere" id="mpHere" hidden></div>
   <div class="mpwrap">
     <div class="mpmap" id="mpMap" data-noswipe="1" role="application" aria-label="Mapa dos talhões. Arraste para mover, pinça para zoom, toque num talhão para ver a ficha.">
       <div class="mptiles" id="mpTiles"></div><svg class="mpsvg" id="mpSvg" aria-hidden="true"></svg><div class="mplabs" id="mpLabs"></div>
@@ -727,6 +737,32 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div id="impList"></div><div class="fbtn"><button type="button" class="btn" data-mp="impok">Importar</button></div></div></div>
 <div class="lv" id="viewRel" hidden><div id="relBody"></div></div>
 
+<div class="dlg" id="dlgOc" hidden><div class="dbox hbox" role="dialog" aria-labelledby="ocTitle">
+  <div class="hhead"><h2 id="ocTitle">Nova ocorrência</h2><button type="button" class="btn ghost" id="ocClose">Fechar</button></div>
+  <div class="ocwhere"><span class="cs" id="ocWhere"></span><button type="button" class="btn ghost" id="ocGps">Usar minha posição</button></div>
+  <label class="fl">Talhão<select id="ocT"></select></label>
+  <div class="ocl">Tipo</div><div class="occh" id="ocTp" role="group" aria-label="Tipo"></div>
+  <div class="ocl">Intensidade</div><div class="occh" id="ocSev" role="group" aria-label="Intensidade"></div>
+  <div id="ocMato" hidden>
+    <label class="fl">Espécie<select id="ocEsp"></select></label>
+    <div class="ocinfo" id="ocEspInfo" hidden></div>
+    <div class="frow"><label class="fl">Plantas por m² (na reboleira)<input id="ocDens" type="number" inputmode="decimal" min="0" step="0.5" placeholder="3"></label><label class="fl">Falha de controle<select id="ocOrig"></select></label></div>
+    <div class="cs" id="ocLoss"></div>
+  </div>
+  <label class="fl">Observação<textarea id="ocObs" rows="2" placeholder="Reboleira de ~10 m perto do carreador"></textarea></label>
+  <div class="ocfoto"><label class="btn ghost" id="ocFotoL">Tirar ou escolher foto<input type="file" id="ocFoto" accept="image/*" capture="environment" hidden></label><button type="button" class="btn ghost" id="ocFotoDel" hidden>Remover foto</button></div>
+  <div class="cs" id="ocFotoMsg"></div><img id="ocImg" alt="Foto da ocorrência" hidden>
+  <label class="fl">Data<input type="date" id="ocData"></label>
+  <div id="ocFollow" hidden><div class="ocl">Acompanhamento</div><div class="cs">Na volta ao ponto, registre como está:</div><div class="occh" id="ocEv"></div><input id="ocEvObs" placeholder="Observação do retorno (opcional)"><div id="ocHist"></div></div>
+  <p class="ferr" id="ocErr" role="alert"></p>
+  <div class="fbtn"><button type="button" class="btn ghost" id="ocDel" hidden>Excluir</button><button type="button" class="btn" id="ocSave">Salvar ocorrência</button></div>
+</div></div>
+<div class="dlg" id="dlgOcL" hidden><div class="dbox hbox" role="dialog" aria-labelledby="ocLT">
+  <div class="hhead"><h2 id="ocLT">Ocorrências</h2><button type="button" class="btn ghost" id="ocLClose">Fechar</button></div>
+  <div class="sortp" id="ocLF" role="group" aria-label="Filtro"></div>
+  <div id="ocLList"></div>
+  <div class="fbtn" id="ocLNew"><button type="button" class="btn ghost" id="ocLHere">Nova no meu local</button><button type="button" class="btn" id="ocLMap">Marcar no mapa</button></div>
+</div></div>
 <div class="dlg" id="dlg3d" hidden><div class="dbox hbox" role="dialog" aria-labelledby="v3Title">
   <div class="hhead"><h2 id="v3Title">Planta em 3D</h2><button type="button" class="btn ghost" id="v3Close">Fechar</button></div>
   <div style="position:relative"><canvas id="v3c"></canvas><div id="v3Msg" class="cs" style="position:absolute;left:12px;top:10px"></div><div class="cs" style="position:absolute;right:12px;bottom:8px;font-size:11px">arraste para girar</div></div>
@@ -793,7 +829,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v40</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v41</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -831,7 +867,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 40 · 05/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 41 · 05/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -985,6 +1021,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <button type="button" class="btn ghost" id="openPerda" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Registrar perda de plantas no estande</button>
     <button type="button" class="btn ghost" id="openHist" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de visitas</button>
     <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
+    <button type="button" class="btn ghost" id="openOc" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ocorrências</button>
     <button type="button" class="btn ghost" id="openHarv" style="min-height:48px;font-size:15px;margin-top:8px;width:100%">Registrar colheita</button>
   </section>
 
@@ -2065,7 +2102,7 @@ function run(inp){
     if (state.form > 0){ var Fm = FORMS[state.form]; state.p2o5 = Math.round(state.dose*Fm.p/10)/10; state.k2o = Math.round((state.dose*Fm.k/100 + state.kcl*0.6)*10)/10; }
     var dv = derive(state), cyc0 = dv.cyc, durs0 = dv.durs, das = dv.das, phase = dv.phase;
     var r = run(state);
-    var cur = curId ? talhoes[curId] : null;
+    var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); } catch(e){}
     try { renderCol(); } catch(e){}
     $('totSc').textContent = cur ? fmt(r.yield*cur.area,0)+' sc em '+fmt(cur.area,1)+' ha' : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
@@ -2746,6 +2783,250 @@ function run(inp){
   Array.prototype.forEach.call($('andBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderProject(); }); });
   Array.prototype.forEach.call($('gandBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderGAnd(); }); });
   Array.prototype.forEach.call($('gandSort').children, function(b){ b.addEventListener('click', function(){ andSort = b.dataset.v; renderGAnd(); }); });
+  // ===== Ocorrências georreferenciadas (daninha, falha de estande, praga, doença, encharcamento) =====
+  // Gravadas no próprio talhão (t.oc). Foto em coleção separada (fotos/ID) e cópia local no aparelho (IndexedDB), para não pesar a sincronização.
+  var OCT = { mato: ['Daninha', '#e24b4a'], est: ['Falha de estande', '#ef9f27'], praga: ['Praga', '#d4537e'], doe: ['Doença', '#7f77dd'], agua: ['Encharcamento', '#378add'] };
+  var OCSEV = ['', 'leve', 'média', 'forte'], OCEV = { cresceu: 'cresceu', igual: 'igual', diminuiu: 'diminuiu', controlada: 'controlada', resolvida: 'resolvida' };
+  var OCORIG = ['', 'Escape da dessecação', 'Rebrota / touceira', 'Novo fluxo após o pós-emergente', 'Suspeita de resistência', 'Ainda sem controle'];
+  // Competitividade das daninhas na soja (perda dentro da reboleira): i = perda % por planta/m² em baixa densidade, A = perda máxima (%), hipérbole retangular (Cousens).
+  // Parâmetros ajustados aos números das referências abaixo (buscadas em dez/2026); servem de ordem de grandeza, não de laudo.
+  var DANINHAS = [
+    { k: 'milho', n: 'Milho voluntário (tiguera)', s: 'Zea mays', imp: 4, i: 25, A: 85, ref: '1 planta/m² tira de 19 a 30%; 16 plantas/m², de 76 a 86% (Embrapa; Penckowski)', nota: 'Hospeda a cigarrinha-do-milho. Controle cedo com graminicida (inibidor da ACCase).' },
+    { k: 'amargoso', n: 'Capim-amargoso', s: 'Digitaria insularis', imp: 4, i: 15, A: 50, ref: '1 touceira/m² tira de 500 a 1.400 kg/ha; até 44% de perda (Embrapa)', nota: 'Touceira (rebrota) compete bem mais que a planta nascida de semente. Resistente ao glifosato.' },
+    { k: 'buva', n: 'Buva', s: 'Conyza spp.', imp: 4, i: 10, A: 70, ref: 'De 1,4% por planta/m² a mais de 20% com 1 planta/m², conforme a cultivar (Agostinetto e outros)', nota: 'Resistente ao glifosato e aos inibidores de ALS; costuma escapar da dessecação.' },
+    { k: 'palmeri', n: 'Caruru-palmeri', s: 'Amaranthus palmeri', imp: 4, i: 20, A: 79, ref: 'Até 79% na soja (estudos internacionais citados pela Embrapa)', nota: 'Praga quarentenária: se suspeitar, avise a Defesa Agropecuária. O pecíolo é igual ou maior que a folha.' },
+    { k: 'corda', n: 'Corda-de-viola', s: 'Ipomoea spp.', imp: 3, i: 26, A: 80, ref: '1 planta/m² tira cerca de 26%; 20 plantas/m², perto de 80% (Bragantia)', nota: 'Enrola nas plantas e atrapalha a colheita.' },
+    { k: 'leiteiro', n: 'Leiteiro (amendoim-bravo)', s: 'Euphorbia heterophylla', imp: 3, i: 5, A: 70, ref: '18 plantas/m² tiram de 21 a 58%, conforme a cultivar (UTFPR)', nota: 'Nasce em fluxos; o látex atrapalha a colheita. Há resistência a ALS e Protox.' },
+    { k: 'pegalinha', n: 'Capim-pé-de-galinha', s: 'Eleusine indica', imp: 3, i: null, ref: 'Até 80% em alta infestação; 21 dias de convivência já tiraram 12% (10 sc/ha) (SBCPD 2024)', nota: 'Resistência múltipla (glifosato e ACCase). Sem curva por densidade: use a intensidade.' },
+    { k: 'caruru', n: 'Caruru (roxo, de mancha)', s: 'Amaranthus hybridus e outros', imp: 2, i: 4.7, A: 90, ref: '1 planta/m² tira de 4 a 5%; 12 plantas/m², de 36 a 38% (Embrapa, PAB 2025)', nota: 'Confira se não é o palmeri.' },
+    { k: 'picao', n: 'Picão-preto', s: 'Bidens spp.', imp: 2, i: 2.5, A: 80, ref: '40 plantas/m² tiram de 13 a 84%, conforme a cultivar; nível de dano de 0,4 a 33 plantas/m²', nota: 'Compete mais quando nasce antes da soja.' },
+    { k: 'trapoeraba', n: 'Trapoeraba', s: 'Commelina benghalensis', imp: 2, i: null, ref: 'Não achei dado de perda por densidade na soja', nota: 'Tolerante ao glifosato; rebrota de pedaços do caule.' },
+    { k: 'outra', n: 'Outra (descreva na observação)', imp: 0, i: null }
+  ];
+  var IMPN = ['', 'baixa', 'média', 'alta', 'muito alta'], IMPC = ['#8aa0b5', '#8aa0b5', '#e8b22d', '#f2902f', '#e2513b'];
+  function danOf(k){ for (var i = 0; i < DANINHAS.length; i++) if (DANINHAS[i].k === k) return DANINHAS[i]; return null; }
+  function danLoss(d, n){ if (!d || d.i == null || !(n > 0)) return null; var x = d.i * n; return x / (1 + x / d.A); }
+  function ocAll(){ var L = []; Object.keys(talhoes).forEach(function(k){ (talhoes[k].oc || []).forEach(function(o){ L.push({ t: k, o: o }); }); }); return L; }
+  function ocActive(t){ return (t && t.oc || []).filter(function(o){ return o.st !== 'res'; }); }
+  function ocCur(o){ var h = o.h || []; return h.length ? h[h.length - 1] : null; }
+  function ocSevNow(o){ var c = ocCur(o); return c && c.sev ? c.sev : o.sev || 1; }
+  function ocLabel(o){ var d = o.tp === 'mato' && o.esp ? danOf(o.esp) : null; return (d && d.k !== 'outra' ? d.n : OCT[o.tp] ? OCT[o.tp][0] : 'Ocorrência'); }
+  // envio pendente (só com Firebase): some quando o servidor confirma
+  var ocPend = {}; try { ocPend = JSON.parse(localStorage.getItem('gl-ocpend') || '{}') || {}; } catch(e){}
+  function ocPendSave(){ try { localStorage.setItem('gl-ocpend', JSON.stringify(ocPend)); } catch(e){} }
+  function ocTrack(id){
+    if (!(store && store.isFb && window.firebase && firebase.firestore)) return;
+    if (id){ ocPend[id] = 1; ocPendSave(); }
+    var ids = Object.keys(ocPend); if (!ids.length) return;
+    try { firebase.firestore().waitForPendingWrites().then(function(){ ids.forEach(function(k){ delete ocPend[k]; }); ocPendSave(); if (!$('dlgOcL').hidden) renderOcL(); }); } catch(e){}
+  }
+  setTimeout(function(){ ocTrack(null); }, 4000);
+  // fotos: IndexedDB local + documento fotos/ID
+  function fdb(){ return new Promise(function(res, rej){ if (!window.indexedDB) return rej('noidb'); var r = indexedDB.open('gl-fotos', 1); r.onupgradeneeded = function(){ r.result.createObjectStore('f'); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); }; }); }
+  function fIdb(mode, fn){ return fdb().then(function(db){ return new Promise(function(res, rej){ var tx = db.transaction('f', mode), st = tx.objectStore('f'), q = fn(st); tx.oncomplete = function(){ res(q && q.result); }; tx.onerror = function(){ rej(tx.error); }; }); }); }
+  function fotoPut(id, data, tid){
+    var p = fIdb('readwrite', function(st){ return st.put(data, id); }).catch(function(){});
+    if (store){ try { store.collection('fotos').doc(id).set({ d: data, t: tid, em: new Date().toISOString() }).catch(function(){}); } catch(e){} }
+    return p;
+  }
+  function fotoDel(id){ fIdb('readwrite', function(st){ return st.delete(id); }).catch(function(){}); if (store){ try { store.collection('fotos').doc(id).delete().catch(function(){}); } catch(e){} } }
+  function fotoGet(id){
+    return fIdb('readonly', function(st){ return st.get(id); }).catch(function(){ return null; }).then(function(d){
+      if (d) return d;
+      if (store && store.isFb){ return store.collection('fotos').doc(id).get().then(function(s){ var x = s.exists ? s.data().d : null; if (x) fIdb('readwrite', function(st){ return st.put(x, id); }).catch(function(){}); return x; }).catch(function(){ return null; }); }
+      return null; });
+  }
+  function fotoShrink(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){ var M = 1280, w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, M / Math.max(w, h)), cv = document.createElement('canvas');
+        cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+        var d = cv.toDataURL('image/jpeg', .62); if (d.length > 700000) d = cv.toDataURL('image/jpeg', .42); res(d); };
+      im.onerror = function(){ URL.revokeObjectURL(url); rej('img'); }; im.src = url;
+    });
+  }
+  // ---- formulário
+  var OC = null;
+  function ocTalAt(la, lo){
+    var hit = null; Object.keys(talhoes).forEach(function(k){ tParts(talhoes[k]).forEach(function(P){ if (pip(lo, la, P.map(function(q){ return [q[1], q[0]]; }))) hit = hit || k; }); });
+    if (hit) return hit; var best = null; Object.keys(talhoes).forEach(function(k){ var c = tCenter(talhoes[k]); if (!c) return; var d = kmBetween({ lat: la, lon: lo }, { lat: c[0], lon: c[1] }); if (d < 1.5 && (!best || d < best.d)) best = { k: k, d: d }; });
+    return best ? best.k : null;
+  }
+  function ocOpenNew(la, lo, acc){
+    var tid = ocTalAt(la, lo) || MP.sel || null;
+    OC = { tid: tid, id: null, la: la, lo: lo, acc: acc || null, tp: 'mato', sev: 1, esp: '', dens: '', orig: '', obs: '', d: state.today, foto: undefined, hadFoto: false };
+    ocFill();
+  }
+  function ocOpenEdit(tid, id){
+    var t = talhoes[tid], o = t && (t.oc || []).filter(function(x){ return x.id === id; })[0]; if (!o) return;
+    OC = { tid: tid, id: id, la: o.la, lo: o.lo, acc: o.acc, tp: o.tp, sev: o.sev || 1, esp: o.esp || '', dens: o.dens != null ? o.dens : '', orig: o.orig || '', obs: o.obs || '', d: o.d, foto: undefined, hadFoto: !!o.foto, st: o.st, h: o.h || [] };
+    ocFill();
+  }
+  function ocFill(){
+    var lk = safraFechada(curSafra), ed = !!OC.id;
+    $('ocTitle').textContent = ed ? 'Ocorrência' : 'Nova ocorrência';
+    $('ocT').innerHTML = '<option value="">Escolha o talhão</option>' + Object.keys(talhoes).sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); }).map(function(k){ return '<option value="'+esc(k)+'"'+(k === OC.tid ? ' selected' : '')+'>'+esc(talhoes[k].nome)+' · '+esc(projData(projOf(talhoes[k])).nome)+'</option>'; }).join('');
+    $('ocT').disabled = ed;
+    $('ocTp').innerHTML = Object.keys(OCT).map(function(k){ return '<button type="button" data-octp="'+k+'" aria-pressed="'+(OC.tp === k)+'"><i style="background:'+OCT[k][1]+'"></i>'+OCT[k][0]+'</button>'; }).join('');
+    $('ocSev').innerHTML = [1, 2, 3].map(function(s){ return '<button type="button" data-ocsev="'+s+'" aria-pressed="'+(OC.sev === s)+'">'+OCSEV[s]+'</button>'; }).join('');
+    $('ocEsp').innerHTML = '<option value="">Escolha a espécie</option>' + [4, 3, 2, 0].map(function(lv){ var L = DANINHAS.filter(function(d){ return d.imp === lv; }); return L.length ? '<optgroup label="'+(lv ? 'Competição '+IMPN[lv] : 'Outras')+'">'+L.map(function(d){ return '<option value="'+d.k+'"'+(OC.esp === d.k ? ' selected' : '')+'>'+esc(d.n)+'</option>'; }).join('')+'</optgroup>' : ''; }).join('');
+    $('ocDens').value = OC.dens; $('ocOrig').innerHTML = OCORIG.map(function(x, i){ return '<option value="'+i+'"'+(String(OC.orig) === String(i) ? ' selected' : '')+'>'+(i ? esc(x) : 'Não sei / não se aplica')+'</option>'; }).join('');
+    $('ocObs').value = OC.obs; $('ocData').value = OC.d || state.today; $('ocErr').textContent = '';
+    $('ocImg').hidden = true; $('ocImg').removeAttribute('src'); $('ocFotoDel').hidden = true; $('ocFotoL').firstChild.textContent = 'Tirar ou escolher foto';
+    if (OC.hadFoto){ $('ocFotoMsg').textContent = 'Carregando foto…'; var id0 = OC.id; fotoGet(OC.id).then(function(d){ if (!OC || OC.id !== id0) return; if (d){ $('ocImg').src = d; $('ocImg').hidden = false; $('ocFotoDel').hidden = lk; $('ocFotoL').firstChild.textContent = 'Trocar foto'; $('ocFotoMsg').textContent = ''; } else $('ocFotoMsg').textContent = 'A foto ainda não chegou neste aparelho (abra com internet).'; }); }
+    else $('ocFotoMsg').textContent = '';
+    $('ocDel').hidden = !ed || lk; $('ocSave').hidden = lk; $('ocDel').dataset.arm = ''; $('ocDel').textContent = 'Excluir';
+    $('ocFollow').hidden = !ed;
+    if (ed){ $('ocEv').innerHTML = Object.keys(OCEV).map(function(k){ return '<button type="button" data-ocev="'+k+'">'+OCEV[k]+'</button>'; }).join(''); $('ocEvObs').value = ''; ocHist(); }
+    ocWhere(); ocMato(); $('dlgOc').hidden = false;
+  }
+  function ocWhere(){
+    var s = OC.la != null ? OC.la.toFixed(5) + ', ' + OC.lo.toFixed(5) + (OC.acc ? ' · GPS ±' + fmt(OC.acc, 0) + ' m' : ' · ponto marcado no mapa') : 'Sem ponto: use sua posição ou marque no mapa.';
+    $('ocWhere').textContent = s + (OC.id && ocPend[OC.id] ? ' · aguardando envio' : '');
+  }
+  function ocMato(){
+    $('ocMato').hidden = OC.tp !== 'mato';
+    var d = danOf(OC.esp), n = parseFloat(String($('ocDens').value).replace(',', '.'));
+    $('ocEspInfo').innerHTML = d && d.k !== 'outra' ? '<div><span class="ocimp" style="background:'+IMPC[d.imp]+'"></span><b>Competição '+IMPN[d.imp]+'</b> · <i>'+esc(d.s)+'</i></div><div>'+esc(d.ref)+'</div><div>'+esc(d.nota)+'</div>' : '';
+    $('ocEspInfo').hidden = !(d && d.k !== 'outra');
+    var L = danLoss(d, n);
+    $('ocLoss').innerHTML = L != null ? 'Perda estimada dentro da reboleira: <b>~'+fmt(L, 0)+'%</b> da produtividade (ordem de grandeza; vale para a área infestada, não para o talhão todo).' : d && d.i == null && d.k !== 'outra' && n > 0 ? 'Sem curva de perda por densidade para esta espécie: a intensidade fica registrada.' : '';
+  }
+  function ocHist(){
+    var H = (OC.h || []).slice().reverse();
+    $('ocHist').innerHTML = (OC.st === 'res' ? '<div class="cs"><b>Resolvida.</b> Registre um novo acompanhamento para reabrir.</div>' : '')
+      + (H.length ? H.map(function(x){ return '<div class="ochi"><b>'+fdt(isoToMs(x.d))+'</b> '+esc(OCEV[x.ev] || x.ev)+(x.sev ? ' · '+OCSEV[x.sev] : '')+(x.obs ? ' · '+esc(x.obs) : '')+'</div>'; }).join('') : '<div class="cs">Sem acompanhamento ainda. Marcada em '+fdt(isoToMs(OC.d))+'.</div>');
+  }
+  function ocCollect(){ OC.obs = $('ocObs').value.trim(); OC.d = $('ocData').value || state.today; OC.dens = $('ocDens').value; OC.orig = $('ocOrig').value; OC.esp = $('ocEsp').value; OC.tid = $('ocT').value || OC.tid; }
+  function ocWrite(after){
+    var t = clone(talhoes[OC.tid]); t.oc = t.oc || [];
+    var id = OC.id || newId('o'), ix = -1; t.oc.forEach(function(x, i){ if (x.id === id) ix = i; });
+    var prev = ix >= 0 ? t.oc[ix] : {}, n = parseFloat(String(OC.dens).replace(',', '.'));
+    var o = Object.assign({}, prev, { id: id, la: +OC.la, lo: +OC.lo, tp: OC.tp, sev: OC.sev, obs: OC.obs, d: OC.d });
+    if (OC.acc) o.acc = Math.round(OC.acc); else delete o.acc;
+    if (OC.tp === 'mato'){ o.esp = OC.esp || null; o.dens = n > 0 ? n : null; o.orig = +OC.orig || null; } else { delete o.esp; delete o.dens; delete o.orig; }
+    if (OC.foto === null) o.foto = false; else if (OC.foto) o.foto = true;
+    if (OC.h) o.h = OC.h; if (OC.st) o.st = OC.st; else delete o.st;
+    if (ix >= 0) t.oc[ix] = o; else t.oc.push(o);
+    if (OC.foto) fotoPut(id, OC.foto, OC.tid); else if (OC.foto === null && OC.hadFoto) fotoDel(id);
+    OC.id = id; OC.hadFoto = !!o.foto; OC.foto = undefined;
+    putT(OC.tid, t); ocTrack(id); if (after) after();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-octp],[data-ocsev],[data-ocev],[data-ocopen],[data-ocmap]'); if (!b || !OC && !b.dataset.ocopen && !b.dataset.ocmap) return;
+    if (b.dataset.octp){ OC.tp = b.dataset.octp; Array.prototype.forEach.call($('ocTp').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); }); ocMato(); }
+    else if (b.dataset.ocsev){ OC.sev = +b.dataset.ocsev; Array.prototype.forEach.call($('ocSev').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); }); }
+    else if (b.dataset.ocev){ if (safraFechada(curSafra)) return; ocCollect(); var ev = b.dataset.ocev; OC.h = (OC.h || []).concat([{ d: state.today, ev: ev, sev: ev === 'cresceu' ? Math.min(3, ocSevNowO() + 1) : ev === 'diminuiu' ? Math.max(1, ocSevNowO() - 1) : null, obs: $('ocEvObs').value.trim() || null }]);
+      OC.st = ev === 'resolvida' || ev === 'controlada' ? 'res' : null; ocWrite(function(){ $('ocEvObs').value = ''; ocHist(); ocWhere(); if (!$('viewMapa').hidden) mpRender(); }); }
+    else if (b.dataset.ocopen){ var a = b.dataset.ocopen.split('|'); var fl = !$('dlgOcL').hidden; $('dlgOcL').hidden = true; ocOpenEdit(a[0], a[1]); if (OC) OC.fromList = fl; }
+    else if (b.dataset.ocmap){ var m = b.dataset.ocmap.split('|'); $('dlgOcL').hidden = true; $('dlgOc').hidden = true; MP.ocFocus = m[1]; location.hash = 'mapa-t-' + m[0]; }
+  });
+  function ocSevNowO(){ var h = OC.h || []; for (var i = h.length - 1; i >= 0; i--) if (h[i].sev) return h[i].sev; return OC.sev || 1; }
+  $('ocEsp').addEventListener('change', function(){ OC.esp = $('ocEsp').value; ocMato(); });
+  $('ocDens').addEventListener('input', ocMato);
+  $('ocGps').addEventListener('click', function(){ var bt = $('ocGps'); bt.textContent = 'Buscando GPS…'; ocGps(function(m){ bt.textContent = 'Usar minha posição'; if (!m){ $('ocErr').textContent = 'Não consegui a localização. Confira a permissão ou marque o ponto no mapa.'; return; } OC.la = m[0]; OC.lo = m[1]; OC.acc = m[2]; if (!OC.id && !$('ocT').value){ var k = ocTalAt(m[0], m[1]); if (k) $('ocT').value = k; } ocWhere(); }); });
+  function ocGps(cb){ if (!navigator.geolocation) return cb(null); navigator.geolocation.getCurrentPosition(function(p){ try { localStorage.setItem('gl-gps-ok', '1'); } catch(e){} MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; cb(MP.me); }, function(){ cb(null); }, { enableHighAccuracy: true, timeout: 60000, maximumAge: 10000 }); }
+  $('ocFoto').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; $('ocFotoMsg').textContent = 'Preparando a foto…';
+    fotoShrink(f).then(function(d){ OC.foto = d; $('ocImg').src = d; $('ocImg').hidden = false; $('ocFotoDel').hidden = false; $('ocFotoL').firstChild.textContent = 'Trocar foto'; $('ocFotoMsg').textContent = 'Foto pronta (' + fmt(d.length * .75 / 1024, 0) + ' kB). Salve para guardar.'; }, function(){ $('ocFotoMsg').textContent = 'Não consegui abrir esta imagem.'; }); });
+  $('ocFotoDel').addEventListener('click', function(){ OC.foto = null; $('ocImg').hidden = true; $('ocFotoDel').hidden = true; $('ocFotoL').firstChild.textContent = 'Tirar ou escolher foto'; $('ocFotoMsg').textContent = 'A foto sai ao salvar.'; });
+  $('ocSave').addEventListener('click', function(){
+    ocCollect(); if (!OC.tid || !talhoes[OC.tid]){ $('ocErr').textContent = 'Escolha o talhão.'; return; }
+    if (OC.la == null){ $('ocErr').textContent = 'Falta o ponto: toque em Usar minha posição ou marque no mapa.'; return; }
+    if (OC.tp === 'mato' && !OC.esp){ $('ocErr').textContent = 'Escolha a espécie da daninha (ou Outra).'; return; }
+    ocWrite(function(){ var fl = OC.fromList; $('dlgOc').hidden = true; OC = null; if (fl && curId){ renderOcL(); $('dlgOcL').hidden = false; } if (!$('viewMapa').hidden){ $('mpMsg').textContent = 'Ocorrência salva' + (store && store.isFb && navigator.onLine === false ? ' no aparelho: sobe quando tiver internet.' : '.'); mpRender(); renderMapaLeg(); } if (!$('dlgOcL').hidden) renderOcL(); if (curId) renderOcBtn(); });
+  });
+  $('ocDel').addEventListener('click', function(){ var b = $('ocDel'); if (b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Toque de novo para excluir'; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Excluir'; }, 3000); return; }
+    var t = clone(talhoes[OC.tid]); t.oc = (t.oc || []).filter(function(x){ return x.id !== OC.id; }); if (OC.hadFoto) fotoDel(OC.id); putT(OC.tid, t); ocBack(); if (!$('viewMapa').hidden) mpRender(); if (!$('dlgOcL').hidden) renderOcL(); if (curId) renderOcBtn(); });
+  function ocBack(){ var fl = OC && OC.fromList; $('dlgOc').hidden = true; OC = null; if (fl && curId){ renderOcL(); $('dlgOcL').hidden = false; } }
+  $('ocClose').addEventListener('click', ocBack);
+  // lista do talhão
+  var ocLF = 'ativas';
+  function renderOcBtn(){ var b = $('openOc'); if (!b || !curId || !talhoes[curId]) return; var n = ocActive(talhoes[curId]).length, tot = (talhoes[curId].oc || []).length; b.textContent = 'Ocorrências' + (tot ? ' (' + n + (n === 1 ? ' ativa' : ' ativas') + ')' : ''); }
+  function renderOcL(){
+    var t = talhoes[curId]; if (!t) return; var L = (t.oc || []).filter(function(o){ return ocLF === 'todas' || o.st !== 'res'; }).sort(function(a, b){ return String(b.d).localeCompare(String(a.d)); });
+    $('ocLT').textContent = 'Ocorrências · ' + t.nome;
+    $('ocLF').innerHTML = ['ativas', 'todas'].map(function(k){ return '<button type="button" data-oclf="'+k+'" aria-pressed="'+(ocLF === k)+'">'+(k === 'ativas' ? 'Ativas' : 'Todas')+'</button>'; }).join('');
+    $('ocLList').innerHTML = L.length ? L.map(function(o){ var c = ocCur(o), d = o.tp === 'mato' ? danOf(o.esp) : null, ls = d ? danLoss(d, o.dens) : null;
+      return '<div class="ocli'+(o.st === 'res' ? ' res' : '')+'"><i style="background:'+(OCT[o.tp] ? OCT[o.tp][1] : '#999')+'"></i><div><b>'+esc(ocLabel(o))+'</b> · '+OCSEV[ocSevNow(o)]+(o.dens ? ' · '+fmt(o.dens, 1)+' pl/m²' : '')+(ls != null ? ' · ~'+fmt(ls, 0)+'% na reboleira' : '')
+        +'<div class="cs">'+fdt(isoToMs(o.d))+(c ? ' → '+fdt(isoToMs(c.d))+' '+esc(OCEV[c.ev] || c.ev) : '')+(o.st === 'res' ? ' · resolvida' : '')+(o.foto ? ' · com foto' : '')+(ocPend[o.id] ? ' · aguardando envio' : '')+(o.obs ? ' · '+esc(o.obs) : '')+'</div>'
+        +'<div class="oclb"><button type="button" class="btn ghost" data-ocopen="'+esc(curId)+'|'+esc(o.id)+'">Abrir</button><button type="button" class="btn ghost" data-ocmap="'+esc(curId)+'|'+esc(o.id)+'">Ver no mapa</button></div></div></div>'; }).join('')
+      : '<div class="cs">' + (ocLF === 'ativas' && (t.oc || []).length ? 'Nenhuma ocorrência ativa. Veja em Todas as resolvidas.' : 'Nenhuma ocorrência marcada neste talhão. Marque no mapa, tocando no ponto ou usando sua posição.') + '</div>';
+    $('ocLNew').hidden = safraFechada(curSafra);
+  }
+  $('openOc').addEventListener('click', function(){ ocLF = 'ativas'; renderOcL(); $('dlgOcL').hidden = false; });
+  $('ocLClose').addEventListener('click', function(){ $('dlgOcL').hidden = true; });
+  $('dlgOcL').addEventListener('click', function(e){ if (e.target === $('dlgOcL')) $('dlgOcL').hidden = true; var f = e.target.closest && e.target.closest('[data-oclf]'); if (f){ ocLF = f.dataset.oclf; renderOcL(); } });
+  $('ocLMap').addEventListener('click', function(){ var k = curId; $('dlgOcL').hidden = true; MP.ocPick = true; location.hash = 'mapa-t-' + k; });
+  $('ocLHere').addEventListener('click', function(){ var k = curId, bt = $('ocLHere'); bt.textContent = 'Buscando GPS…'; ocGps(function(m){ bt.textContent = 'Nova no meu local'; if (!m){ $('ocLList').insertAdjacentHTML('afterbegin', '<p class="ferr">Não consegui a localização. Marque no mapa.</p>'); return; } $('dlgOcL').hidden = true; ocOpenNew(m[0], m[1], m[2]); if (!OC.tid) { OC.tid = k; $('ocT').value = k; } }); });
+  // ---- no mapa: pinos, modo de cor e escolha do ponto
+  function mpOcSvg(){
+    var s = '', all = MP.mode === 'oc';
+    Object.keys(talhoes).forEach(function(k){ var t = talhoes[k], dim = MP.faz !== 'all' && projOf(t) !== MP.faz; if (dim) return;
+      (t.oc || []).forEach(function(o){ if (o.st === 'res' && !all) return; var p = mpScr(o.la, o.lo), sv = ocSevNow(o), r = 4 + sv * 2.2, c = OCT[o.tp] ? OCT[o.tp][1] : '#999', res = o.st === 'res', foc = MP.ocFocus === o.id;
+        s += '<g opacity="'+(res ? .5 : 1)+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(r + (foc ? 10 : 5))+'" fill="'+c+'" fill-opacity="'+(foc ? .45 : .25)+'"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" fill="'+(res ? '#ffffff' : c)+'" stroke="'+(res ? c : '#fff')+'" stroke-width="2"/></g>'; }); });
+    if (MP.ocPending){ var q = mpScr(MP.ocPending[0], MP.ocPending[1]); s += '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="9" fill="#fff" stroke="#e2513b" stroke-width="3"/>'; }
+    return s;
+  }
+  function mpOcHit(sx, sy){ var hit = null, best = 18; Object.keys(talhoes).forEach(function(k){ (talhoes[k].oc || []).forEach(function(o){ if (o.st === 'res' && MP.mode !== 'oc') return; var p = mpScr(o.la, o.lo), d = Math.hypot(p[0] - sx, p[1] - sy); if (d < best){ best = d; hit = [k, o.id]; } }); }); return hit; }
+  function mpOcColor(k){ var A = ocActive(talhoes[k]); if (!A.length) return '#6fd36a'; var mx = A.reduce(function(m, o){ return Math.max(m, ocSevNow(o)); }, 0); return mx >= 3 || A.length >= 3 ? '#e2513b' : mx === 2 ? '#f2902f' : '#f2d34a'; }
+  function renderMapaLeg(){ try { mpLegend(); } catch(e){} }
+  // ---- "Você está no talhão X" (GPS contínuo enquanto o mapa está aberto)
+  function segDistM(p, a, b){ var r = Math.PI / 180, kx = 111320 * Math.cos(p[0] * r), ky = 110540, ax = (a[1] - p[1]) * kx, ay = (a[0] - p[0]) * ky, bx = (b[1] - p[1]) * kx, by = (b[0] - p[0]) * ky, dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0; return Math.hypot(ax + t * dx, ay + t * dy); }
+  function mpHereUpd(){
+    var el = $('mpHere'); if (!MP.me || MP.draw || MP.move){ el.hidden = true; return; }
+    var me = MP.me, acc = me[2], ins = [], near = null;
+    Object.keys(talhoes).forEach(function(k){ tParts(talhoes[k]).forEach(function(P){ var poly = P.map(function(q){ return [q[1], q[0]]; });
+      var de = 1e9; for (var i = 0; i < P.length; i++) de = Math.min(de, segDistM(me, P[i], P[(i + 1) % P.length]));
+      if (pip(me[1], me[0], poly)){ if (!ins.some(function(x){ return x.k === k; })) ins.push({ k: k, de: de }); } else if (!near || de < near.de) near = { k: k, de: de }; }); });
+    var h = '';
+    if (acc > 30) h = '<div><b>GPS impreciso (±' + fmt(acc, 0) + ' m)</b><span>Esperando sinal melhor para dizer em qual talhão você está.</span></div>';
+    else if (ins.length === 1 && ins[0].de >= Math.min(acc, 15)){ var k = ins[0].k, t = talhoes[k], I = mpInfoT(k);
+      h = '<div><b>Você está no ' + esc(t.nome) + '</b><span>' + esc(projData(projOf(t)).nome) + ' · ' + esc(shortV(+t.inputs.vari)) + (I.s && I.dv && I.dv.phase === 'curso' ? ' · ' + esc(STAGES[I.s.stage] ? STAGES[I.s.stage].k : '') : '') + ' · GPS ±' + fmt(acc, 0) + ' m</span></div>'
+        + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-here="v|' + esc(k) + '">Visita</button><button type="button" class="btn ghost" data-here="c|' + esc(k) + '">Chuva</button><button type="button" class="btn ghost" data-here="o|' + esc(k) + '">Ocorrência</button>'); }
+    else if (ins.length >= 1) h = '<div><b>Perto da divisa' + (ins.length > 1 ? ' entre ' + ins.map(function(x){ return esc(talhoes[x.k].nome); }).join(' e ') : ' do ' + esc(talhoes[ins[0].k].nome)) + '</b><span>Ande um pouco para dentro do talhão para o app ter certeza (GPS ±' + fmt(acc, 0) + ' m).</span></div>';
+    else if (near && near.de < 300) h = '<div><b>Fora dos contornos</b><span>Mais perto: ' + esc(talhoes[near.k].nome) + ', a ' + fmt(near.de, 0) + ' m.</span></div>';
+    el.innerHTML = h; el.hidden = !h;
+  }
+  function mpWatch(){
+    if (MP.watch != null || !navigator.geolocation) return;
+    var ok = false; try { ok = localStorage.getItem('gl-gps-ok') === '1'; } catch(e){} if (!ok) return;
+    MP.watch = navigator.geolocation.watchPosition(function(p){
+      if ($('viewMapa').hidden){ navigator.geolocation.clearWatch(MP.watch); MP.watch = null; return; }
+      MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; mpHereUpd(); mpRender();
+    }, function(){ navigator.geolocation.clearWatch(MP.watch); MP.watch = null; }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 60000 });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-here]'); if (!b) return; var a = b.dataset.here.split('|'), k = a[1];
+    if (a[0] === 'o'){ if (MP.me) ocOpenNew(MP.me[0], MP.me[1], MP.me[2]); if (OC && !OC.tid){ OC.tid = k; $('ocT').value = k; } return; }
+    location.hash = 't-' + k; setTimeout(function(){ if (a[0] === 'v'){ var v = $('openVisit'); if (v) v.click(); } else { var c = document.querySelector('#hWx [data-pluv]'); if (c) c.click(); else { var w = $('hWx'); if (w) w.scrollIntoView({ block: 'center' }); } } }, 450);
+  });
+  // ---- baixar a imagem de satélite da fazenda para usar sem sinal
+  function mpTilesFor(ids){
+    var la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+    ids.forEach(function(k){ var t = talhoes[k], P = tParts(t), pts = P.length ? [].concat.apply([], P) : (tCenter(t) ? [tCenter(t)] : []); pts.forEach(function(q){ la0 = Math.min(la0, q[0]); la1 = Math.max(la1, q[0]); lo0 = Math.min(lo0, q[1]); lo1 = Math.max(lo1, q[1]); }); });
+    if (la0 > la1) return []; var pad = .004; la0 -= pad; la1 += pad; lo0 -= pad; lo1 += pad;
+    var L = []; for (var z = 12; z <= 17; z++){ var n = Math.pow(2, z), tx = function(lo){ return Math.floor((lo + 180) / 360 * n); }, ty = function(la){ var r = la * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); };
+      for (var x = tx(lo0); x <= tx(lo1); x++) for (var y = ty(la1); y <= ty(la0); y++) L.push(MP_TILE.replace('{z}', z).replace('{x}', x).replace('{y}', y)); }
+    return L;
+  }
+  function mpDownload(){
+    var msg = $('mpMsg');
+    if (!window.caches){ msg.textContent = 'Baixar para offline funciona no app instalado (pelo link do GitHub), não nesta visualização.'; return; }
+    var ids = mpTalIds(MP.faz).filter(function(k){ return tCenter(talhoes[k]); }), nome = MP.faz === 'all' ? 'todas as fazendas' : projData(MP.faz).nome;
+    if (!ids.length){ msg.textContent = 'Nenhum talhão com localização para baixar.'; return; }
+    var L = mpTilesFor(ids); if (L.length > 3000){ msg.textContent = 'A área é grande demais (' + L.length + ' partes). Escolha uma fazenda de cada vez.'; return; }
+    if (MP.dl){ msg.textContent = 'Já estou baixando…'; return; } MP.dl = true;
+    var done = 0, fail = 0, i = 0;
+    caches.open('gl-tiles-faz').then(function(c){
+      function next(){ if (i >= L.length) return Promise.resolve(); var u = L[i++];
+        return c.match(u).then(function(r){ if (r) return; return fetch(u, { mode: 'no-cors' }).then(function(res){ return c.put(u, res); }); }).catch(function(){ fail++; }).then(function(){ done++; if (done % 10 === 0 || done === L.length) msg.textContent = 'Baixando ' + nome + ': ' + done + ' de ' + L.length + '…'; return next(); }); }
+      return Promise.all([next(), next(), next(), next(), next(), next()]);
+    }).then(function(){ MP.dl = false; try { var o = JSON.parse(localStorage.getItem('gl-dlfaz') || '{}'); o[MP.faz] = state.today; localStorage.setItem('gl-dlfaz', JSON.stringify(o)); } catch(e){}
+      msg.textContent = fail ? 'Baixado em parte: ' + (L.length - fail) + ' de ' + L.length + ' partes. Tente de novo com sinal melhor.' : 'Pronto: ' + nome + ' fica disponível sem internet (' + L.length + ' partes, zoom até 17).'; mpDlBtn(); },
+      function(){ MP.dl = false; msg.textContent = 'Não consegui guardar a imagem neste aparelho.'; });
+  }
+  function mpDlBtn(){ var b = $('mpDl'); if (!b) return; var o = {}; try { o = JSON.parse(localStorage.getItem('gl-dlfaz') || '{}'); } catch(e){} var d = o[MP.faz]; b.textContent = d ? 'Offline: baixado em ' + fdt(isoToMs(d)) : 'Baixar para offline'; }
+
   // ===== Arquitetura das cultivares: esquema 2D e modelo 3D
   var FLC = { roxa: '#9b6fd6', branca: '#ffffff' };
   function vH(m){ return m.porte === 'alto' ? 1.05 : 0.85; }
@@ -3098,6 +3379,14 @@ function run(inp){
       + Object.keys(fv).map(function(vi){ var L = fv[vi], av = function(i){ return L.reduce(function(a, f){ return a + f.cells[i].dap; }, 0) / L.length; }, cy = L.map(function(f){ return f.harv ? Math.round((f.harv - f.x.sowMs) / 864e5) : f.cyc; });
           return '<tr><td>'+esc(VARIETIES[vi] ? VARIETIES[vi].nome : vi)+'</td><td>'+fmt(av(0), 0)+'</td><td>'+fmt(av(2), 0)+'</td><td>'+fmt(av(3), 0)+'</td><td>'+fmt(cy.reduce(function(a, b){ return a + b; }, 0) / cy.length, 0)+' dias</td></tr>'; }).join('')
       + '</tbody></table><p class="rnote">DAS = dias após a semeadura. Datas do modelo, recalibradas pelos estádios observados nas visitas. ✓ = aviso visto no campo e descartado no app, com a data em que foi visto.</p></div>';
+    // ocorrências marcadas no mapa
+    var OCR = []; D.all.forEach(function(x){ ((allT[x.id] || {}).oc || []).forEach(function(o){ OCR.push({ x: x, o: o }); }); });
+    if (OCR.length){ var byT = {}; OCR.forEach(function(r){ var k = r.o.tp === 'mato' && r.o.esp ? 'm:' + r.o.esp : r.o.tp; byT[k] = (byT[k] || 0) + 1; });
+      h += '<div class="rsec"><h2>Ocorrências no campo</h2><p>' + OCR.length + (OCR.length === 1 ? ' ocorrência marcada' : ' ocorrências marcadas') + ' no mapa: ' + Object.keys(byT).map(function(k){ var d = k.indexOf('m:') === 0 ? danOf(k.slice(2)) : null; return esc(d ? d.n : OCT[k] ? OCT[k][0] : k) + ' (' + byT[k] + ')'; }).join(', ') + '.</p>'
+        + '<table class="rtab rsm"><thead><tr><th>Talhão</th><th>Ocorrência</th><th>Marcada</th><th>Intensidade</th><th>Acompanhamento</th><th>Situação</th></tr></thead><tbody>'
+        + OCR.sort(function(a, b){ return String(a.x.nome).localeCompare(String(b.x.nome), 'pt-BR') || String(a.o.d).localeCompare(String(b.o.d)); }).map(function(r){ var o = r.o, d = o.tp === 'mato' ? danOf(o.esp) : null, ls = d ? danLoss(d, o.dens) : null, c = ocCur(o);
+          return '<tr><td><b>' + esc(r.x.nome) + '</b></td><td>' + esc(ocLabel(o)) + (d && d.imp ? '<br><span>competição ' + IMPN[d.imp] + (o.dens ? ' · ' + fmt(o.dens, 1) + ' pl/m²' : '') + (ls != null ? ' · ~' + fmt(ls, 0) + '% na reboleira' : '') + (o.orig ? ' · ' + esc(OCORIG[o.orig]) : '') + '</span>' : '') + (o.obs ? '<br><span>' + esc(o.obs) + '</span>' : '') + '</td><td>' + fdt(isoToMs(o.d)) + '</td><td>' + OCSEV[o.sev || 1] + (c && c.sev ? ' → ' + OCSEV[c.sev] : '') + '</td><td>' + ((o.h || []).map(function(x){ return fdt(isoToMs(x.d)) + ' ' + esc(OCEV[x.ev] || x.ev); }).join('<br>') || '—') + '</td><td>' + (o.st === 'res' ? 'resolvida' : 'ativa') + '</td></tr>'; }).join('')
+        + '</tbody></table><p class="rnote">Perda na reboleira: ordem de grandeza pela densidade informada e pela competitividade da espécie (literatura brasileira); vale só para a área infestada.</p></div>'; }
     // talhões
     h += '<div class="rsec"><h2>Talhões: condições, manejo e resultado</h2><table class="rtab rsm"><thead><tr><th>Talhão</th><th>Cultivar</th><th>Sistema · palha</th><th>Adubação</th><th>Semeadura</th><th>Colheita</th><th>Estande</th><th>Chuva</th><th>Projetado</th><th>Colhido</th><th>Mais limitou</th></tr></thead><tbody>'
       + D.all.slice().sort(function(a, b){ return String(a.faz).localeCompare(String(b.faz), 'pt-BR') || String(a.nome).localeCompare(String(b.nome), 'pt-BR'); }).map(function(x){
@@ -3175,6 +3464,7 @@ function run(inp){
     if (m === 'faz'){ var pids = mpFazIds(); return PCOL[Math.max(0, pids.indexOf(projOf(I.t))) % PCOL.length]; }
     if (m === 'tal'){ var tids = mpTalIds('all'); return PCOL[Math.max(0, tids.indexOf(k)) % PCOL.length]; }
     if (m === 'pot') return I.t.colheita ? '#8aa0b5' : ({ good: '#3cc08a', warn: '#f2b02f', crit: '#e2513b' })[lvl(I.rt)];
+    if (m === 'oc') return mpOcColor(k);
     if (m === 'mk'){ var x = mpNextMk(k); return !x ? '#8aa0b5' : x.dd <= 3 ? '#e2513b' : x.dd <= 7 ? '#f2902f' : x.dd <= 15 ? '#f2d34a' : '#8aa0b5'; }
     if (I.t.colheita || I.dv.phase === 'fim') return '#8a6a4a'; if (I.dv.phase === 'antes') return '#9aa5ad';
     var st = I.s.stage; return st < 4 ? '#6fd36a' : st < 6 ? '#f2e14a' : st < 8 ? '#f2a03a' : st < 10 ? '#e2713b' : '#b07a4a';
@@ -3193,6 +3483,7 @@ function run(inp){
     else if (m === 'faz') h = mpFazIds().map(function(pid, i){ return [PCOL[i % PCOL.length], projData(pid).nome]; });
     else if (m === 'tal') h = mpTalIds('all').map(function(k, i){ return [PCOL[i % PCOL.length], talhoes[k].nome]; });
     else if (m === 'pot') h = [['#3cc08a','85% ou mais'],['#f2b02f','65 a 85%'],['#e2513b','abaixo de 65%'],['#8aa0b5','colhido']];
+    else if (m === 'oc') h = [['#6fd36a','sem ocorrência ativa'],['#f2d34a','leve'],['#f2902f','média'],['#e2513b','forte ou 3+']].concat(Object.keys(OCT).map(function(k){ return [OCT[k][1], OCT[k][0]]; }));
     else if (m === 'mk') h = [['#e2513b','marco em até 3 dias'],['#f2902f','4 a 7 dias'],['#f2d34a','8 a 15 dias'],['#8aa0b5','mais tarde']];
     else h = [['#9aa5ad','a semear'],['#6fd36a','vegetativo'],['#f2e14a','R1–R2 flor'],['#f2a03a','R3–R4 vagens'],['#e2713b','R5–R6 grãos'],['#b07a4a','R7 / fim']];
     $('mpLeg').innerHTML = h.map(function(x){ return '<span><i style="background:'+x[0]+'"></i>'+esc(x[1])+'</span>'; }).join('');
@@ -3232,7 +3523,7 @@ function run(inp){
       var q = mpScr(c[0], c[1]), clash = placed.some(function(o){ return Math.abs(o[0] - q[0]) < 70 && Math.abs(o[1] - q[1]) < 30; }); if (!clash || sel) placed.push(q); if (!dim && (!clash || sel) && q[0] > -60 && q[0] < b.w + 60 && q[1] > -30 && q[1] < b.h + 30 && MP.z >= 10)
         lab += '<div class="mplab'+(sel ? ' on' : '')+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(+t.inputs.vari))+(function(){ var mi = multiInfo(tParts(t)); return mi ? ' · '+fmt(mi.ha, mi.ha < 10 ? 1 : 0)+' ha' : (+t.area ? ' · '+fmt(+t.area, 1)+' ha cad.' : ''); })()+'</span></div>';
     });
-    svg += pins;
+    svg += pins; svg += mpOcSvg();
     if (MP.draw){
       MP.draw.parts.forEach(function(P, pi){ if (pi === MP.draw.cur || P.length < 2) return; svg += '<polygon points="'+P.map(function(q){ var p = mpScr(q[0], q[1]); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="#ffffff" fill-opacity=".12" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4"/>'; });
       var D = MP.draw.parts[MP.draw.cur], sp = D.map(function(q){ return mpScr(q[0], q[1]); });
@@ -3319,6 +3610,8 @@ function run(inp){
         if (D.length >= 3){ var S = D.map(function(q){ return mpScr(q[0], q[1]); }), best = 1e12; for (var i = 0; i < S.length; i++){ var A = S[i], B = S[(i + 1) % S.length], c = Math.hypot(A[0] - sx, A[1] - sy) + Math.hypot(B[0] - sx, B[1] - sy) - Math.hypot(A[0] - B[0], A[1] - B[1]); if (c < best){ best = c; at = i + 1; } } }
         D.splice(at, 0, np); (MP.draw.hist = MP.draw.hist || []).push(np); MP.draw.sel = -1; }
       mpRender(); return; }
+    if (MP.ocPick){ var op = mpFromScr(sx, sy); MP.ocPick = false; MP.ocPending = op; $('mpOcB').textContent = '+ Ocorrência no mapa'; mpRender(); ocOpenNew(op[0], op[1], null); setTimeout(function(){ MP.ocPending = null; mpRender(); }, 600); return; }
+    var oh = mpOcHit(sx, sy); if (oh){ ocOpenEdit(oh[0], oh[1]); return; }
     var hit = null, best = 1e9;
     Object.keys(talhoes).forEach(function(k){ var c = tCenter(talhoes[k]); if (!c) return; var s0 = mpScr(c[0], c[1]), d = Math.hypot(s0[0] - sx, s0[1] - 18 - sy); if (d < 22 && d < best){ best = d; hit = k; } });
     if (hit || MP_LAY === 2){ MP.sel = hit; mpCard(); mpAreasUI(); mpRender(); return; }
@@ -3394,7 +3687,7 @@ function run(inp){
   }
   // localização do aparelho
   function mpLocate(cb){ if (!navigator.geolocation){ cb && cb(null); return; } $('mpMsg').textContent = 'Buscando sua localização…';
-    navigator.geolocation.getCurrentPosition(function(p){ MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; $('mpMsg').textContent = 'Precisão de ±' + fmt(p.coords.accuracy, 0) + ' m.'; cb && cb(MP.me); mpRender(); },
+    navigator.geolocation.getCurrentPosition(function(p){ MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; try { localStorage.setItem('gl-gps-ok', '1'); } catch(e){} setTimeout(function(){ mpWatch(); mpHereUpd(); }, 0); $('mpMsg').textContent = 'Precisão de ±' + fmt(p.coords.accuracy, 0) + ' m.'; cb && cb(MP.me); mpRender(); },
       function(){ $('mpMsg').textContent = 'Não foi possível pegar a localização. Confira a permissão de localização do app.'; cb && cb(null); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }); }
   // ---------- importar KML / KMZ ----------
   function kmlParse(txt){
@@ -3455,6 +3748,9 @@ function run(inp){
     var np = Object.keys(talhoes).filter(function(k){ return !tParts(talhoes[k]).length; }).length;
     $('mpMsg').textContent = np ? np + (np === 1 ? ' talhão ainda sem contorno (aparece como ponto). Toque nele e em Desenhar contorno, ou importe um KML/KMZ.' : ' talhões ainda sem contorno (aparecem como pontos). Toque num deles e em Desenhar contorno, ou importe um KML/KMZ.') : '';
     $('mpImpL').hidden = safraFechada(curSafra);
+    if (MP.ocFocus){ var fo = ocAll().filter(function(x){ return x.o.id === MP.ocFocus; })[0]; if (fo){ MP.lat = fo.o.la; MP.lon = fo.o.lo; MP.z = Math.max(MP.z, 17); } setTimeout(function(){ MP.ocFocus = null; mpRender(); }, 4000); }
+    if (MP.ocPick){ $('mpOcB').textContent = 'Toque no ponto… (cancelar)'; $('mpMsg').textContent = 'Toque no mapa, no ponto da ocorrência.'; }
+    $('mpOcB').hidden = $('mpOcB').nextElementSibling.hidden = safraFechada(curSafra); mpDlBtn(); mpWatch(); mpHereUpd();
     mpLayBtn(false); mpAreasUI(); mpLegend(); mpCard(); setTimeout(mpDraw, 30);
   }
   document.addEventListener('click', function(e){
@@ -3488,6 +3784,9 @@ function run(inp){
     else if (a === 'cancel') mpEndDraw(false);
     else if (a === 'impok') mpImpSave();
     else if (a === 'impx') $('dlgImp').hidden = true;
+    else if (a === 'oc'){ MP.ocPick = !MP.ocPick; b.textContent = MP.ocPick ? 'Toque no ponto… (cancelar)' : '+ Ocorrência no mapa'; $('mpMsg').textContent = MP.ocPick ? 'Toque no mapa, no ponto da ocorrência.' : ''; }
+    else if (a === 'ochere'){ b.textContent = 'Buscando GPS…'; ocGps(function(m){ b.textContent = 'Ocorrência onde estou'; if (!m){ $('mpMsg').textContent = 'Não consegui a localização. Toque em + Ocorrência no mapa e marque o ponto.'; return; } mpWatch(); mpHereUpd(); mpRender(); ocOpenNew(m[0], m[1], m[2]); }); }
+    else if (a === 'dl') mpDownload();
   });
   $('mpFile').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; if (f) mpImport(f); e.target.value = ''; });
   window.addEventListener('resize', function(){ if (!$('viewMapa').hidden) mpRender(); });
