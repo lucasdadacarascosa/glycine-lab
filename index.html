@@ -660,6 +660,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 #mpMap.m3d .mptiles,#mpMap.m3d .mpsvg{transform:var(--t3);transform-origin:50% 50%}
 #mpMap.m3d{background:linear-gradient(180deg,#8fb9d6 0,#cfe2ec var(--hz,16%),#3f4c2c var(--hz,16%))}
 .mp3c{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.shp{flex:none;display:block;border-radius:9px;background:var(--track)}.tshp{margin-left:-2px}.pshp{margin-right:12px}.plink .pnm{flex:1 1 auto;min-width:0}
 </style>
 </head>
 <body>
@@ -696,7 +697,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 45</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 46</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -856,7 +857,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v45</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v46</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -894,7 +895,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 45 · 06/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 46 · 06/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2660,6 +2661,22 @@ function run(inp){
     if (c.dataset.arm !== '1'){ c.dataset.arm = '1'; c.textContent = 'Toque de novo para confirmar: encerra a safra e abre o relatório final'; return; }
     closeSafra(+c.dataset.pclose); location.hash = 'relatorio-' + c.dataset.pclose; });
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#pFilt [data-f]'); if (!b) return; pFilt = b.dataset.f; renderProjects(); });
+  // Esboço do contorno (miniatura, sem escala) de uma fazenda ou de um talhão
+  function shapeSvg(tids, W, H, cls){
+    var L = [], pts = [];
+    tids.forEach(function(k){ var t = talhoes[k]; if (!t) return; var e = null; try { e = evalT(t); } catch(x){} var lv = e ? lvl(e.r.retained * 100) : 'good', col = t.colheita ? 'var(--muted)' : 'var(--' + lv + ')';
+      var P = tParts(t); if (P.length) P.forEach(function(q){ L.push({ poly: q, col: col }); pts = pts.concat(q); }); else { var c = tCenter(t); if (c){ L.push({ pt: c, col: col }); pts.push(c); } } });
+    var empty = '<svg class="'+(cls || 'shp')+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><rect x="2" y="2" width="'+(W - 4)+'" height="'+(H - 4)+'" rx="7" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><path d="M'+(W/2)+' '+(H*.3)+'c-3.3 0-6 2.6-6 5.9 0 4.4 6 10.1 6 10.1s6-5.7 6-10.1c0-3.3-2.7-5.9-6-5.9z" fill="var(--muted)" opacity=".45" transform="translate(0 '+(H*.05)+')"/></svg>';
+    if (!pts.length || !L.some(function(o){ return o.poly; }) && tids.length === 1) return empty;
+    var la = 0, lo = 0; pts.forEach(function(q){ la += q[0]; lo += q[1]; }); la /= pts.length; lo /= pts.length;
+    var kx = Math.cos(la * Math.PI / 180), xy = function(q){ return [(q[1] - lo) * kx, -(q[0] - la)]; }, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    pts.forEach(function(q){ var p = xy(q); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    var pad = 4, sp = Math.max(x1 - x0, y1 - y0, 1e-5), sc = Math.min((W - pad * 2) / Math.max(x1 - x0, sp * .15), (H - pad * 2) / Math.max(y1 - y0, sp * .15));
+    var ox = W / 2 - (x0 + x1) / 2 * sc, oy = H / 2 - (y0 + y1) / 2 * sc, g = '';
+    L.forEach(function(o){ if (o.poly){ g += '<polygon points="'+o.poly.map(function(q){ var p = xy(q); return (p[0] * sc + ox).toFixed(1)+','+(p[1] * sc + oy).toFixed(1); }).join(' ')+'" fill="'+o.col+'" fill-opacity=".28" stroke="'+o.col+'" stroke-width="1.6" stroke-linejoin="round"/>'; }
+      else { var p = xy(o.pt); g += '<circle cx="'+(p[0] * sc + ox).toFixed(1)+'" cy="'+(p[1] * sc + oy).toFixed(1)+'" r="3.2" fill="'+o.col+'"/>'; } });
+    return '<svg class="'+(cls || 'shp')+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Esboço do contorno">'+g+'</svg>';
+  }
   function renderProjects(){ try { updBadge(); } catch(e){}
     $('pRain').hidden = safraFechada(curSafra) || !Object.keys(talhoes).length;
     autoWx(null, function(){ try { updBadge(); } catch(e){} });
@@ -2691,14 +2708,14 @@ function run(inp){
       var row = function(k){ var t = talhoes[k], e = evalT(t), rt = e.r.retained*100, lv = lvl(rt), st = e.s.stage, lastV = (t.visitas || []).reduce(function(m, x){ return Math.max(m, isoToMs(x.d)); }, 0),
           dsow = Math.round((isoToMs(state.today) - (DAY0 + sowRng(e.s)[0] * 864e5)) / 864e5), dv = lastV ? Math.round((isoToMs(state.today) - lastV) / 864e5) : null,
           nxt = t.colheita ? 'colhido em '+fdt(isoToMs(t.colheita.data))+' · proj. '+fmt(e.r.yield,1) : dsow < 0 ? 'semeadura em '+(-dsow)+(dsow === -1 ? ' dia' : ' dias') : dv == null ? 'sem visita ainda' : dv >= 10 ? 'última visita há '+dv+' dias' : dv === 0 ? 'visitado hoje' : 'visita há '+dv+(dv === 1 ? ' dia' : ' dias');
-        return '<div class="trw"><a class="trow state-'+lv+'" href="#t-'+esc(k)+'"><span class="tl"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(e.s.vari))+' · '+(dsow < 0 ? 'a semear · ' : t.colheita ? '' : STAGES[st].k+' · ')+''+fmt(+t.area || 0, 1)+' ha</span><span class="tx'+(dv != null && dv >= 10 && !t.colheita ? ' late' : '')+'">'+nxt+'</span></span><span class="tr">'+(t.colheita ? '<b class="num">'+fmt(+t.colheita.sc,1)+'</b><span>sc/ha colhidas</span>' : '<b class="num">'+fmt(rt,0)+'%</b><span>'+fmt(e.r.yield,1)+' sc/ha</span>')+'</span></a><button type="button" class="tmap" data-tomap="mapa-t-'+esc(k)+'" aria-label="Ver '+esc(t.nome)+' no mapa">'+MAPI+'</button></div>'; };
+        return '<div class="trw"><a class="trow state-'+lv+'" href="#t-'+esc(k)+'">'+shapeSvg([k], 34, 34, 'shp tshp')+'<span class="tl"><b>'+esc(t.nome)+'</b><span>'+esc(shortV(e.s.vari))+' · '+(dsow < 0 ? 'a semear · ' : t.colheita ? '' : STAGES[st].k+' · ')+''+fmt(+t.area || 0, 1)+' ha</span><span class="tx'+(dv != null && dv >= 10 && !t.colheita ? ' late' : '')+'">'+nxt+'</span></span><span class="tr">'+(t.colheita ? '<b class="num">'+fmt(+t.colheita.sc,1)+'</b><span>sc/ha colhidas</span>' : '<b class="num">'+fmt(rt,0)+'%</b><span>'+fmt(e.r.yield,1)+' sc/ha</span>')+'</span></a><button type="button" class="tmap" data-tomap="mapa-t-'+esc(k)+'" aria-label="Ver '+esc(t.nome)+' no mapa">'+MAPI+'</button></div>'; };
       var shown = tids.filter(function(k){ return pFilt === 'all' || +talhoes[k].inputs.vari === +pFilt; });
       if (pFilt !== 'all' && !shown.length) return '';
       var rows = shown.map(row);
       var nA = 0;
       var meta = [nA ? nA+(nA === 1 ? ' área' : ' áreas') : '', tids.length+(tids.length === 1 ? ' talhão' : ' talhões')].filter(Boolean).join(' · ');
       return '<div class="card pcard">'
-        + '<a class="plink" href="#p-'+esc(pid)+'"><span><h2>'+esc(p.nome)+'</h2><span class="cmeta">'+meta+'</span></span>'
+        + '<a class="plink" href="#p-'+esc(pid)+'">'+(tids.length ? shapeSvg(tids, 66, 54, 'shp pshp') : '')+'<span class="pnm"><h2>'+esc(p.nome)+'</h2><span class="cmeta">'+meta+'</span></span>'
         + (tids.length ? '<span class="pr"><b class="num">'+fmt(o.area ? o.prod/o.area : 0,1)+'</b><span>sc/ha · '+fmt(ret,0)+'%</span></span>' : '')+'</a>'
         + (tids.length ? '<button type="button" class="pmapb" data-tomap="mapa-p-'+esc(pid)+'">'+MAPI+' Ver a fazenda no mapa</button><div class="tlist">'+rows.join('')+'</div>' : '<div class="pnone">Sem talhões ainda. Toque no nome da fazenda para cadastrar talhões.</div>')
         + '</div>';
