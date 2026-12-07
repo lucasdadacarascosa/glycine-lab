@@ -697,7 +697,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 46</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 47</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -857,7 +857,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v46</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v47</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -895,7 +895,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 46 · 06/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 47 · 06/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -4869,7 +4869,30 @@ function run(inp){
 })();
 </script>
 <script>
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+// Atualização: procura versão nova ao abrir e ao voltar para o app; mostra o botão "Atualizar agora".
+(function(){
+  function cur(){ var m = ((document.querySelector('.sv') || {}).textContent || '').match(/\d+/); return m ? +m[0] : 0; }
+  function banner(n){
+    if (document.getElementById('glUpd')) return; var d = document.createElement('div'); d.id = 'glUpd'; d.setAttribute('role', 'status');
+    d.innerHTML = '<span>Nova versão' + (n ? ' (' + n + ')' : '') + ' disponível</span><button type="button">Atualizar agora</button>';
+    d.querySelector('button').onclick = function(){ this.textContent = 'Atualizando…';
+      var p = window.caches ? caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return /^gl-v/.test(k); }).map(function(k){ return caches.delete(k); })); }) : Promise.resolve();
+      p.then(function(){ return navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(function(r){ return r && r.update(); }) : null; }).catch(function(){})
+       .then(function(){ location.replace(location.pathname + '?u=' + Date.now() + location.hash); }); };
+    document.body.appendChild(d);
+  }
+  function check(){ if (navigator.onLine === false) return;
+    fetch('index.html?check=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){ var m = t.match(/class="sv">versão (\d+)</) || t.match(/class="sv">versão (\d+)</); if (m && +m[1] > cur()) banner(+m[1]); }).catch(function(){}); }
+  if ('serviceWorker' in navigator) window.addEventListener('load', function(){
+    var had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function(r){ try { r.update(); } catch(e){} document.addEventListener('visibilitychange', function(){ if (!document.hidden) try { r.update(); } catch(e){} }); }).catch(function(){});
+    navigator.serviceWorker.addEventListener('controllerchange', function(){ if (had) setTimeout(check, 500); });
+  });
+  window.addEventListener('load', function(){ setTimeout(check, 2500); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+  if (location.search.indexOf('u=') >= 0) try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
+})();
 </script>
+<style>#glUpd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#123321;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:14px}#glUpd button{background:#f2c25a;color:#123321;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:700}</style>
 </body>
 </html>
