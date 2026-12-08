@@ -702,7 +702,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 52</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 53</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -870,7 +870,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v52</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v53</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -908,7 +908,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 52 · 07/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 53 · 08/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3044,6 +3044,7 @@ function run(inp){
   }
   function renderSemLoc(){
     var el = $('hSemLoc'), t = curId ? talhoes[curId] : null; if (!el) return;
+    if (t && t.alt == null && !t.semLoc && altTried && navigator.onLine !== false) altFill(curId);
     var on = !!(t && t.semLoc && !tOwnParts(t).length); el.hidden = !on; if (!on) return;
     el.innerHTML = '<div><b>Local ainda não definido</b><span>Enquanto isso, o clima usa a região da fazenda. Marque o ponto no mapa quando puder.</span></div><button type="button" class="btn ghost" id="hSemLocB">Definir no mapa</button>';
     $('hSemLocB').onclick = function(){ var k = curId; location.hash = 'mapa-t-' + k; setTimeout(function(){ if (talhoes[k]) mpStartMove(k); }, 450); };
@@ -3066,7 +3067,7 @@ function run(inp){
     fillProj(pid); $('fCoord').value = la.toFixed(5) + ', ' + lo.toFixed(5); $('fAlt').value = '';
     $('fArea').placeholder = 'Pode deixar em branco'; $('fAreaHint2').hidden = false;
     $('fAlt').placeholder = 'buscando…';
-    try { fetch('https://api.open-meteo.com/v1/elevation?latitude=' + la.toFixed(5) + '&longitude=' + lo.toFixed(5)).then(function(r){ return r.json(); }).then(function(j){ var el = j && j.elevation && j.elevation[0]; if (el != null && $('fAlt').value === '') $('fAlt').value = Math.round(el); $('fAlt').placeholder = ''; }).catch(function(){ $('fAlt').placeholder = 'sem internet: preencha depois'; }); } catch(e){}
+    try { fetch('https://api.open-meteo.com/v1/elevation?latitude=' + la.toFixed(5) + '&longitude=' + lo.toFixed(5)).then(function(r){ return r.json(); }).then(function(j){ var el = j && j.elevation && j.elevation[0]; if (el != null && $('fAlt').value === ''){ $('fAlt').value = Math.round(el); $('fAlt').dataset.auto = '1'; $('fAlt').dataset.k = $('fCoord').value.replace(/\s/g,''); } $('fAlt').placeholder = ''; }).catch(function(){ $('fAlt').placeholder = 'sem internet: preencha depois'; }); } catch(e){}
   }
   function ntAfter(nid){
     $('dlgNT').hidden = false;
@@ -4014,7 +4015,7 @@ function run(inp){
       if (t.polys) t.polys = t.polys.map(function(o){ return { p: o.p.map(function(q){ return { y: +(+q.y + dLa).toFixed(6), x: +(+q.x + dLo).toFixed(6) }; }) }; });
       if (t.poly) t.poly = t.poly.map(function(q){ return Array.isArray(q) ? [ +(q[0] + dLa).toFixed(6), +(q[1] + dLo).toFixed(6) ] : { y: +(+q.y + dLa).toFixed(6), x: +(+q.x + dLo).toFixed(6) }; });
       if (areaOf(t)){ var a = clone(areas[t.areaId]); a.lat = +M.lat.toFixed(5); a.lon = +M.lon.toFixed(5); putA(t.areaId, a); }
-      var wasProv = !!t.semLoc; delete t.semLoc; t.lat = +M.lat.toFixed(5); t.lon = +M.lon.toFixed(5); putT(M.id, t); if (wasProv) dk = Math.max(dk, 1.01);
+      var wasProv = !!t.semLoc; delete t.semLoc; t.lat = +M.lat.toFixed(5); t.lon = +M.lon.toFixed(5); putT(M.id, t); if (wasProv) dk = Math.max(dk, 1.01); delete altTried[M.id]; if (t.alt == null || (t.altAuto && dk > 0.05)) altFill(M.id, t.alt != null);
       // mudou mais de 1 km: busca de novo o clima do novo local (as leituras do pluviômetro ficam)
       if (dk > 1){ var nk = wxKey(M.id), cc = clima[nk]; if (cc && nk === oldKey){ cc = clone(cc); cc.atualizado = null; putC(nk, cc); } if (typeof autoTry !== 'undefined' && autoTry) autoTry = {}; try { autoWx([M.id]); } catch(e){} }
       $('mpMsg').textContent = 'Localização de ' + t.nome + ' atualizada' + (dk > 1 ? '; o clima será buscado de novo para o novo local.' : '.');
@@ -4539,13 +4540,37 @@ function run(inp){
     $('fManL').hidden = true;
     $('fAreaHint').textContent = 'Copia localização, solo, preparo, palha, adubação e plantas daninhas de '+src.nome+'. Mude o que for diferente: nome, cultivar, semeadura, estande. Visitas e colheita não são copiadas.';
   }
+  // Altitude automática (Open-Meteo elevation). altAuto marca valor buscado pelo app, que pode ser atualizado se o ponto mudar.
+  function getElev(la, lo, cb){ try { fetch('https://api.open-meteo.com/v1/elevation?latitude=' + (+la).toFixed(5) + '&longitude=' + (+lo).toFixed(5)).then(function(r){ return r.json(); }).then(function(j){ var el = j && j.elevation && j.elevation[0]; cb(el != null && isFinite(el) ? Math.round(el) : null); }).catch(function(){ cb(null); }); } catch(e){ cb(null); } }
+  var altTried = altTried || {};
+  function altFill(id, force){
+    var t = talhoes[id]; if (!t || t.semLoc || areaOf(t)) return;
+    if (!force && t.alt != null) return; if (force && t.alt != null && !t.altAuto) return;
+    if (!force && altTried[id]) return; altTried[id] = 1;
+    var la = t.lat, lo = t.lon;
+    getElev(la, lo, function(el){ var u = talhoes[id]; if (el == null || !u || u.lat !== la || u.lon !== lo) { if (el == null) delete altTried[id]; return; }
+      if (u.alt != null && !u.altAuto) return; if (u.alt === el) return;
+      u = clone(u); u.alt = el; u.altAuto = true; putT(id, u); if (id === curId){ applyT(u); render(); } });
+  }
+  function fAltAuto(){
+    var c = parseCoord($('fCoord').value), fa = $('fAlt'); if (!c || fa.readOnly) return;
+    if (String(fa.value).trim() !== '' && fa.dataset.auto !== '1') return;
+    var key = c[0] + ',' + c[1]; if (fa.dataset.k === key && fa.value !== '') return; fa.dataset.k = key;
+    fa.placeholder = 'buscando…';
+    getElev(c[0], c[1], function(el){ var c2 = parseCoord($('fCoord').value); if (!c2 || c2[0] + ',' + c2[1] !== key) return;
+      if (el == null){ fa.placeholder = 'sem internet: o app busca depois'; return; }
+      if (String(fa.value).trim() === '' || fa.dataset.auto === '1'){ fa.value = el; fa.dataset.auto = '1'; } fa.placeholder = ''; });
+  }
+  $('fCoord').addEventListener('change', fAltAuto);
+  $('fCoord').addEventListener('blur', fAltAuto);
+  $('fAlt').addEventListener('input', function(){ this.dataset.auto = ''; });
   function openForm(id, presetArea){
     editId = id; dupFrom = null; NT_FROM_MAP = false; var t = id ? talhoes[id] : null, empty = !Object.keys(talhoes).length; $('fArea').placeholder = ''; $('fAreaHint2').hidden = true;
     var pid = t ? projOf(t) : curProj || SEM, pd = projData(pid);
     $('fTitle').textContent = id ? 'Editar talhão' : 'Novo talhão · ' + (pd ? pd.nome : '');
     $('fNome').value = t ? t.nome : '';
     $('fArea').value = t ? t.area : '';
-    $('fAlt').value = t ? (t.alt == null ? '' : t.alt) : (empty ? 664 : '');
+    $('fAlt').value = t ? (t.alt == null ? '' : t.alt) : ''; $('fAlt').dataset.auto = t && t.altAuto ? '1' : ''; $('fAlt').dataset.k = t && !t.semLoc ? t.lat + ',' + t.lon : ''; $('fAlt').placeholder = t ? '' : 'Buscada automaticamente pelas coordenadas';
     $('fCoord').value = t ? (t.semLoc ? '' : t.lat+', '+t.lon) : '';
     fillProj(pid); $('fProjL').hidden = false;
     fillArea(pid, t ? (areaOf(t) || '') : (presetArea || ''));
@@ -4613,9 +4638,9 @@ function run(inp){
       if (naid){ t.areaId = naid; var sibs = areaTalhoes(naid).filter(function(k){ return k !== id; });
         if (naid !== oldA && sibs.length){ var src = talhoes[sibs[0]]; AREA_KEYS.forEach(function(x){ t.inputs[x] = src.inputs[x]; }); t.scn = clone(src.scn || {}); } }
       else delete t.areaId;
-      t.nome = nome; t.area = area; t.lat = c[0]; t.lon = c[1]; t.alt = alt; if (semLoc) t.semLoc = true; else delete t.semLoc;
+      var mvd = t.lat !== c[0] || t.lon !== c[1]; t.nome = nome; t.area = area; t.lat = c[0]; t.lon = c[1]; t.alt = alt; if (alt != null && $('fAlt').dataset.auto === '1') t.altAuto = true; else delete t.altAuto; if (semLoc) t.semLoc = true; else delete t.semLoc;
       t.inputs.vari = vari; setSow(t.inputs, sow, sowF); t.inputs.pot = pot; t.inputs.pop = pop; t.inputs.fal = fal; t.atualizado = new Date().toISOString();
-      putT(id, t); if (t.areaId) shareTo(areaTalhoes(t.areaId).filter(function(k){ return k !== id; }), t.inputs, null); closeForm();
+      putT(id, t); if (mvd) delete altTried[id]; if (alt == null || (mvd && t.altAuto)) setTimeout(function(){ altFill(id, alt != null); }, 0); if (t.areaId) shareTo(areaTalhoes(t.areaId).filter(function(k){ return k !== id; }), t.inputs, null); closeForm();
       if (id === curId){ curProj = projOf(t); applyT(t); setHeader(); render(); } else refresh();
     } else {
       var mi = +$('fMan').value, m = MANEJOS[mi], inp = clone(DEF);
@@ -4626,9 +4651,9 @@ function run(inp){
       var naid2 = $('fAreaSel').value, sibs2 = naid2 ? areaTalhoes(naid2) : [];
       if (sibs2.length){ var src2 = talhoes[sibs2[0]]; AREA_KEYS.forEach(function(x){ o.inputs[x] = src2.inputs[x]; }); o.scn = clone(src2.scn || {}); }
       var nt = { nome: nome, area: area, lat: c[0], lon: c[1], alt: alt, inputs: o.inputs, scn: o.scn, safra: curSafra, criado: new Date().toISOString() };
-      if (naid2) nt.areaId = naid2; if (areaAuto) nt.areaAuto = true; if (semLoc) nt.semLoc = true;
+      if (naid2) nt.areaId = naid2; if (areaAuto) nt.areaAuto = true; if (semLoc) nt.semLoc = true; if (alt != null && $('fAlt').dataset.auto === '1') nt.altAuto = true;
       var npj = $('fProj').value; if (npj && npj !== SEM) nt.proj = npj;
-      putT(nid, nt); dupFrom = null; var fm = NT_FROM_MAP;
+      putT(nid, nt); if (alt == null) setTimeout(function(){ altFill(nid); }, 0); dupFrom = null; var fm = NT_FROM_MAP;
       closeForm(); if (fm) ntAfter(nid); else location.hash = 't-' + nid;
     }
   });
