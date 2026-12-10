@@ -1,0 +1,316 @@
+{
+ "app": "glycine-planilha",
+ "versao": 1,
+ "safra": 2026,
+ "safraNome": "2026/27",
+ "fonte": "Planilha de controle de plantio soja 2026/27 (07/12/2026)",
+ "linhas": [
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Santa Martha",
+   "cultivar": "P95",
+   "gm": 5.9,
+   "sist": "Meiosi",
+   "sm": 16.0,
+   "pop": 355552,
+   "area": 90.63,
+   "ini": "2026-10-08",
+   "fim": "2026-10-09",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "São Joaquim",
+   "cultivar": "P95",
+   "gm": 5.9,
+   "sist": "Meiosi",
+   "sm": 16.0,
+   "pop": 355552,
+   "area": 33.72,
+   "ini": "2026-10-09",
+   "fim": "2026-10-09",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Santa Francisca",
+   "cultivar": "P95",
+   "gm": 5.9,
+   "sist": "Meiosi",
+   "sm": 16.0,
+   "pop": 355552,
+   "area": 19.65,
+   "ini": "2026-10-12",
+   "fim": "2026-10-12",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Paineiras",
+   "cultivar": "P95",
+   "gm": 5.9,
+   "sist": "Meiosi",
+   "sm": 16.0,
+   "pop": 355552,
+   "area": 143.1,
+   "ini": "2026-10-09",
+   "fim": "2026-10-11",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Congonhas",
+   "cultivar": "S62",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 13.2,
+   "pop": 293330,
+   "area": 28.45,
+   "ini": "2026-10-29",
+   "fim": "2026-10-30",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Santo Antonio",
+   "cultivar": "S62",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 13.2,
+   "pop": 293330,
+   "area": 12.73,
+   "ini": "2026-10-30",
+   "fim": "2026-11-01",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Santa Lúcia",
+   "cultivar": "S62",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 13.2,
+   "pop": 293330,
+   "area": 21.02,
+   "ini": "2026-10-30",
+   "fim": "2026-11-01",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Morelli",
+   "fazenda": "Santa Lúcia 2",
+   "cultivar": "S62",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 13.2,
+   "pop": 293330,
+   "area": 9.97,
+   "ini": "2026-11-01",
+   "fim": "2026-11-01",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Bananeira",
+   "cultivar": "P95",
+   "gm": 5.9,
+   "sist": "Meiosi",
+   "sm": 15.0,
+   "pop": 333330,
+   "area": 28.44,
+   "ini": "2026-11-04",
+   "fim": "2026-11-05",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Bocaiuva",
+   "cultivar": "P95",
+   "gm": 5.9,
+   "sist": "Meiosi",
+   "sm": 15.0,
+   "pop": 333330,
+   "area": 20.66,
+   "ini": "2026-11-04",
+   "fim": "2026-11-05",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Sitinho",
+   "cultivar": "S62",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 14.0,
+   "pop": 311108,
+   "area": 28.0,
+   "ini": null,
+   "fim": null,
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Fundo Oficina",
+   "cultivar": "FUR",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 13.5,
+   "pop": 299997,
+   "area": 68.35,
+   "ini": null,
+   "fim": null,
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Frente Eucalipto",
+   "cultivar": "FUR",
+   "gm": 6.4,
+   "sist": "Meiosi",
+   "sm": 14.0,
+   "pop": 311108,
+   "area": 63.14,
+   "ini": null,
+   "fim": null,
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "CE"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Pista",
+   "cultivar": "B61",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 14.0,
+   "pop": 311108,
+   "area": 119.73,
+   "ini": null,
+   "fim": null,
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Santana",
+   "cultivar": "B61",
+   "gm": 6.1,
+   "sist": "Meiosi",
+   "sm": 14.0,
+   "pop": 311108,
+   "area": 52.0,
+   "ini": null,
+   "fim": null,
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Meiosi Agro Santa Elisa",
+   "fazenda": "Bom Retiro",
+   "cultivar": "IGU",
+   "gm": 6.4,
+   "sist": "Meiosi",
+   "sm": 13.2,
+   "pop": 293330,
+   "area": 76.4,
+   "ini": "2026-11-23",
+   "fim": "2026-11-24",
+   "adub": {
+    "form": 1,
+    "dose": 280,
+    "kcl": 0
+   },
+   "tipo": "IPRO"
+  },
+  {
+   "grupo": "Plantio direto (PD)",
+   "fazenda": "Bocaiuva PD",
+   "cultivar": "FIB",
+   "gm": 6.4,
+   "sist": "PD",
+   "sm": 14.0,
+   "pop": 311108,
+   "area": 163.4,
+   "ini": "2026-11-08",
+   "fim": "2026-11-12",
+   "adub": {
+    "form": 3,
+    "dose": 250,
+    "kcl": 110
+   },
+   "tipo": "IPRO"
+  }
+ ],
+ "modo": "novos"
+}
