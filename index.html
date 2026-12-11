@@ -141,7 +141,7 @@ input[type=date] { width: 100%; min-height: 44px; padding: 6px 10px; border-radi
 .thead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
 .top h1.tname { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
 .tmeta { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-.tact { display: flex; gap: 8px; }
+.tact { display: flex; gap: 8px; flex-wrap: wrap; max-width: 100%; }
 .lv { max-width: 1040px; margin: 0 auto; padding: 14px 16px 40px; }
 .lhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .lhead h1 { font-size: 28px; }
@@ -166,6 +166,7 @@ input[type=date] { width: 100%; min-height: 44px; padding: 6px 10px; border-radi
 .card .pill { color: var(--state); }
 .dlg { position: fixed; inset: 0; z-index: 20; background: rgba(10,20,14,.45); display: flex; align-items: flex-start; justify-content: center; padding: calc(24px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .dlg[hidden] { display: none; }
+.dlg > .dbox { margin: auto 0; }
 .dbox { background: var(--surface); border-radius: 16px; padding: 18px; width: 100%; max-width: 460px; display: grid; gap: 12px; border: 1px solid var(--line); }
 .fl { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
 .fl input, .fl select { font-weight: 400; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); width: 100%; }
@@ -236,7 +237,7 @@ input[type=date] { width: 100%; min-height: 44px; padding: 6px 10px; border-radi
 .tile small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
 .more { width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: transparent; color: var(--accent); font-weight: 600; cursor: pointer; }
 .sheetbg { position: fixed; inset: 0; background: rgba(10,20,14,.5); z-index: 30; }
-.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-width: 640px; margin: 0 auto; max-height: calc(92dvh - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); background: var(--bg); border-radius: 20px 20px 0 0; padding: 0 14px 28px; box-sizing: border-box; box-shadow: 0 -10px 30px -10px rgba(0,0,0,.4); overscroll-behavior: contain; }
+.sheet { position: fixed; left: 8px; right: 8px; top: 50%; translate: 0 -50%; z-index: 31; max-width: 640px; margin: 0 auto; max-height: calc(92dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); background: var(--bg); border-radius: 20px; padding: 0 14px 20px; box-sizing: border-box; box-shadow: 0 12px 40px -8px rgba(0,0,0,.5); overscroll-behavior: contain; }
 .shead { display: flex; justify-content: space-between; align-items: center; padding: 12px 2px 10px; }
 .shead h2 { font-size: 20px; }
 .sheet .meter { top: 0 !important; margin-bottom: 14px; }
@@ -467,8 +468,9 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @keyframes glp { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes glw { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #splash *, #splash .gsp * { animation: none !important; } #splash .sd { opacity: 0; } }
-.vin-f { animation: vinf .24s ease both; }
-.vin-b { animation: vinb .24s ease both; }
+/* backwards: depois da animação não sobra transform na tela (um transform deixa as janelas fixas presas na página, abrindo lá embaixo) */
+.vin-f { animation: vinf .24s ease backwards; }
+.vin-b { animation: vinb .24s ease backwards; }
 .vin-0 { animation: vin0 .2s ease both; }
 @keyframes vinf { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes vinb { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
@@ -706,7 +708,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 58</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 59</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -878,7 +880,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v58</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v59</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -916,7 +918,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 58 · 11/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 59 · 11/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2103,6 +2105,8 @@ function run(inp){
       return '<button type="button" class="tile state-'+s2+'" data-k="'+k+'" aria-label="'+TN[k]+': '+txt+', '+sub[k]+'. Toque para ajustar" title="'+esc(sub[k])+'"><span class="tr">'+svgI(TICON[k])+'</span><b>'+TN[k]+'</b><small>'+txt+'</small></button>';
     }).join('');
   }
+  // janelas: sempre abrem do começo, centralizadas
+  (function(){ try { var mo = new MutationObserver(function(ms){ ms.forEach(function(m){ var d = m.target; if (d.classList && d.classList.contains('dlg') && !d.hidden) d.scrollTop = 0; }); }); document.querySelectorAll('.dlg').forEach(function(d){ mo.observe(d, { attributes: true, attributeFilter: ['hidden'] }); }); } catch(e){} })();
   function openSheet(target){
     $('sheetBg').hidden = false; $('sheet').hidden = false; document.body.style.overflow = 'hidden';
     var t = target ? $(target) : null;
@@ -2545,7 +2549,7 @@ function run(inp){
     $('bnav').hidden = !nav; document.body.classList.toggle('hasnav', nav);
     Array.prototype.forEach.call($('bnav').children, function(a){ if (a.dataset.v === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (nav) updBadge();
-    var el = $(view); el.classList.remove('vin-f','vin-b','vin-0'); void el.offsetWidth;
+    var el = $(view); el.classList.remove('vin-f','vin-b','vin-0'); void el.offsetWidth; el.addEventListener('animationend', function vEnd(){ el.removeEventListener('animationend', vEnd); el.classList.remove('vin-f','vin-b','vin-0'); });
     el.classList.add(dir > 0 ? 'vin-f' : dir < 0 ? 'vin-b' : 'vin-0');
     curView = view;
   }
