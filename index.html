@@ -610,6 +610,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .mpparts{display:flex;gap:6px;overflow-x:auto}.mpparts button{font:inherit;font-size:13px;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .mpparts button[aria-pressed="true"]{background:var(--good);color:#fff;border-color:transparent}
 .mpbt .mpmv{grid-column:1/-1}
+#mpRLock{display:grid;place-items:center;color:#9aa89f}#mpRLock[aria-pressed=true]{background:#123321;color:#fff}
 .mpctl button.off{background:#123321;color:#fff}
 .mplaytip{position:absolute;right:60px;top:210px;background:rgba(18,51,33,.92);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;pointer-events:none}
 .mpareas,.mptals{display:flex;gap:6px;overflow-x:auto;padding:2px 0;margin:6px 0 0;-webkit-overflow-scrolling:touch}
@@ -645,6 +646,8 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .vstrip{overflow-x:auto}.vstrip svg{display:block;min-width:330px}.vleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.vleg i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1px solid #999}
 #v3c{display:block;width:100%;height:min(62vh,440px);touch-action:none;border-radius:12px;background:var(--track)}
 .mpocbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mpocbar .btn{min-height:38px;padding:0 12px;font-size:13px}
+.mpimg{font-size:12px;color:var(--muted);margin:6px 0 2px}.mpimg b{color:var(--text);font-weight:600}
+.mpnav{border-color:#2f7fe0}.mpnav .nvar{width:44px;height:44px;flex:0 0 44px}.mpnav b{font-size:15px}.mpnav .nvbt{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}.mpnav .nvbt a{text-decoration:none;display:inline-flex;align-items:center}
 .mphere{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line,rgba(0,0,0,.08));border-radius:14px;padding:10px 12px;margin:0 0 8px}.mphere>div{flex:1 1 180px;display:grid}.mphere b{font-size:14px}.mphere span{font-size:12px;color:var(--muted)}.mphere .btn{min-height:36px;padding:0 10px;font-size:13px}
 .ocwhere{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.ocwhere .btn{min-height:36px;font-size:13px}.ocl{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
 .occh{display:flex;flex-wrap:wrap;gap:6px}.occh button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:var(--surface);font:inherit;font-size:13px;color:inherit;display:inline-flex;align-items:center;gap:6px}.occh button[aria-pressed="true"]{background:var(--ink,#123321);color:#fff;border-color:transparent}.occh i{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -703,7 +706,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 56</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 58</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -727,11 +730,12 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div class="mptals" id="mpTals" role="group" aria-label="Escolher talhão"></div>
   <div class="sortp mpmodes" id="mpModes"><span class="mplbl">Cor por</span><button type="button" data-mm="lav">Lavoura</button><button type="button" data-mm="faz">Fazenda</button><button type="button" data-mm="tal">Talhão</button><button type="button" data-mm="var">Variedade</button><button type="button" data-mm="st">Estádio</button><button type="button" data-mm="pot">Potencial</button><button type="button" data-mm="mk">Marcos</button><button type="button" data-mm="oc">Ocorrências</button></div>
   <div class="mpocbar"><button type="button" class="btn ghost" data-mp="ntmap" id="mpNtB">+ Talhão no mapa</button><button type="button" class="btn ghost" data-mp="nthere">+ Talhão onde estou</button><button type="button" class="btn ghost" data-mp="oc" id="mpOcB">+ Ocorrência no mapa</button><button type="button" class="btn ghost" data-mp="ochere">Ocorrência onde estou</button><button type="button" class="btn ghost" data-mp="dl" id="mpDl">Baixar para offline</button></div>
+  <div class="mphere mpnav" id="mpNav" hidden></div>
   <div class="mphere" id="mpHere" hidden></div>
   <div class="mpwrap">
     <div class="mpmap" id="mpMap" data-noswipe="1" role="application" aria-label="Mapa dos talhões. Arraste para mover, pinça para zoom, toque num talhão para ver a ficha.">
       <div class="mptiles" id="mpTiles"></div><svg class="mpsvg" id="mpSvg" aria-hidden="true"></svg><canvas class="mp3c" id="mp3c" aria-hidden="true"></canvas><div class="mplabs" id="mpLabs"></div>
-      <div class="mpctl"><button type="button" id="mpNorth" data-mp="north" aria-label="Voltar o norte para cima" hidden><span>N</span></button><button type="button" class="mprot" data-mp="rotl" aria-label="Girar para a esquerda">⟲</button><button type="button" class="mprot" data-mp="rotr" aria-label="Girar para a direita">⟳</button><button type="button" data-mp="zin" aria-label="Aproximar">+</button><button type="button" data-mp="zout" aria-label="Afastar">−</button><button type="button" data-mp="all" aria-label="Ver todos os talhões">⤢</button><button type="button" data-mp="me" aria-label="Minha localização">◎</button><button type="button" data-mp="lay" id="mpLay" aria-label="Contornos preenchidos">▦</button></div>
+      <div class="mpctl"><button type="button" id="mpNorth" data-mp="north" aria-label="Voltar o norte para cima" hidden><span>N</span></button><button type="button" class="mprot" data-mp="rotl" aria-label="Girar para a esquerda">⟲</button><button type="button" class="mprot" data-mp="rotr" aria-label="Girar para a direita">⟳</button><button type="button" id="mpRLock" data-mp="rlock" aria-pressed="false" aria-label="Travar a rotação do mapa" title="Travar a rotação"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><button type="button" data-mp="zin" aria-label="Aproximar">+</button><button type="button" data-mp="zout" aria-label="Afastar">−</button><button type="button" data-mp="all" aria-label="Ver todos os talhões">⤢</button><button type="button" data-mp="me" aria-label="Minha localização">◎</button><button type="button" data-mp="lay" id="mpLay" aria-label="Contornos preenchidos">▦</button></div>
       <div class="mplaytip" id="mpLayTip" hidden></div>
       <div class="mpattr">Imagem: Esri, Maxar, Earthstar Geographics</div><div class="mp3tip" id="mp3Tip" hidden>1 dedo gira e inclina · 2 dedos movem e dão zoom</div>
       <div class="mpnone" id="mpNone" hidden>Nenhum talhão com localização ainda.</div>
@@ -874,7 +878,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v56</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v58</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -912,7 +916,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 56 · 10/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 58 · 11/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1041,7 +1045,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   <div class="top">
     <div class="tbar"><button type="button" class="back" id="toList">← Talhões</button><span class="sync" id="syncNote"></span></div>
     <div class="thead"><div><h1 class="tname" id="tName">Talhão</h1><div class="tmeta" id="tMeta"></div></div>
-      <div class="tact"><button type="button" class="btn ghost icon" hidden id="themeBtn" aria-label="Modo campo: tema escuro" aria-pressed="false"></button><button type="button" class="btn ghost" id="tMap">Mapa</button><button type="button" class="btn ghost" id="tDup">Duplicar</button><button type="button" class="btn ghost" id="tEdit">Editar</button><button type="button" class="btn ghost danger" id="tDel">Excluir</button></div></div>
+      <div class="tact"><button type="button" class="btn ghost icon" hidden id="themeBtn" aria-label="Modo campo: tema escuro" aria-pressed="false"></button><button type="button" class="btn ghost" id="tMap">Mapa</button><button type="button" class="btn ghost" id="tNav">Ir até</button><button type="button" class="btn ghost" id="tDup">Duplicar</button><button type="button" class="btn ghost" id="tEdit">Editar</button><button type="button" class="btn ghost danger" id="tDel">Excluir</button></div></div>
   </div>
 
   <section class="hud" id="hud">
@@ -2856,6 +2860,8 @@ function run(inp){
   var M3 = { a: 55 * Math.PI / 180, k: 1.8, yaw: 0 };
   function m3P(){ var b = mpBox(); return Math.max(600, b.h * 1.7); }
   function m3Ang(){ return MP.t3d ? M3.a : 0; } function m3K(){ return MP.t3d ? M3.k : 1; }
+  var MP_RL = false; try { MP_RL = localStorage.getItem('gl-mp-rlock') === '1'; } catch(e){}
+  function mpRotUI(){ var b = $('mpRLock'); if (!b) return; b.setAttribute('aria-pressed', String(MP_RL)); b.setAttribute('aria-label', MP_RL ? 'Rotação travada: toque para liberar' : 'Travar a rotação do mapa'); Array.prototype.forEach.call(document.querySelectorAll('.mprot'), function(x){ x.style.display = MP_RL ? 'none' : ''; }); }
   function mpXf(){ return !!MP.t3d || Math.abs(M3.yaw) > 1e-3; }
   function m3Fwd(x, y, up){ // ponto plano do mapa (px) -> tela; up = altura em px "de pé"
     var b = mpBox(), P = m3P(), X = x - b.w / 2, Y = y - b.h / 2, c = Math.cos(M3.yaw), s = Math.sin(M3.yaw);
@@ -3288,7 +3294,7 @@ function run(inp){
     var ok = false; try { ok = localStorage.getItem('gl-gps-ok') === '1'; } catch(e){} if (!ok) return;
     MP.watch = navigator.geolocation.watchPosition(function(p){
       if ($('viewMapa').hidden){ navigator.geolocation.clearWatch(MP.watch); MP.watch = null; return; }
-      MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; mpHereUpd(); mpRender();
+      MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; MP.hd = p.coords.heading != null && isFinite(p.coords.heading) && (p.coords.speed || 0) > 0.8 ? p.coords.heading : null; mpHereUpd(); mpNavUpd(); mpRender();
     }, function(){ navigator.geolocation.clearWatch(MP.watch); MP.watch = null; }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 60000 });
   }
   document.addEventListener('click', function(e){
@@ -3852,6 +3858,7 @@ function run(inp){
       svg += '<g transform="translate('+x0+','+y0+')"><ellipse cx="0" cy="0" rx="7" ry="3" fill="#000" opacity=".35"/><path d="M0 0 C -4 -10 -14 -16 -14 -27 A 14 14 0 1 1 14 -27 C 14 -16 4 -10 0 0 Z" fill="#e2513b" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="-27" r="5" fill="#fff"/></g>';
       var mt = talhoes[MP.move.id], dk = kmBetween({ lat: MP.move.lat0, lon: MP.move.lon0 }, { lat: MP.move.lat, lon: MP.move.lon });
       $('mpMoveInfo').textContent = 'Novo local: ' + MP.move.lat.toFixed(5) + ', ' + MP.move.lon.toFixed(5) + ' · deslocado ' + (dk < 1 ? fmt(dk * 1000, 0) + ' m' : fmt(dk, 2) + ' km'); }
+    if (MP.nav && MP.me && MP.nav.tg && !MP.draw && !MP.move){ var n0 = mpScr(MP.me[0], MP.me[1]), n1 = mpScr(MP.nav.tg[0], MP.nav.tg[1]); svg += '<line x1="'+n0[0].toFixed(1)+'" y1="'+n0[1].toFixed(1)+'" x2="'+n1[0].toFixed(1)+'" y2="'+n1[1].toFixed(1)+'" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/><line x1="'+n0[0].toFixed(1)+'" y1="'+n0[1].toFixed(1)+'" x2="'+n1[0].toFixed(1)+'" y2="'+n1[1].toFixed(1)+'" stroke="#2f7fe0" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/><circle cx="'+n1[0].toFixed(1)+'" cy="'+n1[1].toFixed(1)+'" r="6" fill="#fff" stroke="#2f7fe0" stroke-width="3"/>'; }
     if (MP.me){ var m = mpScr(MP.me[0], MP.me[1]); svg += '<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="'+Math.max(8, Math.min(60, MP.me[2] / (156543 * Math.cos(MP.me[0] * Math.PI / 180) / Math.pow(2, MP.z))))+'" fill="#4fa3e0" fill-opacity=".18" stroke="none"/><circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="7" fill="#2f7fe0" stroke="#fff" stroke-width="3"/>'; }
     $('mpSvg').setAttribute('viewBox', '0 0 ' + b.w + ' ' + b.h); $('mpSvg').innerHTML = svg; $('mpLabs').innerHTML = lab; m3Plants();
   }
@@ -3873,7 +3880,7 @@ function run(inp){
     document.addEventListener('pointermove', function(e){
       if (!(e.pointerId in P)) return; var prev = P[e.pointerId]; P[e.pointerId] = local(e); var L = pts();
       if (L.length === 2 && pinch){ var d = Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]);
-        if (!MP.draw && !MP.move && !MP.newT){ var an = Math.atan2(L[1][1] - L[0][1], L[1][0] - L[0][0]), dA = an - pinch.ang; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI; if (Math.abs(dA) > .12 || pinch.rot){ pinch.rot = true; M3.yaw = pinch.yaw + dA; if (Math.abs(M3.yaw % (2 * Math.PI)) < .06) M3.yaw = 0; } }
+        if (!MP.draw && !MP.move && !MP.newT && !MP_RL){ var an = Math.atan2(L[1][1] - L[0][1], L[1][0] - L[0][0]), dA = an - pinch.ang; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI; if (Math.abs(dA) > .12 || pinch.rot){ pinch.rot = true; M3.yaw = pinch.yaw + dA; if (Math.abs(M3.yaw % (2 * Math.PI)) < .06) M3.yaw = 0; } }
         if (mpXf()){ var mid = [(L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2]; if (pinch.mid){ var a1 = m3Inv(pinch.mid[0], pinch.mid[1]), a2 = m3Inv(mid[0], mid[1]), cc = mpPx(MP.lat, MP.lon), mm = mpLL(cc[0] - (a2[0] - a1[0]), cc[1] - (a2[1] - a1[1])); MP.lat = mm[0]; MP.lon = mm[1]; } pinch.mid = mid; }
         zoomAt(pinch.z + Math.log2(d / pinch.d), (L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2); return; }
       if (L.length !== 1 || !start) return; var dx = L[0][0] - start.p[0], dy = L[0][1] - start.p[1];
@@ -3881,7 +3888,7 @@ function run(inp){
       if (dragV === 998 && MP.newT){ var nn = mpFromScr(L[0][0], L[0][1]); MP.newT.lat = nn[0]; MP.newT.lon = nn[1]; mpRender(); return; }
       if (dragV === 999 && MP.move){ var nl = mpFromScr(L[0][0], L[0][1]); MP.move.lat = nl[0]; MP.move.lon = nl[1]; mpRender(); return; }
       if (dragV >= 0){ var dq = mpXf() ? m3Inv(L[0][0], L[0][1]) : L[0]; MP.draw.parts[MP.draw.cur][dragV] = mpFromScr(dq[0], dq[1]); MP.draw.sel = -1; mpRender(); return; }
-      if (MP.t3d && !e.shiftKey && !e.ctrlKey){ M3.yaw += (L[0][0] - prev[0]) * .008; M3.a = Math.max(25 * Math.PI / 180, Math.min(72 * Math.PI / 180, M3.a - (L[0][1] - prev[1]) * .004)); mpRender(); return; }
+      if (MP.t3d && !MP_RL && !e.shiftKey && !e.ctrlKey){ M3.yaw += (L[0][0] - prev[0]) * .008; M3.a = Math.max(25 * Math.PI / 180, Math.min(72 * Math.PI / 180, M3.a - (L[0][1] - prev[1]) * .004)); mpRender(); return; }
       var q1 = mpXf() ? m3Inv(prev[0], prev[1]) : prev, q2 = mpXf() ? m3Inv(L[0][0], L[0][1]) : L[0], c = mpPx(MP.lat, MP.lon), m = mpLL(c[0] - (q2[0] - q1[0]), c[1] - (q2[1] - q1[1])); MP.lat = m[0]; MP.lon = m[1]; mpRender();
     });
     function up(e){
@@ -3964,8 +3971,9 @@ function run(inp){
     ].filter(Boolean);
     box.innerHTML = '<div class="mpch"><b>' + esc(t.nome) + '</b><button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
       + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
-      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a><button type="button" class="btn ghost" data-mp="t3">Ver em 3D</button>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button><button type="button" class="btn ghost mpmv" data-mp="move">Mover localização</button>') + '</div>';
-    box.hidden = false;
+      + '<div class="mpimg" id="mpImgDt">' + imgDtTxt(c) + '</div>'
+      + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (t.semLoc ? '' : '<button type="button" class="btn ghost" data-mp="nav">Ir até o talhão</button>') + '<button type="button" class="btn ghost" data-mp="t3">Ver em 3D</button>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button><button type="button" class="btn ghost mpmv" data-mp="move">Mover localização</button>') + '</div>';
+    box.hidden = false; if (c) imgDtLoad(c, function(){ var el = $('mpImgDt'); if (el && MP.sel === k) el.innerHTML = imgDtTxt(c); });
   }
   // desenho
   function mpStartDraw(k){
@@ -4030,6 +4038,69 @@ function run(inp){
     }
     MP.move = null; $('mpMove').hidden = true; $('mpModes').hidden = false; mpCard(); mpRender();
   }
+  // ---------- data da imagem de satélite (metadados da Esri World Imagery) ----------
+  var IMGDT = {};
+  function imgKey(c){ return (+c[0]).toFixed(3) + ',' + (+c[1]).toFixed(3); }
+  function imgDtTxt(c){ if (!c) return ''; var v = IMGDT[imgKey(c)];
+    if (v === undefined) return 'Imagem de satélite: consultando data…'; if (!v) return 'Imagem de satélite: data não disponível' + (navigator.onLine === false ? ' (sem internet)' : '') + '.';
+    var M = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], d = new Date(v.ms), age = (Date.now() - v.ms) / (365.25 * 864e5);
+    return 'Imagem de satélite: <b>' + M[d.getUTCMonth()] + '/' + d.getUTCFullYear() + '</b>' + (v.res ? ' · resolução ' + fmt(v.res, v.res < 1 ? 1 : 0) + ' m' : '') + (v.src ? ' · ' + esc(v.src) : '') + (age > 2 ? ' · antiga: o talhão pode ter mudado' : ''); }
+  function imgDtLoad(c, cb){
+    var key = imgKey(c); if (IMGDT[key] !== undefined) return; try { var sv = JSON.parse(localStorage.getItem('gl-imgdt') || '{}'); if (sv[key] && sv[key].t > Date.now() - 30 * 864e5){ IMGDT[key] = sv[key].v; cb && cb(); return; } } catch(e){}
+    IMGDT[key] = undefined; if (imgDtLoad.busy && imgDtLoad.busy[key]) return; (imgDtLoad.busy = imgDtLoad.busy || {})[key] = 1;
+    var d = 0.002, u = 'https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata/MapServer/identify?f=json&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=0&returnGeometry=false'
+      + '&geometry=' + (+c[1]).toFixed(6) + ',' + (+c[0]).toFixed(6) + '&mapExtent=' + (c[1] - d).toFixed(6) + ',' + (c[0] - d).toFixed(6) + ',' + (+c[1] + d).toFixed(6) + ',' + (+c[0] + d).toFixed(6) + '&imageDisplay=400,400,96';
+    function done(v, keep){ delete imgDtLoad.busy[key]; IMGDT[key] = v; if (keep){ try { var sv = JSON.parse(localStorage.getItem('gl-imgdt') || '{}'); sv[key] = { t: Date.now(), v: v }; localStorage.setItem('gl-imgdt', JSON.stringify(sv)); } catch(e){} } cb && cb(); }
+    fetch(u).then(function(r){ return r.json(); }).then(function(j){
+      var best = null; (j.results || []).forEach(function(x){ var a = x.attributes || {}, g = function(n){ for (var q in a) if (q.toUpperCase() === n) return a[q]; return null; };
+        var ms = null, d2 = g('SRC_DATE2'), d1 = g('SRC_DATE');
+        if (d2 != null && d2 !== '' && d2 !== 'Null'){ ms = typeof d2 === 'number' ? d2 : Date.parse(d2); if (!isFinite(ms)){ var m2 = String(d2).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); ms = m2 ? Date.UTC(+m2[3], +m2[1] - 1, +m2[2]) : null; } }
+        if ((ms == null || !isFinite(ms)) && d1 != null){ var sd = String(d1).replace(/\D/g, ''); if (sd.length === 8) ms = Date.UTC(+sd.slice(0, 4), +sd.slice(4, 6) - 1, +sd.slice(6, 8)); }
+        if (ms == null || !isFinite(ms) || ms < Date.UTC(1990, 0, 1)) return;
+        var res = parseFloat(g('SRC_RES')); var src = g('NICE_DESC') || g('SRC_DESC') || ''; if (src === 'Null') src = '';
+        var o = { ms: ms, res: isFinite(res) && res > 0 ? res : null, src: String(src).slice(0, 30) };
+        if (!best || (o.res || 99) < (best.res || 99) || ((o.res || 99) === (best.res || 99) && o.ms > best.ms)) best = o; });
+      done(best, !!best);
+    }).catch(function(){ done(null, false); });
+  }
+  // ---------- ir até o talhão (GPS) ----------
+  function navTarget(k, me){
+    var t = talhoes[k]; if (!t) return null; var P = tParts(t), c = tCenter(t); if (!P.length) return c ? { p: c, inside: false } : null;
+    var r = Math.PI / 180, kx = 111320 * Math.cos(me[0] * r), ky = 110540, best = null, inside = false;
+    P.forEach(function(Q){ if (pip(me[1], me[0], Q.map(function(q){ return [q[1], q[0]]; }))) inside = true;
+      for (var i = 0; i < Q.length; i++){ var a = Q[i], b = Q[(i + 1) % Q.length], ax = (a[1] - me[1]) * kx, ay = (a[0] - me[0]) * ky, bx = (b[1] - me[1]) * kx, by = (b[0] - me[0]) * ky, dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, u = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0, px = ax + u * dx, py = ay + u * dy, dd = px * px + py * py;
+        if (!best || dd < best.d) best = { d: dd, p: [me[0] + py / ky, me[1] + px / kx] }; } });
+    return { p: best.p, inside: inside };
+  }
+  function navBear(a, b){ var r = Math.PI / 180, y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r), x = Math.cos(a[0] * r) * Math.sin(b[0] * r) - Math.sin(a[0] * r) * Math.cos(b[0] * r) * Math.cos((b[1] - a[1]) * r); return (Math.atan2(y, x) / r + 360) % 360; }
+  function navCard(g){ return ['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'][Math.round(g / 45) % 8]; }
+  function mpNavStart(k){
+    var t = talhoes[k]; if (!t) return; if (t.semLoc){ $('mpMsg').textContent = 'Defina o local do ' + t.nome + ' no mapa antes.'; return; }
+    MP.nav = { k: k, fit: false }; MP.sel = null; mpCard(); mpNavUpd();
+    if (MP.me){ mpWatch(); mpNavFit(); }
+    mpLocate(function(me){ if (!MP.nav) return; if (!me){ mpNavUpd(); return; } mpWatch(); if (!MP.nav.fit) mpNavFit(); mpNavUpd(); });
+  }
+  function mpNavStop(){ MP.nav = null; $('mpNav').hidden = true; mpRender(); }
+  function mpNavFit(){ var n = MP.nav; if (!n || !MP.me || !n.tg) { if (n) mpFit([n.k], 70); mpRender(); return; } n.fit = true;
+    var a = MP.me, b = n.tg, B = mpBox(); MP.lat = (a[0] + b[0]) / 2; MP.lon = (a[1] + b[1]) / 2;
+    for (var z = 18; z >= 3; z--){ MP.z = z; var p0 = mpPx(Math.max(a[0], b[0]), Math.min(a[1], b[1])), p1 = mpPx(Math.min(a[0], b[0]), Math.max(a[1], b[1])); if (p1[0] - p0[0] <= B.w - 120 && p1[1] - p0[1] <= B.h - 160) break; }
+    mpRender(); }
+  function mpNavUpd(){
+    var el = $('mpNav'), n = MP.nav; if (!n || !talhoes[n.k] || MP.draw || MP.move){ el.hidden = true; return; }
+    var t = talhoes[n.k], c = tCenter(t), h, btn = '';
+    var gU = 'https://www.google.com/maps/dir/?api=1&destination=' + c[0].toFixed(6) + ',' + c[1].toFixed(6) + '&travelmode=driving', aU = 'https://maps.apple.com/?daddr=' + c[0].toFixed(6) + ',' + c[1].toFixed(6) + '&dirflg=d';
+    btn = '<div class="nvbt"><a class="btn ghost" href="' + aU + '" target="_blank" rel="noopener">Rota no Apple Mapas</a><a class="btn ghost" href="' + gU + '" target="_blank" rel="noopener">Rota no Google Maps</a><button type="button" class="btn ghost" data-mp="navfit">Centralizar</button><button type="button" class="btn ghost" data-mp="navx">Parar</button></div>';
+    if (!MP.me){ n.tg = null; h = '<div><b>Indo até ' + esc(t.nome) + '</b><span>Buscando sua localização… Se demorar, confira a permissão de localização do app.</span></div>'; }
+    else {
+      var T = navTarget(n.k, MP.me); n.tg = T ? T.p : null; var acc = MP.me[2];
+      if (T && T.inside){ h = '<div><b>Você chegou ao ' + esc(t.nome) + '</b><span>Está dentro do contorno · GPS ±' + fmt(acc, 0) + ' m.</span></div>'; if (!n.arr){ n.arr = true; try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch(e){} } }
+      else if (T){ n.arr = false; var dk = kmBetween({ lat: MP.me[0], lon: MP.me[1] }, { lat: T.p[0], lon: T.p[1] }), br = navBear(MP.me, T.p), rel = MP.hd != null ? br - MP.hd : br + (M3.yaw || 0) * 180 / Math.PI;
+        var dist = dk < 1 ? fmt(Math.round(dk * 1000 / 10) * 10, 0) + ' m' : fmt(dk, dk < 10 ? 1 : 0) + ' km';
+        h = '<svg class="nvar" viewBox="-22 -22 44 44" aria-hidden="true"><circle r="21" fill="#2f7fe0"/><path d="M0 -14 L9 10 L0 5 L-9 10 Z" fill="#fff" transform="rotate(' + rel.toFixed(0) + ')"/></svg>'
+          + '<div><b>' + dist + ' até ' + esc(t.nome) + '</b><span>Em linha reta, para o ' + navCard(br) + ' (' + fmt(br, 0) + '°)' + (tParts(t).length ? ' · até a borda mais próxima' : '') + (MP.hd != null ? ' · seta na direção em que você anda' : ' · seta em relação ao mapa') + ' · GPS ±' + fmt(acc, 0) + ' m</span></div>'; }
+    }
+    el.innerHTML = h + btn; el.hidden = false;
+  }
   // localização do aparelho
   function mpLocate(cb){ if (!navigator.geolocation){ cb && cb(null); return; } $('mpMsg').textContent = 'Buscando sua localização…';
     navigator.geolocation.getCurrentPosition(function(p){ MP.me = [p.coords.latitude, p.coords.longitude, p.coords.accuracy || 20]; try { localStorage.setItem('gl-gps-ok', '1'); } catch(e){} setTimeout(function(){ mpWatch(); mpHereUpd(); }, 0); $('mpMsg').textContent = 'Precisão de ±' + fmt(p.coords.accuracy, 0) + ' m.'; cb && cb(MP.me); mpRender(); },
@@ -4083,6 +4154,7 @@ function run(inp){
   }
   // tela
   function renderMapa(focus){
+    if (typeof MP === 'undefined' || !MP){ setTimeout(function(){ renderMapa(focus); }, 0); return; } // app aberto direto no mapa: espera o mapa terminar de carregar
     if (!MP.inited){ MP.inited = true; if (!focus) mpFit(Object.keys(talhoes)); }
     if (focus && focus.t && talhoes[focus.t]){ mpFit([focus.t], 70); MP.sel = focus.t; }
     else if (focus && focus.p){ var ids = Object.keys(talhoes).filter(function(k){ return projOf(talhoes[k]) === focus.p; }); if (ids.length) mpFit(ids); MP.sel = null; MP.faz = focus.p; }
@@ -4092,7 +4164,7 @@ function run(inp){
     $('mpNone').hidden = Object.keys(talhoes).some(function(k){ return tCenter(talhoes[k]); });
     var np = Object.keys(talhoes).filter(function(k){ return !tParts(talhoes[k]).length; }).length;
     $('mpMsg').textContent = np ? np + (np === 1 ? ' talhão ainda sem contorno (aparece como ponto). Toque nele e em Desenhar contorno, ou importe um KML/KMZ.' : ' talhões ainda sem contorno (aparecem como pontos). Toque num deles e em Desenhar contorno, ou importe um KML/KMZ.') : '';
-    $('mpImpL').hidden = safraFechada(curSafra);
+    $('mpImpL').hidden = safraFechada(curSafra); mpNavUpd(); if (MP_RL) M3.yaw = 0; mpRotUI();
     if (MP.ocFocus){ var fo = ocAll().filter(function(x){ return x.o.id === MP.ocFocus; })[0]; if (fo){ MP.lat = fo.o.la; MP.lon = fo.o.lo; MP.z = Math.max(MP.z, 17); } setTimeout(function(){ MP.ocFocus = null; mpRender(); }, 4000); }
     if (MP.ocPick){ $('mpOcB').textContent = 'Toque no ponto… (cancelar)'; $('mpMsg').textContent = 'Toque no mapa, no ponto da ocorrência.'; }
     $('mpOcB').hidden = $('mpOcB').nextElementSibling.hidden = safraFechada(curSafra); $('mpNtB').hidden = $('mpNtB').nextElementSibling.hidden = safraFechada(curSafra); mpDlBtn(); mpWatch(); mpHereUpd();
@@ -4137,9 +4209,13 @@ function run(inp){
     else if (a === 'ntcancel') ntEnd();
     else if (a === 'ntok' && MP.newT) ntConfirm();
     else if (a === 't3' && MP.sel) open3T(MP.sel);
+    else if (a === 'nav' && MP.sel) mpNavStart(MP.sel);
+    else if (a === 'navx') mpNavStop();
+    else if (a === 'navfit') mpNavFit();
     else if (a === 'reuse'){ var R = $('mpReuse'); R.hidden = !R.hidden; if (!R.hidden) reuseRender(); }
-    else if (a === 'rotl' || a === 'rotr'){ M3.yaw += (a === 'rotl' ? -1 : 1) * Math.PI / 12; mpRender(); }
+    else if (a === 'rotl' || a === 'rotr'){ M3.yaw += (a === 'rotl' ? -1 : 1) * Math.PI / 12; mpRender(); mpNavUpd(); }
     else if (a === 'north'){ M3.yaw = 0; mpRender(); }
+    else if (a === 'rlock'){ MP_RL = !MP_RL; try { localStorage.setItem('gl-mp-rlock', MP_RL ? '1' : '0'); } catch(err){} if (MP_RL) M3.yaw = 0; mpRotUI(); mpRender(); mpNavUpd(); $('mpMsg').textContent = MP_RL ? 'Rotação travada: o norte fica para cima e dois dedos só aproximam e afastam.' : 'Rotação liberada: gire com dois dedos ou com os botões ⟲ ⟳.'; }
   });
   $('mpFile').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; if (f) mpImport(f); e.target.value = ''; });
   window.addEventListener('resize', function(){ if (!$('viewMapa').hidden) mpRender(); });
@@ -4760,6 +4836,7 @@ function run(inp){
   $('toList').addEventListener('click', function(){ location.hash = 'p-' + (curProj || SEM); });
   $('tEdit').addEventListener('click', function(){ if (curId) openForm(curId); });
   $('tMap').addEventListener('click', function(){ if (curId){ saveNow(); location.hash = 'mapa-t-' + curId; } });
+  $('tNav').addEventListener('click', function(){ var k = curId; if (!k) return; saveNow(); location.hash = 'mapa-t-' + k; setTimeout(function(){ if (talhoes[k]) mpNavStart(k); }, 450); });
   $('tDup').addEventListener('click', function(){ if (curId){ saveNow(); openDup(curId); } });
   function disarm(){ if (delArm){ clearTimeout(delArm); delArm = null; } $('tDel').classList.remove('armed'); $('tDel').textContent = 'Excluir'; }
   $('tDel').addEventListener('click', function(){
