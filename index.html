@@ -708,7 +708,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 59</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 60</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -778,7 +778,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <radialGradient id="gA4bump" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#b9e59c" stop-opacity=".95"/><stop offset="1" stop-color="#4f9c3f" stop-opacity="0"/></radialGradient>
 <linearGradient id="gPodY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d27a"/><stop offset=".55" stop-color="#c2a540"/><stop offset="1" stop-color="#8a7420"/></linearGradient>
 <radialGradient id="gBumpY" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fbeeb0" stop-opacity=".95"/><stop offset="1" stop-color="#c2a540" stop-opacity="0"/></radialGradient>
-<radialGradient id="gLeaf" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#9ad97c"/><stop offset=".6" stop-color="#4f9c3f"/><stop offset="1" stop-color="#2e6e2c"/></radialGradient>
+<linearGradient id="gCane" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f7f2c"/><stop offset=".45" stop-color="#b9cf6a"/><stop offset="1" stop-color="#6d8a32"/></linearGradient><radialGradient id="gLeaf" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#9ad97c"/><stop offset=".6" stop-color="#4f9c3f"/><stop offset="1" stop-color="#2e6e2c"/></radialGradient>
 <radialGradient id="gFlor" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e6d4ff"/><stop offset=".55" stop-color="#a678de"/><stop offset="1" stop-color="#6b45b0"/></radialGradient>
 <filter id="gSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a1f0c" flood-opacity=".3"/></filter></defs></svg>
 <div class="dlg" id="dlgT3" hidden><div class="dbox hbox" role="dialog" aria-labelledby="t3Title">
@@ -880,7 +880,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v59</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v60</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -918,7 +918,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 59 · 11/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 60 · 11/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2896,16 +2896,22 @@ function run(inp){
     if (!MP.t3d || MP.z < 14) return;
     var zf = Math.max(.6, Math.min(1.5, Math.pow(1.35, MP.z - 16))), L = [], budget = 2200;
     Object.keys(talhoes).forEach(function(k){ var t = talhoes[k]; if (MP.faz !== 'all' && projOf(t) !== MP.faz) return; var parts = tParts(t); if (!parts.length) return;
-      var v = lavVis(mpInfoT(k)); if (v < 0) return;
+      var v = lavVis(mpInfoT(k)), me = isMeio(t); if (v < 0 && !me) return;
       parts.forEach(function(P){ var pts = P.map(function(q){ return mpScr(q[0], q[1]); }), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
         pts.forEach(function(p){ x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
         x0 = Math.max(x0, 2); x1 = Math.min(x1, b.w - 2); y0 = Math.max(y0, 2); y1 = Math.min(y1, b.h - 2); if (x1 <= x0 || y1 <= y0) return;
         var sp = 8 * zf, rw = 10 * zf; while (((x1 - x0) / sp) * ((y1 - y0) / rw) > Math.max(150, budget) && sp < 40){ sp *= 1.2; rw *= 1.2; }
-        for (var y = Math.floor(y0 / rw) * rw; y < y1; y += rw) for (var x = Math.floor(x0 / sp) * sp; x < x1; x += sp){ var gi = Math.round(x * 7.3 + y * 13.1), xx = x + lavR(gi) * sp * .3;
-          if (!pip(xx, y, pts)) continue; var sb = m3Fwd(xx, y, 0); if (sb[0] < -10 || sb[0] > b.w + 10 || sb[1] < 0 || sb[1] > b.h + 30) continue; L.push({ x: xx, y: y, s: sb, v: v, r: lavR(gi + 5), g: gi }); budget--; } }); });
+        for (var y = Math.floor(y0 / rw) * rw; y < y1; y += rw){ var cn = me && meioCane(Math.round(y / rw)); for (var x = Math.floor(x0 / sp) * sp; x < x1; x += sp){ var gi = Math.round(x * 7.3 + y * 13.1), xx = x + lavR(gi) * sp * .3;
+          if (cn && (Math.round(x / sp) % 2)) continue; if (!cn && v < 0) continue; if (!pip(xx, y, pts)) continue; var sb = m3Fwd(xx, y, 0); if (sb[0] < -10 || sb[0] > b.w + 10 || sb[1] < 0 || sb[1] > b.h + 30) continue; L.push({ x: xx, y: y, s: sb, v: v, r: lavR(gi + 5), g: gi, cane: cn }); budget--; } } }); });
     L.sort(function(a, c){ return a.s[1] - c.s[1]; });
     var greens = ['#3f8a2c', '#5aa83c', '#76c04f'], yel = ['#b8a033', '#d4bd45', '#9c8a2a'];
-    L.forEach(function(o){ var v = o.v, j = .8 + o.r * .4, f = o.s[2], H = [3, 7, 11, 12, 13, 13, 12, 10, 1.5][v] * zf * j;
+    L.forEach(function(o){ var v = o.v, j = .8 + o.r * .4, f = o.s[2];
+      if (o.cane){ var CH = 28 * zf * (.88 + o.r * .25); ctx.lineCap = 'round';
+        for (var cs = 0; cs < 3; cs++){ var cb = m3Fwd(o.x + (cs - 1) * .8, o.y, 0), ct = m3Fwd(o.x + (cs - 1) * 1.8, o.y, CH * (cs === 1 ? 1 : .88)); ctx.strokeStyle = cs === 1 ? '#8aa443' : '#6f8a34'; ctx.lineWidth = Math.max(.8, 1.2 * f * zf); ctx.beginPath(); ctx.moveTo(cb[0], cb[1]); ctx.lineTo(ct[0], ct[1]); ctx.stroke(); }
+        for (var ci = 0; ci < 6; ci++){ var ca = ci * 2.25 + o.r * 6, cy0 = CH * (.5 + .5 * ci / 5), cL = 9 * zf, c0 = m3Fwd(o.x, o.y, cy0), c1 = m3Fwd(o.x + Math.cos(ca) * cL * .5, o.y + Math.sin(ca) * cL * .3, cy0 + 4 * zf), c2 = m3Fwd(o.x + Math.cos(ca) * cL, o.y + Math.sin(ca) * cL * .6, cy0 - 5 * zf);
+          ctx.strokeStyle = ['#3f8a2c', '#5aa83c', '#4f9a34', '#76c04f'][ci % 4]; ctx.lineWidth = Math.max(.7, 1.1 * f * zf); ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.quadraticCurveTo(c1[0], c1[1], c2[0], c2[1]); ctx.stroke(); }
+        return; }
+      if (v < 0) return; var H = [3, 7, 11, 12, 13, 13, 12, 10, 1.5][v] * zf * j;
       var top = m3Fwd(o.x, o.y, H);
       if (v === 8){ ctx.strokeStyle = '#d8c08a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(o.s[0] - 2 * f, o.s[1]); ctx.lineTo(top[0] + 2 * f, top[1]); ctx.stroke(); return; }
       ctx.strokeStyle = v >= 7 ? '#6b4f2a' : '#3d6e22'; ctx.lineWidth = Math.max(.6, .9 * f * zf); ctx.beginPath(); ctx.moveTo(o.s[0], o.s[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
@@ -2921,6 +2927,13 @@ function run(inp){
   // ===== Lavoura no mapa: plantas desenhadas no estádio de cada talhão + balão (logo A5 com o arco do ciclo) =====
   var LAVN = ['Emergência', 'Vegetativo', 'Fechando a entrelinha', 'Florescimento', 'Vagens', 'Enchimento de grãos', 'Maturação', 'Ponto de colheita', 'Colhido'];
   var LAVC = ['#a8d86b', '#5fae3f', '#4f9a34', '#8a63c9', '#6fbf4a', '#4b8f31', '#d1b53c', '#a7834a', '#c9b07a'];
+  // Meiosi: faixas de cana (linhas-mãe) intercaladas com faixas de soja
+  var MEIO = { soy: 6, cane: 2 };
+  function isMeio(t){ if (!t) return false; if (t.scn && t.scn.m != null) return +t.scn.m === 1; var pd = projData(projOf(t)); return !!pd && +pd.sistema === 1; }
+  function meioCane(i){ var n = MEIO.soy + MEIO.cane, r = ((i % n) + n) % n; return r < MEIO.cane; }
+  // cana no balão: colmo com nós e folhas compridas arqueadas, mesmo acabamento da A5
+  function a5Cane(x, sc){ return '<g transform="translate('+x+' 0)" filter="url(#gSh)"><path d="M0 92 C-1 72 1 50 0 28" stroke="url(#gCane)" stroke-width="'+(5 * sc).toFixed(1)+'" fill="none" stroke-linecap="round"/><g stroke="#4d6a24" stroke-width="1.3" opacity=".8"><path d="M-2.4 80h4.8M-2.4 64h4.8M-2.4 48h4.8"/></g>'
+      + '<path d="M0 38 C-6 30 -12 30 -16 40" stroke="#3f8a2c" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M0 34 C6 26 12 26 15 34" stroke="#5aa83c" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M0 54 C-7 48 -13 52 -15 62" stroke="#4f9a34" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0 30 C1 24 0 20 -2 16" stroke="#76c04f" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'; }
   function lavVis(I){ if (I.t.colheita) return 8; if (I.dv.phase === 'antes') return -1; if (I.dv.phase === 'fim') return 7; return [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][I.s.stage] != null ? [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][I.s.stage] : 6; }
   function lavFrac(I){ if (I.t.colheita || I.dv.phase === 'fim') return 1; if (I.dv.phase === 'antes') return 0; return Math.max(0, Math.min(1, I.dv.das / I.dv.cyc)); }
   function lavStageTxt(I, v){ if (v < 0) return 'A semear'; if (v === 8) return 'Colhido'; if (v === 7) return 'R8 · ponto de colheita'; return STAGES[I.s.stage].k + ' · ' + LAVN[v]; }
@@ -2943,13 +2956,15 @@ function run(inp){
     var ps = pts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' '), id = 'lc' + (LAV_N++);
     var soil = v === 8 ? '#b59a68' : v === 7 ? '#9c7c52' : '#7b5a3a', area = (x1 - x0) * (y1 - y0);
     var out = x1 < 0 || x0 > b.w || y1 < 0 || y0 > b.h;
-    if (out || MP.z < 14 || area < 900 || v < 0 || dim){
+    if (out || MP.z < 14 || area < 900 || (v < 0 && !isMeio(talhoes[k])) || dim){
       return '<polygon points="'+ps+'" fill="'+(v < 0 ? soil : LAVC[v])+'" fill-opacity="'+(dim ? .15 : .75)+'" stroke="#fff" stroke-opacity="'+(dim ? .35 : .9)+'" stroke-width="1.6"/>'; }
     // limita o número de plantas desenhadas no total (mantém o mapa leve)
     var cx0 = Math.max(x0, -10), cx1 = Math.min(x1, b.w + 10), cy0 = Math.max(y0, -10), cy1 = Math.min(y1, b.h + 10);
     var sp = 7, rows = 8; while (((cx1 - cx0) / sp) * ((cy1 - cy0) / rows) > Math.max(200, LAV_BUDGET) && sp < 30){ sp *= 1.25; rows *= 1.25; }
     var g = '<clipPath id="'+id+'"><polygon points="'+ps+'"/></clipPath><g clip-path="url(#'+id+')"><rect x="'+cx0.toFixed(0)+'" y="'+cy0.toFixed(0)+'" width="'+(cx1 - cx0).toFixed(0)+'" height="'+(cy1 - cy0).toFixed(0)+'" fill="'+soil+'"/>', n = 0;
+    var me = isMeio(talhoes[k]);
     for (var y = Math.floor(cy0 / rows) * rows; y < cy1; y += rows){ g += '<line x1="'+cx0.toFixed(0)+'" y1="'+y.toFixed(1)+'" x2="'+cx1.toFixed(0)+'" y2="'+y.toFixed(1)+'" stroke="#5e4329" stroke-width="1" opacity=".55"/>';
+      if (me && meioCane(Math.round(y / rows))){ if (!MP.t3d){ g += '<line x1="'+cx0.toFixed(0)+'" y1="'+(y - 2).toFixed(1)+'" x2="'+cx1.toFixed(0)+'" y2="'+(y - 2).toFixed(1)+'" stroke="#2f6b25" stroke-width="5" stroke-linecap="round"/>'; for (var xc = Math.floor(cx0 / sp) * sp; xc < cx1; xc += sp){ var gc = Math.round(xc * 7.3 + y * 13.1); g += '<path d="M'+(xc - 3).toFixed(1)+' '+(y - 1).toFixed(1)+' q3 -'+(4 + lavR(gc) * 2).toFixed(1)+' 6 0" stroke="#7cc95a" stroke-width="1" fill="none"/>'; } } continue; }
       for (var x = Math.floor(cx0 / sp) * sp; x < cx1; x += sp){ n++; var gi = Math.round(x * 7.3 + y * 13.1); if (!MP.t3d) g += lavPlant(x + lavR(gi) * 1.4, y - 2 + lavR(gi + 1) * 1.2, v, gi); } }
     LAV_BUDGET -= n;
     return g + '</g><polygon points="'+ps+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="'+(MP.sel === k ? 3 : 1.6)+'"/>';
@@ -2971,17 +2986,17 @@ function run(inp){
     if (v === 5 || v === 6) return '<g transform="rotate(-35 62 62)"'+sh+'><path d="'+A5POD+'" fill="'+fill+'" stroke="'+st+'" stroke-width=".8"/><ellipse cx="40" cy="60" rx="9" ry="7.5" fill="'+bump+'"/><ellipse cx="58.5" cy="60" rx="9" ry="7.5" fill="'+bump+'"/><ellipse cx="77" cy="60" rx="9" ry="7.5" fill="'+bump+'"/><path d="M28 62 C40 66 70 67 95 62" fill="none" stroke="'+st+'" stroke-width=".7" opacity=".6"/></g>';
     return '<g transform="rotate(-35 62 62)"'+sh+'><path d="M24 64 C24 72 34 77 44 76 L80 76 C90 76 97 71 98 64 Z" fill="url(#gA5shell)"/><path d="M26 63 C27 54 36 50 44 50 L80 50 C90 50 96 55 97 60 L104 56 L98 63 Z" fill="url(#gA5shell)" transform="translate(0 -6) rotate(-6 60 56)"/><path d="M28 64 C30 70 37 73 44 73 L80 73 C88 73 94 69 95 64 Z" fill="url(#gA5in)"/><circle cx="42" cy="63" r="8" fill="url(#gA5g)"/><circle cx="60" cy="63" r="8" fill="url(#gA5g)"/><circle cx="78" cy="63" r="8" fill="url(#gA5g)"/><g fill="#7a5a26" opacity=".7"><ellipse cx="42" cy="66.5" rx="2.6" ry="1"/><ellipse cx="60" cy="66.5" rx="2.6" ry="1"/><ellipse cx="78" cy="66.5" rx="2.6" ry="1"/></g></g>';
   }
-  function a5Icon(frac, sz, v){
+  function a5Icon(frac, sz, v, meio){
     var L = (226 * Math.max(0.001, frac)).toFixed(1);
     return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#e3dcc8" stroke-width="10" stroke-linecap="round" stroke-dasharray="226 302" transform="rotate(135 60 60)"/>'
       + (frac > 0 ? '<circle cx="60" cy="60" r="48" fill="none" stroke="url(#gA5arc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+L+' 302" transform="rotate(135 60 60)"/>' : '')
-      + a5Art(v == null ? 7 : v) + '</svg>';
+      + (meio ? a5Cane(42, 1) + '<g transform="translate(37 27) scale(.64)">' + a5Art(v == null ? 7 : v) + '</g>' : a5Art(v == null ? 7 : v)) + '</svg>';
   }
   function lavBalloon(k, q, sel, compact){
-    var I = mpInfoT(k), t = I.t, v = lavVis(I), fr = lavFrac(I);
-    if (compact) return '<div class="mpbal sm'+(sel ? ' on' : '')+'" data-k="'+esc(k)+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)">'+a5Icon(fr, 22, v)+'<b>'+esc(v < 0 ? '—' : v >= 7 ? (v === 8 ? '✓' : 'R8') : STAGES[I.s.stage].k)+'</b></div>';
-    return '<div class="mpbal'+(sel ? ' on' : '')+'" data-k="'+esc(k)+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)">'+a5Icon(fr, 38, v)
-      + '<div><b>'+esc(t.nome)+' <span>'+esc(shortV(+t.inputs.vari))+'</span></b><i>'+esc(lavStageTxt(I, v))+'</i><small>'+(v < 0 ? 'semeadura prevista' : v === 8 ? 'colhido em ' + fdt(isoToMs(t.colheita.data)) : Math.round(fr * 100) + '% do ciclo · dia ' + (Math.floor(I.dv.das) + 1))+'</small></div></div>';
+    var I = mpInfoT(k), t = I.t, v = lavVis(I), fr = lavFrac(I), me = isMeio(t);
+    if (compact) return '<div class="mpbal sm'+(sel ? ' on' : '')+'" data-k="'+esc(k)+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)">'+a5Icon(fr, 22, v, me)+'<b>'+esc(v < 0 ? '—' : v >= 7 ? (v === 8 ? '✓' : 'R8') : STAGES[I.s.stage].k)+'</b></div>';
+    return '<div class="mpbal'+(sel ? ' on' : '')+'" data-k="'+esc(k)+'" style="transform:translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)">'+a5Icon(fr, 38, v, me)
+      + '<div><b>'+esc(t.nome)+' <span>'+esc(shortV(+t.inputs.vari))+(me ? ' · Meiosi' : '')+'</span></b><i>'+esc(lavStageTxt(I, v))+'</i><small>'+(v < 0 ? 'semeadura prevista' : v === 8 ? 'colhido em ' + fdt(isoToMs(t.colheita.data)) : Math.round(fr * 100) + '% do ciclo · dia ' + (Math.floor(I.dv.das) + 1))+'</small></div></div>';
   }
   function mpBalHit(sx, sy){
     var r = $('mpMap').getBoundingClientRect(), els = document.elementsFromPoint ? document.elementsFromPoint(r.left + sx, r.top + sy) : [];
@@ -2999,10 +3014,11 @@ function run(inp){
     var area = 0; polys.forEach(function(P){ var a = 0; for (var i = 0, j = P.length - 1; i < P.length; j = i++) a += (P[j][0] + P[i][0]) * (P[j][1] - P[i][1]); area += Math.abs(a / 2); });
     var step = Math.sqrt(area / 900), rowS = Math.max(.28, step * 1.25), inS = Math.max(.2, step * .8), PL = [], n = 0;
     function inside(x, z){ return polys.some(function(P){ return pip(x, z, P); }); }
-    for (var z = -7; z < 7; z += rowS) for (var x = -7; x < 7; x += inS){ n++; var xx = x + (lavR(n) - .5) * inS * .3; if (inside(xx, z)) PL.push({ x: xx, z: z, r: lavR(n + 7) }); }
-    L3 = { k: k, v: v, fr: lavFrac(I), polys: polys, PL: PL, rowS: rowS, hF: mo.porte === 'alto' ? 1.12 : 1, nlF: mo.ram === 'alta' ? 1 : .85, yaw: .6, pit: .55, drag: null, dirty: true, run: false };
+    var meio = isMeio(t), ri = 0;
+    for (var z = -7; z < 7; z += rowS, ri++) for (var x = -7; x < 7; x += inS){ n++; var xx = x + (lavR(n) - .5) * inS * .3, cn = meio && meioCane(ri); if (cn && (n % 2)) continue; if (inside(xx, z)) PL.push({ x: xx, z: z, r: lavR(n + 7), cane: cn }); }
+    L3 = { meio: meio, k: k, v: v, fr: lavFrac(I), polys: polys, PL: PL, rowS: rowS, hF: mo.porte === 'alto' ? 1.12 : 1, nlF: mo.ram === 'alta' ? 1 : .85, yaw: .6, pit: .55, drag: null, dirty: true, run: false };
     $('t3Title').textContent = t.nome + ' em 3D';
-    $('t3Info').textContent = (vv ? vv.nome : '') + ' · ' + lavStageTxt(I, v) + ' · ' + PL.length + ' plantas ilustrativas (a densidade real seria grande demais para desenhar).';
+    $('t3Info').textContent = (vv ? vv.nome : '') + ' · ' + lavStageTxt(I, v) + (meio ? ' · Meiosi: faixas de soja entre as linhas de cana' : '') + ' · ' + PL.length + ' plantas ilustrativas (a densidade real seria grande demais para desenhar).';
     $('t3Bal').innerHTML = lavBalloon(k, [0, 0], false, false).replace('style="transform:translate(0px,0px)"', '');
     $('dlgT3').hidden = false; t3Size();
     if (!L3.run){ L3.run = true; requestAnimationFrame(t3Loop); }
@@ -3020,10 +3036,13 @@ function run(inp){
     L3.polys.forEach(function(P){ ctx.beginPath(); P.forEach(function(p, i){ var q = t3P(c, p[0], 0, p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fillStyle = soil; ctx.fill();
       ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(60,38,20,.35)'; ctx.lineWidth = 1; for (var z = -7; z < 7; z += L3.rowS){ var a = t3P(c, -8, 0, z), b = t3P(c, 8, 0, z); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } ctx.restore();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); });
-    if (v >= 0 && v < 8){
-      var h = [.08, .25, .45, .52, .56, .58, .55, .45][v] * L3.hF, nl = Math.round([2, 4, 7, 8, 8, 8, 8, 0][v] * L3.nlF), lr = [.07, .1, .13, .14, .15, .15, .14, 0][v];
+    if (true){
+      var VS = v >= 0 && v < 8, h = VS ? [.08, .25, .45, .52, .56, .58, .55, .45][v] * L3.hF : 0, nl = VS ? Math.round([2, 4, 7, 8, 8, 8, 8, 0][v] * L3.nlF) : 0, lr = VS ? [.07, .1, .13, .14, .15, .15, .14, 0][v] : 0;
       var greens = ['#3f8a2c', '#5aa83c', '#76c04f'], yel = ['#b8a033', '#d4bd45', '#9c8a2a'];
       L3.PL.map(function(p){ return { p: p, q: t3P(c, p.x, 0, p.z) }; }).sort(function(a, b){ return b.q[2] - a.q[2]; }).forEach(function(o){ var p = o.p, q = o.q, k = q[3], j = .8 + p.r * .4, ht = h * j; if (q[2] < .5) return;
+        if (p.cane){ t3Cane(ctx, c, p, k); return; }
+        if (v === 8){ var sa = t3P(c, p.x - .05, 0, p.z), sb = t3P(c, p.x + .05, .03, p.z); ctx.strokeStyle = '#d8c08a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sa[0], sa[1]); ctx.lineTo(sb[0], sb[1]); ctx.stroke(); return; }
+        if (!VS) return;
         var top = t3P(c, p.x, ht, p.z); ctx.strokeStyle = v >= 7 ? '#6b4f2a' : '#3d6e22'; ctx.lineWidth = Math.max(.6, k * .02); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
         if (v === 0){ ctx.fillStyle = '#a8d86b'; ctx.beginPath(); ctx.ellipse(top[0] - k * .03, top[1], k * .035, k * .018, 0, 0, 7); ctx.ellipse(top[0] + k * .03, top[1], k * .035, k * .018, 0, 0, 7); ctx.fill(); return; }
         for (var i = 0; i < nl; i++){ var tt = nl > 1 ? i / (nl - 1) : 1, y = ht * (.35 + .65 * tt), a = i * 2.4 + p.r * 6, rr = lr * j * (.7 + .5 * (1 - Math.abs(tt - .6))), lp = t3P(c, p.x + Math.cos(a) * rr * .9, y, p.z + Math.sin(a) * rr * .9), pal = v === 6 && p.r < .75 ? yel : greens;
@@ -3031,8 +3050,17 @@ function run(inp){
         if (v === 3 && p.r > .3){ var f = t3P(c, p.x + .05, ht * .6, p.z); ctx.fillStyle = '#b48be8'; ctx.beginPath(); ctx.arc(f[0], f[1], Math.max(1, k * .022), 0, 7); ctx.fill(); }
         if (v >= 4){ ctx.strokeStyle = v >= 7 ? '#9a7444' : v === 6 ? '#b8a03c' : '#8fd36a'; ctx.lineWidth = Math.max(1, k * .03); ctx.lineCap = 'round';
           for (var m = 0; m < (v === 4 ? 2 : 3); m++){ var aa = m * 2.1 + p.r * 4, yy = ht * (.3 + m * .15), s = t3P(c, p.x + Math.cos(aa) * .04, yy, p.z + Math.sin(aa) * .04), e = t3P(c, p.x + Math.cos(aa) * .09, yy - .06, p.z + Math.sin(aa) * .09); ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(e[0], e[1]); ctx.stroke(); } } });
-    } else if (v === 8){ ctx.strokeStyle = '#d8c08a'; ctx.lineWidth = 1; L3.PL.forEach(function(p){ var a = t3P(c, p.x - .05, 0, p.z), b = t3P(c, p.x + .05, .03, p.z); if (a[2] < .5) return; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }); }
+    }
     var bb = t3P(c, 0, 1.3, 0), bl = $('t3Bal'); bl.style.left = bb[0] + 'px'; bl.style.top = bb[1] + 'px'; L3.dirty = false;
+  }
+  function t3Cane(ctx, c, p, k){
+    var ht = 1.2 * (.88 + p.r * .25), lw = Math.max(1, k * .028); ctx.lineCap = 'round';
+    for (var s = 0; s < 3; s++){ var ox = (s - 1) * .035 + (p.r - .5) * .02, lean = (s - 1) * .05, b0 = t3P(c, p.x + ox, 0, p.z), t0 = t3P(c, p.x + ox + lean, ht * (s === 1 ? 1 : .88), p.z);
+      ctx.strokeStyle = s === 1 ? '#8aa443' : '#6f8a34'; ctx.lineWidth = lw * 1.3; ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(t0[0], t0[1]); ctx.stroke(); }
+    var LC = ['#3f8a2c', '#5aa83c', '#4f9a34', '#76c04f'];
+    for (var i = 0; i < 7; i++){ var a = i * 2.25 + p.r * 6, y0 = ht * (.5 + .5 * (i / 6)), L = .3 + .12 * lavR(i + p.r * 50),
+        P0 = t3P(c, p.x + Math.cos(a) * .02, y0, p.z + Math.sin(a) * .02), P1 = t3P(c, p.x + Math.cos(a) * L * .5, y0 + .16, p.z + Math.sin(a) * L * .5), P2 = t3P(c, p.x + Math.cos(a) * L, y0 - .22, p.z + Math.sin(a) * L);
+      ctx.strokeStyle = LC[i % 4]; ctx.lineWidth = lw * (1.1 - i * .06); ctx.beginPath(); ctx.moveTo(P0[0], P0[1]); ctx.quadraticCurveTo(P1[0], P1[1], P2[0], P2[1]); ctx.stroke(); }
   }
   var t3Last = 0;
   function t3Loop(ts){ if (!L3 || $('dlgT3').hidden){ if (L3) L3.run = false; return; } if (!L3.drag && ts - t3Last > 60){ L3.yaw += .004; L3.dirty = true; t3Last = ts; } if (L3.dirty) t3Draw(); requestAnimationFrame(t3Loop); }
