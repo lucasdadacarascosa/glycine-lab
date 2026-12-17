@@ -477,6 +477,12 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @keyframes vin0 { from { opacity: 0; } to { opacity: 1; } }
 .sico { display: inline-flex; width: 20px; height: 20px; vertical-align: -5px; margin-right: 4px; color: var(--good); }
 .sico svg { width: 100%; height: 100%; }
+details.acard { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+details.acard > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; min-height: 32px; }
+details.acard > summary::-webkit-details-marker { display: none; }
+details.acard > summary::after { content: '▾'; color: var(--muted); margin-left: 4px; transition: transform .2s; } details.acard[open] > summary::after { transform: rotate(180deg); }
+details.acard > summary > span:first-child { flex: 1; }
+details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 .acard .ast { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: #fff; }
 .acard .ast.ok { background: #2f8a4a; } .acard .ast.lo { background: #c0612b; } .acard .ast.hi { background: #2f6fbf; } .acard .ast.na { background: #8a8f88; }
 .acard .asum { font-size: 14px; line-height: 1.4; } .acard .asum b { font-weight: 700; }
@@ -718,7 +724,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 61</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 62</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -890,7 +896,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v61</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v62</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
@@ -928,7 +934,7 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 61 · 16/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 62 · 16/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1076,7 +1082,6 @@ body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     <div class="hcyc"><div class="hh"><span id="hCyc"></span><span id="hHarv"></span></div><div class="hsegs pict" id="hSegs" aria-hidden="true"></div><div class="hlab" id="hLab" aria-hidden="true" hidden></div></div>
     <div class="semloc" id="hSemLoc" hidden></div>
     <div class="wcard" id="hWx"></div>
-    <div class="wcard acard" id="hAgua" hidden></div>
     <div class="repl" id="replMain" hidden></div>
     <div class="risk" id="hRisk"></div>
     <div class="tiles ring3" id="hTiles"></div>
@@ -2046,14 +2051,14 @@ function run(inp){
   }
   function aguaCls(at, exc, e, r, dC){ return e < 15 ? 'na' : (at < 0.85 || dC > 20) ? 'lo' : (r > 2.5 * e && exc > 100) ? 'hi' : 'ok'; }
   var ACLS = { ok: 'Ideal', lo: 'Abaixo', hi: 'Acima', na: 'Início' };
-  function renderAgua(r, das, phase){
-    var box = $('hAgua'), W = r.wat;
-    if (!W || !W.days || !W.days.length || phase === 'antes' || !(W.taw > 0)){ box.hidden = true; return; }
-    var D = W.days, N = D.length, fim = phase === 'fim' || (curId && talhoes[curId] && talhoes[curId].colheita), d0 = fim ? N : Math.max(0, Math.min(N, Math.floor(das)));
+  function aguaHTML(r, das, phase, tid){
+    var W = r.wat;
+    if (!W || !W.days || !W.days.length || phase === 'antes' || !(W.taw > 0)) return null;
+    var D = W.days, N = D.length, fim = phase === 'fim' || (tid && talhoes[tid] && talhoes[tid].colheita), d0 = fim ? N : Math.max(0, Math.min(N, Math.floor(das)));
     var cr = 0, ce = 0, ca = 0, defC = 0, nM = 0, nO = 0, cR = [], cE = [], cA = [];
     for (var d = 0; d < d0; d++){ var x = D[d]; cr += x.r; ce += x.e; ca += x.a; if (x.si >= ACR[0] && x.si <= ACR[1]) defC += x.e - x.a; if (x.src === 'm' || x.src === 'c') nM++; else nO++; cR.push(cr); cE.push(ce); cA.push(ca); }
     var sNow = d0 > 0 ? D[d0 - 1].s : W.taw, exc = Math.max(0, cr + W.taw - sNow - ca), at = ce > 0 ? ca / ce : 1, cls = aguaCls(at, exc, ce, cr, defC);
-    var h = '<div class="wt"><span>Água no ciclo</span><span class="ast '+cls+'">'+ACLS[cls]+'</span></div>';
+    var h = '';
     var dia = fim ? 'No ciclo todo' : 'Da semeadura até ontem ('+fmt(d0)+(d0 === 1 ? ' dia' : ' dias')+')';
     var sum = dia+': <b>'+fmt(cr, 0)+' mm de chuva</b> para <b>'+fmt(ce, 0)+' mm de demanda</b> da soja. ';
     if (cls === 'na') sum += 'Ainda é cedo para avaliar: a planta consome pouco nos primeiros dias.';
@@ -2093,8 +2098,17 @@ function run(inp){
         h += '<div><b>'+o.n+'</b><em class="'+c2+'">'+ACLS[c2]+'</em><span>fecha com ~'+fmt(rT, 0)+' mm de chuva para ~'+fmt(eT, 0)+' mm de demanda · solo atende '+fmt(atT * 100, 0)+'%'+(dC > 8 ? ' · falta ~'+fmt(dC, 0)+' mm na floração e no enchimento' : '')+'</span></div>'; });
       h += '</div><div class="afn">'+(nf ? 'Os próximos '+nf+(nf === 1 ? ' dia usam' : ' dias usam')+' a previsão da Open-Meteo; depois, ' : 'Sem previsão importada: ')+'a chuva e a ETo médias de cada mês em Araraquara (normal), 30% mais chuva (mais chuvoso), 35% menos (mais seco) ou a média com 21 dias seguidos sem chuva a partir do R4 (veranico). A chuva média vem espalhada todo dia, então os cenários seco e normal tendem a parecer melhores do que um ano real com estiagens: o veranico mostra esse risco. É especulação, não previsão. Demanda = ETo × coeficiente da soja em cada estádio; o solo guarda até '+fmt(W.taw, 0)+' mm na zona das raízes. A distribuição importa tanto quanto o total: veja a faixa roxa.</div>';
     } else h += '<div class="afn">Demanda = ETo × coeficiente da soja em cada estádio; o solo guarda até '+fmt(W.taw, 0)+' mm na zona das raízes. Exigência típica da soja: 450 a 800 mm por ciclo.</div>';
-    box.innerHTML = h; box.hidden = false;
+    return { cls: cls, html: h };
   }
+  // Água no ciclo na aba Clima: um bloco recolhível por talhão (cada um tem a própria semeadura)
+  function aguaBlock(k){
+    var t = talhoes[k]; if (!t) return '';
+    try { var e = evalT(t), ph = phenology(Object.assign({}, e.s, { auto: true })), cyc = ph.dur.reduce(function(a, b){ return a + b; }, 0), das = ph.das, phase = das < 0 ? 'antes' : das >= cyc ? 'fim' : 'curso', o = aguaHTML(e.r, das, phase, k); } catch(err){ return ''; }
+    if (!o) return '<div class="cs">Água no ciclo · '+esc(t.nome)+': começa a contar na semeadura.</div>';
+    return '<details class="acard"'+(AOPEN[k] ? ' open' : '')+' data-agua="'+esc(k)+'"><summary><span>Água no ciclo · '+esc(t.nome)+'</span><span class="ast '+o.cls+'">'+ACLS[o.cls]+'</span></summary><div class="abody">'+o.html+'</div></details>';
+  }
+  var AOPEN = {};
+  document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
     if (e.target.closest('[data-wx]') && !safraFechada(curSafra)) $('openWx').click();
     if (e.target.closest('[data-pluv]') && !safraFechada(curSafra)){ $('fPData').value = addDays(state.today, -1); $('fPData').max = state.today; $('fPmm').value = ''; $('fPErr').textContent = ''; pArm = false; $('fP2').querySelector('[type=submit]').textContent = 'Salvar'; $('fPWho').textContent = wxLoc(curId).nome + ': a chuva vale para todos os talhões desta área.'; renderPList(); $('dlgP2').hidden = false; $('fPmm').focus(); }
@@ -2138,7 +2152,7 @@ function run(inp){
     var tetoTxt = 'Teto sustentado: <b class="num">'+(lv >= 130 ? '130+' : lv < 40 ? '<40' : fmt(lv))+' sc/ha</b>'+(lv >= pot ? ' (o potencial cabe inteiro)' : ' · limita '+esc(LN[lk]));
     var sowMs = DAY0 + state.sow*864e5;
     $('hCyc').innerHTML = (phase === 'curso' ? '<span class="sico">'+icoSvg(ST_ICO[state.stage], 2)+'</span>' : '') + esc(phase === 'antes' ? sowLbl(state, state.today) : phase === 'fim' ? 'Ciclo completo' : 'Dia '+fmt(Math.floor(das)+1)+' de '+fmt(Math.round(cyc))+' · '+sname(STAGES[state.stage]));
-    renderWx(r, durs, das, phase); try { renderAgua(r, das, phase); } catch(e){ $('hAgua').hidden = true; }
+    renderWx(r, durs, das, phase);
     var dCl = Math.round(cyc - r.cycleBase);
     $('hHarv').textContent = (sowRng(state)[1] > sowRng(state)[0] ? 'semeadura '+sowFmt(state)+' · ' : '')+'colheita ~'+fdt(sowMs + cyc*864e5)+(dCl ? ' ('+(dCl > 0 ? '+' : '−')+Math.abs(dCl)+' d pelo clima)' : '');
     var st0 = 0, segs = '', labs = '';
@@ -4531,6 +4545,7 @@ function run(inp){
     return '<div class="ccard cc2"><div class="chead"><div><h2>'+esc(nome)+'</h2><div class="cs">'+esc(sub)+'</div></div></div>'
       + '<div class="wst"><div><b class="num">'+(cyc.length === 1 && cyc[0].rc && cyc[0].rc.n && !cyc[0].rc.antes ? fmt(cyc[0].rc.mm, 0) : cyc.length > 1 ? '·' : '—')+'</b><span>mm · ciclo</span></div><div><b class="num">'+fmt(s7, 0)+'</b><span>mm · últimos 7 dias</span></div><div><b class="num">'+fmt(f7, 0)+'</b><span>mm · próximos 7 (prev.)</span></div></div>'
       + (cyc.length > 1 ? '<div class="cs">Ciclo: '+cyc.map(function(x){ return esc(x.n)+' '+(x.rc && x.rc.n && !x.rc.antes ? fmt(x.rc.mm, 0)+' mm' : '—'); }).join(' · ')+'</div>' : '')
+      + L.map(aguaBlock).join('')
       + '<div class="cs">'+(lastP ? 'Pluviômetro: última leitura '+fdt(isoToMs(lastP.k))+' ('+fmt(lastP.mm, lastP.mm < 10 ? 1 : 0)+' mm)' : 'Sem leituras de pluviômetro: usa a Open-Meteo')+'</div>'
       + (bz.n >= 3 && bz.pct != null ? '<div class="cbias"><div class="cs">Open-Meteo marcou <b>'+fmt(Math.abs(bz.pct), 0)+'% '+(bz.pct >= 0 ? 'a mais' : 'a menos')+'</b> que o pluviômetro ('+bz.n+' leituras'+(bz.nz ? '; '+Math.round(bz.zeroRate * 100)+'% das garoas não caíram' : '')+').</div>'
           + (bz.ok ? '<label class="hnb"><input type="checkbox" data-corr="'+esc(key)+'"'+(c.corr ? ' checked' : '')+'> Corrigir os dias sem leitura e a previsão</label>' : '<div class="cs">Correção automática libera com '+BIAS_MIN+' leituras (faltam '+(BIAS_MIN - bz.n)+').</div>')+'</div>' : '')
