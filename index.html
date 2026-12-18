@@ -531,6 +531,15 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 .aico svg { width: 24px; height: 24px; }
 @media (prefers-reduced-motion: reduce) { .vin-f, .vin-b, .vin-0 { animation: none; } }
 .repl{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2,rgba(0,0,0,.03));font-size:13px;line-height:1.45}.repl .rsrc{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.psrch{display:flex;align-items:center;gap:8px;margin:12px 0 2px;padding:0 12px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted)}
+.psrch input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none;min-height:44px}
+.psrch input::-webkit-search-cancel-button{display:none}.psrch button{border:0;background:transparent;color:var(--muted);font-size:16px;min-width:36px;min-height:36px;cursor:pointer}
+.sres{display:grid;gap:6px;margin-top:10px}.sres .sg{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+.sres .sr{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sres .sr a.sm{flex:1;min-width:0;color:inherit;text-decoration:none;display:grid;gap:2px}.sres .sr b{font-size:15px}.sres .sr span{font-size:12.5px;color:var(--muted)}
+.sres .sr mark{background:rgba(214,170,40,.35);color:inherit;border-radius:3px}.sres .sr .smap{flex:0 0 auto;min-height:38px;padding:0 12px;display:inline-flex;align-items:center;border-radius:10px;border:1px solid var(--line);color:inherit;text-decoration:none;font-size:13px}
+.sres .sr .sbad{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;background:#c0612b;color:#fff;margin-left:6px;vertical-align:middle}
+.sres .sempty{font-size:14px;color:var(--muted);padding:10px 2px}
 .pfilt{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}.pfilt:empty{display:none}
 .pfilt button{font:inherit;font-size:13px;padding:6px 12px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .pfilt button[aria-pressed="true"]{background:var(--ink,#123321);color:var(--bg,#fff);border-color:transparent}
@@ -724,7 +733,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 65</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 66</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -896,9 +905,11 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v65</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v66</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
+  <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
+  <div class="sres" id="pRes" hidden></div>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
   <div class="cards" id="pCards"></div>
   <button type="button" class="newp" id="newP" style="margin-top:12px">+ Nova fazenda</button>
@@ -934,7 +945,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 65 · 18/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 66 · 18/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2797,7 +2808,7 @@ function run(inp){
       g += '<text x="'+cx.toFixed(1)+'" y="'+(cy + 4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">'+esc(o.nm)+'</text>'; }); }
     return '<svg class="'+(cls || 'shp')+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Esboço do contorno">'+g+'</svg>';
   }
-  function renderProjects(){ try { updBadge(); } catch(e){}
+  function renderProjects(){ try { updBadge(); } catch(e){} setTimeout(function(){ try { if ($('pSearch').value !== PQ) $('pSearch').value = PQ; renderBusca(); } catch(e){} }, 0);
     $('pRain').hidden = safraFechada(curSafra) || !Object.keys(talhoes).length;
     autoWx(null, function(){ try { updBadge(); } catch(e){} });
     (function(){ var ids = Object.keys(talhoes), nC = ids.filter(function(k){ return talhoes[k].colheita; }).length, fe = safraFechada(curSafra);
@@ -4786,6 +4797,36 @@ function run(inp){
   $('fPCancel').addEventListener('click', closePForm);
   $('dlgP').addEventListener('click', function(e){ if (e.target === $('dlgP')) closePForm(); });
   $('newP').addEventListener('click', function(){ openPForm(null); });
+  // ===== busca de áreas: talhões e fazendas por nome, fazenda ou cultivar =====
+  var PQ = '';
+  function sNorm(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function sMark(txt, q){ var t = String(txt || ''), n = sNorm(t), i = q ? n.indexOf(q) : -1; if (i < 0) return esc(t); return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); }
+  function renderBusca(){
+    var q = sNorm(PQ).trim(), box = $('pRes'), on = !!q;
+    $('pSearchX').hidden = !PQ; box.hidden = !on; $('pCards').hidden = on; $('pFilt').style.display = on ? 'none' : ''; $('newP').hidden = on; $('pClose').style.display = on ? 'none' : '';
+    if (!on){ box.innerHTML = ''; return; }
+    var words = q.split(/\s+/).filter(function(w){ return w.length >= 2; }), T = [], F = [], T2 = [], F2 = []; if (!words.length) words = [q];
+    var hit = function(hay, A, B, k){ if (hay.indexOf(q) >= 0) A.push(k); else if (words.length > 1 && words.every(function(w){ return hay.indexOf(w) >= 0; })) B.push(k); };
+    Object.keys(talhoes).forEach(function(k){ var t = talhoes[k], pd = projData(projOf(t)) || {}, vv = VARIETIES[+t.inputs.vari]; hit(sNorm([t.nome, pd.nome, vv ? vv.nome : '', t.pl || '', isMeio(t) ? 'meiosi' : ''].join(' · ')), T, T2, k); });
+    projIds().forEach(function(p){ var pd = projData(p); if (pd) hit(sNorm(pd.nome), F, F2, p); });
+    if (!T.length) T = T2; if (!F.length) F = F2;
+    var score = function(name){ var n = sNorm(name); return n === q ? 0 : n.indexOf(q) === 0 ? 1 : n.indexOf(q) >= 0 ? 2 : 3; };
+    T.sort(function(a, b){ return score(talhoes[a].nome) - score(talhoes[b].nome) || talhoes[a].nome.localeCompare(talhoes[b].nome, 'pt-BR'); });
+    F.sort(function(a, b){ return score(projData(a).nome) - score(projData(b).nome) || projData(a).nome.localeCompare(projData(b).nome, 'pt-BR'); });
+    var w0 = words[0] || '', h = '';
+    if (T.length){ h += '<div class="sg">Talhões · ' + T.length + '</div>';
+      T.slice(0, 60).forEach(function(k){ var t = talhoes[k], pd = projData(projOf(t)) || {}, vv = VARIETIES[+t.inputs.vari];
+        h += '<div class="sr"><a class="sm" href="#t-' + esc(k) + '"><b>' + sMark(t.nome, w0) + (t.semLoc ? '<i class="sbad" style="font-style:normal">sem local</i>' : '') + '</b><span>' + sMark(pd.nome || 'Sem fazenda', w0) + ' · ' + (vv ? sMark(shortV(+t.inputs.vari), w0) : '') + ' · ' + fmt(+t.area || 0, 2) + ' ha' + (isMeio(t) ? ' · Meiosi' : '') + '</span></a>'
+          + '<a class="smap" href="#mapa-t-' + esc(k) + '" aria-label="Ver ' + esc(t.nome) + ' no mapa">' + (t.semLoc ? 'Definir' : 'Mapa') + '</a></div>'; }); }
+    if (F.length){ h += '<div class="sg">Fazendas · ' + F.length + '</div>';
+      F.forEach(function(p){ var pd = projData(p), n = Object.keys(talhoes).filter(function(k){ return projOf(talhoes[k]) === p; }), ha = n.reduce(function(a, k){ return a + (+talhoes[k].area || 0); }, 0);
+        h += '<div class="sr"><a class="sm" href="#p-' + esc(p) + '"><b>' + sMark(pd.nome, w0) + '</b><span>' + n.length + (n.length === 1 ? ' talhão' : ' talhões') + ' · ' + fmt(ha, 1) + ' ha</span></a></div>'; }); }
+    if (!h) h = '<div class="sempty">Nada encontrado para "' + esc(PQ) + '". Busque pelo nome do talhão, da fazenda ou da cultivar (ex.: Fúria, 95Y95, Meiosi).</div>';
+    box.innerHTML = h;
+  }
+  $('pSearch').addEventListener('input', function(){ PQ = this.value; renderBusca(); });
+  $('pSearch').addEventListener('keydown', function(e){ if (e.key === 'Escape'){ this.value = ''; PQ = ''; renderBusca(); } if (e.key === 'Enter'){ var a = document.querySelector('#pRes .sm'); if (a) location.hash = a.getAttribute('href').slice(1); } });
+  $('pSearchX').addEventListener('click', function(){ $('pSearch').value = ''; PQ = ''; renderBusca(); $('pSearch').focus(); });
   $('pEdit').addEventListener('click', function(){ if (curProj && curProj !== SEM) openPForm(curProj); });
   $('toProj').addEventListener('click', function(){ location.hash = 'projetos'; });
   function pDisarm(){ if (pDelArm){ clearTimeout(pDelArm); pDelArm = null; } $('pDel').classList.remove('armed'); $('pDel').textContent = 'Excluir'; }
