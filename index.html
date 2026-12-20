@@ -335,7 +335,7 @@ a.arow:hover { border-color: var(--accent); }
 .card, .panel, .kpis div, .risk, .tile, .hsplit, .wcard, .arow, .ltot div, .rcard:not(.first), .dbox { border-color: transparent; }
 .card, .arow, .wcard, .risk, .hsplit, .ltot div { border-radius: 18px; }
 body.hasnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(10px + env(safe-area-inset-bottom)); }
+.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(10px + env(safe-area-inset-bottom)); }
 .bnav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: var(--muted); text-decoration: none; font-size: 11.5px; border-radius: 12px; }
 .bnav a svg { width: 22px; height: 22px; }
 .bnav a[aria-current="page"] { color: var(--good); font-weight: 700; }
@@ -633,7 +633,8 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 .trw{display:flex;gap:6px;align-items:stretch}.trw .trow{flex:1 1 auto;min-width:0}
 .tmap{flex:0 0 44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}.tmap svg{width:20px;height:20px}
 .pmapb{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:var(--good);background:transparent;border:0;padding:4px 0;min-height:36px;cursor:pointer}.pmapb svg{width:18px;height:18px}
-.bnav a{font-size:11px}
+.bnav a{font-size:10.5px}
+.bnav a svg{width:20px;height:20px}
 .mpparts{display:flex;gap:6px;overflow-x:auto}.mpparts button{font:inherit;font-size:13px;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .mpparts button[aria-pressed="true"]{background:var(--good);color:#fff;border-color:transparent}
 .mpbt .mpmv{grid-column:1/-1}
@@ -733,7 +734,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 66</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 68</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -813,6 +814,52 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div></div>
 <div class="dlg" id="dlgNT" hidden><div class="dbox" role="dialog" aria-labelledby="ntT"><h2 id="ntT">Talhão criado</h2><p class="cs" id="ntTxt">Quer desenhar o contorno agora? O mapa abre centralizado no pino.</p>
   <div class="fbtn"><button type="button" class="btn ghost" id="ntLater">Agora não</button><button type="button" class="btn" id="ntDraw">Desenhar contorno</button></div></div></div>
+<div class="dlg" id="dlgFsM" hidden><div class="dbox hbox" role="dialog" aria-labelledby="fsMT">
+  <div class="hhead"><h2 id="fsMT">Monitoramento</h2><button type="button" class="btn ghost" id="fsMX">Fechar</button></div>
+  <label class="fl">Talhão<select id="fsMTal"></select></label>
+  <div class="ocl">O que você encontrou</div><div class="occh" id="fsMCls" role="group" aria-label="Tipo"></div>
+  <label class="fl">Alvo<select id="fsMK"></select></label>
+  <div class="ocinfo" id="fsMInfo" hidden></div>
+  <label class="fl" id="fsMMedL">Como foi medido<select id="fsMMed"></select></label>
+  <div class="frow"><label class="fl" id="fsMValL">Valor<input id="fsMVal" type="number" inputmode="decimal" min="0" step="0.5"></label><label class="fl">Data<input type="date" id="fsMD"></label></div>
+  <div class="cs" id="fsMNv"></div>
+  <label class="fl">Observação<textarea id="fsMObs" rows="2" placeholder="Reboleira perto do carreador, baixeiro com pústula"></textarea></label>
+  <p class="ferr" id="fsMErr" role="alert"></p>
+  <div class="fbtn"><button type="button" class="btn ghost" id="fsMDel" hidden>Excluir</button><button type="button" class="btn" id="fsMSave">Salvar</button></div>
+</div></div>
+
+<div class="dlg" id="dlgFsA" hidden><div class="dbox hbox" role="dialog" aria-labelledby="fsAT">
+  <div class="hhead"><h2 id="fsAT">Aplicação</h2><button type="button" class="btn ghost" id="fsAX">Fechar</button></div>
+  <label class="fl">Talhão<select id="fsATal"></select></label>
+  <label class="fl">Produto<select id="fsAProd"></select></label>
+  <div class="ocinfo" id="fsAInfo" hidden></div>
+  <div class="ocl">Alvos desta aplicação</div><div class="occh" id="fsAAlvos" role="group" aria-label="Alvos"></div>
+  <div class="frow"><label class="fl">Dose aplicada<input id="fsADose" placeholder="0,5 L/ha"></label><label class="fl">Data<input type="date" id="fsAD"></label></div>
+  <div class="frow"><label class="fl">Residual (dias)<input id="fsARes" type="number" inputmode="numeric" min="0" max="60" step="1"></label><label class="fl">Carência (dias)<input id="fsACar" type="number" inputmode="numeric" min="0" max="120" step="1"></label></div>
+  <label class="fl">Eficiência esperada<select id="fsAEf"></select></label>
+  <label class="fl">Observação<textarea id="fsAObs" rows="2" placeholder="Volume de calda, hora da aplicação, adjuvante"></textarea></label>
+  <div class="cs" id="fsACarAv"></div>
+  <p class="ferr" id="fsAErr" role="alert"></p>
+  <div class="fbtn"><button type="button" class="btn ghost" id="fsADel" hidden>Excluir</button><button type="button" class="btn" id="fsASave">Salvar</button></div>
+</div></div>
+
+<div class="dlg" id="dlgFsP" hidden><div class="dbox hbox" role="dialog" aria-labelledby="fsPT">
+  <div class="hhead"><h2 id="fsPT">Produto</h2><button type="button" class="btn ghost" id="fsPX">Fechar</button></div>
+  <label class="fl">Nome comercial<input id="fsPN" placeholder="Fox Xpro"></label>
+  <label class="fl">Ingrediente ativo<input id="fsPIa" placeholder="bixafen + protioconazol + trifloxistrobina"></label>
+  <div class="frow"><label class="fl">Tipo<select id="fsPT2"></select></label><label class="fl">Grupo (IRAC/FRAC)<input id="fsPGr" placeholder="FRAC 7 + 3 + 11"></label></div>
+  <label class="fl">Dose de bula<input id="fsPD" placeholder="0,5 L/ha"></label>
+  <div class="frow"><label class="fl">Residual (dias)<input id="fsPRes" type="number" inputmode="numeric" min="0" max="60"></label><label class="fl">Carência (dias)<input id="fsPCar" type="number" inputmode="numeric" min="0" max="120"></label></div>
+  <div class="ocl">Alvos registrados</div><div class="occh" id="fsPAl" role="group" aria-label="Alvos"></div>
+  <p class="ferr" id="fsPErr" role="alert"></p>
+  <div class="fbtn"><button type="button" class="btn ghost" id="fsPDel" hidden>Excluir</button><button type="button" class="btn" id="fsPSave">Salvar produto</button></div>
+</div></div>
+
+<div class="dlg" id="dlgFsI" hidden><div class="dbox hbox" role="dialog" aria-labelledby="fsIT">
+  <div class="hhead"><h2 id="fsIT">Ficha</h2><button type="button" class="btn ghost" id="fsIX">Fechar</button></div>
+  <div id="fsIBody"></div>
+</div></div>
+
 <div class="dlg" id="dlgOc" hidden><div class="dbox hbox" role="dialog" aria-labelledby="ocTitle">
   <div class="hhead"><h2 id="ocTitle">Nova ocorrência</h2><button type="button" class="btn ghost" id="ocClose">Fechar</button></div>
   <div class="ocwhere"><span class="cs" id="ocWhere"></span><button type="button" class="btn ghost" id="ocGps">Usar minha posição</button></div>
@@ -905,7 +952,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v66</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v68</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -944,8 +991,33 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <p class="note" style="margin-top:14px">O clima é buscado sozinho e vale para todos os talhões a até 2 km uns dos outros. Importe de novo de tempos em tempos (a cada visita ou uma vez por semana) para trazer a chuva que caiu e a previsão nova.</p>
 </div>
 
+<div class="lv" id="viewSan" hidden>
+  <div class="lhead"><div><h1>Sanidade</h1><div class="sub">Pragas e doenças: monitoramento, nível de ação, dano por fase e controle</div></div></div>
+  <div class="seg" id="sanTab" role="tablist"><button type="button" role="tab" data-v="mon">Monitoramento</button><button type="button" role="tab" data-v="apl">Aplicações</button><button type="button" role="tab" data-v="cat">Catálogo</button><button type="button" role="tab" data-v="prod">Produtos</button></div>
+  <div id="sanMon">
+    <div id="sanRel"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px"><button type="button" class="btn" id="sanNewM" style="min-height:48px">+ Monitoramento</button><button type="button" class="btn ghost" id="sanNewA" style="min-height:48px">+ Aplicação</button></div>
+    <div class="clist" id="sanList"></div>
+    <p class="note" style="margin-top:14px">Os níveis de ação são os do MIP-Soja da Embrapa (caderneta de campo, 2ª edição). O peso de cada alvo na produtividade vem de funções de dano publicadas, citadas em cada ficha do catálogo, e continua sendo uma estimativa: no campo o resultado depende da cultivar, do clima e da hora da aplicação.</p>
+  </div>
+  <div id="sanApl" hidden>
+    <button type="button" class="btn" id="sanNewA2" style="width:100%;min-height:48px;margin:10px 0 12px">+ Registrar aplicação</button>
+    <div class="clist" id="aplList"></div>
+    <p class="note" style="margin-top:14px">A carência é contada da aplicação até a colheita prevista pelo modelo. Onde o produto não traz a carência gravada, informe a que está na bula.</p>
+  </div>
+  <div id="sanCat" hidden>
+    <label class="fl" style="margin:10px 0"><input id="catBusca" placeholder="Buscar praga ou doença"></label>
+    <div class="clist" id="catList"></div>
+  </div>
+  <div id="sanProd" hidden>
+    <button type="button" class="btn" id="prNew" style="width:100%;min-height:48px;margin:10px 0 12px">+ Cadastrar produto</button>
+    <div class="clist" id="prList"></div>
+    <p class="note" style="margin-top:14px">Os produtos que já vêm no app são referências de ensaios da Embrapa, com a dose do ensaio. Cadastre aqui os que você usa, com a dose, o residual e a carência da bula.</p>
+  </div>
+</div>
+
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 66 · 18/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 68 · 20/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -961,6 +1033,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <a href="#andamento" data-v="viewAnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Andamento</a>
   <a href="#mapa" data-v="viewMapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
   <a href="#variedades" data-v="viewVar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8M12 12c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zM12 15c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/></svg>Variedades</a>
+  <a href="#sanidade" data-v="viewSan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4-2.5 7-6 7-10V5l-7-2-7 2v6c0 4 3 7.5 7 10z"/><path d="M12 8v7M9 11h6"/></svg>Sanidade</a>
   <a href="#clima" data-v="viewClima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3.5 3.5 0 0 1 0 7zM9 19v2M13 19v2"/></svg>Clima</a>
   <a href="#ajustes" data-v="viewAj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.4-1.4M5.6 18.4L7 17M17 17l1.4 1.4M5.6 5.6L7 7"/></svg>Ajustes</a>
 </nav>
@@ -1103,6 +1176,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
     <button type="button" class="btn ghost" id="openHist" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de visitas</button>
     <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
     <button type="button" class="btn ghost" id="openOc" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ocorrências</button>
+    <button type="button" class="btn ghost" id="openFs" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Pragas e doenças</button>
     <button type="button" class="btn ghost" id="openT3" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ver lavoura em 3D</button>
     <button type="button" class="btn ghost" id="openHarv" style="min-height:48px;font-size:15px;margin-top:8px;width:100%">Registrar colheita</button>
   </section>
@@ -1622,6 +1696,515 @@ function climEff(inp){
   for (let d = 0; d < 120; d++){ const c = climDay(inp.cm, sowMs + (d + 0.5) * 864e5, CEN[inp.cm].ver && d >= 75 && d < 75 + CEN[inp.cm].ver); r += c.rain; t += c.tmax; e += c.eto; }
   return Object.assign({}, inp, { chuva: r / 120 * 7, tmax: t / 120, eto: e / 120, _ce: 1 });
 }
+// ===== Fitossanidade (pragas e doenças): catálogo, níveis de ação e funções de dano =====
+// Níveis de ação: Embrapa Soja, Caderneta de campo para monitoramento de insetos na soja (2ª ed., 2021) e
+// Tecnologias de Produção de Soja. Coeficientes de dano: ensaios e funções de dano citadas em cada item (fo).
+// Doses: ensaios cooperativos da Embrapa e tabelas de inseticidas/fungicidas indicados; SEMPRE conferir
+// bula, registro no Agrofit e receituário agronômico antes de aplicar.
+const FSMED = {
+  lag:  { n:'lagartas > 1,5 cm por metro', u:'lag./m', st:0.5 },
+  desf: { n:'desfolha', u:'%', st:5, max:100 },
+  perc: { n:'percevejos por metro (ninfas > 0,3 cm + adultos)', u:'perc./m', st:0.5 },
+  vag:  { n:'vagens atacadas', u:'%', st:1, max:100 },
+  sev:  { n:'severidade na folha', u:'%', st:1, max:100 },
+  inc:  { n:'plantas com sintoma', u:'%', st:1, max:100 },
+  nin:  { n:'ninfas por folíolo', u:'ninfas', st:5 },
+  pl:   { n:'plantas atacadas', u:'%', st:5, max:100 },
+  adt:  { n:'adultos por metro', u:'adultos/m', st:0.5 },
+  cat:  { n:'infestação', u:'', st:1, cats:['baixa','média','alta'] },
+};
+// Sensibilidade da planta à perda de área foliar, por estádio: fração do potencial perdida com 100% de
+// desfolha naquele estádio. R5 é o estádio mais sensível (Embrapa; ensaios de desfolha artificial).
+const FSDESF = [0.12, 0.18, 0.22, 0.26, 0.45, 0.48, 0.58, 0.62, 0.72, 0.35, 0.06];
+// Desfolha tolerada sem perda econômica: 30% no vegetativo e 15% no reprodutivo (MIP-Soja).
+const FSTOL  = [30, 30, 30, 30, 15, 15, 15, 15, 15, 15, 20];
+// Peso do estádio na formação do grão, para dano direto em vagem/grão
+const FSGRAO = [0, 0, 0, 0, 0.05, 0.10, 0.20, 0.20, 0.35, 0.10, 0];
+const FSCAT = { praga:'Pragas', doenca:'Doenças' };
+
+const FSCAT_ITENS = [
+  // ---------- LAGARTAS ----------
+  { k:'ant', c:'praga', g:'Lagartas desfolhadoras', n:'Lagarta-da-soja', sci:'Anticarsia gemmatalis',
+    med:['lag','desf'], bt:'cry1ac',
+    nv:[['lag', 20, 'em qualquer estádio, lagartas maiores que 1,5 cm'], ['desf', 30, 'no vegetativo'], ['desf', 15, 'no reprodutivo']],
+    crit:'Todo o ciclo; o dano pesa mais de R3 a R5, quando a planta enche o grão.',
+    dano:'desf',
+    sin:'Desfolha de baixo para cima, folhas rendilhadas e depois só as nervuras; a lagarta se contorce quando tocada.',
+    ctl:{
+      cult:['Semeadura na época recomendada e cultivar de ciclo adequado.','Preservar inimigos naturais: só aplicar acima do nível de ação.','Monitorar com pano-de-batida 1 vez por semana (6 pontos até 10 ha, 8 de 11 a 30 ha, 10 de 31 a 100 ha).'],
+      bio:['Baculovirus anticarsia (específico da lagarta-da-soja).','Bacillus thuringiensis.','Parasitoides e predadores naturais (tesourinha, percevejo predador, aranhas).'],
+      quim:['clor','difl','trif','tlc','lamb']
+    },
+    fo:['Embrapa Soja — Caderneta de campo para monitoramento de insetos na soja, 2ª ed. (2021)','Embrapa — Manejo Integrado de Pragas (MIP) na cultura da soja, Doc. 143'] },
+
+  { k:'fal', c:'praga', g:'Lagartas desfolhadoras', n:'Falsa-medideira', sci:'Chrysodeixis includens',
+    med:['lag','desf'], bt:'cry1ac',
+    nv:[['lag', 20, 'lagartas maiores que 1,5 cm'], ['desf', 30, 'no vegetativo'], ['desf', 15, 'no reprodutivo']],
+    crit:'Mais frequente no reprodutivo; come do baixeiro para cima e é difícil de enxergar.',
+    dano:'desf',
+    sin:'Lagarta verde com movimento de mede-palmo; desfolha de dentro para fora do dossel, com janelas na folha.',
+    ctl:{
+      cult:['Evitar aplicações desnecessárias de piretroides, que reduzem inimigos naturais e favorecem surtos.','Monitorar o baixeiro: a praga se esconde embaixo das folhas.'],
+      bio:['Bacillus thuringiensis.','Baculovirus específico (quando disponível).','Fungos entomopatogênicos.'],
+      quim:['clor','difl','trif','tlc']
+    },
+    fo:['Embrapa Soja — Caderneta de campo (2021)'] },
+
+  { k:'heli', c:'praga', g:'Lagartas desfolhadoras', n:'Lagarta-helicoverpa', sci:'Helicoverpa armigera e H. spp.',
+    med:['lag','vag'], bt:'cry1ac',
+    nv:[['lag', 4, 'no vegetativo'], ['lag', 2, 'no reprodutivo']],
+    crit:'Mais grave de R3 a R5: ataca diretamente vagens e grãos.',
+    dano:'vag',
+    sin:'Lagarta robusta, com pelos curtos e faixas longitudinais; fura vagens e come o grão por dentro.',
+    ctl:{
+      cult:['Dessecação antecipada e controle de plantas hospedeiras na entressafra.','Rotação com culturas não hospedeiras.','Monitoramento semanal com pano-de-batida; armadilhas de feromônio ajudam a detectar o adulto, mas não substituem a contagem.'],
+      bio:['Baculovirus de Helicoverpa.','Bacillus thuringiensis.','Trichogramma e outros parasitoides de ovos.'],
+      quim:['clor','tlc','lamb']
+    },
+    fo:['Embrapa Soja — Caderneta de campo (2021)','Embrapa — Quando controlar Heliothis, Helicoverpa ou Spodoptera na soja'] },
+
+  { k:'spo', c:'praga', g:'Lagartas desfolhadoras', n:'Lagarta-das-vagens (Spodoptera)', sci:'Spodoptera eridania, S. cosmioides, S. frugiperda',
+    med:['lag','vag'], bt:null,
+    nv:[['lag', 10, 'lagartas maiores que 1,5 cm']],
+    crit:'Vegetativo (raspagem da folha) e reprodutivo (vagem). Não é controlada pela proteína Cry1Ac da soja Intacta/IPRO: continua exigindo monitoramento e controle.',
+    dano:'desf',
+    sin:'Lagartas gregárias quando pequenas, raspando a folha; depois se espalham e atacam vagens.',
+    ctl:{
+      cult:['Controlar a praga ainda pequena: lagarta grande de Spodoptera é muito mais difícil de matar.','Atenção redobrada em soja Bt: a tecnologia não cobre as principais espécies de Spodoptera do Brasil.'],
+      bio:['Bacillus thuringiensis (eficiência menor em lagarta grande).','Parasitoides e predadores.'],
+      quim:['clor','tlc','lamb']
+    },
+    fo:['Embrapa Soja — Caderneta de campo (2021)','Scientific Reports 11:15956 (2021): soja Cry1Ac não protege contra as principais espécies de Spodoptera do Brasil'] },
+
+  // ---------- PERCEVEJOS ----------
+  { k:'pmar', c:'praga', g:'Percevejos', n:'Percevejo-marrom', sci:'Euschistus heros',
+    med:['perc'], nvSem:true,
+    nv:[['perc', 2, 'lavoura de grão, a partir de R3'], ['perc', 1, 'produção de semente']],
+    crit:'De R3 a R6. O dano cai muito depois de R6.',
+    dano:'perc',
+    sin:'Grãos chochos ou com mancha, vagem murcha, retenção foliar e haste verde em ataque forte.',
+    ctl:{
+      cult:['Manejo antecipado na entressafra e na bordadura, onde a população se concentra.','Monitorar com pano-de-batida contando ninfas maiores que 0,3 cm mais os adultos.','Em produção de semente, o nível é a metade: o dano maior é na qualidade e na germinação.'],
+      bio:['Telenomus podisi (parasitoide de ovos).','Fungos entomopatogênicos (Beauveria, Metarhizium).'],
+      quim:['acef','tlc','imib','acfp']
+    },
+    fo:['Embrapa Soja — Caderneta de campo (2021)','Embrapa — MIP na cultura da soja, Doc. 143 (nível de 2 percevejos/m)'] },
+
+  { k:'pvp', c:'praga', g:'Percevejos', n:'Percevejo-verde-pequeno', sci:'Piezodorus guildinii',
+    med:['perc'], nvSem:true, mult:1.5,
+    nv:[['perc', 2, 'lavoura de grão, a partir de R3'], ['perc', 1, 'produção de semente']],
+    crit:'De R3 a R6; é a espécie mais daninha do complexo na soja.',
+    dano:'perc',
+    sin:'Mesmo dano do marrom, porém mais intenso por inseto: grão chocho e abortamento de vagens.',
+    ctl:{
+      cult:['Mesmo manejo do percevejo-marrom, com atenção extra: o dano por inseto é maior.','Evitar áreas vizinhas com hospedeiros (leguminosas, principalmente).'],
+      bio:['Telenomus podisi e Trissolcus basalis.'],
+      quim:['acef','tlc','imib','acfp']
+    },
+    fo:['Embrapa Soja — Caderneta de campo (2021)','Embrapa — Percevejos da soja: espécies mais daninhas'] },
+
+  { k:'pver', c:'praga', g:'Percevejos', n:'Percevejo-verde', sci:'Nezara viridula',
+    med:['perc'], nvSem:true,
+    nv:[['perc', 2, 'lavoura de grão, a partir de R3'], ['perc', 1, 'produção de semente']],
+    crit:'De R3 a R6.',
+    dano:'perc',
+    sin:'Grãos picados e enrugados; em ataque forte, retenção foliar.',
+    ctl:{ cult:['Monitoramento semanal com pano-de-batida.','Manejo antecipado na bordadura.'], bio:['Trissolcus basalis (parasitoide de ovos).'], quim:['acef','tlc','imib'] },
+    fo:['Embrapa Soja — Caderneta de campo (2021)'] },
+
+  { k:'pbv', c:'praga', g:'Percevejos', n:'Percevejo barriga-verde', sci:'Dichelops melacanthus e D. furcatus',
+    med:['perc','pl'],
+    nv:[['perc', 2, 'a partir de R3, como os demais percevejos'], ['pl', 10, 'plantas atacadas na emergência: avaliar replantio']],
+    crit:'Dois momentos: ataque na emergência e até V3, que mata plantas e abre falhas, e o ataque em vagem a partir de R3.',
+    dano:'perc', est:true,
+    sin:'Na soja nova: plantas murchas, deformadas, com cicatriz no hipocótilo e perda de estande. Em vagem: grão chocho.',
+    ctl:{
+      cult:['Tratamento de sementes em área com histórico, sobretudo na sucessão com milho.','Dessecação antecipada: a praga sobrevive na palha e nos restos culturais.','Se o ataque na emergência abriu falhas, registre em Perda de plantas no estande para o modelo contar a perda.'],
+      bio:['Telenomus podisi.'],
+      quim:['acef','tlc','imib']
+    },
+    fo:['Embrapa Soja — Caderneta de campo (2021)','Embrapa — Manejo integrado dos percevejos barriga-verde'] },
+
+  // ---------- SUGADORES E OUTRAS ----------
+  { k:'mbr', c:'praga', g:'Sugadores', n:'Mosca-branca', sci:'Bemisia tabaci biótipo B',
+    med:['nin'],
+    nv:[['nin', 30, 'nível ainda em estudo: ensaios da Embrapa testaram controle a 10, 30, 50 e 100 ninfas/folíolo']],
+    crit:'A soja tolera bem: em ensaio de campo só a testemunha sem inseticida, com cerca de 136 ninfas/folíolo em média, perdeu produtividade. O risco maior é a fumagina e a transmissão de vírus.',
+    dano:'nin',
+    sin:'Nuvem de adultos brancos ao mexer nas plantas, ninfas na face inferior da folha, melado e fumagina (folha preta).',
+    ctl:{
+      cult:['Evitar semeaduras muito tardias e áreas vizinhas a hospedeiros (algodão, feijão, hortaliças).','Rotacionar grupos de inseticidas: a praga seleciona resistência rápido.'],
+      bio:['Fungos entomopatogênicos (Beauveria bassiana, Cordyceps/Isaria).','Parasitoides do gênero Encarsia.'],
+      quim:['imib','acfp','tlc']
+    },
+    fo:['Vieira et al., Ciência Rural 43(2):247-253 (2013): perda só com cerca de 136 ninfas/folíolo','Embrapa Arroz e Feijão — níveis de infestação de B. tabaci na soja (2018)'] },
+
+  { k:'aca', c:'praga', g:'Sugadores', n:'Ácaros', sci:'Mononychellus planki, Tetranychus spp.',
+    med:['pl'],
+    nv:[['pl', 20, 'sem nível de ação oficial: decidir por reboleira, em veranico']],
+    crit:'Veranicos e bordadura; agrava o estresse hídrico.',
+    dano:'desfL',
+    sin:'Folhas com pontuações amarelas, bronzeamento do baixeiro e teia fina em ataque forte; começa em reboleira.',
+    ctl:{ cult:['Tratar a reboleira, não a lavoura toda.','Evitar piretroides, que favorecem o surto de ácaros.'], bio:['Ácaros predadores (Phytoseiidae), preservados quando não se aplica piretroide.'], quim:[] },
+    fo:['Embrapa — Tecnologias de Produção de Soja (pragas ocasionais)'] },
+
+  { k:'tam', c:'praga', g:'Outras', n:'Tamanduá-da-soja', sci:'Sternechus subsignatus',
+    med:['adt'],
+    nv:[['adt', 1, 'até V3'], ['adt', 2, 'de V4 a V6']],
+    crit:'Vegetativo inicial; o adulto anela a haste e a planta quebra.',
+    dano:'est',
+    sin:'Cicatriz com engrossamento na haste, plantas tombadas e larva dentro da haste.',
+    ctl:{ cult:['Rotação de culturas e revolvimento localizado em áreas com histórico.','Em reboleira, tratar só a mancha.'], bio:[], quim:['acef','lamb'] },
+    fo:['Embrapa Soja — Caderneta de campo (2021)'] },
+
+  { k:'bax', c:'praga', g:'Outras', n:'Broca-das-axilas / dos ponteiros', sci:'Crocidosema aporema',
+    med:['pl'],
+    nv:[['pl', 25, 'de 25% a 30% das plantas com ponteiro atacado']],
+    crit:'Vegetativo e início do florescimento.',
+    dano:'desfL',
+    sin:'Ponteiro seco ou com teia, brotação lateral em excesso e flores abortadas.',
+    ctl:{ cult:['Monitorar o ponteiro no vegetativo, quando a lavoura está fechando.'], bio:['Bacillus thuringiensis.'], quim:['clor','tlc'] },
+    fo:['Embrapa Soja — Caderneta de campo (2021)'] },
+
+  // ---------- DOENÇAS ----------
+  { k:'fer', c:'doenca', g:'Doenças foliares', n:'Ferrugem-asiática', sci:'Phakopsora pachyrhizi',
+    med:['sev'], prog:true,
+    nv:[['sev', 0.5, 'primeiros sintomas na lavoura ou na região: o controle é preventivo, não curativo']],
+    crit:'Qualquer estádio, mas quanto mais cedo começa, maior a perda. É a doença mais severa da cultura: de 10% a 90% de perda.',
+    dano:'fer',
+    sin:'Pústulas marrons (urédias) na face inferior da folha, com pó marrom; desfolha rápida de baixo para cima.',
+    ctl:{
+      cult:['Vazio sanitário e eliminação de soja voluntária na entressafra.','Cultivar de ciclo precoce e semeadura no início da época recomendada.','Aplicação preventiva, antes do fechamento ou aos primeiros sintomas; curar ferrugem instalada não funciona.','Rodízio de grupos químicos e uso de multissítio na mistura, por causa da perda de sensibilidade do fungo.'],
+      bio:['Bacillus subtilis e outros biológicos registrados, como complemento no programa, nunca sozinhos sob alta pressão.'],
+      quim:['foxx','ork','elat','apri','manc','clorot']
+    },
+    fo:['Embrapa (Alice doc/470246): função de dano y = 2886,8 − 40,2x, com x = severidade (%) em R6 — cerca de 1,4% do rendimento por ponto de severidade','Godoy/Yorinori: perdas de 10% a 90%','Del Ponte et al. (2013): meta-análise da relação severidade × produtividade'] },
+
+  { k:'malv', c:'doenca', g:'Doenças foliares', n:'Mancha-alvo', sci:'Corynespora cassiicola',
+    med:['sev'], prog:true,
+    nv:[['sev', 5, 'severidade no terço médio, em cultivar suscetível']],
+    crit:'Do vegetativo ao enchimento; favorecida por alta umidade e por restos culturais na área.',
+    dano:'malv',
+    sin:'Manchas com centro escuro e halo, com anéis concêntricos (alvo), também em pecíolo, haste e vagem; desfolha.',
+    ctl:{
+      cult:['Cultivar menos suscetível: a diferença entre materiais é grande.','Rotação de culturas e manejo de restos culturais.','Evitar excesso de população e de nitrogênio, que fecham o dossel.'],
+      bio:['Bacillus spp. como complemento.'],
+      quim:['foxx','ork','elat','manc','clorot']
+    },
+    fo:['Embrapa Circular Técnica 149 e 130: cultivares suscetíveis podem sofrer desfolha com perdas de até 40%','Godoy (2015): perdas de 18% a 32% em cultivares suscetíveis'] },
+
+  { k:'dfc', c:'doenca', g:'Doenças foliares', n:'Doenças de final de ciclo', sci:'Septoria glycines (mancha-parda) e Cercospora spp. (crestamento)',
+    med:['sev'], prog:true,
+    nv:[['sev', 10, 'severidade no terço médio a partir de R5']],
+    crit:'Aparecem no enchimento de grãos e antecipam a desfolha justamente quando o grão precisa de folha.',
+    dano:'dfc',
+    sin:'Mancha-parda: pontuações angulares marrons no baixeiro. Crestamento: bronzeamento e couro na folha superior, grão roxo.',
+    ctl:{
+      cult:['Rotação de culturas; os fungos sobrevivem em restos culturais e na semente.','Semente sadia e tratamento de sementes.','Adubação equilibrada, principalmente potássio.'],
+      bio:[],
+      quim:['foxx','ork','manc','clorot']
+    },
+    fo:['Embrapa — Tecnologias de Produção de Soja: perdas anuais por doenças de 15% a 20%','Embrapa Circular Técnica 215 (safra 2024/2025): ensaios de DFC'] },
+
+  { k:'oid', c:'doenca', g:'Doenças foliares', n:'Oídio', sci:'Microsphaera diffusa',
+    med:['sev'],
+    nv:[['sev', 20, 'severidade; favorecido por tempo seco e temperatura amena (20 a 22 °C)']],
+    crit:'Períodos secos e frescos; cai sozinho quando esquenta.',
+    dano:'oid',
+    sin:'Pó branco cobrindo folha, haste e vagem, que depois fica acinzentado.',
+    ctl:{ cult:['Cultivares diferem muito em reação.','Normalmente regride com o aumento da temperatura: avaliar antes de aplicar só para oídio.'], bio:[], quim:['foxx','ork','apri'] },
+    fo:['Embrapa — Manejo de doenças na cultura da soja (Godoy)'] },
+
+  { k:'mof', c:'doenca', g:'Haste e raiz', n:'Mofo-branco', sci:'Sclerotinia sclerotiorum',
+    med:['inc'],
+    nv:[['inc', 1, 'qualquer planta com sintoma em área com histórico: o controle é preventivo, de R1 a R4']],
+    crit:'De R1 a R4, com temperatura de 15 a 25 °C, molhamento longo e dossel fechado.',
+    dano:'mof',
+    sin:'Mofo branco algodonoso na haste, com escleródios pretos dentro e fora; a planta morre em pé, em reboleira.',
+    ctl:{
+      cult:['Não levar escleródios de uma área para outra: limpar máquinas.','Palhada alta na superfície atrapalha a germinação dos escleródios.','Reduzir população e espaçamento fechado em área com histórico, para arejar o dossel.','Semente livre de escleródios.'],
+      bio:['Trichoderma harzianum/asperellum aplicado no solo ou na palhada, antes do fechamento.'],
+      quim:['fluaz','proci','tiof']
+    },
+    fo:['Lehner et al. (2017), citado na Circular Técnica 218 da Embrapa: cada ponto percentual de incidência reduz em média 17,2 kg/ha a produtividade','Meyer et al. (2017): perdas de até 70% em áreas de alta incidência'] },
+
+  { k:'antr', c:'doenca', g:'Haste e raiz', n:'Antracnose', sci:'Colletotrichum truncatum',
+    med:['inc'],
+    nv:[['inc', 5, 'plantas ou vagens com sintoma, em clima quente e úmido']],
+    crit:'Da floração ao enchimento; pior em Cerrado quente e úmido e em lavoura adensada.',
+    dano:'antr',
+    sin:'Manchas escuras com pontuações (acérvulos) em haste, pecíolo e vagem; vagem aberta antes da hora, retenção foliar e falha de grãos.',
+    ctl:{
+      cult:['Semente sadia e tratamento de sementes.','Rotação de culturas e manejo de restos culturais.','Adubação potássica equilibrada; maior espaçamento onde for possível.'],
+      bio:[],
+      quim:['foxx','ork','manc']
+    },
+    fo:['Dias, Pinheiro & Café-Filho — Impacto da antracnose na produtividade de soja (UnB)','Embrapa — Manejo da antracnose em soja (Meyer & Klepker)'] },
+
+  { k:'nem', c:'doenca', g:'Haste e raiz', n:'Nematoide das lesões radiculares', sci:'Pratylenchus brachyurus',
+    med:['cat'],
+    nv:[['cat', 2, 'não há controle dentro da safra: o resultado da amostragem orienta a próxima']],
+    crit:'Todo o ciclo, pior em solo arenoso e em sucessão com milho e braquiária.',
+    dano:'nem',
+    sin:'Reboleiras de plantas baixas e amareladas, raiz com lesões escuras e pouca nodulação.',
+    ctl:{
+      cult:['Amostrar solo e raiz para saber a população antes de planejar a área.','Rotação com Crotalaria spectabilis; evitar sucessão contínua de hospedeiros.','Corrigir acidez e manter cálcio e magnésio: a planta tolera melhor.','Cultivares com tolerância, onde houver.'],
+      bio:['Bacillus e Pochonia registrados como nematicidas biológicos, no sulco ou na semente.'],
+      quim:[]
+    },
+    fo:['Embrapa: perdas de até 30% (em alguns casos 50%) em lavouras do Centro-Oeste infestadas por P. brachyurus','Franchini et al. — perda de produtividade correlacionada à população do nematoide na raiz'] },
+];
+
+// ===== Produtos de referência (conferir sempre bula, Agrofit e receituário agronômico) =====
+// Doses de ensaios cooperativos da Embrapa Soja e das tabelas de produtos indicados para o MIP-Soja.
+// res = residual aproximado em dias; car = carência em dias (null = conferir na bula).
+const FSPROD = [
+  { k:'clor', t:'ins', n:'Clorantraniliprole', pc:'ex.: Premio', gr:'IRAC 28 (diamida)', ia:'clorantraniliprole', d:'12 a 31 g i.a./ha (TS 31 g i.a./ha)', res:14, car:null, alvos:['ant','fal','heli','spo','bax'] },
+  { k:'difl', t:'ins', n:'Diflubenzurom', pc:'ex.: Dimilin', gr:'IRAC 15 (inibidor de quitina)', ia:'diflubenzurom', d:'40 a 60 g p.c./ha', res:14, car:null, alvos:['ant','fal'] },
+  { k:'trif', t:'ins', n:'Triflumurom', pc:'ex.: Certero', gr:'IRAC 15 (inibidor de quitina)', ia:'triflumurom', d:'50 mL p.c./ha', res:14, car:null, alvos:['ant','fal'] },
+  { k:'tlc', t:'ins', n:'Tiametoxam + lambda-cialotrina', pc:'ex.: Engeo Pleno', gr:'IRAC 4A + 3A', ia:'tiametoxam + lambda-cialotrina', d:'0,15 a 0,30 L p.c./ha (21,2+15,9 a 42,3+31,8 g i.a./ha)', res:10, car:30, alvos:['ant','fal','heli','spo','pmar','pvp','pver','pbv','mbr','bax'] },
+  { k:'lamb', t:'ins', n:'Lambda-cialotrina', pc:'ex.: Karate Zeon', gr:'IRAC 3A (piretroide)', ia:'lambda-cialotrina', d:'7,5 g i.a./ha (0,15 L p.c./ha)', res:7, car:null, alvos:['ant','heli','spo','pver','tam'] },
+  { k:'acef', t:'ins', n:'Acefato', pc:'ex.: Orthene 750', gr:'IRAC 1B (organofosforado)', ia:'acefato', d:'225 a 1.050 g i.a./ha (0,3 a 1,2 kg p.c./ha)', res:7, car:14, alvos:['pmar','pvp','pver','pbv','tam'] },
+  { k:'imib', t:'ins', n:'Imidacloprido + betaciflutrina', pc:'ex.: Connect', gr:'IRAC 4A + 3A', ia:'imidacloprido + betaciflutrina', d:'0,75 a 1,0 L p.c./ha (75+9,4 a 100+12,5 g i.a./ha)', res:10, car:null, alvos:['pmar','pvp','pver','pbv','mbr'] },
+  { k:'acfp', t:'ins', n:'Acetamiprido + fenpropatrina', pc:'ex.: Hero', gr:'IRAC 4A + 3A', ia:'acetamiprido + fenpropatrina', d:'0,4 a 0,7 L p.c./ha', res:10, car:null, alvos:['pmar','pvp','mbr'] },
+  { k:'foxx', t:'fung', n:'Bixafen + protioconazol + trifloxistrobina', pc:'ex.: Fox Xpro', gr:'FRAC 7 + 3 + 11', ia:'bixafen + protioconazol + trifloxistrobina', d:'0,5 L p.c./ha (62,5+87,5+75 g i.a./ha)', res:18, car:null, alvos:['fer','malv','dfc','antr','oid'] },
+  { k:'ork', t:'fung', n:'Piraclostrobina + fluxapiroxade', pc:'ex.: Orkestra SC', gr:'FRAC 11 + 7', ia:'piraclostrobina + fluxapiroxade', d:'0,35 L p.c./ha (116,6+58,5 g i.a./ha)', res:18, car:null, alvos:['fer','malv','dfc','antr','oid'] },
+  { k:'elat', t:'fung', n:'Azoxistrobina + benzovindiflupir', pc:'ex.: Elatus', gr:'FRAC 11 + 7', ia:'azoxistrobina + benzovindiflupir', d:'0,2 kg p.c./ha (60+30 g i.a./ha)', res:18, car:null, alvos:['fer','malv','dfc'] },
+  { k:'apri', t:'fung', n:'Picoxistrobina + ciproconazol', pc:'ex.: Aproach Prima', gr:'FRAC 11 + 3', ia:'picoxistrobina + ciproconazol', d:'0,3 L p.c./ha (60+24 g i.a./ha)', res:15, car:null, alvos:['fer','dfc','oid'] },
+  { k:'manc', t:'fung', n:'Mancozebe (multissítio)', pc:'ex.: Unizeb Gold', gr:'FRAC M3', ia:'mancozebe', d:'1,5 kg p.c./ha', res:10, car:null, alvos:['fer','malv','dfc','antr'] },
+  { k:'clorot', t:'fung', n:'Clorotalonil (multissítio)', pc:'ex.: Bravonil', gr:'FRAC M5', ia:'clorotalonil', d:'1,0 a 1,5 L p.c./ha', res:10, car:null, alvos:['fer','malv','dfc'] },
+  { k:'fluaz', t:'fung', n:'Fluazinam', pc:'ex.: Frowncide', gr:'FRAC 29', ia:'fluazinam', d:'1,0 L p.c./ha', res:15, car:null, alvos:['mof'] },
+  { k:'proci', t:'fung', n:'Procimidona', pc:'ex.: Sialex', gr:'FRAC 2', ia:'procimidona', d:'1,0 kg p.c./ha', res:15, car:null, alvos:['mof'] },
+  { k:'tiof', t:'fung', n:'Tiofanato-metílico', pc:'ex.: Cercobin', gr:'FRAC 1', ia:'tiofanato-metílico', d:'1,0 L p.c./ha', res:12, car:null, alvos:['mof','antr'] },
+  { k:'bacu', t:'bio', n:'Baculovirus anticarsia', pc:'biológico', gr:'vírus entomopatogênico', ia:'AgMNPV', d:'conforme o rótulo', res:10, car:0, alvos:['ant'] },
+  { k:'btk', t:'bio', n:'Bacillus thuringiensis', pc:'biológico', gr:'IRAC 11A', ia:'B. thuringiensis', d:'conforme o rótulo', res:7, car:0, alvos:['ant','fal','heli','spo','bax'] },
+  { k:'telen', t:'bio', n:'Telenomus podisi', pc:'biológico (liberação)', gr:'parasitoide de ovos', ia:'T. podisi', d:'conforme o rótulo', res:0, car:0, alvos:['pmar','pvp','pbv'] },
+  { k:'trico', t:'bio', n:'Trichoderma spp.', pc:'biológico', gr:'fungo antagonista', ia:'T. harzianum / asperellum', d:'conforme o rótulo, na palhada antes do fechamento', res:30, car:0, alvos:['mof'] },
+  { k:'bsub', t:'bio', n:'Bacillus subtilis / amyloliquefaciens', pc:'biológico', gr:'bactéria antagonista', ia:'Bacillus spp.', d:'conforme o rótulo', res:10, car:0, alvos:['fer','malv','dfc','mof'] },
+  { k:'beau', t:'bio', n:'Beauveria bassiana / Metarhizium', pc:'biológico', gr:'fungo entomopatogênico', ia:'B. bassiana, M. anisopliae', d:'conforme o rótulo', res:10, car:0, alvos:['pmar','pvp','mbr','aca'] },
+];
+const FSPT = { ins:'Inseticida', fung:'Fungicida', bio:'Biológico', out:'Outro' };
+function fsProds(){ var L = FSPROD.slice(); try { var o = window.GL_PRODS ? window.GL_PRODS() : null; if (o) Object.keys(o).forEach(function(k){ var p = o[k]; if (p) L.push(Object.assign({}, p, { k: k, own: true })); }); } catch(e){} return L; }
+function fsProd(k){ var L = fsProds(); for (var i = 0; i < L.length; i++) if (L[i].k === k) return L[i]; return null; }
+function fsItem(k){ for (var i = 0; i < FSCAT_ITENS.length; i++) if (FSCAT_ITENS[i].k === k) return FSCAT_ITENS[i]; return null; }
+function fsPn(k){ var p = fsProd(k); return p ? p.n : (k || 'produto'); }
+// grupos de modo de ação a partir do texto do produto: 'FRAC 7 + 3 + 11' vira ['FRAC:7','FRAC:3','FRAC:11']
+function fsGrupos(gr){
+  var t = String(gr || '').toUpperCase(), pre = t.indexOf('IRAC') >= 0 ? 'IRAC' : t.indexOf('FRAC') >= 0 ? 'FRAC' : '';
+  if (!pre) return [];
+  return (t.replace(/IRAC|FRAC/g, ' ').match(/M?\d+[A-Z]?/g) || []).map(function(x){ return pre + ':' + x; });
+}
+
+// Nível de ação válido para o estádio atual (si) e para o tipo de medida
+function fsNivel(it, med, si, sem){
+  var out = null;
+  it.nv.forEach(function(n){
+    if (n[0] !== med) return;
+    if (med === 'perc'){ if (sem ? n[1] === 1 : n[1] !== 1) out = n; return; }
+    if (med === 'desf'){ if (si >= 4 ? n[1] <= 20 : n[1] >= 25) out = n; return; }
+    if (med === 'lag' && it.k === 'heli'){ if (si >= 4 ? n[1] === 2 : n[1] === 4) out = n; return; }
+    if (out == null) out = n;
+  });
+  return out;
+}
+// Desfolha estimada a partir da contagem de lagartas grandes por metro, se não houver controle.
+// Base: lagarta grande consome cerca de 70 cm² de folha até empupar; IAF 4 equivale a 40.000 cm² de folha
+// por m² de solo, ou cerca de 18.000 cm² por metro de linha no espaçamento de 0,45 m.
+function fsDesfDeLag(lag){ return Math.max(0, Math.min(100, lag * 70 / 180)); }
+
+// Dias favoráveis à ferrugem nos últimos 14 dias: chuva de 1 mm ou mais e máxima até 32 °C
+// (infecção com 18 a 26 °C e 6 horas ou mais de molhamento foliar).
+function fsFav(wx, today){
+  if (!wx) return null;
+  var n = 0, tot = 0, t0 = isoToMs(today);
+  for (var i = 1; i <= 14; i++){
+    var d = new Date(t0 - i * 864e5), iso = d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+    var w = wx[iso]; if (!w) continue; tot++;
+    if ((+w[0] || 0) >= 1 && (+w[1] || 99) <= 32) n++;
+  }
+  return tot >= 5 ? { fav: n, dias: tot } : null;
+}
+function fsRisco(f){ if (!f) return { r: 1, n: 'médio', td: 11, tx: 'sem clima diário para avaliar: usando progresso médio' };
+  var p = f.fav / f.dias;
+  if (p >= 0.5) return { r: 2, n: 'alto', td: 7, tx: f.fav + ' de ' + f.dias + ' dias favoráveis (chuva e temperatura amena)' };
+  if (p >= 0.25) return { r: 1, n: 'médio', td: 11, tx: f.fav + ' de ' + f.dias + ' dias favoráveis' };
+  return { r: 0, n: 'baixo', td: 18, tx: 'só ' + f.fav + ' de ' + f.dias + ' dias favoráveis' };
+}
+
+// Coeficientes de dano, em fração do potencial. Fontes em it.fo.
+const FSK = {
+  fer:  { c:0.014, cap:0.85 },  // 40,2 kg/ha por ponto de severidade em R6 sobre 2.886 kg/ha (Embrapa)
+  malv: { c:0.009, cap:0.40 },  // perdas de 18% a 40% em cultivares suscetíveis
+  dfc:  { c:0.005, cap:0.20 },
+  oid:  { c:0.003, cap:0.12 },
+  antr: { c:0.008, cap:0.30 },
+  vag:  { c:0.006, cap:0.50 },  // vagem atacada perde parte dos grãos
+  perc: { c:0.003, cap:0.25 },  // por percevejo/m acima do nível, por semana, de R3 a R6
+  mofSc: 17.2 / 60,             // 17,2 kg/ha por ponto de incidência (Lehner et al., 2017)
+  nem:  [0, 0.10, 0.25],        // perdas relatadas de 30% (até 50%) em alta infestação
+};
+
+// ===== Avaliação fitossanitária de um talhão =====
+// Usa o último registro de cada alvo, o estádio em que ele foi visto e as aplicações lançadas.
+function fsCalc(t, inp){
+  var out = { itens: [], L: 0, P: 0, alerta: 0, ult: null, risco: null, apls: [], car: [] };
+  if (!t) return out;
+  var fs = t.fs || {}, mon = (fs.mon || []).slice(), apl = (fs.apl || []).slice();
+  var ph = phenology(Object.assign({}, inp, { auto: true })), sowMs = DAY0 + inp.sow * 864e5, hoje = isoToMs(inp.today);
+  var cum = [0]; for (var i = 0; i < ph.dur.length; i++) cum.push(cum[i] + ph.dur[i]);
+  var dasOf = function(iso){ return Math.round((isoToMs(iso) - sowMs) / 864e5); };
+  var stOf = function(das){ var k = 0; for (var i = 0; i < STAGES.length; i++) if (das >= cum[i] - 0.5) k = i; return Math.min(STAGES.length - 1, k); };
+  var dasNow = Math.max(0, Math.round((hoje - sowMs) / 864e5));
+  var siNow = stOf(dasNow), dR6 = Math.round(cum[9]), dFim = Math.round(ph.cyc);
+  var sem = !!fs.sem;
+  out.risco = fsRisco(fsFav(inp.wx, inp.today));
+  // aplicações válidas (com data), já em DAS
+  apl.forEach(function(a){ var dd = dasOf(a.d); out.apls.push(Object.assign({}, a, { dd: dd, si: stOf(dd), fim: dd + (a.res || 0) }));
+    var p = fsProd(a.prod); var car = a.car != null ? a.car : (p ? p.car : null);
+    if (car != null) out.car.push({ d: a.d, prod: p ? p.n : a.prod, car: car, fim: dd + car }); });
+  out.apls.sort(function(a, b){ return a.dd - b.dd; });
+  // proteção ativa por alvo, venha ou não de uma leitura
+  out.prot = [];
+  out.apls.forEach(function(a){ (a.alvos || []).forEach(function(k){
+    if (a.fim < dasNow) return;
+    var ex = out.prot.filter(function(p){ return p.k === k; })[0];
+    if (!ex) out.prot.push({ k: k, dd: a.dd, fim: a.fim, prod: a.prod });
+    else if (a.fim > ex.fim){ ex.fim = a.fim; ex.prod = a.prod; ex.dd = a.dd; }
+  }); });
+  // janela de proteção encerrada há pouco
+  out.fimJan = out.apls.filter(function(a){ var d = dasNow - a.fim; return d > 0 && d <= 7 && (a.alvos || []).some(function(k){ var i2 = fsItem(k); return i2 && i2.c === 'doenca'; }); });
+  // cobertura do ciclo por fungicida, entre R1 e o início de R6
+  var w0 = Math.round(cum[4]), w1 = Math.round(cum[9]);
+  var fung = out.apls.filter(function(a){ return (a.alvos || []).some(function(k){ var i2 = fsItem(k); return i2 && i2.c === 'doenca'; }); });
+  var mg = [];
+  fung.slice().sort(function(x, y){ return x.dd - y.dd; }).forEach(function(a){
+    var L = mg[mg.length - 1];
+    if (L && a.dd <= L.b + 0.5) L.b = Math.max(L.b, a.fim); else mg.push({ a: a.dd, b: a.fim });
+  });
+  var gaps = [], cur = w0;
+  mg.forEach(function(b){ if (b.b < w0 || b.a > w1) return; if (b.a > cur) gaps.push({ a: cur, b: Math.min(b.a, w1) }); cur = Math.max(cur, b.b); });
+  if (cur < w1) gaps.push({ a: cur, b: w1 });
+  var vazio = gaps.reduce(function(x, g){ return x + Math.max(0, g.b - g.a); }, 0);
+  out.cov = { w0: w0, w1: w1, blocos: fung.map(function(a){ return { a: a.dd, b: a.fim, prod: a.prod }; }), gaps: gaps, pct: w1 > w0 ? Math.max(0, 1 - vazio / (w1 - w0)) : 0, n: fung.length };
+  // rodízio de grupos e multissítio
+  out.rod = [];
+  var seqF = fung.slice().sort(function(x, y){ return x.dd - y.dd; });
+  for (var q = 1; q < seqF.length; q++){
+    var g1 = fsGrupos((fsProd(seqF[q - 1].prod) || {}).gr), g2 = fsGrupos((fsProd(seqF[q].prod) || {}).gr);
+    var com = g1.filter(function(x){ return g2.indexOf(x) >= 0 && x.indexOf(':M') < 0; });
+    if (com.length) out.rod.push({ tp: 'rod', tx: 'duas aplicações seguidas repetem ' + com.map(function(x){ return x.replace(':', ' '); }).join(' e ') + ' (' + fsPn(seqF[q - 1].prod) + ' e ' + fsPn(seqF[q].prod) + ')' });
+  }
+  if (seqF.length >= 2 && !seqF.some(function(a){ return fsGrupos((fsProd(a.prod) || {}).gr).some(function(x){ return x.indexOf(':M') >= 0; }); }))
+    out.rod.push({ tp: 'multi', tx: 'o programa de fungicida ainda não tem nenhum multissítio (mancozebe ou clorotalonil) na mistura' });
+  // último registro por alvo e histórico, para calibrar a taxa de progresso
+  var last = {}, hist = {};
+  mon.forEach(function(m){ if (!m || !m.k || !m.d) return; if (!last[m.k] || String(m.d) > String(last[m.k].d)) last[m.k] = m; (hist[m.k] = hist[m.k] || []).push(m); });
+  var tdObs = {};
+  Object.keys(hist).forEach(function(k){
+    var H = hist[k].filter(function(m){ return (m.med || 'sev') === 'sev'; }).sort(function(a, b){ return String(a.d).localeCompare(String(b.d)); });
+    if (H.length < 2) return;
+    var a1 = H[H.length - 2], b1 = H[H.length - 1], d1 = dasOf(a1.d), d2 = dasOf(b1.d), v1 = +a1.val || 0, v2 = +b1.val || 0;
+    if (d2 - d1 < 4 || v1 < 0.1 || v2 <= v1) return;
+    if (out.apls.some(function(x){ return (x.alvos || []).indexOf(k) >= 0 && x.dd >= d1 - 1 && x.dd <= d2; })) return;
+    var td = (d2 - d1) * Math.LN2 / Math.log(v2 / v1);
+    if (td >= 3 && td <= 40) tdObs[k] = Math.round(td * 10) / 10;
+  });
+  out.tdObs = tdObs;
+  Object.keys(last).forEach(function(k){
+    var it = fsItem(k); if (!it) return;
+    var m = last[k], das = dasOf(m.d), si = stOf(das), val = +m.val || 0, med = m.med || it.med[0];
+    var nv = fsNivel(it, med, si, sem), acima = nv ? val >= nv[1] : false;
+    var ap = out.apls.filter(function(a){ return (a.alvos || []).indexOf(k) >= 0 && a.dd >= das - 2; });
+    var prot = ap.filter(function(a){ return a.fim >= dasNow; })[0] || null;
+    var o = { k: k, it: it, m: m, das: das, si: si, val: val, med: med, nv: nv, acima: acima, prot: prot, dias: Math.round((hoje - isoToMs(m.d)) / 864e5) };
+    var perda = 0, proj = 0, nota = '';
+    if (it.dano === 'desf' || it.dano === 'desfL'){
+      var desf = med === 'desf' ? val : med === 'lag' ? fsDesfDeLag(val) : val * 0.3;
+      var f = it.dano === 'desfL' ? 0.3 : 1;
+      var tol = FSTOL[si], k1 = FSDESF[si] * f;
+      perda = Math.max(0, Math.min(0.8, k1 * Math.max(0, desf - tol) / 100));
+      // sem controle, a desfolha continua: projeção de 7 dias no mesmo ritmo quando está acima do nível
+      var desf2 = acima && !prot ? Math.min(100, desf + (med === 'lag' ? fsDesfDeLag(val) : desf * 0.6)) : desf;
+      proj = Math.max(0, Math.min(0.8, k1 * Math.max(0, desf2 - tol) / 100));
+      nota = med === 'lag' ? 'Contagem de ' + fmtn(val, 1) + ' lag./m equivale a cerca de ' + fmtn(desf, 0) + '% de desfolha a mais até empuparem.' : '';
+      o.desf = desf;
+    } else if (it.dano === 'vag'){
+      if (med === 'vag'){ perda = Math.min(FSK.vag.cap, FSK.vag.c * val); proj = acima || !prot ? Math.min(FSK.vag.cap, FSK.vag.c * val * 1.6) : perda; }
+      else { var dl = fsDesfDeLag(val), kk = FSDESF[si]; perda = Math.max(0, Math.min(0.8, kk * Math.max(0, dl - FSTOL[si]) / 100));
+        proj = acima && !prot ? Math.min(FSK.vag.cap, perda + FSK.vag.c * Math.min(30, val * 3)) : perda;
+        nota = 'Acima do nível, a lagarta passa a atacar vagem: a projeção soma o dano direto em vagem.'; }
+    } else if (it.dano === 'perc'){
+      var exc = Math.max(0, val - (nv ? nv[1] : 2)), sem1 = si >= 6 && si <= 9 ? 1 : si >= 4 ? 0.3 : 0;
+      perda = Math.min(FSK.perc.cap, FSK.perc.c * exc * (it.mult || 1) * sem1);
+      proj = prot ? perda : Math.min(FSK.perc.cap, perda * 3);
+      nota = 'O maior prejuízo do percevejo é na qualidade do grão (peso, mancha e germinação), que este modelo não calcula. Em ensaio da Embrapa não houve queda de produtividade até 4 percevejos/m.';
+    } else if (it.dano === 'nin'){
+      perda = Math.min(0.15, Math.max(0, (val - 40)) * 0.001); proj = prot ? perda : Math.min(0.15, perda * 2);
+      nota = 'A soja tolera bem a mosca-branca: em ensaio de campo só cerca de 136 ninfas/folíolo reduziram a produtividade. Avalie também fumagina e vírus.';
+    } else if (it.dano === 'mof'){
+      perda = Math.min(0.6, FSK.mofSc * val / Math.max(30, inp.pot));
+      proj = prot ? perda : Math.min(0.6, FSK.mofSc * Math.min(80, val * (si <= 7 ? 2.5 : 1.3)) / Math.max(30, inp.pot));
+      nota = 'Cada ponto percentual de incidência reduz em média 17,2 kg/ha (Lehner et al., 2017). O controle é preventivo, de R1 a R4.';
+    } else if (it.dano === 'nem'){
+      perda = FSK.nem[Math.max(0, Math.min(2, Math.round(val)))] || 0; proj = perda;
+      nota = 'Não há controle dentro da safra: o número orienta rotação, cobertura e escolha de cultivar na próxima.';
+    } else if (FSK[it.dano]){
+      var K = FSK[it.dano], sev = val;
+      perda = Math.min(K.cap, K.c * sev);
+      if (it.prog){
+        var td = tdObs[k] != null ? tdObs[k] : (it.k === 'fer' ? out.risco.td : (out.risco.td + 4));
+        o.tdObs = tdObs[k] != null ? tdObs[k] : null; o.td = td;
+        var apk = out.apls.filter(function(a){ return (a.alvos || []).indexOf(k) >= 0; });
+        var sp = fsSim(sev, das, Math.max(das + 1, dR6), td, apk);
+        // o que entra na produtividade é o consolidado mais o avanço até a próxima decisão (7 dias),
+        // sem supor aplicações futuras que ainda não foram lançadas
+        var s7 = fsSim(sev, das, Math.min(Math.max(das + 1, dasNow + 7), dR6), td, apk);
+        o.sev7 = s7; o.p7 = Math.min(K.cap, K.c * s7);
+        var sc = fsSim(sev, das, Math.max(das + 1, dR6), td, out.apls.filter(function(a){ return (a.alvos || []).indexOf(k) >= 0; }).concat([{ dd: dasNow, res: 18, ef: 0.75 }]));
+        o.sevProj = sp; o.sevCtl = sc;
+        proj = Math.min(K.cap, K.c * sp); o.perdaCtl = Math.min(K.cap, K.c * sc);
+        nota = tdObs[k] != null
+          ? 'Ritmo medido na sua lavoura: a severidade dobrou a cada ' + fmtn(td, 1) + ' dias entre as duas últimas leituras, sem aplicação no meio. A projeção usa esse ritmo, e não o estimado pelo clima.'
+          : 'Severidade projetada até R6 pelo ritmo de progresso do risco ' + out.risco.n + ' (dobra a cada ' + td + ' dias), descontando o residual das aplicações lançadas. Com uma segunda leitura o app passa a usar o ritmo medido aqui.';
+      } else { proj = prot ? perda : Math.min(K.cap, K.c * sev * 1.5); o.p7 = proj; }
+    }
+    o.perda = perda; o.proj = Math.max(perda, proj); o.p7 = Math.max(perda, Math.min(o.proj, o.p7 != null ? o.p7 : proj)); o.nota = nota;
+    o.st = o.proj >= 0.05 || (acima && !prot) ? 2 : (o.proj >= 0.015 || acima) ? 1 : 0;
+    if (it.dano === 'nem') o.st = val >= 2 ? 2 : val >= 1 ? 1 : 0;
+    out.itens.push(o);
+    if (!out.ult || String(m.d) > String(out.ult)) out.ult = m.d;
+  });
+  // combinação: dentro do mesmo tipo de injúria pega o maior; entre tipos, complementos multiplicados
+  var gr = { desf: 0, folha: 0, vag: 0, perc: 0, haste: 0, raiz: 0, out: 0 };
+  var grP = Object.assign({}, gr);
+  out.itens.forEach(function(o){
+    var g = o.it.dano === 'desf' || o.it.dano === 'desfL' ? 'desf' : o.it.dano === 'vag' ? 'vag' : o.it.dano === 'perc' ? 'perc'
+      : o.it.dano === 'mof' || o.it.dano === 'antr' ? 'haste' : o.it.dano === 'nem' ? 'raiz' : o.it.dano === 'nin' ? 'out' : 'folha';
+    o.g = g;
+    if (g === 'folha'){ gr[g] = 1 - (1 - gr[g]) * (1 - o.p7 * 0.85); grP[g] = 1 - (1 - grP[g]) * (1 - o.perda * 0.85); }
+    else { gr[g] = Math.max(gr[g], o.p7); grP[g] = Math.max(grP[g], o.perda); }
+  });
+  var mul = 1, mulP = 1;
+  Object.keys(gr).forEach(function(g){ mul *= 1 - gr[g]; mulP *= 1 - grP[g]; });
+  out.L = Math.min(0.7, 1 - mul); out.P = Math.min(out.L, 1 - mulP);
+  out.grupos = gr;
+  out.alerta = out.itens.filter(function(o){ return o.st === 2; }).length;
+  out.atraso = out.ult ? Math.round((hoje - isoToMs(out.ult)) / 864e5) : null;
+  out.dR6 = dR6; out.dFim = dFim; out.dasNow = dasNow; out.siNow = siNow; out.sow = inp.sow; out.cum = cum;
+  return out;
+}
+// simulação diária da severidade de uma doença
+function fsSim(sev, d0, dFim, td, apls){
+  var s = Math.max(0.05, sev), lock = 0;
+  for (var d = d0; d < dFim; d++){
+    apls.forEach(function(a){ if (a.dd === d){ s = s * (1 - (a.ef != null ? a.ef : 0.75)); lock = Math.max(lock, a.res || 15); } });
+    if (lock > 0) lock--; else s = s * Math.pow(2, 1 / td);
+    if (s > 90) s = 90;
+  }
+  return Math.round(s * 10) / 10;
+}
+function fmtn(n, d){ return (+n || 0).toLocaleString('pt-BR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+
 function run(inp){
   inp = climEff(inp);
   const v = Object.assign({}, VARIETIES[inp.vari], { pot: inp.pot });
@@ -1710,9 +2293,9 @@ function run(inp){
     a.pop += 1 - (1 - psNow.s) * (1 - stand.late); a.popd += psNow.d;
   }
   const rows = [];
-  const acc = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0 };
+  const acc = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0, praga: 0 };
   let sum = 0, sumPast = 0;
-  const accP = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0 }, accF = Object.assign({}, accP);
+  const accP = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0, praga: 0 }, accF = Object.assign({}, accP);
   // "já perdidas" cresce dia a dia: da fase atual, conta a fração de dias já vividos (com o estádio automático)
   const st0 = dur.slice(0, inp.stage).reduce((x, y) => x + y, 0);
   const fracCur = inp.auto && isFinite(ph.das) && dur[inp.stage] > 0 ? Math.max(0, Math.min(1, (ph.das - st0) / dur[inp.stage])) : 0;
@@ -1734,6 +2317,10 @@ function run(inp){
     sum += lf; const past = i < inp.stage; sumPast += lf * pf;
     rows.push({ i, days: sd, etc: a.days ? a.etc / n : inp.eto * st.kc * kf, supply: a.days ? a.rain / n : inp.chuva / 7, R, c, lf, loss: lf * teto, share, parts, past, rec: a.days ? a.rec / n : 0, auto: a.days ? a.auto / n : 0 });
   });
+  // Pragas e doenças: perda do registro fitossanitário (fsCalc), em fração do potencial.
+  const sFit = Math.max(0, Math.min(0.7, +inp.fsL || 0)), sFitP = Math.max(0, Math.min(sFit, +inp.fsP || 0));
+  acc.praga = sFit; accP.praga = sFitP; accF.praga = sFit - sFitP;
+  sum += sFit; sumPast += sFitP;
   let scale = 1;
   const total = p0 + sum;
   if (total > 0.97) scale = 0.97 / total;
@@ -1753,6 +2340,8 @@ function run(inp){
       clima: teto * acc.clima * scale,
       nutri: teto * acc.nutri * scale,
       pop: teto * acc.pop * scale,
+      praga: teto * acc.praga * scale,
+      pragaP: teto * accP.praga * scale,
     },
   };
 }
@@ -1986,12 +2575,14 @@ function run(inp){
     nutri:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
     mato:'<path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/>',
     mei:'<path d="M8 21V3M16 21V3M8 8h8M8 14h8"/>',
+    praga:'<path d="M12 7v10M12 7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 10 7 7M12 10l5-3M12 14l-5 3M12 14l5 3"/>',
     pop:'<circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/>'
   };
   function svgI(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
-  var RISKN = { agua:'falta de água', mato:'plantas daninhas', compact:'compactação', fert:'V% abaixo do alvo', nutri:'falta de P e K', pop:'estande e falhas', prep:'preparo do solo', clima:'calor e eventos' };
-  var TILE_PANEL = { agua:'pAgua', calor:'pAgua', solo:'pSolo', nutri:'pExig', mato:'pSolo', pop:'pCult', mei:'pSolo' };
-  var TN = { agua:'Água', calor:'Calor e eventos', solo:'Solo', nutri:'Nutrição', mato:'Plantas daninhas', pop:'Estande', mei:'Ambiente Meiosi' };
+  var RISKN = { agua:'falta de água', mato:'plantas daninhas', compact:'compactação', fert:'V% abaixo do alvo', nutri:'falta de P e K', pop:'estande e falhas', prep:'preparo do solo', clima:'calor e eventos', praga:'pragas e doenças' };
+  var TILE_PANEL = { agua:'pAgua', calor:'pAgua', solo:'pSolo', nutri:'pExig', mato:'pSolo', pop:'pCult', praga:'pCult', mei:'pSolo' };
+  var TN = { agua:'Água', calor:'Calor e eventos', solo:'Solo', nutri:'Nutrição', mato:'Plantas daninhas', pop:'Estande', praga:'Pragas e doenças', mei:'Ambiente Meiosi' };
+  var FSNOW = null;
   function renderWx(r, durs, das, phase){
     var box = $('hWx'), wx = state.wx, t0 = isoToMs(state.today), DW = ['dom','seg','ter','qua','qui','sex','sáb'], h = '';
     // Última chuva: dias já ocorridos (Open-Meteo observado) e pluviômetro das visitas
@@ -2199,6 +2790,8 @@ function run(inp){
       pop: r.stand ? 'agora '+fmt(r.stand.pop)+' mil · '+fmt(r.stand.fal)+'% falhas'+(r.stand.late > 0.001 ? ' · perda tardia' : '') : fmt(state.pop)+' mil · '+fmt(state.fal)+'% falhas',
       mei: fmt(r.sMei*100)+'% fixo'+(state.mSint ? ' · com sintoma' : '')
     };
+    g.praga = r.loss.praga || 0;
+    sub.praga = FSNOW && FSNOW.itens.length ? (FSNOW.alerta ? FSNOW.alerta + (FSNOW.alerta === 1 ? ' alvo acima do nível' : ' alvos acima do nível') : FSNOW.itens.length + (FSNOW.itens.length === 1 ? ' alvo monitorado' : ' alvos monitorados')) : 'sem monitoramento';
     $('hTiles').innerHTML = Object.keys(TN).filter(function(k){ return k !== 'mei' || state.preparo === 2; }).map(function(k){
       var pp = g[k]/pot*100, s2 = pp < 1 ? 'good' : pp < 4 ? 'warn' : 'crit';
       var txt = g[k] < 0.05 ? 'sem perda' : '−'+fmt(g[k],1)+' sc/ha';
@@ -2219,6 +2812,7 @@ function run(inp){
     if (!quiet) $('openSheet').focus();
   }
   $('openSheet').addEventListener('click', function(){ openSheet(null); });
+  $('openFs').addEventListener('click', function(){ closeSheet(true); location.hash = 'sanidade-t-' + curId; });
   $('sheetX').addEventListener('click', function(){ closeSheet(); });
   $('sheetBg').addEventListener('click', function(){ closeSheet(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
@@ -2233,7 +2827,9 @@ function run(inp){
     mei: ['mAmb', 'mSint', 'preparo']
   };
   $('hTiles').addEventListener('click', function(e){
-    var b = e.target.closest('.tile'); if (!b || safraFechada(curSafra)) return;
+    var b = e.target.closest('.tile'); if (!b) return;
+    if (b.dataset.k === 'praga'){ closeSheet(true); location.hash = 'sanidade-t-' + curId; return; }
+    if (safraFechada(curSafra)) return;
     var fs = [];
     (TILE_FIELD[b.dataset.k] || []).forEach(function(id){ var el = $(id), f = el ? el.closest('.field') : null; if (f && fs.indexOf(f) < 0 && !f.hidden && f.offsetParent !== null || (f && fs.indexOf(f) < 0 && !f.hidden && $('sheet').hidden)) fs.push(f); });
     openSheet(null);
@@ -2258,6 +2854,7 @@ function run(inp){
   function render(){
     if (state.form > 0){ var Fm = FORMS[state.form]; state.p2o5 = Math.round(state.dose*Fm.p/10)/10; state.k2o = Math.round((state.dose*Fm.k/100 + state.kcl*0.6)*10)/10; }
     var dv = derive(state), cyc0 = dv.cyc, durs0 = dv.durs, das = dv.das, phase = dv.phase;
+    try { var fe0 = curId && talhoes[curId] ? fsCalc(talhoes[curId], state) : null; state.fsL = fe0 ? fe0.L : 0; state.fsP = fe0 ? fe0.P : 0; FSNOW = fe0; } catch(e){ state.fsL = 0; state.fsP = 0; FSNOW = null; }
     var r = run(state);
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
@@ -2429,9 +3026,9 @@ function run(inp){
 
   // ---------- Projetos e talhões: dados, salvamento e telas ----------
   var SAVE_KEYS = ['vari','auto','pot','sow','sowA','sowB','stage','eto','chuva','tmax','cm','textura','rp','v','preparo','palha','palhaT','weed','clima','p0','pCls','kCls','p2o5','k2o','pop','fal','form','dose','kcl','mAmb','mSint'];
-  var allT = {}, safras = {}, curSafra = 2026, talhoes = {}, projetos = {}, areas = {}, clima = {}, collapsed = {}, rScope = 'proj', editAId = null, curId = null, curProj = null, curTab = 'talhoes', store = null, mode = 'carregando', lastSaved = '', saveT = null, chain = {}, editId = null, editPId = null, delArm = null, pDelArm = null;
+  var allT = {}, safras = {}, curSafra = 2026, talhoes = {}, projetos = {}, areas = {}, clima = {}, prods = {}, collapsed = {}, rScope = 'proj', editAId = null, curId = null, curProj = null, curTab = 'talhoes', store = null, mode = 'carregando', lastSaved = '', saveT = null, chain = {}, editId = null, editPId = null, delArm = null, pDelArm = null;
   var andBy = 'talhao', andSort = 'fase';
-  var LSS = 'soja-safras-v1', LSC = 'soja-clima-v1', LS = 'soja-talhoes-v1', LSP = 'soja-projetos-v1', LSA = 'soja-areas-v1', SEM = 'semprojeto';
+  var LSS = 'soja-safras-v1', LSC = 'soja-clima-v1', LS = 'soja-talhoes-v1', LSP = 'soja-projetos-v1', LSA = 'soja-areas-v1', LSPR = 'soja-prods-v1', SEM = 'semprojeto';
   // condições que valem para a área inteira (não variam entre os talhões dela)
   var AREA_KEYS = ['eto','chuva','tmax','cm','clima','textura','rp','v','preparo','palha','palhaT','weed','pCls','kCls','p2o5','k2o','form','dose','kcl','mAmb'];
   function pick(o){ var r = {}; SAVE_KEYS.forEach(function(k){ r[k] = o[k] === undefined ? null : o[k]; }); return r; }
@@ -2443,7 +3040,7 @@ function run(inp){
   var DEF = pick(state);
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function lsLoad(k){ try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch(e){ return {}; } }
-  function lsSave(){ try { localStorage.setItem(LSS, JSON.stringify(safras)); localStorage.setItem(LS, JSON.stringify(allT)); localStorage.setItem(LSP, JSON.stringify(projetos)); localStorage.setItem(LSA, JSON.stringify(areas)); localStorage.setItem(LSC, JSON.stringify(clima)); } catch(e){} }
+  function lsSave(){ try { localStorage.setItem(LSS, JSON.stringify(safras)); localStorage.setItem(LS, JSON.stringify(allT)); localStorage.setItem(LSP, JSON.stringify(projetos)); localStorage.setItem(LSA, JSON.stringify(areas)); localStorage.setItem(LSPR, JSON.stringify(prods)); localStorage.setItem(LSC, JSON.stringify(clima)); } catch(e){} }
   function syncMsg(t){ $('syncNote').textContent = t; $('lSync').textContent = t; $('pSync').textContent = t; }
   function onWriteErr(e){
     var c = e && e.code;
@@ -2470,6 +3067,8 @@ function run(inp){
   function putT(id, t){ if (t.safra == null) t.safra = curSafra; if (t.base == null) t.base = id; allT[id] = t; if (tSafra(t) === curSafra) talhoes[id] = t; else delete talhoes[id]; return write('talhoes', id, t); }
   function delT(id){ delete talhoes[id]; delete allT[id]; return write('talhoes', id, null); }
   function putS(id, x){ safras[id] = x; return write('safras', id, x); }
+  function putPr(id, x){ if (x) prods[id] = x; else delete prods[id]; return write('prods', id, x); }
+  window.GL_PRODS = function(){ return prods; };
   function putP(id, p){ projetos[id] = p; return write('projetos', id, p); }
   function delP(id){ delete projetos[id]; return write('projetos', id, null); }
   function putC(id, c){ if (c) clima[id] = c; else delete clima[id]; return write('clima', id, c); }
@@ -2537,21 +3136,21 @@ function run(inp){
   function shortV(vi){ return VARIETIES[vi].nome.replace('Brasmax ','').replace('Pioneer ','').replace(' CE','').replace(' IPRO',''); }
 
   // carregamento: armazenamento da página (todos os aparelhos) ou, sem ele, este aparelho
-  var got = { talhoes: false, projetos: false, areas: false, clima: false, safras: false };
+  var got = { talhoes: false, projetos: false, areas: false, clima: false, safras: false, prods: false };
   try { var gs = +localStorage.getItem('gl-safra'); if (gs > 2000) curSafra = gs; } catch(e){}
-  function startLocal(note){ mode = 'local'; store = null; got.clima = true; clima = lsLoad(LSC); allT = lsLoad(LS); safras = lsLoad(LSS); projetos = lsLoad(LSP); areas = lsLoad(LSA); viewT(); syncMsg(note); route(); }
+  function startLocal(note){ mode = 'local'; store = null; got.clima = true; got.prods = true; clima = lsLoad(LSC); allT = lsLoad(LS); safras = lsLoad(LSS); projetos = lsLoad(LSP); areas = lsLoad(LSA); prods = lsLoad(LSPR); viewT(); syncMsg(note); route(); }
   var loadTimer = setTimeout(function(){
-    if (mode === 'carregando'){ allT = lsLoad(LS); safras = lsLoad(LSS); viewT(); projetos = lsLoad(LSP); areas = lsLoad(LSA); clima = lsLoad(LSC); mode = 'aguardando'; syncMsg('O armazenamento ainda não respondeu. Os dados podem estar desatualizados.'); route(); }
+    if (mode === 'carregando'){ allT = lsLoad(LS); safras = lsLoad(LSS); viewT(); projetos = lsLoad(LSP); areas = lsLoad(LSA); clima = lsLoad(LSC); prods = lsLoad(LSPR); mode = 'aguardando'; syncMsg('O armazenamento ainda não respondeu. Os dados podem estar desatualizados.'); route(); }
   }, 10000);
   function onSnapCol(col){
     return function(snap){
       var map = {};
       snap.docs.forEach(function(d){ map[d.id] = clone(d.data()); });
       got[col] = true;
-      if (!snap.metadata.fromCache && got.talhoes && got.projetos && got.areas && got.clima && got.safras){ clearTimeout(loadTimer); syncMsg('Sincronizado com o Firebase: os dados aparecem em qualquer aparelho com o seu login.'); }
+      if (!snap.metadata.fromCache && got.talhoes && got.projetos && got.areas && got.clima && got.safras && got.prods){ clearTimeout(loadTimer); syncMsg('Sincronizado com o Firebase: os dados aparecem em qualquer aparelho com o seu login.'); }
       var first = mode !== 'db';
-      if (col === 'projetos') projetos = map; else if (col === 'areas') areas = map; else if (col === 'clima') clima = map; else if (col === 'safras') safras = map; else { allT = map; viewT(); }
-      if (!(got.talhoes && got.projetos && got.areas && got.clima && got.safras)) return;
+      if (col === 'projetos') projetos = map; else if (col === 'areas') areas = map; else if (col === 'clima') clima = map; else if (col === 'safras') safras = map; else if (col === 'prods') prods = map; else { allT = map; viewT(); }
+      if (!(got.talhoes && got.projetos && got.areas && got.clima && got.safras && got.prods)) return;
       mode = 'db';
       if (first){ route(); return; }
       if (curId){
@@ -2570,7 +3169,7 @@ function run(inp){
   var FB = window.GL_FIREBASE, subscribed = false;
   function fbSubscribe(db){
     if (subscribed) return; subscribed = true; store = db; store.isFb = true;
-    ['talhoes','projetos','areas','clima','safras'].forEach(function(c){ db.collection(c).onSnapshot({ includeMetadataChanges: false }, onSnapCol(c), onSnapErr); });
+    ['talhoes','projetos','areas','clima','safras','prods'].forEach(function(c){ db.collection(c).onSnapshot({ includeMetadataChanges: false }, onSnapCol(c), onSnapErr); });
   }
   if (FB && FB.apiKey && window.firebase){
     try {
@@ -2641,10 +3240,10 @@ function run(inp){
     var allow = projCult(projOf(t)), kids = $('vari').children;
     for (var i=0;i<kids.length;i++) kids[i].hidden = allow.indexOf(i) < 0 && i !== state.vari;
   }
-  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
+  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewSan: 0, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
   function show(view){
     var dir = curView == null || curView === view ? 0 : VDEPTH[view] > VDEPTH[curView] ? 1 : VDEPTH[view] < VDEPTH[curView] ? -1 : 0;
-    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
+    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewSan','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
     var nav = view !== 'viewDetail' && view !== 'viewRel', top = view === 'viewList' || view === 'viewSafras' || view === 'viewDes' ? 'viewProj' : view;
     $('bnav').hidden = !nav; document.body.classList.toggle('hasnav', nav);
     Array.prototype.forEach.call($('bnav').children, function(a){ if (a.dataset.v === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -2729,6 +3328,14 @@ function run(inp){
     var late = 0, y = addDays(state.today, -1);
     try { rainLocs().forEach(function(o){ var pp = rainPP(o), used = Object.keys(pp).length > 0, c = clima[o.key] || {}, up = c.atualizado ? Date.parse(c.atualizado) : 0;
       if ((used && pp[y] == null) || (!up || Date.now() - up > 2 * 864e5)) late++; }); } catch(e){}
+    try {
+      var nS = 0;
+      Object.keys(talhoes).forEach(function(id){ if (talhoes[id].colheita) return; var e = fsEval(id); if (e) nS += e.alerta; });
+      var sa = document.querySelector('#bnav a[data-v="viewSan"]'), sb = sa.querySelector('.bdgn');
+      if (nS && !sb){ sb = document.createElement('span'); sb.className = 'bdgn'; sa.appendChild(sb); }
+      if (sb){ if (nS) sb.textContent = nS > 9 ? '9+' : String(nS); else sb.remove(); }
+      sa.setAttribute('aria-label', 'Sanidade' + (nS ? ': ' + nS + (nS === 1 ? ' alvo acima do nível' : ' alvos acima do nível') : ''));
+    } catch(e){}
     var a = document.querySelector('#bnav a[data-v="viewClima"]'), b = a.querySelector('.bdg');
     if (late && !b){ b = document.createElement('span'); b.className = 'bdg'; a.appendChild(b); }
     if (!late && b) b.remove();
@@ -2740,7 +3347,439 @@ function run(inp){
     saveNow(); closeSheet(true); curId = null; curProj = pid; curTab = tab || 'talhoes'; pDisarm();
     show('viewList'); renderProject(); window.scrollTo(0, 0);
   }
-  function refresh(){ if (!$('viewSafras').hidden){ renderSafras(); return; } try { if (!$('bnav').hidden) updBadge(); } catch(e){} if (!$('viewVar').hidden) renderVar(); else if (!$('viewAnd').hidden) renderGAnd(); else if (!$('viewClima').hidden) renderClima(); else if (!$('viewProj').hidden) renderProjects(); else if (!$('viewList').hidden){ if (curProj !== SEM && !projetos[curProj]) location.hash = 'projetos'; else renderProject(); } }
+  function refresh(){ if (!$('viewSafras').hidden){ renderSafras(); return; } try { if (!$('bnav').hidden) updBadge(); } catch(e){} if (!$('viewVar').hidden) renderVar(); else if (!$('viewSan').hidden) renderSan(); else if (!$('viewAnd').hidden) renderGAnd(); else if (!$('viewClima').hidden) renderClima(); else if (!$('viewProj').hidden) renderProjects(); else if (!$('viewList').hidden){ if (curProj !== SEM && !projetos[curProj]) location.hash = 'projetos'; else renderProject(); } }
+  // ===== Sanidade: pragas e doenças =====
+  var sanTab = 'mon', sanFoco = null, FSM = null, FSA = null, FSP = null, catQ = '';
+  var FSST = ['fs-ok', 'fs-warn', 'fs-crit'], FSSTN = ['dentro do nível', 'atenção', 'acima do nível'];
+  function fsOf(t){ return t && t.fs ? t.fs : { mon: [], apl: [] }; }
+  function fsPut(id, fn){
+    var t = talhoes[id]; if (!t) return;
+    var c = clone(t); c.fs = Object.assign({ mon: [], apl: [] }, c.fs || {});
+    c.fs.mon = (c.fs.mon || []).slice(); c.fs.apl = (c.fs.apl || []).slice();
+    fn(c.fs); putT(id, c);
+    if (curId === id){ applyT(talhoes[id]); render(); }
+    try { updBadge(); } catch(e){}
+    renderSan();
+  }
+  function fsId(){ return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function fsEval(id){ var t = talhoes[id]; if (!t) return null; try { return evalT(t).fs; } catch(e){ return null; } }
+  function sanIds(){
+    return Object.keys(talhoes).filter(function(k){ return !talhoes[k].colheita; }).sort(function(a, b){
+      return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
+  }
+  function fsTalSel(el, val){
+    el.innerHTML = '<option value="">Escolha o talhão</option>' + Object.keys(talhoes).sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); })
+      .map(function(k){ return '<option value="' + esc(k) + '"' + (k === val ? ' selected' : '') + '>' + esc(talhoes[k].nome) + ' · ' + esc(projData(projOf(talhoes[k])).nome) + '</option>'; }).join('');
+  }
+  function fsScLoss(id, frac){ var t = talhoes[id]; if (!t) return 0; var e = evalT(t); return frac * e.r.teto; }
+
+  // ---------- Monitoramento ----------
+  function renderSan(){
+    if ($('viewSan').hidden) return;
+    ['mon', 'apl', 'cat', 'prod'].forEach(function(v){ $(v === 'mon' ? 'sanMon' : v === 'apl' ? 'sanApl' : v === 'cat' ? 'sanCat' : 'sanProd').hidden = sanTab !== v; });
+    Array.prototype.forEach.call($('sanTab').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === sanTab)); });
+    if (sanTab === 'mon'){ renderSanRel(); renderSanList(); }
+    else if (sanTab === 'apl') renderAplList();
+    else if (sanTab === 'cat') renderCatList();
+    else renderPrList();
+  }
+  // relatório da semana: o que precisa de decisão nos próximos dias
+  function renderSanRel(){
+    var av = [], ids = sanIds(), semMon = [], semFer = [], atraso = [];
+    ids.forEach(function(id){
+      var t = talhoes[id], e = fsEval(id); if (!e) return;
+      var nm = esc(t.nome), lk = '<a href="#sanidade-t-' + esc(id) + '">' + nm + '</a>';
+      e.itens.forEach(function(o){
+        if (o.st === 2) av.push({ p: 0, tx: lk + ': ' + esc(o.it.n) + ' ' + esc(fsValTx(o)) + (o.nv ? ' · nível ' + fmt(o.nv[1], o.nv[1] % 1 ? 1 : 0) + ' ' + esc(FSMED[o.nv[0]].u) : '') + (o.prot ? ' · ainda dentro do residual' : ' · <b>decidir controle</b>') });
+        else if (o.st === 1) av.push({ p: 2, tx: lk + ': ' + esc(o.it.n) + ' ' + esc(fsValTx(o)) + ' · perto do nível, voltar a olhar' });
+      });
+      if (!e.itens.length) semMon.push(lk);
+      else if (e.atraso != null && e.atraso > 7) atraso.push(lk + ' (' + e.atraso + ' d)');
+      e.apls.forEach(function(a){ var d = a.fim - e.dasNow; if (d >= 0 && d <= 3) av.push({ p: 2, tx: lk + ': residual de ' + esc(fsPnome(a.prod)) + ' termina ' + (d === 0 ? 'hoje' : 'em ' + d + (d === 1 ? ' dia' : ' dias')) }); });
+      e.car.forEach(function(c){ if (c.fim > e.dFim) av.push({ p: 0, tx: lk + ': carência de ' + esc(c.prod) + ' (' + c.car + ' dias) passa da colheita prevista' }); });
+      var ferProt = e.prot.filter(function(p){ return p.k === 'fer'; })[0];
+      if (e.risco && e.risco.r === 2 && e.siNow >= 3 && e.siNow <= 9 && !ferProt) semFer.push(lk);
+      // janela de proteção encerrada com o clima ainda favorável
+      if (e.fimJan.length && e.risco && e.risco.r >= 1 && e.siNow >= 3 && e.siNow <= 9 && !ferProt){
+        var fj = e.fimJan[e.fimJan.length - 1];
+        av.push({ p: e.risco.r === 2 ? 0 : 1, tx: lk + ': o residual de ' + esc(fsPn(fj.prod)) + ' terminou em ' + esc(fsDia(e, fj.fim)) + ' e o clima segue favorável (' + esc(e.risco.tx) + ') · <b>reaplicar ou monitorar</b>' });
+      }
+      // buraco na janela crítica de doenças
+      if (e.cov && e.cov.n){
+        var gp = e.cov.gaps.filter(function(g){ return g.b > e.dasNow && g.a <= e.dasNow + 10 && g.b - g.a >= 3; })[0];
+        if (gp) av.push({ p: 1, tx: lk + ': janela crítica descoberta de ' + esc(fsDia(e, Math.max(gp.a, e.dasNow))) + ' a ' + esc(fsDia(e, gp.b)) + ' (' + Math.round(gp.b - Math.max(gp.a, e.dasNow)) + ' dias sem residual de fungicida)' });
+      }
+      (e.rod || []).forEach(function(r){ av.push({ p: 2, tx: lk + ': ' + r.tx }); });
+    });
+    if (semFer.length) av.push({ p: 1, tx: '<b>Ferrugem:</b> clima dos últimos 14 dias favorável em ' + semFer.length + (semFer.length === 1 ? ' talhão' : ' talhões') + ' sem proteção lançada — ' + semFer.join(', ') + '. O controle é preventivo: olhar o baixeiro e decidir aplicação.' });
+    if (atraso.length) av.push({ p: 1, tx: '<b>Monitoramento atrasado</b> (o MIP pede uma vez por semana): ' + atraso.join(', ') });
+    if (semMon.length) av.push({ p: 3, tx: '<b>Sem leitura nesta safra</b> em ' + semMon.length + (semMon.length === 1 ? ' talhão' : ' talhões') + ': ' + semMon.join(', ') });
+    av.sort(function(a, b){ return a.p - b.p; });
+    var crit = av.filter(function(x){ return x.p === 0; }).length;
+    $('sanRel').innerHTML = !ids.length ? '<p class="note">Nenhum talhão em andamento nesta safra.</p>'
+      : '<div class="mkbox" role="status"><div class="mkh"><span class="mkdot"' + (crit ? '' : ' style="background:var(--good)"') + '></span><b>Relatório da semana</b><span class="cs">' + (crit ? crit + (crit === 1 ? ' ponto para decidir' : ' pontos para decidir') : 'nada acima do nível de ação') + '</span></div>'
+        + (av.length ? av.map(function(x){ return '<div class="fsrel p' + x.p + '">' + x.tx + '</div>'; }).join('') : '<div class="cs" style="padding:4px 2px">Monitoramento em dia e nenhum alvo acima do nível.</div>')
+        + '<div class="cs mknote">Amostragem recomendada pela Embrapa: uma vez por semana, com pano-de-batida de 1 m, em 6 pontos até 10 ha, 8 pontos de 11 a 30 ha e 10 pontos de 31 a 100 ha.</div></div>';
+  }
+  function fsPnome(k){ return fsPn(k); }
+  function fsDia(e, das){ return fdt(DAY0 + (e.sow + das) * 864e5); }
+  // barra de cobertura do ciclo: residuais de fungicida sobre a janela crítica
+  function fsCovHTML(e){
+    if (!e || !e.cov) return '';
+    var c = e.cov, L = Math.max(1, e.dFim), pc = function(d){ return Math.max(0, Math.min(100, d / L * 100)); };
+    if (!c.n && e.siNow < 3) return '';
+    var hoje = pc(e.dasNow), n1 = function(v){ return v.toFixed(1); };
+    var mark = [[4, 'R1'], [6, 'R3'], [8, 'R5'], [9, 'R6']].map(function(x){
+      return '<i class="fscm" style="left:' + n1(pc(e.cum[x[0]])) + '%"><span>' + x[1] + '</span></i>'; }).join('');
+    return '<div class="fscov">'
+      + '<div class="fscovh"><b>Cobertura do ciclo</b><span class="cs">' + (c.n ? fmt(c.pct * 100, 0) + '% da janela R1–R6 com residual de fungicida' : 'nenhuma aplicação de fungicida lançada') + '</span></div>'
+      + '<div class="fsbar">'
+      + '<i class="fscrit" style="left:' + n1(pc(c.w0)) + '%;width:' + n1(pc(c.w1) - pc(c.w0)) + '%"></i>'
+      + c.gaps.filter(function(g){ return g.b - g.a >= 2; }).map(function(g){ return '<i class="fsgap" style="left:' + n1(pc(g.a)) + '%;width:' + n1(pc(g.b) - pc(g.a)) + '%"></i>'; }).join('')
+      + c.blocos.map(function(b){ return '<i class="fsblk" style="left:' + n1(pc(b.a)) + '%;width:' + n1(Math.max(1, pc(b.b) - pc(b.a))) + '%" title="' + esc(fsPn(b.prod)) + '"></i>'; }).join('')
+      + '<i class="fshoje" style="left:' + n1(hoje) + '%"></i>' + mark + '</div>'
+      + '<div class="cs fsnota">A faixa clara é a janela crítica de R1 a R6; os blocos verdes são os residuais lançados e os vermelhos, os dias descobertos. A linha é hoje.</div>'
+      + '</div>';
+  }
+  function fsValTx(o){
+    var u = FSMED[o.med];
+    if (o.med === 'cat') return 'infestação ' + (FSMED.cat.cats[Math.max(0, Math.min(2, Math.round(o.val)))] || '');
+    return fmt(o.val, o.val % 1 ? 1 : 0) + ' ' + u.u;
+  }
+  function renderSanList(){
+    var ids = sanIds();
+    if (sanFoco && ids.indexOf(sanFoco) >= 0) ids = [sanFoco].concat(ids.filter(function(x){ return x !== sanFoco; }));
+    $('sanList').innerHTML = ids.map(function(id){
+      var t = talhoes[id], e = fsEval(id); if (!e) return '';
+      var ev = evalT(t), perda = ev.r.loss.praga || 0, foco = id === sanFoco;
+      var it = e.itens.slice().sort(function(a, b){ return b.st - a.st || b.proj - a.proj; });
+      var st = it.length ? Math.max.apply(null, it.map(function(o){ return o.st; })) : 0;
+      return '<details class="acard fscard"' + (foco || it.length ? ' open' : '') + ' data-fst="' + esc(id) + '">'
+        + '<summary><span class="sem ' + FSST[st] + '"></span><b>' + esc(t.nome) + '</b>'
+        + '<span class="cs">' + esc(STAGES[ev.s.stage].k) + ' · ' + (it.length ? (perda >= 0.05 ? '−' + fmt(perda, 1) + ' sc/ha' : 'sem perda estimada') : 'sem leitura') + '</span></summary>'
+        + '<div class="fsbody">'
+        + fsCovHTML(e)
+        + (it.length ? it.map(function(o){ return fsRowHTML(id, o, ev.r.teto); }).join('') : '<p class="cs">Nenhum alvo monitorado neste talhão. Toque em Monitoramento para lançar a primeira leitura.</p>')
+        + (function(){
+            var semLeitura = e.prot.filter(function(p){ return !it.some(function(o){ return o.k === p.k; }); });
+            if (!semLeitura.length) return '';
+            return '<div class="fsrow fs-ok"><div class="fsh"><span class="sem fs-ok"></span><b>Protegido por aplicação</b></div>'
+              + semLeitura.map(function(p){ var i2 = fsItem(p.k);
+                  return '<div class="cs">' + esc(i2 ? i2.n : p.k) + ': ' + esc(fsPn(p.prod)) + ' até ' + esc(fsDia(e, p.fim)) + ' (faltam ' + Math.max(0, Math.round(p.fim - e.dasNow)) + ' dias de residual)</div>'; }).join('')
+              + '<div class="cs fsnota">Aplicação preventiva lançada sem leitura deste alvo: o app considera a lavoura protegida nesse período. Uma leitura agora serve para conferir se a proteção está segurando.</div></div>';
+          })()
+        + (e.apls.length ? '<div class="cs fsapl"><b>Aplicações</b>' + e.apls.slice().reverse().slice(0, 4).map(function(a){
+              var d = a.fim - e.dasNow;
+              return '<div>' + esc(fdt(isoToMs(a.d))) + ' · ' + esc(fsPnome(a.prod)) + (a.dose ? ' · ' + esc(a.dose) : '') + ' · ' + (d >= 0 ? 'residual até ' + esc(fdt(isoToMs(a.d) + (a.res || 0) * 864e5)) : 'residual encerrado') + '</div>'; }).join('') + '</div>' : '')
+        + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsm="' + esc(id) + '">+ Monitoramento</button><button type="button" class="btn ghost" data-fsa="' + esc(id) + '">+ Aplicação</button><a class="btn ghost" href="#t-' + esc(id) + '">Abrir talhão</a></div>'
+        + '</div></details>';
+    }).join('');
+  }
+  function fsRowHTML(id, o, teto){
+    var sc = o.perda * teto, sc7 = (o.p7 != null ? o.p7 : o.perda) * teto, scP = o.proj * teto, scC = o.perdaCtl != null ? o.perdaCtl * teto : null;
+    var ganho = scC != null ? Math.max(0, scP - scC) : null;
+    return '<div class="fsrow ' + FSST[o.st] + '">'
+      + '<div class="fsh"><span class="sem ' + FSST[o.st] + '"></span><b>' + esc(o.it.n) + '</b><button type="button" class="fsinfo" data-fsi="' + esc(o.k) + '" aria-label="Ficha de ' + esc(o.it.n) + '">ficha</button></div>'
+      + '<div class="cs">' + esc(fsValTx(o)) + ' em ' + esc(fdt(isoToMs(o.m.d))) + ' (' + esc(STAGES[o.si].k) + ', há ' + o.dias + (o.dias === 1 ? ' dia' : ' dias') + ') · ' + FSSTN[o.st]
+      + (o.nv ? ' · nível de ação ' + fmt(o.nv[1], o.nv[1] % 1 ? 1 : 0) + ' ' + esc(FSMED[o.nv[0]].u) + (o.nv[2] ? ' (' + esc(o.nv[2]) + ')' : '') : ' · sem nível de ação oficial') + '</div>'
+      + (o.sevProj != null ? '<div class="cs">Severidade projetada: <b>' + fmt(o.sev7, 1) + '%</b> daqui a 7 dias, <b>' + fmt(o.sevProj, 1) + '%</b> em R6 sem nova aplicação e <b>' + fmt(o.sevCtl, 1) + '%</b> em R6 aplicando hoje.</div>' : '')
+      + '<div class="fsnum"><span>já consolidado <b>' + (sc >= 0.05 ? '−' + fmt(sc, 1) : '0') + ' sc/ha</b></span><span>no modelo (7 dias) <b>' + (sc7 >= 0.05 ? '−' + fmt(sc7, 1) : '0') + ' sc/ha</b></span>'
+      + (scP > sc7 + 0.3 ? '<span>se não controlar até R6 <b>−' + fmt(scP, 1) + ' sc/ha</b></span>' : '')
+      + (ganho != null ? '<span>ganho de aplicar hoje <b>+' + fmt(ganho, 1) + ' sc/ha</b></span>' : '') + '</div>'
+      + (o.acima && !o.prot && (o.p7 != null ? o.p7 : o.perda) * teto < 0.5 ? '<div class="cs fsnota">Está acima do nível de ação, mas a perda estimada ainda é quase zero: o nível é <b>preventivo</b>, feito para você controlar antes do dano aparecer. '
+          + (o.it.dano === 'desf' || o.it.dano === 'vag' ? 'A soja compensa até ' + FSTOL[o.si] + '% de desfolha neste estádio; passando disso a perda começa a contar.' : 'Se a população seguir crescendo, a perda entra nas próximas leituras.') + '</div>' : '')
+      + (o.nota ? '<div class="cs fsnota">' + esc(o.nota) + '</div>' : '')
+      + (o.it.est ? '<div class="cs fsnota">Se o ataque abriu falhas no estande, registre também em Perda de plantas no estande, no talhão: é lá que o modelo conta esse tipo de perda.</div>' : '')
+      + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsme="' + esc(id) + '|' + esc(o.m.id) + '">Editar leitura</button><button type="button" class="btn ghost" data-fsa="' + esc(id) + '|' + esc(o.k) + '">Registrar aplicação</button></div>'
+      + '</div>';
+  }
+
+  // ---------- Catálogo ----------
+  function renderCatList(){
+    var q = sNorm(catQ || ''), gs = {}, ord = [];
+    FSCAT_ITENS.forEach(function(it){
+      if (q && sNorm(it.n + ' ' + it.sci + ' ' + it.g).indexOf(q) < 0) return;
+      if (!gs[it.g]){ gs[it.g] = []; ord.push(it.g); }
+      gs[it.g].push(it);
+    });
+    $('catList').innerHTML = ord.length ? ord.map(function(g){
+      return '<div class="ccard"><h2>' + esc(g) + '</h2>' + gs[g].map(function(it){
+        return '<button type="button" class="fscat" data-fsi="' + esc(it.k) + '"><b>' + esc(it.n) + '</b><i>' + esc(it.sci) + '</i><span class="cs">' + esc(it.nv.map(function(n){ return fmt(n[1], n[1] % 1 ? 1 : 0) + ' ' + FSMED[n[0]].u + (n[2] ? ' (' + n[2] + ')' : ''); }).join(' · ')) + '</span></button>';
+      }).join('') + '</div>';
+    }).join('') : '<p class="note">Nada encontrado com esse nome.</p>';
+  }
+  function fsIAbrir(k){
+    var it = fsItem(k); if (!it) return;
+    var prods1 = fsProds().filter(function(p){ return (p.alvos || []).indexOf(k) >= 0; });
+    var quim = prods1.filter(function(p){ return p.t !== 'bio'; }), bio = prods1.filter(function(p){ return p.t === 'bio'; });
+    var ONSET = [0.70, 0.70, 0.70, 0.65, 0.60, 0.60, 0.40, 0.40, 0.25, 0.03, 0];
+    var tipo = it.k === 'fer' ? 'onset' : (it.dano === 'desf' || it.dano === 'desfL') ? 'desf' : 'grao';
+    var fases = STAGES.map(function(st, i){
+      var f = tipo === 'onset' ? ONSET[i] : tipo === 'desf' ? FSDESF[i] * (it.dano === 'desfL' ? 0.3 : 1) : FSGRAO[i];
+      return { k: st.k, n: st.n, f: f };
+    });
+    var capFase = tipo === 'onset' ? 'Perda que a doença pode causar até a colheita quando começa naquele estádio e não é controlada (faixa de 10% a 90% relatada na literatura).'
+      : tipo === 'desf' ? 'Quanto do potencial se perderia com 100% de desfolha naquele estádio. R5 é o mais sensível.'
+      : 'Peso de cada estádio na formação do grão: é nele que o dano deste alvo pesa mais.';
+    var mx = Math.max.apply(null, fases.map(function(f){ return f.f; })) || 1;
+    var dan = it.dano === 'desf' || it.dano === 'desfL'
+      ? 'Perda por área foliar: cada estádio tem uma sensibilidade própria à desfolha. A barra mostra quanto do potencial se perderia com 100% de desfolha naquele estádio; abaixo de ' + FSTOL[4] + '% no reprodutivo e ' + FSTOL[0] + '% no vegetativo a planta compensa e o modelo não desconta nada.'
+      : it.dano === 'vag' ? 'Dano direto em vagem e grão, que pesa mais no enchimento. Cada ponto percentual de vagens atacadas desconta cerca de ' + fmt(FSK.vag.c * 100, 1) + '% do potencial, até o limite de ' + fmt(FSK.vag.cap * 100, 0) + '%.'
+      : it.dano === 'perc' ? 'Cada percevejo por metro acima do nível de ação desconta cerca de ' + fmt(FSK.perc.c * 100, 1) + '% do potencial por semana, só de R3 a R6' + (it.mult ? ', multiplicado por ' + fmt(it.mult, 1) + ' por ser a espécie mais daninha' : '') + '. O prejuízo maior, na qualidade do grão, não entra na conta.'
+      : it.dano === 'mof' ? 'Cada ponto percentual de incidência reduz em média 17,2 kg/ha, ou cerca de ' + fmt(FSK.mofSc, 2) + ' sc/ha (Lehner et al., 2017).'
+      : it.dano === 'nem' ? 'Infestação média desconta cerca de ' + fmt(FSK.nem[1] * 100, 0) + '% e alta cerca de ' + fmt(FSK.nem[2] * 100, 0) + '%, dentro da faixa de 30% a 50% relatada pela Embrapa em áreas infestadas.'
+      : it.dano === 'nin' ? 'Só acima de 40 ninfas por folíolo o modelo começa a descontar, e devagar: a soja tolera bem a praga.'
+      : FSK[it.dano] ? 'Cada ponto percentual de severidade desconta cerca de ' + fmt(FSK[it.dano].c * 100, 1) + '% do potencial, até o limite de ' + fmt(FSK[it.dano].cap * 100, 0) + '%.' : '';
+    $('fsIT').textContent = it.n;
+    $('fsIBody').innerHTML =
+      '<p class="cs" style="margin-top:0"><i>' + esc(it.sci) + '</i> · ' + esc(it.g) + '</p>'
+      + '<div class="ccard"><h2>Como reconhecer</h2><div class="cs">' + esc(it.sin) + '</div></div>'
+      + '<div class="ccard"><h2>Nível de ação</h2>' + it.nv.map(function(n){ return '<div class="cs"><b>' + fmt(n[1], n[1] % 1 ? 1 : 0) + ' ' + esc(FSMED[n[0]].u) + '</b> — ' + esc(n[2]) + '</div>'; }).join('')
+      + '<div class="cs"><b>Quando pesa mais:</b> ' + esc(it.crit) + '</div>'
+      + (it.bt === 'cry1ac' ? '<div class="cs">Cultivares IPRO e Intacta (proteína Cry1Ac) seguram bem esta lagarta, o que não dispensa o monitoramento.</div>' : '')
+      + (it.k === 'spo' ? '<div class="cs">Atenção: a tecnologia Cry1Ac não controla as principais espécies de Spodoptera do Brasil.</div>' : '') + '</div>'
+      + '<div class="ccard"><h2>Dano por fase</h2><div class="cs">' + esc(dan) + '</div>'
+      + '<div class="cs fsnota">' + esc(capFase) + '</div><div class="fsfases">' + fases.map(function(f){ return '<div class="fsfase"><span>' + esc(f.k) + '</span><i style="width:' + fmt(f.f / mx * 100, 0) + '%"></i><small>' + (f.f > 0 ? fmt(f.f * 100, 0) + '%' : '—') + '</small></div>'; }).join('') + '</div></div>'
+      + '<div class="ccard"><h2>Controle</h2>'
+      + (it.ctl.cult.length ? '<div class="cs"><b>Manejo e cultural</b></div><ul class="fsul">' + it.ctl.cult.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+      + (bio.length || it.ctl.bio.length ? '<div class="cs"><b>Biológico</b></div><ul class="fsul">' + it.ctl.bio.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+      + (quim.length ? '<div class="cs"><b>Químico — referências de ensaio</b></div><div class="fsprod">' + quim.map(function(p){
+          return '<div><b>' + esc(p.n) + '</b><span class="cs">' + esc(p.gr) + ' · ' + esc(p.d) + (p.res ? ' · residual ~' + p.res + ' dias' : '') + (p.car != null ? ' · carência ' + p.car + ' dias' : ' · carência: conferir na bula') + '</span></div>'; }).join('') + '</div>' : '<div class="cs">Sem controle químico no catálogo para este alvo.</div>')
+      + '<div class="cs fsnota">Doses de referência de ensaios da Embrapa e das tabelas de produtos indicados para o MIP-Soja. Antes de aplicar, confira o registro no Agrofit para a cultura e o alvo, a bula do produto e o receituário agronômico. Faça rodízio de grupos (IRAC e FRAC) para não selecionar resistência.</div></div>'
+      + '<div class="ccard"><h2>Fontes</h2>' + it.fo.map(function(f){ return '<div class="cs">' + esc(f) + '</div>'; }).join('') + '</div>';
+    $('dlgFsI').hidden = false;
+  }
+
+  // ---------- Aplicações ----------
+  function renderAplList(){
+    var L = [];
+    Object.keys(talhoes).forEach(function(id){ (fsOf(talhoes[id]).apl || []).forEach(function(a){ L.push({ id: id, a: a }); }); });
+    L.sort(function(x, y){ return String(y.a.d).localeCompare(String(x.a.d)); });
+    $('aplList').innerHTML = L.length ? L.map(function(x){
+      var t = talhoes[x.id], a = x.a, p = fsProd(a.prod), e = fsEval(x.id);
+      var car = a.car != null ? a.car : (p ? p.car : null), ms = isoToMs(a.d);
+      var passa = car != null && e && (Math.round((ms - (DAY0 + evalT(t).s.sow * 864e5)) / 864e5) + car) > e.dFim;
+      return '<div class="ccard"><h2>' + esc(p ? p.n : a.prod) + '</h2>'
+        + '<div class="cs">' + esc(t.nome) + ' · ' + esc(fdt(ms)) + (a.dose ? ' · ' + esc(a.dose) : '') + (p ? ' · ' + esc(p.gr) : '') + '</div>'
+        + '<div class="cs">Alvos: ' + esc((a.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || 'não informado') + '</div>'
+        + '<div class="cs">Residual ' + (a.res || 0) + ' dias (até ' + esc(fdt(ms + (a.res || 0) * 864e5)) + ')'
+        + (car != null ? ' · carência ' + car + ' dias (libera em ' + esc(fdt(ms + car * 864e5)) + ')' : ' · carência não informada') + '</div>'
+        + (passa ? '<div class="cs fsalerta">A carência passa da colheita prevista para este talhão.</div>' : '')
+        + (a.obs ? '<div class="cs">' + esc(a.obs) + '</div>' : '')
+        + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsae="' + esc(x.id) + '|' + esc(a.id) + '">Editar</button></div></div>';
+    }).join('') : '<p class="note">Nenhuma aplicação lançada nesta safra.</p>';
+  }
+
+  // ---------- Produtos ----------
+  function renderPrList(){
+    var L = fsProds(), own = L.filter(function(p){ return p.own; }), base = L.filter(function(p){ return !p.own; });
+    var card = function(p){
+      return '<div class="ccard"><h2>' + esc(p.n) + '</h2><div class="cs">' + esc(FSPT[p.t] || 'Produto') + ' · ' + esc(p.gr || 'grupo não informado') + '</div>'
+        + (p.ia ? '<div class="cs">' + esc(p.ia) + '</div>' : '')
+        + '<div class="cs">' + esc(p.d || 'dose não informada') + (p.res ? ' · residual ~' + p.res + ' dias' : '') + (p.car != null ? ' · carência ' + p.car + ' dias' : ' · carência: conferir na bula') + '</div>'
+        + '<div class="cs">Alvos: ' + esc((p.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || '—') + '</div>'
+        + (p.own ? '<div class="fsbtns"><button type="button" class="btn ghost" data-fspe="' + esc(p.k) + '">Editar</button></div>' : '') + '</div>';
+    };
+    $('prList').innerHTML = (own.length ? '<h2 class="fsh2">Meus produtos</h2>' + own.map(card).join('') : '')
+      + '<h2 class="fsh2">Referências do app</h2>' + base.map(card).join('');
+  }
+
+  // ---------- Formulário de monitoramento ----------
+  function fsMOpen(id, k, mid){
+    var t = talhoes[id] || null, rec = null;
+    if (mid && t) rec = (fsOf(t).mon || []).filter(function(x){ return x.id === mid; })[0] || null;
+    var it0 = fsItem(rec ? rec.k : (k || 'ant'));
+    FSM = { id: id || '', mid: mid || null, cls: it0 ? it0.c : 'praga', k: it0 ? it0.k : 'ant', med: rec ? rec.med : (it0 ? it0.med[0] : 'lag'), val: rec ? rec.val : '', d: rec ? rec.d : state.today, obs: rec ? rec.obs : '' };
+    fsMFill();
+  }
+  function fsMFill(){
+    $('fsMT').textContent = FSM.mid ? 'Leitura' : 'Novo monitoramento';
+    fsTalSel($('fsMTal'), FSM.id);
+    $('fsMCls').innerHTML = Object.keys(FSCAT).map(function(c){ return '<button type="button" data-fscls="' + c + '" aria-pressed="' + (FSM.cls === c) + '">' + FSCAT[c] + '</button>'; }).join('');
+    var L = FSCAT_ITENS.filter(function(x){ return x.c === FSM.cls; });
+    if (!L.some(function(x){ return x.k === FSM.k; })){ FSM.k = L[0].k; FSM.med = L[0].med[0]; }
+    var gs = {}, ord = [];
+    L.forEach(function(x){ if (!gs[x.g]){ gs[x.g] = []; ord.push(x.g); } gs[x.g].push(x); });
+    $('fsMK').innerHTML = ord.map(function(g){ return '<optgroup label="' + esc(g) + '">' + gs[g].map(function(x){ return '<option value="' + x.k + '"' + (FSM.k === x.k ? ' selected' : '') + '>' + esc(x.n) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+    var it = fsItem(FSM.k);
+    if (it.med.indexOf(FSM.med) < 0) FSM.med = it.med[0];
+    $('fsMMed').innerHTML = it.med.map(function(m){ return '<option value="' + m + '"' + (FSM.med === m ? ' selected' : '') + '>' + esc(FSMED[m].n) + '</option>'; }).join('');
+    $('fsMMedL').hidden = it.med.length < 2;
+    var md = FSMED[FSM.med];
+    if (FSM.med === 'cat'){
+      $('fsMValL').innerHTML = 'Infestação<select id="fsMVal">' + md.cats.map(function(c, i){ return '<option value="' + i + '"' + (String(FSM.val) === String(i) ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>';
+    } else {
+      $('fsMValL').innerHTML = 'Valor medido (' + esc(md.u) + ')<input id="fsMVal" type="number" inputmode="decimal" min="0" step="' + md.st + '"' + (md.max ? ' max="' + md.max + '"' : '') + ' value="' + esc(FSM.val) + '">';
+    }
+    $('fsMInfo').hidden = false;
+    $('fsMInfo').innerHTML = '<div><b>' + esc(it.n) + '</b> · <i>' + esc(it.sci) + '</i></div><div>' + esc(it.sin) + '</div><div><button type="button" class="fsinfo" data-fsi="' + esc(it.k) + '">ver ficha completa</button></div>';
+    $('fsMD').value = FSM.d || state.today; $('fsMObs').value = FSM.obs || ''; $('fsMErr').textContent = '';
+    $('fsMDel').hidden = !FSM.mid; $('fsMDel').dataset.arm = ''; $('fsMDel').textContent = 'Excluir';
+    fsMNivel();
+    $('dlgFsM').hidden = false;
+  }
+  function fsMNivel(){
+    var it = fsItem(FSM.k), id = FSM.id, si = 4, t = talhoes[id];
+    if (t){ try { si = evalT(t).s.stage; } catch(e){} }
+    var nv = fsNivel(it, FSM.med, si, !!(t && t.fs && t.fs.sem));
+    var v = +($('fsMVal') ? $('fsMVal').value : FSM.val) || 0;
+    $('fsMNv').innerHTML = nv
+      ? 'Nível de ação' + (t ? ' no estádio ' + STAGES[si].k : '') + ': <b>' + fmt(nv[1], nv[1] % 1 ? 1 : 0) + ' ' + esc(FSMED[nv[0]].u) + '</b>' + (nv[2] ? ' (' + esc(nv[2]) + ')' : '')
+        + (FSM.med === nv[0] && v > 0 ? ' · a leitura está <b>' + (v >= nv[1] ? 'acima' : 'abaixo') + '</b> do nível' : '')
+      : 'Este alvo não tem nível de ação oficial: a decisão é por reboleira e histórico da área.';
+  }
+  function fsMCollect(){
+    FSM.id = $('fsMTal').value; FSM.k = $('fsMK').value; FSM.med = $('fsMMed').value;
+    FSM.val = $('fsMVal') ? $('fsMVal').value : FSM.val; FSM.d = $('fsMD').value; FSM.obs = $('fsMObs').value.trim();
+  }
+
+  // ---------- Formulário de aplicação ----------
+  function fsAOpen(id, alvo, aid){
+    var t = talhoes[id] || null, rec = null;
+    if (aid && t) rec = (fsOf(t).apl || []).filter(function(x){ return x.id === aid; })[0] || null;
+    var P = fsProds();
+    var pk = rec ? rec.prod : (alvo ? (P.filter(function(p){ return (p.alvos || []).indexOf(alvo) >= 0 && p.t !== 'bio'; })[0] || P[0]).k : P[0].k);
+    var p = fsProd(pk);
+    FSA = { id: id || '', aid: aid || null, prod: pk, alvos: rec ? (rec.alvos || []).slice() : (alvo ? [alvo] : (p && p.alvos ? p.alvos.slice(0, 1) : [])),
+      dose: rec ? rec.dose : (p ? p.d : ''), d: rec ? rec.d : state.today, res: rec ? rec.res : (p ? p.res : 14),
+      car: rec && rec.car != null ? rec.car : (p && p.car != null ? p.car : ''), ef: rec && rec.ef != null ? rec.ef : 0.75, obs: rec ? rec.obs : '' };
+    fsAFill();
+  }
+  function fsAFill(){
+    $('fsAT').textContent = FSA.aid ? 'Aplicação' : 'Nova aplicação';
+    fsTalSel($('fsATal'), FSA.id);
+    var P = fsProds(), gs = {}, ord = [];
+    P.forEach(function(p){ var g = (p.own ? 'Meus produtos — ' : '') + (FSPT[p.t] || 'Outro'); if (!gs[g]){ gs[g] = []; ord.push(g); } gs[g].push(p); });
+    $('fsAProd').innerHTML = ord.map(function(g){ return '<optgroup label="' + esc(g) + '">' + gs[g].map(function(p){ return '<option value="' + esc(p.k) + '"' + (FSA.prod === p.k ? ' selected' : '') + '>' + esc(p.n) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+    var p = fsProd(FSA.prod);
+    $('fsAInfo').hidden = !p;
+    if (p) $('fsAInfo').innerHTML = '<div><b>' + esc(p.gr || '') + '</b></div><div>' + esc(p.ia || '') + '</div><div>Dose de referência: ' + esc(p.d || '—') + '</div>'
+      + '<div>' + (p.car != null ? 'Carência ' + p.car + ' dias' : 'Carência: conferir na bula') + ' · residual aproximado ' + (p.res || 0) + ' dias</div>';
+    var alv = (p && p.alvos ? p.alvos : FSCAT_ITENS.map(function(x){ return x.k; }));
+    $('fsAAlvos').innerHTML = alv.map(function(k){ var i2 = fsItem(k); return i2 ? '<button type="button" data-fsal="' + k + '" aria-pressed="' + (FSA.alvos.indexOf(k) >= 0) + '">' + esc(i2.n) + '</button>' : ''; }).join('');
+    $('fsADose').value = FSA.dose || ''; $('fsAD').value = FSA.d || state.today;
+    $('fsARes').value = FSA.res != null ? FSA.res : ''; $('fsACar').value = FSA.car != null ? FSA.car : '';
+    $('fsAEf').innerHTML = [[0.9, 'Alta (90%) — aplicação no momento certo, alvo pequeno'], [0.75, 'Boa (75%) — padrão dos ensaios'], [0.55, 'Média (55%) — alvo já instalado ou condição ruim'], [0.3, 'Baixa (30%) — aplicação tardia, resistência suspeita']]
+      .map(function(x){ return '<option value="' + x[0] + '"' + (Math.abs(FSA.ef - x[0]) < 0.01 ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('');
+    $('fsAObs').value = FSA.obs || ''; $('fsAErr').textContent = '';
+    $('fsADel').hidden = !FSA.aid; $('fsADel').dataset.arm = ''; $('fsADel').textContent = 'Excluir';
+    fsACar();
+    $('dlgFsA').hidden = false;
+  }
+  function fsACar(){
+    var id = $('fsATal').value, t = talhoes[id], car = +$('fsACar').value || 0, d = $('fsAD').value;
+    if (!t || !car || !d){ $('fsACarAv').textContent = ''; return; }
+    var e = evalT(t), col = DAY0 + (e.s.sow + Math.round(e.r.cycle)) * 864e5, lib = isoToMs(d) + car * 864e5;
+    $('fsACarAv').innerHTML = lib > col
+      ? '<b>Atenção:</b> a carência libera em ' + esc(fdt(lib)) + ', depois da colheita prevista (' + esc(fdt(col)) + ').'
+      : 'Carência cumprida em ' + esc(fdt(lib)) + ', ' + Math.round((col - lib) / 864e5) + ' dias antes da colheita prevista.';
+  }
+  function fsACollect(){
+    FSA.id = $('fsATal').value; FSA.prod = $('fsAProd').value; FSA.dose = $('fsADose').value.trim();
+    FSA.d = $('fsAD').value; FSA.res = $('fsARes').value === '' ? 0 : +$('fsARes').value;
+    FSA.car = $('fsACar').value === '' ? null : +$('fsACar').value; FSA.ef = +$('fsAEf').value; FSA.obs = $('fsAObs').value.trim();
+  }
+
+  // ---------- Formulário de produto ----------
+  function fsPOpen(k){
+    var p = k ? fsProd(k) : null;
+    FSP = { k: k || null, n: p ? p.n : '', ia: p ? p.ia : '', t: p ? p.t : 'fung', gr: p ? p.gr : '', d: p ? p.d : '', res: p && p.res != null ? p.res : 14, car: p && p.car != null ? p.car : '', alvos: p && p.alvos ? p.alvos.slice() : [] };
+    $('fsPT').textContent = k ? 'Editar produto' : 'Novo produto';
+    $('fsPN').value = FSP.n; $('fsPIa').value = FSP.ia; $('fsPGr').value = FSP.gr; $('fsPD').value = FSP.d;
+    $('fsPRes').value = FSP.res; $('fsPCar').value = FSP.car;
+    $('fsPT2').innerHTML = Object.keys(FSPT).map(function(x){ return '<option value="' + x + '"' + (FSP.t === x ? ' selected' : '') + '>' + FSPT[x] + '</option>'; }).join('');
+    var gs = {}, ord = [];
+    FSCAT_ITENS.forEach(function(x){ if (!gs[x.g]){ gs[x.g] = []; ord.push(x.g); } gs[x.g].push(x); });
+    $('fsPAl').innerHTML = ord.map(function(g){ return '<div class="fsalg"><span class="cs">' + esc(g) + '</span>' + gs[g].map(function(x){ return '<button type="button" data-fspal="' + x.k + '" aria-pressed="' + (FSP.alvos.indexOf(x.k) >= 0) + '">' + esc(x.n) + '</button>'; }).join('') + '</div>'; }).join('');
+    $('fsPErr').textContent = ''; $('fsPDel').hidden = !k; $('fsPDel').dataset.arm = ''; $('fsPDel').textContent = 'Excluir';
+    $('dlgFsP').hidden = false;
+  }
+
+  // ---------- Eventos da página de Sanidade ----------
+  $('sanTab').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; sanTab = b.dataset.v; renderSan(); window.scrollTo(0, 0); });
+  $('catBusca').addEventListener('input', function(){ catQ = this.value; renderCatList(); });
+  $('sanNewM').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsMOpen(sanFoco || sanIds()[0] || '', null, null); });
+  $('sanNewA').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsAOpen(sanFoco || sanIds()[0] || '', null, null); });
+  $('sanNewA2').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsAOpen(sanFoco || sanIds()[0] || '', null, null); });
+  $('prNew').addEventListener('click', function(){ fsPOpen(null); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-fsi],[data-fsm],[data-fsa],[data-fsme],[data-fsae],[data-fspe]'); if (!b) return;
+    if (b.dataset.fsi != null){ e.preventDefault(); fsIAbrir(b.dataset.fsi); return; }
+    if (safraFechada(curSafra)) return;
+    if (b.dataset.fsm != null){ e.preventDefault(); fsMOpen(b.dataset.fsm, null, null); return; }
+    if (b.dataset.fsa != null){ e.preventDefault(); var a = b.dataset.fsa.split('|'); fsAOpen(a[0], a[1] || null, null); return; }
+    if (b.dataset.fsme != null){ e.preventDefault(); var m = b.dataset.fsme.split('|'); fsMOpen(m[0], null, m[1]); return; }
+    if (b.dataset.fsae != null){ e.preventDefault(); var p = b.dataset.fsae.split('|'); fsAOpen(p[0], null, p[1]); return; }
+    if (b.dataset.fspe != null){ e.preventDefault(); fsPOpen(b.dataset.fspe); return; }
+  });
+  $('fsIX').addEventListener('click', function(){ $('dlgFsI').hidden = true; });
+  // monitoramento
+  $('fsMX').addEventListener('click', function(){ $('dlgFsM').hidden = true; FSM = null; });
+  $('fsMCls').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; fsMCollect(); FSM.cls = b.dataset.fscls; fsMFill(); });
+  $('fsMK').addEventListener('change', function(){ fsMCollect(); var it = fsItem(FSM.k); if (it.med.indexOf(FSM.med) < 0) FSM.med = it.med[0]; FSM.val = ''; fsMFill(); });
+  $('fsMMed').addEventListener('change', function(){ fsMCollect(); FSM.val = ''; fsMFill(); });
+  $('fsMTal').addEventListener('change', function(){ fsMCollect(); fsMNivel(); });
+  $('fsMValL').addEventListener('input', function(){ fsMNivel(); });
+  $('fsMSave').addEventListener('click', function(){
+    fsMCollect();
+    if (!FSM.id || !talhoes[FSM.id]){ $('fsMErr').textContent = 'Escolha o talhão.'; return; }
+    if (FSM.val === '' || FSM.val == null || isNaN(+FSM.val)){ $('fsMErr').textContent = 'Informe o valor medido.'; return; }
+    if (!FSM.d){ $('fsMErr').textContent = 'Informe a data da leitura.'; return; }
+    var rec = { id: FSM.mid || fsId(), k: FSM.k, med: FSM.med, val: +FSM.val, d: FSM.d, obs: FSM.obs };
+    var id = FSM.id, mid = FSM.mid;
+    fsPut(id, function(fs){ fs.mon = (fs.mon || []).filter(function(x){ return x.id !== rec.id; }); fs.mon.push(rec); });
+    sanFoco = id; $('dlgFsM').hidden = true; FSM = null;
+  });
+  $('fsMDel').addEventListener('click', function(){
+    var b = this; if (b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Toque de novo para excluir'; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Excluir'; }, 3000); return; }
+    var id = FSM.id, mid = FSM.mid;
+    fsPut(id, function(fs){ fs.mon = (fs.mon || []).filter(function(x){ return x.id !== mid; }); });
+    $('dlgFsM').hidden = true; FSM = null;
+  });
+  // aplicação
+  $('fsAX').addEventListener('click', function(){ $('dlgFsA').hidden = true; FSA = null; });
+  $('fsAProd').addEventListener('change', function(){
+    fsACollect(); var p = fsProd(FSA.prod);
+    if (p){ FSA.dose = p.d || ''; FSA.res = p.res || 0; FSA.car = p.car != null ? p.car : ''; FSA.alvos = FSA.alvos.filter(function(k){ return (p.alvos || []).indexOf(k) >= 0; }); if (!FSA.alvos.length && p.alvos && p.alvos.length) FSA.alvos = [p.alvos[0]]; }
+    fsAFill();
+  });
+  $('fsAAlvos').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var k = b.dataset.fsal, i = FSA.alvos.indexOf(k);
+    if (i >= 0) FSA.alvos.splice(i, 1); else FSA.alvos.push(k); b.setAttribute('aria-pressed', String(i < 0)); });
+  ['fsACar', 'fsAD', 'fsATal'].forEach(function(id){ $(id).addEventListener('change', fsACar); });
+  $('fsASave').addEventListener('click', function(){
+    fsACollect();
+    if (!FSA.id || !talhoes[FSA.id]){ $('fsAErr').textContent = 'Escolha o talhão.'; return; }
+    if (!FSA.alvos.length){ $('fsAErr').textContent = 'Marque pelo menos um alvo da aplicação.'; return; }
+    if (!FSA.d){ $('fsAErr').textContent = 'Informe a data da aplicação.'; return; }
+    var rec = { id: FSA.aid || fsId(), prod: FSA.prod, alvos: FSA.alvos.slice(), dose: FSA.dose, d: FSA.d, res: FSA.res, car: FSA.car, ef: FSA.ef, obs: FSA.obs };
+    var id = FSA.id;
+    fsPut(id, function(fs){ fs.apl = (fs.apl || []).filter(function(x){ return x.id !== rec.id; }); fs.apl.push(rec); });
+    sanFoco = id; $('dlgFsA').hidden = true; FSA = null;
+  });
+  $('fsADel').addEventListener('click', function(){
+    var b = this; if (b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Toque de novo para excluir'; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Excluir'; }, 3000); return; }
+    var id = FSA.id, aid = FSA.aid;
+    fsPut(id, function(fs){ fs.apl = (fs.apl || []).filter(function(x){ return x.id !== aid; }); });
+    $('dlgFsA').hidden = true; FSA = null;
+  });
+  // produto
+  $('fsPX').addEventListener('click', function(){ $('dlgFsP').hidden = true; FSP = null; });
+  $('fsPAl').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var k = b.dataset.fspal, i = FSP.alvos.indexOf(k);
+    if (i >= 0) FSP.alvos.splice(i, 1); else FSP.alvos.push(k); b.setAttribute('aria-pressed', String(i < 0)); });
+  $('fsPSave').addEventListener('click', function(){
+    var n = $('fsPN').value.trim();
+    if (!n){ $('fsPErr').textContent = 'Informe o nome comercial.'; return; }
+    if (!FSP.alvos.length){ $('fsPErr').textContent = 'Marque os alvos em que o produto é usado.'; return; }
+    var p = { n: n, ia: $('fsPIa').value.trim(), t: $('fsPT2').value, gr: $('fsPGr').value.trim(), d: $('fsPD').value.trim(),
+      res: $('fsPRes').value === '' ? 0 : +$('fsPRes').value, car: $('fsPCar').value === '' ? null : +$('fsPCar').value, alvos: FSP.alvos.slice(), pc: 'cadastrado por você' };
+    putPr(FSP.k || ('p' + Date.now().toString(36)), p);
+    $('dlgFsP').hidden = true; FSP = null; renderSan();
+  });
+  $('fsPDel').addEventListener('click', function(){
+    var b = this; if (b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Toque de novo para excluir'; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Excluir'; }, 3000); return; }
+    putPr(FSP.k, null); $('dlgFsP').hidden = true; FSP = null; renderSan();
+  });
+
   function route(){
     var h = location.hash.slice(1), m;
     if (h.indexOf('t-') === 0 && talhoes[h.slice(2)]) openT(h.slice(2));
@@ -2753,6 +3792,8 @@ function run(inp){
     else if ((m = h.match(/^mapa-t-(.+)$/)) && talhoes[m[1]]) showSimple('viewMapa', function(){ renderMapa({ t: m[1] }); });
     else if ((m = h.match(/^mapa-p-(.+)$/))) showSimple('viewMapa', function(){ renderMapa({ p: m[1] }); });
     else if (h === 'variedades') showSimple('viewVar', renderVar);
+    else if (h === 'sanidade'){ sanFoco = null; showSimple('viewSan', renderSan); }
+    else if ((m = h.match(/^sanidade-t-(.+)$/))){ sanFoco = talhoes[m[1]] ? m[1] : null; sanTab = 'mon'; showSimple('viewSan', renderSan); }
     else if (h === 'clima') showSimple('viewClima', renderClima);
     else if (h === 'ajustes') showSimple('viewAj', renderAj);
     else showProjects();
@@ -2763,8 +3804,9 @@ function run(inp){
     var s = Object.assign({}, DEF, t.inputs || {}, { today: state.today, vis: t.visitas || [], wx: t.wx !== undefined ? t.wx : (wid ? wxFor(wid) : null) });
     if (s.stage === null) s.stage = 0;
     var old = LAT; LAT = typeof t.lat === 'number' ? t.lat : old;
+    try { var fe = fsCalc(t, s); s.fsL = fe.L; s.fsP = fe.P; s.fsE = fe; } catch(e){ s.fsL = 0; s.fsP = 0; }
     var dv = derive(s), r = run(s); LAT = old;
-    return { s: s, dv: dv, r: r };
+    return { s: s, dv: dv, r: r, fs: s.fsE || null };
   }
   function lvl(ret){ return ret >= 85 ? 'good' : ret >= 65 ? 'warn' : 'crit'; }
   function esc(x){ return String(x).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
@@ -4585,7 +5627,7 @@ function run(inp){
   }
   $('cList').addEventListener('change', function(e){ var c = e.target.closest('[data-corr]'); if (!c) return; var k = c.dataset.corr, cc = clone(clima[k] || {}); if (c.checked) cc.corr = 1; else delete cc.corr; putC(k, cc); renderClima(); });
   $('cList').addEventListener('click', function(e){ var b = e.target.closest('[data-ct]'); if (!b) return; pendingWx = true; location.hash = 't-' + b.dataset.ct; });
-  function bkData(){ return { app: 'Glycine Lab', versao: 1, exportado: new Date().toISOString(), safras: safras, projetos: projetos, areas: areas, talhoes: allT, clima: clima }; }
+  function bkData(){ return { app: 'Glycine Lab', versao: 1, exportado: new Date().toISOString(), safras: safras, projetos: projetos, areas: areas, talhoes: allT, clima: clima, prods: prods }; }
   $('bkExp').addEventListener('click', function(){
     try {
       var txt = JSON.stringify(bkData(), null, 1), blob = new Blob([txt], { type: 'application/json' }), a = document.createElement('a');
@@ -4697,6 +5739,7 @@ function run(inp){
         Object.keys(d.projetos || {}).forEach(function(k){ projetos[k] = d.projetos[k]; write('projetos', k, d.projetos[k]); n++; });
         Object.keys(d.areas || {}).forEach(function(k){ areas[k] = d.areas[k]; write('areas', k, d.areas[k]); n++; });
         Object.keys(d.clima || {}).forEach(function(k){ clima[k] = d.clima[k]; write('clima', k, d.clima[k]); n++; });
+        Object.keys(d.prods || {}).forEach(function(k){ putPr(k, d.prods[k]); n++; });
         Object.keys(d.talhoes || {}).forEach(function(k){ putT(k, d.talhoes[k]); n++; });
         viewT(); if (!store) lsSave();
         $('bkMsg').textContent = 'Importado: ' + n + ' registros (' + Object.keys(d.talhoes || {}).length + ' talhões).';
@@ -4718,8 +5761,8 @@ function run(inp){
   Array.prototype.forEach.call($('tabs').children, function(b){ b.addEventListener('click', function(){ location.hash = 'p-' + curProj + (b.dataset.tab === 'talhoes' ? '' : '-' + b.dataset.tab); }); });
 
   // aba Comparativo: ranking simulado das cultivares do projeto
-  var FKEYS = ['agua','clima','mato','compact','fert','nutri','pop','prep','meiosi','epoca','passado'];
-  var FSHORT = { agua:'água', clima:'calor e eventos', mato:'plantas daninhas', compact:'compactação', fert:'V%', nutri:'adubação P e K', pop:'população', prep:'preparo', meiosi:'ambiente Meiosi', epoca:'época de semeadura', passado:'perda já ocorrida' };
+  var FKEYS = ['agua','clima','mato','compact','fert','nutri','pop','prep','praga','meiosi','epoca','passado'];
+  var FSHORT = { agua:'água', clima:'calor e eventos', mato:'plantas daninhas', compact:'compactação', fert:'V%', nutri:'adubação P e K', pop:'população', prep:'preparo', praga:'pragas e doenças', meiosi:'ambiente Meiosi', epoca:'época de semeadura', passado:'perda já ocorrida' };
   function renderRank(ids, vlist){
     if (!ids.length){ $('rList').innerHTML = '<div class="empty"><p>Cadastre talhões para comparar as cultivares.</p></div>'; $('rTab').innerHTML = ''; return; }
     var R = vlist.map(function(vi){
@@ -5394,6 +6437,55 @@ function run(inp){
   if (location.search.indexOf('u=') >= 0) try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
 })();
 </script>
-<style>#glUpd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#123321;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:14px}#glUpd button{background:#f2c25a;color:#123321;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:700}</style>
+<style>
+/* Sanidade: pragas e doenças */
+.fscov{display:grid;gap:6px;background:var(--track);border-radius:12px;padding:10px}
+.fscovh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.fscovh b{font-size:14px}
+.fsbar{position:relative;height:30px;border-radius:8px;background:rgba(0,0,0,.07);margin-top:16px}
+.fsbar i{position:absolute;display:block}
+.fscrit{top:0;bottom:0;background:rgba(255,255,255,.75)}
+.fsgap{top:7px;height:16px;background:var(--crit,#c0392b);opacity:.55;border-radius:3px}
+.fsblk{top:7px;height:16px;background:var(--good,#2f8f4e);border-radius:3px}
+.fshoje{top:0;bottom:0;width:2px;background:var(--ink,#123321)}
+.fscm{top:0;bottom:0;width:1px;background:rgba(0,0,0,.25)}
+.fscm span{position:absolute;top:-13px;left:-8px;font-size:10px;color:var(--muted);font-weight:600}
+
+.sem{display:inline-block;width:12px;min-width:12px;max-width:12px;height:12px;min-height:12px;border-radius:50%;flex:none;align-self:center;background:var(--good,#2f8f4e)}
+.sem.fs-warn{background:var(--warn,#e0a526)}.sem.fs-crit{background:var(--crit,#c0392b)}
+.fscard summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fscard summary b{font-size:15.5px}
+.fsbody{display:grid;gap:10px;margin-top:10px}
+.fsrow{border:1px solid var(--line);border-left:4px solid var(--fsc,var(--line));border-radius:14px;padding:10px 12px;display:grid;gap:5px;color:var(--ink)}
+.fsrow.fs-ok{--fsc:var(--good,#2f8f4e)}.fsrow.fs-warn{--fsc:var(--warn,#e0a526)}.fsrow.fs-crit{--fsc:var(--crit,#c0392b)}
+.fsrow .cs{color:var(--muted)}
+.fsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fsh b{font-size:15px}
+.fsinfo{border:0;background:none;color:var(--good,#2f8f4e);font:inherit;font-size:12.5px;text-decoration:underline;padding:4px 2px;min-height:32px}
+.fsnum{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.fsnum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fsnota{opacity:.85;line-height:1.35}
+.fsalerta{color:var(--crit,#c0392b);font-weight:600}
+.fsbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.fsbtns .btn{min-height:40px;font-size:13.5px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none}
+.fsapl{display:grid;gap:2px;background:var(--track);border-radius:12px;padding:8px 10px}
+.fsrel{padding:6px 2px;border-top:1px solid var(--line);font-size:13.5px}
+.fsrel a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fsrel.p0{font-weight:600}
+.fscat{display:grid;gap:2px;text-align:left;width:100%;border:0;background:var(--track);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;min-height:48px}
+.fscat b{font-size:15px}.fscat i{font-size:12.5px;opacity:.8}
+.fsfases{display:grid;gap:4px;margin-top:6px}
+.fsfase{display:grid;grid-template-columns:34px 1fr 42px;align-items:center;gap:8px;font-size:12px}
+.fsfase i{display:block;height:9px;border-radius:5px;background:var(--good,#2f8f4e);min-width:2px}
+.fsfase small{text-align:right;font-variant-numeric:tabular-nums}
+.fsul{margin:2px 0 8px 16px;padding:0;font-size:13px;display:grid;gap:4px}
+.fsprod{display:grid;gap:6px;margin:4px 0 8px}
+.fsprod>div{background:var(--track);border-radius:10px;padding:7px 9px;display:grid;gap:2px;font-size:13px}
+.fsh2{font-size:15px;margin:14px 0 2px;color:var(--muted)}
+.fsalg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.fsalg>span{width:100%}
+#fsPAl button,#fsAAlvos button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:var(--surface);font:inherit;font-size:12.5px;color:inherit}
+#fsPAl button[aria-pressed="true"],#fsAAlvos button[aria-pressed="true"]{background:var(--ink,#123321);color:#fff;border-color:transparent}
+#glUpd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#123321;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:14px}#glUpd button{background:#f2c25a;color:#123321;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:700}</style>
 </body>
 </html>
