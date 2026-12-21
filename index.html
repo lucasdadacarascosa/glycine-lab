@@ -295,6 +295,10 @@ a.arow:hover { border-color: var(--accent); }
 .vrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .vrow:last-child { border-bottom: 0; }
 .vrow small { display: block; color: var(--muted); font-size: 12.5px; }
+
+.hcact{margin-top:8px}
+.vact{display:flex;gap:6px;align-items:center}
+.vedit{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
 .vdel { min-height: 40px; min-width: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
 .hsplit { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
 .hsplit b { color: var(--ink); }
@@ -720,6 +724,17 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
     <button type="button" class="btn ghost" id="lgLocal">Usar só neste aparelho</button>
   </form>
 </div>
+<div id="noLib" hidden style="position:fixed;inset:0;z-index:91;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px">
+  <div class="ccard" style="width:100%;max-width:360px;display:grid;gap:12px">
+    <div class="brand" style="margin:0"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
+    <h2 style="margin:0">Sem sinal para abrir desta vez</h2>
+    <div class="cs">O app guarda os seus dados no aparelho e funciona no campo, mas as bibliotecas que leem esses dados ainda não foram guardadas nesta versão. Elas são baixadas na primeira vez que o app abre com internet depois de cada atualização.</div>
+    <div class="cs"><b>O que fazer:</b> abra o app uma vez com sinal ou no Wi-Fi. Depois disso ele abre offline, e tudo o que você lançar no campo sobe sozinho quando o sinal voltar.</div>
+    <button type="button" class="btn" style="min-height:52px" id="nlRetry">Tentar de novo</button>
+    <button type="button" class="btn ghost" id="nlLocal">Abrir só com o que está neste aparelho</button>
+    <div class="cs">Abrindo só neste aparelho, o que você lançar agora fica guardado aqui e <b>não sobe</b> para a sua conta. Use se precisar consultar algo com urgência.</div>
+  </div>
+</div>
 <div id="splash" hidden role="img" aria-label="Glycine Lab"><svg class="gsp" viewBox="0 0 160 190" width="172" height="204" aria-hidden="true">
 <g class="bk">
 <path d="M45 128 Q80 121 115 128 V160 Q115 168 106 168 H54 Q45 168 45 160 Z" fill="#5b3d27"/>
@@ -741,7 +756,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 70</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 72</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -960,7 +975,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v70</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v72</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1033,13 +1048,14 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 70 · 21/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 72 · 21/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
     <div class="ccard" id="bkCard"><h2>Backup dos dados</h2><div class="cs">Exporta todas as safras, fazendas, áreas, talhões, visitas, colheitas e clima num arquivo. Importar junta o arquivo aos dados atuais (registros com o mesmo código são substituídos pelos do arquivo). Também aceita a planilha da safra (.json): você escolhe qual talhão do app é cada linha.</div>
       <div class="sfoot"><button type="button" class="btn ghost" id="bkExp">Exportar backup</button><button type="button" class="btn ghost" id="bkImpB">Importar backup ou planilha</button><input type="file" id="bkImp" accept="application/json,.json" hidden></div><div class="cs" id="bkMsg" role="status"></div></div>
     <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
+    <div class="ccard"><h2>Uso sem sinal</h2><div class="cs" id="offSt">Verificando…</div><div class="cs" id="offNote" style="margin-top:6px">No campo, tudo o que você lançar fica guardado no aparelho e sobe sozinho quando o sinal voltar. Não precisa fazer nada.</div></div>
     <div class="ccard"><h2>Sobre o modelo</h2><div class="cs">Protótipo de uso pessoal. Os coeficientes de perda são ilustrativos e não foram calibrados; os ciclos seguem as fichas das cultivares e o ensaio de Fernandópolis-SP. Use os números para ver o comportamento do modelo, não para decidir manejo. Clima diário: Open-Meteo, gratuito para uso não comercial.</div></div>
   </div>
 </div>
@@ -1270,6 +1286,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
         <div class="label">Estádio fenológico <output id="stageOut"></output></div>
         <div class="seg" id="stageMode"></div>
         <div class="seg stages" id="stage" style="margin-top:6px"></div>
+        <div class="hint" id="stageHint" style="margin-top:6px"></div>
       </div>
       <div class="field">
         <div class="label"><label for="p0">Perda já ocorrida no ciclo</label><output id="p0Out" class="num"></output></div>
@@ -2430,9 +2447,32 @@ function run(inp){
       var b = document.createElement('button');
       b.type = 'button'; b.dataset.i = i;
       b.innerHTML = extra ? extra(i, l) : l;
-      b.addEventListener('click', function(){ state[key] = i; if (key!=='stage' && key!=='vari') clearScn(); if (key==='stage') sel = null; render(); });
+      b.addEventListener('click', function(){
+        if (key === 'stage' && state.auto && curId && talhoes[curId]){ stAjuste(i); return; }
+        state[key] = i; if (key!=='stage' && key!=='vari') clearScn(); if (key==='stage') sel = null; render(); });
       el.appendChild(b);
     });
+  }
+  // Estádio corrigido no campo: guarda a observação do dia e deixa o ciclo seguir automático.
+  var stMsg = '';
+  function stAjuste(i){
+    var t = talhoes[curId]; if (!t || safraFechada(curSafra)) return;
+    var d = state.today, sowMs = DAY0 + (t.inputs.sow || 0) * 864e5;
+    if (isoToMs(d) <= sowMs){ stMsg = 'A data de avaliação precisa ser depois da semeadura para corrigir o estádio.'; render(); return; }
+    saveNow();
+    var u = clone(t), vs = (u.visitas || []).slice(), ix = -1;
+    for (var q = 0; q < vs.length; q++) if (vs[q].d === d) ix = q;
+    if (ix >= 0){ var v2 = clone(vs[ix]); v2.st = i; vs[ix] = v2; }
+    else vs.push({ d: d, st: i, est: 1, criado: new Date().toISOString() });
+    u.visitas = vs.sort(function(a, b){ return isoToMs(a.d) - isoToMs(b.d); });
+    u.atualizado = new Date().toISOString();
+    putT(curId, u); applyT(talhoes[curId]); sel = null;
+    setHeader(); render(); renderVisits();
+    // a mensagem é montada depois do render, quando o estádio já foi recalculado
+    var el = $('stageHint'); if (!el) return;
+    el.textContent = state.stage === i
+      ? 'Estádio corrigido para ' + STAGES[i].k + ' em ' + fdt(isoToMs(d)) + '. O ciclo foi recalibrado e segue automático daqui em diante.'
+      : 'Anotei ' + STAGES[i].k + ' em ' + fdt(isoToMs(d)) + ', mas o ciclo só pode ser esticado ou encurtado até certo ponto, então o modelo parou em ' + STAGES[state.stage].k + '. Se a diferença for real no campo, confira a data de semeadura do talhão.';
   }
   function pressChips(id, idx){ var k = $(id).children; for (var i=0;i<k.length;i++) k[i].setAttribute('aria-pressed', String(i===idx)); }
   function pressSeg(id, key){
@@ -2963,7 +3003,11 @@ function run(inp){
     renderCycle(r);
     renderProgress(cyc0, durs0, das, phase);
     $('sowDate').value = isoOfOffset(sowRng(state)[0]); $('sowDateF').value = sowRng(state)[1] > sowRng(state)[0] ? isoOfOffset(sowRng(state)[1]) : ''; $('today').value = state.today;
-    pressChips('stageMode', state.auto ? 0 : 1); $('stage').style.display = state.auto ? 'none' : '';
+    pressChips('stageMode', state.auto ? 0 : 1); $('stage').style.display = '';
+    $('stageHint').textContent = stMsg || (state.auto
+      ? (curId ? 'O estádio vem da data. Se no campo estiver diferente, toque no estádio certo: o app guarda a observação de hoje, recalibra o ciclo e continua automático daqui em diante.' : 'O estádio vem da data da avaliação.')
+      : 'Modo manual: o estádio fica travado no que você escolher. Para voltar a andar sozinho, use Automático pela data.');
+    stMsg = '';
     // medidor
     var ret = r.retained*100;
     var level = ret >= 85 ? 'good' : ret >= 65 ? 'warn' : 'crit';
@@ -3207,6 +3251,14 @@ function run(inp){
       });
       document.getElementById('lgLocal').addEventListener('click', function(){ document.getElementById('login').hidden = true; startLocal('Salvando só neste aparelho (sem login).'); });
     } catch(err){ clearTimeout(loadTimer); startLocal('Firebase não iniciou: salvando só neste aparelho.'); }
+  } else if (FB && FB.apiKey && !window.firebase){
+    // config existe, mas as bibliotecas do Firebase não carregaram (sem sinal e ainda não guardadas no cache).
+    // Não cair no modo local sem avisar: o que fosse lançado aqui não subiria para a conta.
+    clearTimeout(loadTimer);
+    var sp0 = document.getElementById('splash'); if (sp0) sp0.hidden = true;
+    document.getElementById('noLib').hidden = false;
+    document.getElementById('nlRetry').addEventListener('click', function(){ location.reload(); });
+    document.getElementById('nlLocal').addEventListener('click', function(){ document.getElementById('noLib').hidden = true; startLocal('Aberto só com o que está neste aparelho: o que você lançar agora não sobe para a sua conta.'); });
   } else { clearTimeout(loadTimer); startLocal('Salvando só neste aparelho: Firebase ainda não configurado (arquivo config.js).'); }
   window.glLogout = function(){ if (window.firebase && firebase.apps && firebase.apps.length) firebase.auth().signOut().then(function(){ location.reload(); }); };
 
@@ -6412,23 +6464,38 @@ function run(inp){
     var a = lastVisMs(t), b = $('fVData').value ? isoToMs($('fVData').value) : NaN, n = Math.round((b - a)/864e5);
     $('fVPer').textContent = isFinite(n) && n > 0 ? 'Período: '+fdt(a)+' a '+fdt(b)+' ('+n+(n === 1 ? ' dia' : ' dias')+'). Informe a chuva somada nesse período.' : 'A data precisa ser depois de '+fdt(a)+' (semeadura ou última visita).';
   }
-  function openVisit(){
+  var vEdit = null;
+  function openVisit(editD){
     var t = talhoes[curId]; if (!t) return;
-    $('fVData').value = state.today; $('fVData').max = state.today;
-    $('fVChuva').value = ''; $('fVTmax').value = state.tmax; $('fVSt').value = ''; $('fVEv').value = String(state.clima || 0); $('fVWeed').value = String(state.weed);
-    $('fVObs').value = ''; $('fVErr').textContent = '';
-    $('fVPm').value = ''; $('fVEsp').value = (talhoes[curId] && talhoes[curId].esp) || 50; $('fVFal').value = ''; $('fVPerda').value = ''; $('fVCausa').value = '7'; $('fVDist').value = '0'; $('fVFito').value = '0'; $('fVFitoP').value = '0'; vPopH();
-    var sib = siblings(curId); $('fVAllL').hidden = !sib.length; $('fVAll').checked = true;
+    var v = editD ? (t.visitas || []).filter(function(x){ return x.d === editD; })[0] : null;
+    vEdit = v ? editD : null;
+    document.querySelector('#fV h2').textContent = v ? 'Editar visita' : 'Registrar visita';
+    $('fVData').value = v ? v.d : state.today; $('fVData').max = state.today;
+    $('fVChuva').value = v && v.chuva != null && v.chuva !== '' ? v.chuva : '';
+    $('fVTmax').value = v && v.tmax != null && v.tmax !== '' ? v.tmax : state.tmax;
+    $('fVSt').value = v && v.st != null ? String(v.st) : '';
+    $('fVEv').value = String(v ? (+v.clima || 0) : (state.clima || 0)); $('fVWeed').value = String(v && v.weed != null ? +v.weed : state.weed);
+    $('fVObs').value = v && v.obs ? v.obs : ''; $('fVErr').textContent = '';
+    $('fVPm').value = v && v.pm != null ? v.pm : ''; $('fVEsp').value = (v && v.esp) || (talhoes[curId] && talhoes[curId].esp) || 50;
+    $('fVFal').value = v && v.fal != null ? v.fal : ''; $('fVPerda').value = v && v.perda != null ? v.perda : '';
+    $('fVCausa').value = String(v && v.causa != null ? v.causa : 7); $('fVDist').value = v && v.dist ? '1' : '0';
+    $('fVFito').value = String(v && v.fito != null ? v.fito : 0); $('fVFitoP').value = String(v && v.fitoP != null ? v.fitoP : 0); vPopH();
+    var sib = siblings(curId); $('fVAllL').hidden = !sib.length || !!v; $('fVAll').checked = true;
     $('fVAllT').textContent = 'Registrar também '+(sib.length === 1 ? 'no outro talhão' : 'nos outros '+sib.length+' talhões')+' '+(areaOf(talhoes[curId]) ? 'da área' : 'vizinhos (até 2 km)')+' (chuva, temperatura, eventos, plantas daninhas e fitotoxicidade valem para a área; estande e perda de plantas ficam só neste talhão)';
     vPer(); $('dlgV').hidden = false; $('fVChuva').focus();
   }
-  function closeVisit(){ $('dlgV').hidden = true; }
+  function closeVisit(){ $('dlgV').hidden = true; vEdit = null; document.querySelector('#fV h2').textContent = 'Registrar visita'; }
   $('fVData').addEventListener('change', vPer);
   $('fV').addEventListener('submit', function(e){
     e.preventDefault();
     var t = talhoes[curId]; if (!t) return;
-    var d = $('fVData').value, b = d ? isoToMs(d) : NaN, a = lastVisMs(t), chuva = num('fVChuva'), tmax = parseFloat(String($('fVTmax').value).replace(',', '.')), hasWx = !!state.wx, pc = vPop(), fl = num('fVFal'), pd = num('fVPerda');
-    var err = !d ? 'Informe a data.' : !(b > a) ? 'A data precisa ser depois da semeadura e da última visita.' : b > isoToMs(state.today) ? 'A data não pode ser futura.' : (chuva == null ? !hasWx : !(chuva >= 0)) ? 'Informe a chuva do período (0 se não choveu). Sem clima importado da Open-Meteo, a chuva é obrigatória.' : (num('fVPm') != null && pc == null) ? 'Informe o espaçamento para calcular o estande.' : (pc != null && !(pc >= 20 && pc <= 600)) ? 'Estande calculado fora da faixa (20 a 600 mil plantas/ha): confira plantas por metro e espaçamento.' : (fl != null && !(fl >= 0 && fl <= 80)) ? 'Falhas entre 0 e 80%.' : (pd != null && !(pd >= 0 && pd <= 95)) ? 'Perda de plantas entre 0 e 95%.' : !(tmax >= 10 && tmax <= 45) ? 'Máxima média entre 10 e 45 °C.' : '';
+    var d = $('fVData').value, b = d ? isoToMs(d) : NaN, chuva = num('fVChuva'), tmax = parseFloat(String($('fVTmax').value).replace(',', '.')), hasWx = !!state.wx, pc = vPop(), fl = num('fVFal'), pd = num('fVPerda');
+    var sowMs0 = DAY0 + (t.inputs.sow || 0) * 864e5;
+    var orig = vEdit ? (t.visitas || []).filter(function(x){ return x.d === vEdit; })[0] : null;
+    var origSemChuva = !!orig && (orig.chuva == null || orig.chuva === '');
+    var a = vEdit ? sowMs0 : lastVisMs(t);
+    var dupe = vEdit && d !== vEdit && (t.visitas || []).some(function(x){ return x.d === d; });
+    var err = !d ? 'Informe a data.' : dupe ? 'Já existe uma visita nesta data.' : !(b > a) ? (vEdit ? 'A data precisa ser depois da semeadura.' : 'A data precisa ser depois da semeadura e da última visita.') : b > isoToMs(state.today) ? 'A data não pode ser futura.' : (chuva == null ? (!hasWx && !origSemChuva) : !(chuva >= 0)) ? 'Informe a chuva do período (0 se não choveu). Sem clima importado da Open-Meteo, a chuva é obrigatória.' : (num('fVPm') != null && pc == null) ? 'Informe o espaçamento para calcular o estande.' : (pc != null && !(pc >= 20 && pc <= 600)) ? 'Estande calculado fora da faixa (20 a 600 mil plantas/ha): confira plantas por metro e espaçamento.' : (fl != null && !(fl >= 0 && fl <= 80)) ? 'Falhas entre 0 e 80%.' : (pd != null && !(pd >= 0 && pd <= 95)) ? 'Perda de plantas entre 0 e 95%.' : !(tmax >= 10 && tmax <= 45) ? 'Máxima média entre 10 e 45 °C.' : '';
     if (err){ $('fVErr').textContent = err; return; }
     var v = { d: d, chuva: chuva, tmax: tmax, clima: +$('fVEv').value, weed: +$('fVWeed').value, obs: $('fVObs').value.trim(), criado: new Date().toISOString() };
     if (pc != null){ v.pop = Math.round(pc); v.pm = num('fVPm'); v.esp = num('fVEsp'); }
@@ -6437,6 +6504,16 @@ function run(inp){
     if (+$('fVFito').value > 0){ v.fito = +$('fVFito').value; v.fitoP = +$('fVFitoP').value; }
     var stv = $('fVSt').value; if (stv !== '') v.st = +stv;
     saveNow();
+    if (vEdit){
+      var ue = clone(t), old0 = orig || {};
+      if (old0.criado) v.criado = old0.criado;
+      if (old0.est && v.chuva == null) v.est = 1;
+      v.editado = new Date().toISOString();
+      ue.visitas = (ue.visitas || []).map(function(x){ return x.d === vEdit ? v : x; }).sort(function(x, y){ return isoToMs(x.d) - isoToMs(y.d); });
+      if (v.esp) ue.esp = v.esp;
+      ue.atualizado = new Date().toISOString(); putT(curId, ue);
+      applyT(talhoes[curId]); closeVisit(); setHeader(); render(); renderVisits(); return;
+    }
     var targets = [curId].concat(!$('fVAllL').hidden && $('fVAll').checked ? siblings(curId) : []);
     targets.forEach(function(k){
       var u = clone(talhoes[k]); if (lastVisMs(u) >= b) return;
@@ -6532,10 +6609,16 @@ function run(inp){
     $('hList').innerHTML = L.map(function(o){
       var ms = isoToMs(o.v.d), das = Math.round((ms - o.sow)/864e5), rows = visitRows(o.t, o.v, o.asc, o.sow);
       return '<article class="hcard"><div class="hct"><b>'+fdt(ms)+'</b> <span>'+WD[new Date(ms).getUTCDay()]+' · visita '+o.n+' · '+(das >= 0 ? das+' dias após a semeadura' : (-das)+' dias antes da semeadura')+'</span>'+(withNb ? '<em>'+esc(o.t.nome)+'</em>' : '')+'</div>'
-        + '<dl>'+rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+esc(String(r[1]))+'</dd>'; }).join('')+'</dl></article>';
+        + '<dl>'+rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+esc(String(r[1]))+'</dd>'; }).join('')+'</dl>'
+        + (o.id === curId ? '<div class="hcact"><button type="button" class="vedit" data-he="'+esc(o.v.d)+'">Editar visita</button></div>' : '')
+        + '</article>';
     }).join('') || '<p class="cmeta">Use "Registrar visita" na tela do talhão.</p>';
   }
   $('openHist').addEventListener('click', function(){ $('hNb').checked = false; renderHist(); $('dlgHist').hidden = false; $('hList').scrollTop = 0; });
+  $('hList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-he]'); if (!b || !curId || safraFechada(curSafra)) return;
+    $('dlgHist').hidden = true; openVisit(b.dataset.he);
+  });
   $('hNb').addEventListener('change', renderHist);
   $('hClose').addEventListener('click', function(){ $('dlgHist').hidden = true; });
   $('dlgHist').addEventListener('click', function(e){ if (e.target === $('dlgHist')) $('dlgHist').hidden = true; });
@@ -6546,22 +6629,27 @@ function run(inp){
     var sow = DAY0 + (t.inputs.sow || 0)*864e5, asc = (t.visitas || []).slice().sort(function(x, y){ return isoToMs(x.d) - isoToMs(y.d); });
     $('visList').innerHTML = vs.length ? vs.map(function(v){
       var i = asc.indexOf(v), a = i > 0 ? isoToMs(asc[i-1].d) : sow, n = Math.max(1, Math.round((isoToMs(v.d) - a)/864e5));
-      var bits = [(v.chuva == null || v.chuva === '' ? 'chuva da Open-Meteo' : fmt(+v.chuva || 0)+' mm em '+n+(n === 1 ? ' dia' : ' dias')), 'máx. '+fmt(+v.tmax, 1)+' °C'];
+      var bits = v.est && v.tmax == null ? [] : [(v.chuva == null || v.chuva === '' ? 'chuva da Open-Meteo' : fmt(+v.chuva || 0)+' mm em '+n+(n === 1 ? ' dia' : ' dias'))];
+      if (v.tmax != null && v.tmax !== '') bits.push('máx. '+fmt(+v.tmax, 1)+' °C');
       if (v.pop != null) bits.push('estande '+fmt(v.pop)+' mil/ha'+(v.pm != null ? ' ('+fmt(v.pm,1)+' pl/m a '+fmt(v.esp)+' cm)' : ''));
       if (v.fal != null) bits.push(fmt(v.fal)+'% de falhas');
       if (+v.perda > 0) bits.push('perda de '+fmt(v.perda)+'% das plantas'+(v.causa != null ? ' ('+CAUSAS[v.causa].toLowerCase()+(v.dist ? ', em reboleiras' : '')+')' : ''));
       if (+v.fito > 0) bits.push('fitotoxicidade '+FITO_N[v.fito].split(':')[0].toLowerCase()+(v.fitoP != null ? ' ('+FITO_P[v.fitoP].toLowerCase()+')' : ''));
       if (+v.clima) bits.push(OPTS.clima[+v.clima].toLowerCase());
-      bits.push('daninhas: '+OPTS.weed[+v.weed || 0].toLowerCase());
+      if (!(v.est && v.weed == null)) bits.push('daninhas: '+OPTS.weed[+v.weed || 0].toLowerCase());
       if (v.st != null){
         var phv = phenology(Object.assign({}, state, { auto: true, today: v.d, vis: [] })), cc = 0, ms = 10;
         for (var q = 0; q < phv.dur.length; q++){ if (phv.das < cc + phv.dur[q]){ ms = q; break; } cc += phv.dur[q]; }
         bits.push('observado em '+STAGES[v.st].k+(ms !== v.st ? ' (o modelo indicava '+STAGES[ms].k+': ciclo '+(v.st > ms ? 'adiantado' : 'atrasado')+'; o app já recalibrou as datas dos próximos estádios)' : ', igual ao modelo'));
       }
-      return '<div class="vrow"><div><b>'+fdt(isoToMs(v.d))+'</b> · '+bits.join(' · ')+(v.obs ? '<small>'+esc(v.obs)+'</small>' : '')+'</div><button type="button" class="vdel" data-vd="'+esc(v.d)+'" aria-label="Excluir visita de '+fdt(isoToMs(v.d))+'">×</button></div>';
+      return '<div class="vrow"><div><b>'+fdt(isoToMs(v.d))+'</b>'+(v.est && !bits.length ? ' · correção de estádio' : '')+(bits.length ? ' · '+bits.join(' · ') : '')+(v.obs ? '<small>'+esc(v.obs)+'</small>' : '')+(v.editado ? '<small>editada</small>' : '')+'</div>'
+        + '<div class="vact"><button type="button" class="vedit" data-ve="'+esc(v.d)+'">Editar</button>'
+        + '<button type="button" class="vdel" data-vd="'+esc(v.d)+'" aria-label="Excluir visita de '+fdt(isoToMs(v.d))+'">×</button></div></div>';
     }).join('') : '<p class="cmeta" style="margin:6px 0 0">Nenhuma visita ainda. Use "Registrar visita" na tela do talhão.</p>';
   }
   $('visList').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-ve]');
+    if (ed && curId){ if (safraFechada(curSafra)) return; $('dlgHist').hidden = true; openVisit(ed.dataset.ve); return; }
     var b = e.target.closest('[data-vd]'); if (!b || !curId) return;
     if (b.textContent !== 'Excluir?'){ b.textContent = 'Excluir?'; b.style.minWidth = '84px'; return; }
     saveNow();
@@ -6616,6 +6704,24 @@ function run(inp){
     navigator.serviceWorker.addEventListener('controllerchange', function(){ if (had) setTimeout(check, 500); });
   });
   window.addEventListener('load', function(){ setTimeout(check, 2500); });
+  // Estado do uso sem sinal (Ajustes): pergunta ao service worker se as bibliotecas já estão guardadas
+  function offStatus(){
+    var el = document.getElementById('offSt'); if (!el) return;
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller){ el.textContent = 'Ainda preparando: abra o app mais uma vez com internet.'; return; }
+    var done = false;
+    var onMsg = function(ev){
+      if (!ev.data || ev.data.t !== 'offready') return;
+      done = true; navigator.serviceWorker.removeEventListener('message', onMsg);
+      el.innerHTML = ev.data.ok
+        ? '<b>Pronto para usar sem sinal.</b> O app abre e salva no campo, mesmo sem internet.'
+        : 'Ainda falta guardar ' + (ev.data.total - ev.data.libs) + ' de ' + ev.data.total + ' arquivos. Fique um instante com internet e abra o app de novo.';
+    };
+    navigator.serviceWorker.addEventListener('message', onMsg);
+    try { navigator.serviceWorker.controller.postMessage({ t: 'offready' }); } catch(e){}
+    setTimeout(function(){ if (!done) el.textContent = 'Não consegui verificar agora.'; }, 3000);
+  }
+  window.addEventListener('hashchange', function(){ if (location.hash.slice(1) === 'ajustes') setTimeout(offStatus, 60); });
+  window.addEventListener('load', function(){ setTimeout(function(){ if (location.hash.slice(1) === 'ajustes') offStatus(); }, 1200); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(true); });
   // aviso discreto depois de atualizar sozinho
   window.addEventListener('load', function(){ var n = null; try { n = sessionStorage.getItem('gl-upd'); sessionStorage.removeItem('gl-upd'); } catch(e){}
