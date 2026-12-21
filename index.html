@@ -741,7 +741,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 69</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 70</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -940,6 +940,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <div class="hint" id="fHWho"></div>
   <div class="frow"><label class="fl">Data da colheita<input id="fHData" type="date"></label><label class="fl">Umidade (%)<input id="fHUmid" type="number" min="5" max="40" step="0.1" inputmode="decimal" placeholder="opcional"></label></div>
   <div class="frow"><label class="fl">Produtividade (sc/ha)<input id="fHSc" type="number" min="0" max="150" step="0.1" inputmode="decimal"></label><label class="fl">ou total colhido (sc)<input id="fHTot" type="number" min="0" step="1" inputmode="numeric"></label></div>
+  <label class="fl">Impurezas (%)<input id="fHImp" type="number" min="0" max="20" step="0.1" inputmode="decimal" placeholder="opcional"></label>
   <div class="hint" id="fHCalc"></div>
   <label class="fl">Observações<textarea id="fHObs" rows="2" maxlength="400" placeholder="Opcional: perdas na colheita, acamamento, umidade de entrega…"></textarea></label>
   <div class="hint">Ao salvar, o app guarda um retrato fixo da projeção, das perdas por fator, do manejo e da chuva até aqui, para comparar com o colhido.</div>
@@ -959,7 +960,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v69</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v70</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -977,6 +978,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
     <div class="sortp" id="gandBy"><button type="button" data-v="talhao">Talhão</button><button type="button" data-v="area">Fazenda</button><button type="button" data-v="variedade">Variedade</button></div>
     <div class="sortp" id="gandSort"><button type="button" data-v="fase">Fase</button><button type="button" data-v="prod">Produtividade</button></div>
   </div>
+  <div id="gandCol"></div>
   <div id="gandMk"></div>
   <p class="note" id="gandNote" style="margin:10px 0"></p>
   <div class="alist" id="gandList"></div>
@@ -996,6 +998,13 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <button type="button" class="btn" data-rain="1" style="width:100%;min-height:48px;margin:4px 0 12px">Lançar chuva dos pluviômetros</button>
   <div class="clist" id="cList"></div>
   <p class="note" style="margin-top:14px">O clima é buscado sozinho e vale para todos os talhões a até 2 km uns dos outros. Importe de novo de tempos em tempos (a cada visita ou uma vez por semana) para trazer a chuva que caiu e a previsão nova.</p>
+</div>
+
+<div class="lv" id="viewCol" hidden>
+  <div class="rtools"><a href="#andamento" class="sback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Andamento</a></div>
+  <div class="lhead"><div><h1>Colheita</h1><div class="sub" id="colSub">Feche talhão por talhão e acompanhe as médias</div></div></div>
+  <div class="sortp" id="colBase"><button type="button" data-v="bruto">Como colhido</button><button type="button" data-v="c13">Corrigido a 13%</button></div>
+  <div id="colBody"></div>
 </div>
 
 <div class="lv" id="viewSan" hidden>
@@ -1024,7 +1033,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 69 · 20/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 70 · 21/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3251,10 +3260,10 @@ function run(inp){
     var allow = projCult(projOf(t)), kids = $('vari').children;
     for (var i=0;i<kids.length;i++) kids[i].hidden = allow.indexOf(i) < 0 && i !== state.vari;
   }
-  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewSan: 0, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
+  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewSan: 0, viewCol: 1, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
   function show(view){
     var dir = curView == null || curView === view ? 0 : VDEPTH[view] > VDEPTH[curView] ? 1 : VDEPTH[view] < VDEPTH[curView] ? -1 : 0;
-    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewSan','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
+    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewSan','viewCol','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
     var nav = view !== 'viewDetail' && view !== 'viewRel', top = view === 'viewList' || view === 'viewSafras' || view === 'viewDes' ? 'viewProj' : view;
     $('bnav').hidden = !nav; document.body.classList.toggle('hasnav', nav);
     Array.prototype.forEach.call($('bnav').children, function(a){ if (a.dataset.v === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -3358,7 +3367,7 @@ function run(inp){
     saveNow(); closeSheet(true); curId = null; curProj = pid; curTab = tab || 'talhoes'; pDisarm();
     show('viewList'); renderProject(); window.scrollTo(0, 0);
   }
-  function refresh(){ if (!$('viewSafras').hidden){ renderSafras(); return; } try { if (!$('bnav').hidden) updBadge(); } catch(e){} if (!$('viewVar').hidden) renderVar(); else if (!$('viewSan').hidden) renderSan(); else if (!$('viewAnd').hidden) renderGAnd(); else if (!$('viewClima').hidden) renderClima(); else if (!$('viewProj').hidden) renderProjects(); else if (!$('viewList').hidden){ if (curProj !== SEM && !projetos[curProj]) location.hash = 'projetos'; else renderProject(); } }
+  function refresh(){ if (!$('viewSafras').hidden){ renderSafras(); return; } try { if (!$('bnav').hidden) updBadge(); } catch(e){} if (!$('viewVar').hidden) renderVar(); else if (!$('viewCol').hidden) renderColheita(); else if (!$('viewSan').hidden) renderSan(); else if (!$('viewAnd').hidden) renderGAnd(); else if (!$('viewClima').hidden) renderClima(); else if (!$('viewProj').hidden) renderProjects(); else if (!$('viewList').hidden){ if (curProj !== SEM && !projetos[curProj]) location.hash = 'projetos'; else renderProject(); } }
   // ===== Sanidade: pragas e doenças =====
   var sanTab = 'mon', sanFoco = null, FSM = null, FSA = null, FSP = null, catQ = '';
   var FSST = ['fs-ok', 'fs-warn', 'fs-crit'], FSSTN = ['dentro do nível', 'atenção', 'acima do nível'];
@@ -3791,6 +3800,146 @@ function run(inp){
     putPr(FSP.k, null); $('dlgFsP').hidden = true; FSP = null; renderSan();
   });
 
+
+  // ===== Colheita: fechar talhão por talhão e ver as médias subirem =====
+  var colBase = (function(){ try { return localStorage.getItem('gl-colbase') || 'c13'; } catch(e){ return 'c13'; } })();
+  // Produtividade corrigida para 13% de umidade e descontadas as impurezas, como na balança
+  function scCor(sc, um, ip){
+    var v = +sc || 0;
+    if (um != null && isFinite(um)) v = v * (100 - um) / 87;
+    if (ip != null && isFinite(ip)) v = v * (100 - ip) / 100;
+    return v;
+  }
+  function colVal(x){ return colBase === 'c13' ? scCor(x.real, x.umid, x.imp) : (+x.real || 0); }
+  function colTemCor(L){ return L.some(function(x){ return x.umid != null || x.imp != null; }); }
+  function colW(L, f){ var a = 0, v = 0; L.forEach(function(x){ var w = x.area || 0; a += w; v += f(x) * w; }); return a ? v / a : 0; }
+  function colGrupo(H, keyf, valf){
+    var vf = valf || colVal;
+    var g = {}, ord = [];
+    H.forEach(function(x){ var k = keyf(x); if (k == null) return; if (!g[k]){ g[k] = []; ord.push(k); } g[k].push(x); });
+    return ord.map(function(k){
+      var L = g[k], ha = L.reduce(function(a, x){ return a + (x.area || 0); }, 0);
+      var P = L.filter(function(x){ return x.proj != null; });
+      return { k: k, n: L.length, ha: ha, m: colW(L, vf), sc: L.reduce(function(a, x){ return a + vf(x) * (x.area || 0); }, 0),
+        proj: P.length ? colW(P, function(x){ return x.proj; }) : null, nProj: P.length,
+        mProj: P.length ? colW(P, vf) : null };
+    }).sort(function(a, b){ return b.m - a.m; });
+  }
+  function colDelta(g){ return g.proj && g.mProj != null ? (g.mProj - g.proj) / g.proj * 100 : null; }
+  function colDTxt(d){ return d == null ? '' : (d >= 0 ? '+' : '−') + fmt(Math.abs(d), 1) + '%'; }
+  function colLinhas(G, tot){
+    var mx = Math.max.apply(null, G.map(function(g){ return Math.max(g.m, g.proj || 0); }).concat([1]));
+    return '<div class="cgl">' + G.map(function(g){
+      var d = colDelta(g);
+      return '<div class="cgr"><div class="cgh"><b>' + esc(g.k) + '</b><span class="num">' + fmt(g.m, 1) + ' <small>sc/ha</small></span></div>'
+        + '<div class="cgb"><i style="width:' + (g.m / mx * 100).toFixed(1) + '%"></i>' + (g.proj ? '<u style="left:' + Math.min(100, g.proj / mx * 100).toFixed(1) + '%"></u>' : '') + '</div>'
+        + '<div class="cs">' + fmt(g.ha, 1) + ' ha · ' + g.n + (g.n === 1 ? ' talhão' : ' talhões') + ' · ' + fmt(g.sc, 0) + ' sc'
+        + (tot > 0 ? ' · ' + fmt(g.ha / tot * 100, 0) + '% da área colhida' : '')
+        + (d != null ? ' · esperado ' + fmt(g.proj, 1) + ', deu <b>' + colDTxt(d) + '</b>' : ' · sem projeção gravada') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function renderColheita(){
+    if ($('viewCol').hidden) return;
+    Array.prototype.forEach.call($('colBase').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === colBase)); });
+    var D = relData(curSafra), all = D.all, H = D.H, falta = all.filter(function(x){ return x.real == null; });
+    $('colSub').textContent = 'Safra ' + safraNome(curSafra) + ' · feche talhão por talhão e acompanhe as médias';
+    if (!all.length){ $('colBody').innerHTML = '<p class="note">Nenhum talhão nesta safra.</p>'; return; }
+    var haT = all.reduce(function(a, x){ return a + (x.area || 0); }, 0), haC = H.reduce(function(a, x){ return a + (x.area || 0); }, 0);
+    var med = colW(H, colVal), scT = H.reduce(function(a, x){ return a + colVal(x) * (x.area || 0); }, 0);
+    var P = H.filter(function(x){ return x.proj != null; }), dG = P.length ? (colW(P, colVal) - colW(P, function(x){ return x.proj; })) / colW(P, function(x){ return x.proj; }) * 100 : null;
+    var projFalta = falta.reduce(function(a, x){ var e = null; try { if (talhoes[x.id]) e = evalT(talhoes[x.id]).r.yield; } catch(err){} return a + (e || x.proj || 0) * (x.area || 0); }, 0);
+    var fecha = haT ? (scT + projFalta) / haT : 0;
+    var temCor = colTemCor(H), bruto = colW(H, function(x){ return +x.real || 0; });
+    var h = '';
+    // resumo
+    h += '<div class="ccard colres">'
+      + '<div class="dkpi"><div><b class="num">' + (H.length ? fmt(med, 1) : '—') + '</b><span>sc/ha · média ponderada por área</span></div>'
+      + '<div><b class="num">' + fmt(scT, 0) + '</b><span>sacas colhidas · ' + fmt(scT * 60 / 1000, 1) + ' t</span></div>'
+      + '<div><b class="num">' + H.length + '/' + all.length + '</b><span>talhões · ' + fmt(haC, 1) + ' de ' + fmt(haT, 1) + ' ha</span></div></div>'
+      + '<div class="cgb cprog"><i style="width:' + (haT ? (haC / haT * 100).toFixed(1) : 0) + '%"></i></div>'
+      + '<div class="cs">' + (haT ? fmt(haC / haT * 100, 0) : 0) + '% da área colhida'
+      + (falta.length ? ' · faltam ' + fmt(haT - haC, 1) + ' ha em ' + falta.length + (falta.length === 1 ? ' talhão' : ' talhões') : ' · safra colhida')
+      + '</div>'
+      + (H.length && temCor ? '<div class="cs">' + (colBase === 'c13'
+          ? 'Base corrigida a 13% de umidade e sem impurezas. Como saiu da máquina: ' + fmt(bruto, 1) + ' sc/ha.'
+          : 'Base como saiu da máquina. Corrigida a 13% e sem impurezas: ' + fmt(colW(H, function(x){ return scCor(x.real, x.umid, x.imp); }), 1) + ' sc/ha.') + '</div>' : '')
+      + (H.length && !temCor ? '<div class="cs">Nenhuma umidade informada ainda: a correção a 13% só muda o número depois que você lançar a umidade de cada talhão.</div>' : '')
+      + '</div>';
+    // expectativa x realidade
+    if (P.length){
+      var mP = colW(P, function(x){ return x.proj; }), mR2 = colW(P, colVal);
+      var ac = P.filter(function(x){ return Math.abs((colVal(x) - x.proj) / x.proj) <= 0.1; }).length;
+      var mae = P.reduce(function(a, x){ return a + Math.abs((colVal(x) - x.proj) / x.proj) * 100; }, 0) / P.length;
+      h += '<div class="ccard"><h2>Expectativa × realidade</h2>'
+        + '<div class="dkpi"><div><b class="num">' + fmt(mP, 1) + '</b><span>sc/ha esperados</span></div>'
+        + '<div><b class="num">' + fmt(mR2, 1) + '</b><span>sc/ha colhidos</span></div>'
+        + '<div><b class="num">' + colDTxt(dG) + '</b><span>diferença</span></div></div>'
+        + '<div class="cs">Erro médio de ' + fmt(mae, 1) + '% por talhão; ' + ac + ' de ' + P.length + ' dentro de 10% do esperado. '
+        + (Math.abs(dG) < 5 ? 'O modelo está calibrado para as suas áreas.' : dG > 0 ? 'O modelo está pessimista: a lavoura entregou mais do que ele previu.' : 'O modelo está otimista: a lavoura entregou menos do que ele previu.') + '</div>'
+        + '<div class="cgl">' + P.slice().sort(function(a, b){ return (colVal(b) - b.proj) / b.proj - (colVal(a) - a.proj) / a.proj; }).map(function(x){
+            var d = (colVal(x) - x.proj) / x.proj * 100, mx2 = Math.max(colVal(x), x.proj) || 1;
+            return '<div class="cgr"><div class="cgh"><b>' + esc(x.nome) + '</b><span class="num">' + fmt(colVal(x), 1) + ' <small>/ ' + fmt(x.proj, 1) + '</small></span></div>'
+              + '<div class="cgb"><i style="width:' + (colVal(x) / mx2 * 100).toFixed(1) + '%"></i><u style="left:' + (x.proj / mx2 * 100).toFixed(1) + '%"></u></div>'
+              + '<div class="cs">' + esc(x.faz) + ' · ' + esc(shortV(x.vi)) + ' · <b>' + colDTxt(d) + '</b> do esperado</div></div>'; }).join('') + '</div>'
+        + '<div class="cs fsnota">A barra é o colhido e o traço é a projeção gravada no dia em que a colheita foi registrada.</div></div>';
+    }
+    // grupos
+    if (H.length){
+      h += '<div class="ccard"><h2>Por fazenda</h2>' + colLinhas(colGrupo(H, function(x){ return x.faz; }), haC) + '</div>';
+      h += '<div class="ccard"><h2>Por variedade</h2>' + colLinhas(colGrupo(H, function(x){ return x.v.nome; }), haC) + '</div>';
+      var temArea = H.some(function(x){ return talhoes[x.id] && areaOf(talhoes[x.id]); });
+      if (temArea) h += '<div class="ccard"><h2>Por área</h2>' + colLinhas(colGrupo(H, function(x){ var a = talhoes[x.id] && areaOf(talhoes[x.id]); return a ? areas[a].nome : 'Fora de área'; }), haC) + '</div>';
+      h += '<div class="ccard"><h2>Por manejo</h2>' + colLinhas(colGrupo(H, function(x){ return PREPARO[x.prep] ? PREPARO[x.prep].nome : null; }), haC) + '</div>';
+    }
+    // fechamento previsto da safra
+    if (falta.length && H.length){
+      h += '<div class="ccard"><h2>Como a safra deve fechar</h2>'
+        + '<div class="cs">Juntando o que já foi colhido com a projeção do que falta, a safra fecha perto de <b>' + fmt(fecha, 1) + ' sc/ha</b>, ou ' + fmt(scT + projFalta, 0) + ' sacas em ' + fmt(haT, 1) + ' ha.</div>'
+        + '<div class="cs fsnota">O que falta entra pela projeção de hoje de cada talhão, que ainda pode mudar até a colheita.</div></div>';
+    }
+    // lista de talhões
+    var ordF = falta.slice().sort(function(a, b){ return String(a.faz).localeCompare(String(b.faz), 'pt-BR') || String(a.nome).localeCompare(String(b.nome), 'pt-BR'); });
+    h += '<div class="ccard"><h2>A colher' + (ordF.length ? ' (' + ordF.length + ')' : '') + '</h2>'
+      + (ordF.length ? ordF.map(function(x){
+          var e = null; try { if (talhoes[x.id]) e = evalT(talhoes[x.id]).r.yield; } catch(err){}
+          return '<div class="crow"><div><b>' + esc(x.nome) + '</b><span class="cs">' + esc(x.faz) + ' · ' + fmt(x.area, 1) + ' ha · ' + esc(shortV(x.vi)) + (e ? ' · projeção ' + fmt(e, 1) + ' sc/ha' : '') + '</span></div>'
+            + '<button type="button" class="btn ghost" data-colh="' + esc(x.id) + '">Fechar</button></div>'; }).join('')
+        : '<p class="cs">Todos os talhões da safra estão colhidos.</p>') + '</div>';
+    if (H.length){
+      h += '<div class="ccard"><h2>Colhidos (' + H.length + ')</h2>'
+        + H.slice().sort(function(a, b){ return String(b.dataC).localeCompare(String(a.dataC)); }).map(function(x){
+            var d = x.proj ? (colVal(x) - x.proj) / x.proj * 100 : null;
+            return '<div class="crow"><div><b>' + esc(x.nome) + '</b><span class="cs">' + esc(x.faz) + ' · ' + fmt(x.area, 1) + ' ha · ' + esc(shortV(x.vi))
+              + (x.dataC ? ' · ' + esc(fdt(isoToMs(x.dataC))) : '') + (x.umid != null ? ' · ' + fmt(x.umid, 1) + '% de umidade' : '') + (x.imp != null ? ' · ' + fmt(x.imp, 1) + '% de impureza' : '')
+              + (d != null ? ' · <b>' + colDTxt(d) + '</b> do esperado' : '') + '</span></div>'
+              + '<div class="cval"><b class="num">' + fmt(colVal(x), 1) + '</b><button type="button" class="btn ghost" data-colh="' + esc(x.id) + '">Editar</button></div></div>'; }).join('') + '</div>';
+    }
+    $('colBody').innerHTML = h;
+  }
+  $('colBase').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    colBase = b.dataset.v; try { localStorage.setItem('gl-colbase', colBase); } catch(err){}
+    renderColheita();
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-colh]'); if (!b) return;
+    e.preventDefault(); if (safraFechada(curSafra)) return;
+    openHarv(b.dataset.colh);
+  });
+  // cartão de entrada no Andamento
+  function colCard(){
+    var el = $('gandCol'); if (!el) return;
+    var all = Object.keys(talhoes), nC = all.filter(function(k){ return talhoes[k].colheita; });
+    if (!all.length){ el.innerHTML = ''; return; }
+    var haT = all.reduce(function(a, k){ return a + (+talhoes[k].area || 0); }, 0);
+    var haC = nC.reduce(function(a, k){ return a + (+talhoes[k].area || 0); }, 0);
+    var scT = nC.reduce(function(a, k){ var t = talhoes[k], c = t.colheita; return a + scCor(c.sc, c.umid, c.imp) * (+t.area || 0); }, 0);
+    el.innerHTML = '<a class="mkbox colcard" href="#colheita"><div class="mkh"><span class="mkdot"' + (nC.length ? ' style="background:var(--good)"' : '') + '></span><b>Colheita</b>'
+      + '<span class="cs">' + (nC.length ? nC.length + ' de ' + all.length + ' talhões · ' + fmt(haC / Math.max(1, haT) * 100, 0) + '% da área' : 'nenhum talhão fechado ainda') + '</span></div>'
+      + '<div class="cgb cprog"><i style="width:' + (haT ? (haC / haT * 100).toFixed(1) : 0) + '%"></i></div>'
+      + '<div class="cs">' + (nC.length ? 'Média de ' + fmt(haC ? scT / haC : 0, 1) + ' sc/ha corrigida a 13% · ' + fmt(scT, 0) + ' sacas. Toque para fechar talhões e ver por fazenda, variedade e manejo.' : 'Toque para fechar os talhões colhidos e acompanhar a média por fazenda, variedade e manejo.') + '</div></a>';
+  }
+
   function route(){
     var h = location.hash.slice(1), m;
     if (h.indexOf('t-') === 0 && talhoes[h.slice(2)]) openT(h.slice(2));
@@ -3803,6 +3952,7 @@ function run(inp){
     else if ((m = h.match(/^mapa-t-(.+)$/)) && talhoes[m[1]]) showSimple('viewMapa', function(){ renderMapa({ t: m[1] }); });
     else if ((m = h.match(/^mapa-p-(.+)$/))) showSimple('viewMapa', function(){ renderMapa({ p: m[1] }); });
     else if (h === 'variedades') showSimple('viewVar', renderVar);
+    else if (h === 'colheita') showSimple('viewCol', renderColheita);
     else if (h === 'sanidade'){ sanFoco = null; showSimple('viewSan', renderSan); }
     else if ((m = h.match(/^sanidade-t-(.+)$/))){ sanFoco = talhoes[m[1]] ? m[1] : null; sanTab = 'mon'; showSimple('viewSan', renderSan); }
     else if (h === 'clima') showSimple('viewClima', renderClima);
@@ -4682,33 +4832,37 @@ function run(inp){
       + (c.obs ? '<span class="cs">'+esc(c.obs)+'</span>' : '');
   }
   function hCalc(){
-    var t = talhoes[curId], ar = t ? +t.area || 0 : 0, sc = parseFloat(String($('fHSc').value).replace(',', '.')), tt = parseFloat(String($('fHTot').value).replace(',', '.'));
+    var t = talhoes[harvId || curId], ar = t ? +t.area || 0 : 0, sc = parseFloat(String($('fHSc').value).replace(',', '.')), tt = parseFloat(String($('fHTot').value).replace(',', '.'));
     $('fHCalc').textContent = sc >= 0 && ar ? '= '+fmt(sc * ar, 0)+' sc em '+fmt(ar,1)+' ha' : tt >= 0 && ar ? '= '+fmt(tt / ar, 1)+' sc/ha em '+fmt(ar,1)+' ha' : '';
   }
   $('fHSc').addEventListener('input', function(){ if ($('fHSc').value) $('fHTot').value = ''; hCalc(); });
   $('fHTot').addEventListener('input', function(){ if ($('fHTot').value) $('fHSc').value = ''; hCalc(); });
-  $('openHarv').addEventListener('click', function(){
-    var t = talhoes[curId]; if (!t) return; var c = t.colheita;
+  var harvId = null;
+  function openHarv(id){
+    harvId = id || curId;
+    var t = talhoes[harvId]; if (!t) return; var c = t.colheita;
     $('fHWho').textContent = t.nome+' · '+fmt(t.area,1)+' ha · safra '+safraNome(tSafra(t));
     $('fHData').value = c ? c.data : state.today; $('fHUmid').value = c && c.umid != null ? c.umid : ''; $('fHSc').value = c ? c.sc : ''; $('fHTot').value = ''; $('fHObs').value = c ? c.obs || '' : '';
-    $('fHErr').textContent = ''; $('fHDel').hidden = !c; hCalc(); $('dlgH').hidden = false; $('fHData').focus();
-  });
+    $('fHImp').value = c && c.imp != null ? c.imp : '';
+    $('fHErr').textContent = ''; $('fHDel').hidden = !c; $('fHDel').textContent = 'Apagar colheita'; hCalc(); $('dlgH').hidden = false; $('fHData').focus();
+  }
+  $('openHarv').addEventListener('click', function(){ openHarv(curId); });
   $('fHCancel').addEventListener('click', function(){ $('dlgH').hidden = true; });
   $('fHDel').addEventListener('click', function(){
     if ($('fHDel').textContent !== 'Toque de novo para apagar'){ $('fHDel').textContent = 'Toque de novo para apagar'; return; }
-    var u = clone(talhoes[curId]); delete u.colheita; u.atualizado = new Date().toISOString(); putT(curId, u); $('fHDel').textContent = 'Apagar colheita'; $('dlgH').hidden = true; renderCol();
+    var u = clone(talhoes[harvId]); delete u.colheita; u.atualizado = new Date().toISOString(); putT(harvId, u); $('fHDel').textContent = 'Apagar colheita'; $('dlgH').hidden = true; renderCol(); renderColheita();
   });
   $('fH').addEventListener('submit', function(e){
     e.preventDefault();
-    var t = talhoes[curId]; if (!t) return;
+    var t = talhoes[harvId]; if (!t) return;
     var dt = $('fHData').value, ar = +t.area || 0, num = function(id){ var v = String($(id).value).replace(',', '.').trim(); return v === '' ? null : parseFloat(v); };
-    var sc = num('fHSc'), tt = num('fHTot'), um = num('fHUmid');
+    var sc = num('fHSc'), tt = num('fHTot'), um = num('fHUmid'), ip = num('fHImp');
     if (sc == null && tt != null && ar) sc = tt / ar;
-    var err = !dt ? 'Informe a data da colheita.' : sc == null ? 'Informe a produtividade em sc/ha ou o total colhido.' : !(sc >= 0 && sc <= 150) ? 'Produtividade entre 0 e 150 sc/ha: confira o valor.' : (um != null && !(um >= 5 && um <= 40)) ? 'Umidade entre 5 e 40%.' : '';
+    var err = !dt ? 'Informe a data da colheita.' : sc == null ? 'Informe a produtividade em sc/ha ou o total colhido.' : !(sc >= 0 && sc <= 150) ? 'Produtividade entre 0 e 150 sc/ha: confira o valor.' : (um != null && !(um >= 5 && um <= 40)) ? 'Umidade entre 5 e 40%.' : (ip != null && !(ip >= 0 && ip <= 20)) ? 'Impurezas entre 0 e 20%.' : '';
     if (err){ $('fHErr').textContent = err; return; }
     var u = clone(t), old = t.colheita;
-    u.colheita = { data: dt, sc: Math.round(sc * 10) / 10, umid: um, obs: $('fHObs').value.trim(), retrato: old && old.retrato ? old.retrato : snapT(curId), registrado: new Date().toISOString() };
-    u.atualizado = new Date().toISOString(); putT(curId, u); $('dlgH').hidden = true; renderCol();
+    u.colheita = { data: dt, sc: Math.round(sc * 10) / 10, umid: um, imp: ip, obs: $('fHObs').value.trim(), retrato: old && old.retrato ? old.retrato : snapT(harvId), registrado: new Date().toISOString() };
+    u.atualizado = new Date().toISOString(); putT(harvId, u); $('dlgH').hidden = true; renderCol(); renderColheita();
   });
   function closeSafra(y){
     var keep = curSafra; curSafra = y; viewT();
@@ -4776,7 +4930,7 @@ function run(inp){
       var perdaV = (t.visitas || []).filter(function(x){ return +x.perda > 0; }).map(function(x){ return { pct: +x.perda, causa: CAUSAS[x.causa] || '', dist: !!x.dist, d: x.d }; });
       var rc = null; try { if (talhoes[k]) rc = rainCycle(k); } catch(e){}
       return { id: k, nome: t.nome, faz: projData(t.proj || SEM) ? projData(t.proj || SEM).nome : 'Sem fazenda', area: +t.area || 0, vi: vi, v: VARIETIES[vi] || { nome: 'Cultivar ' + vi, potRef: 90, ref: 0 },
-        real: c && c.sc != null ? +c.sc : null, umid: c ? c.umid : null, proj: rt && rt.yield != null ? +rt.yield : null, pot: rt && rt.pot != null ? +rt.pot : +inp.pot,
+        real: c && c.sc != null ? +c.sc : null, umid: c ? c.umid : null, imp: c && c.imp != null ? +c.imp : null, dataC: c && c.data ? c.data : null, proj: rt && rt.yield != null ? +rt.yield : null, pot: rt && rt.pot != null ? +rt.pot : +inp.pot,
         ret: rt && rt.retained != null ? +rt.retained : null, perdas: rt && rt.perdas ? rt.perdas : {}, prep: rt && rt.preparo != null ? rt.preparo : inp.preparo,
         palha: rt && rt.palhaT != null ? +rt.palhaT : palhaT0(inp), form: rt && rt.form != null ? rt.form : inp.form, dose: rt && rt.dose != null ? rt.dose : inp.dose, kcl: rt && rt.kcl != null ? rt.kcl : inp.kcl,
         pop: rt && rt.pop != null ? +rt.pop : +inp.pop, sowMs: sowMs, sowB: sr[1] > sr[0] ? DAY0 + sr[1] * 864e5 : null, harvMs: harvMs, ciclo: harvMs ? Math.round((harvMs - sowMs) / 864e5) : null,
@@ -4788,10 +4942,11 @@ function run(inp){
   function relTop(pr){ var k = Object.keys(pr || {}).sort(function(a, b){ return pr[b] - pr[a]; })[0]; return k && pr[k] >= 0.5 ? k : null; }
   function relAdub(x){ var f = FORMS[x.form]; return f && x.form ? f.n + ' ' + fmt(+x.dose || 0, 0) + ' kg/ha' + (+x.kcl > 0 ? ' + KCl ' + fmt(+x.kcl, 0) : '') : (+x.kcl > 0 ? 'KCl ' + fmt(+x.kcl, 0) + ' kg/ha' : 'manual'); }
   function relGroup(H, keyf){ var g = {}; H.forEach(function(x){ var k = keyf(x); if (k == null) return; (g[k] = g[k] || []).push(x); }); return Object.keys(g).map(function(k){ var L = g[k]; return { k: k, n: L.length, ha: L.reduce(function(a, x){ return a + x.area; }, 0), m: relWavg(L, function(x){ return x.real; }) }; }).sort(function(a, b){ return b.m - a.m; }); }
+  var relModo = (function(){ try { return localStorage.getItem('gl-relmodo') || 'full'; } catch(e){ return 'full'; } })();
   function renderRel(y){
-    var D = relData(y), H = D.H, fech = safraFechada(y), hoje = new Date();
+    var D = relData(y), H = D.H, fech = safraFechada(y), hoje = new Date(), resumido = relModo === 'resumo';
     var head = '<div class="rtools"><a href="#safras" class="sback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Safras</a>'
-      + (H.length ? '<button type="button" class="btn" id="relPrint">Salvar PDF</button>' : '') + '</div>'
+      + (H.length ? '<div class="sortp relmd" id="relModo"><button type="button" data-v="resumo" aria-pressed="' + (relModo === 'resumo') + '">Resumido</button><button type="button" data-v="full" aria-pressed="' + (relModo !== 'resumo') + '">Completo</button></div><button type="button" class="btn" id="relPrint">Salvar PDF</button>' : '') + '</div>'
       + (H.length ? '<p class="cs rtip">No iPhone, o botão abre a tela de impressão: toque em Compartilhar (ou abra a prévia com dois dedos) e escolha Salvar em Arquivos.</p>' : '');
     var h = '<div class="rdoc"><div class="rcover"><div class="rbrand"><span class="rlogo">' + glLogo(false) + '</span><span>Glycine Lab</span></div>'
       + '<h1>Relatório ' + (fech ? 'final ' : '') + 'da safra ' + safraNome(y) + '</h1><div class="rsub">' + (fech ? 'Safra encerrada' : 'Prévia · safra ainda aberta') + ' · gerado em ' + pad(hoje.getDate()) + '/' + pad(hoje.getMonth() + 1) + '/' + hoje.getFullYear() + '</div></div>';
@@ -4872,7 +5027,7 @@ function run(inp){
       for (var i = 0; i < ph.dur.length; i++) cum.push(cum[i] + ph.dur[i]);
       var cells = MK.map(function(m){ var ms = sow + Math.round(cum[m[0]]) * 864e5, lg = t.mkLog && t.mkLog[m[1]]; return { ms: ms, dap: Math.round(cum[m[0]]), lg: lg }; });
       return { x: x, cells: cells, nObs: (t.visitas || []).filter(function(v){ return v.st != null; }).length, harv: x.harvMs, harvP: sow + Math.round(ph.cyc) * 864e5, cyc: Math.round(ph.cyc) }; });
-    h += '<div class="rsec"><h2>Fenologia: marcos de cada talhão</h2><table class="rtab rsm"><thead><tr><th>Talhão</th><th>Semeadura</th><th>Florescimento R1</th><th>Vagens R3</th><th>Enchimento R5</th><th>Maturação R7</th><th>Colheita</th></tr></thead><tbody>'
+    if (!resumido) h += '<div class="rsec"><h2>Fenologia: marcos de cada talhão</h2><table class="rtab rsm"><thead><tr><th>Talhão</th><th>Semeadura</th><th>Florescimento R1</th><th>Vagens R3</th><th>Enchimento R5</th><th>Maturação R7</th><th>Colheita</th></tr></thead><tbody>'
       + fen.map(function(f){ return '<tr><td><b>'+esc(f.x.nome)+'</b><br><span>'+esc(shortV(f.x.vi))+(f.nObs ? ' · '+f.nObs+(f.nObs === 1 ? ' estádio observado' : ' estádios observados') : '')+'</span></td><td>'+fdt(f.x.sowMs)+'</td>'
           + f.cells.map(function(c){ return '<td>'+fdt(c.ms)+(c.lg ? ' <b class="rck2">✓</b>' : '')+'<br><span>'+c.dap+' DAS'+(c.lg && c.lg.visto ? ' · visto '+fdt(isoToMs(c.lg.visto)) : '')+'</span></td>'; }).join('')
           + '<td>'+(f.harv ? fdt(f.harv)+'<br><span>'+Math.round((f.harv - f.x.sowMs) / 864e5)+' dias</span>' : '~'+fdt(f.harvP)+'<br><span>prevista · '+f.cyc+' dias</span>')+'</td></tr>'; }).join('')
@@ -4885,13 +5040,13 @@ function run(inp){
     // ocorrências marcadas no mapa
     var OCR = []; D.all.forEach(function(x){ ((allT[x.id] || {}).oc || []).forEach(function(o){ OCR.push({ x: x, o: o }); }); });
     if (OCR.length){ var byT = {}; OCR.forEach(function(r){ var k = r.o.tp === 'mato' && r.o.esp ? 'm:' + r.o.esp : r.o.tp; byT[k] = (byT[k] || 0) + 1; });
-      h += '<div class="rsec"><h2>Ocorrências no campo</h2><p>' + OCR.length + (OCR.length === 1 ? ' ocorrência marcada' : ' ocorrências marcadas') + ' no mapa: ' + Object.keys(byT).map(function(k){ var d = k.indexOf('m:') === 0 ? danOf(k.slice(2)) : null; return esc(d ? d.n : OCT[k] ? OCT[k][0] : k) + ' (' + byT[k] + ')'; }).join(', ') + '.</p>'
+      if (!resumido) h += '<div class="rsec"><h2>Ocorrências no campo</h2><p>' + OCR.length + (OCR.length === 1 ? ' ocorrência marcada' : ' ocorrências marcadas') + ' no mapa: ' + Object.keys(byT).map(function(k){ var d = k.indexOf('m:') === 0 ? danOf(k.slice(2)) : null; return esc(d ? d.n : OCT[k] ? OCT[k][0] : k) + ' (' + byT[k] + ')'; }).join(', ') + '.</p>'
         + '<table class="rtab rsm"><thead><tr><th>Talhão</th><th>Ocorrência</th><th>Marcada</th><th>Intensidade</th><th>Acompanhamento</th><th>Situação</th></tr></thead><tbody>'
         + OCR.sort(function(a, b){ return String(a.x.nome).localeCompare(String(b.x.nome), 'pt-BR') || String(a.o.d).localeCompare(String(b.o.d)); }).map(function(r){ var o = r.o, d = o.tp === 'mato' ? danOf(o.esp) : null, ls = d ? danLoss(d, o.dens) : null, c = ocCur(o);
           return '<tr><td><b>' + esc(r.x.nome) + '</b></td><td>' + esc(ocLabel(o)) + (d && d.imp ? '<br><span>competição ' + IMPN[d.imp] + (o.dens ? ' · ' + fmt(o.dens, 1) + ' pl/m²' : '') + (ls != null ? ' · ~' + fmt(ls, 0) + '% na reboleira' : '') + (o.orig ? ' · ' + esc(OCORIG[o.orig]) : '') + '</span>' : '') + (o.obs ? '<br><span>' + esc(o.obs) + '</span>' : '') + '</td><td>' + fdt(isoToMs(o.d)) + '</td><td>' + OCSEV[o.sev || 1] + (c && c.sev ? ' → ' + OCSEV[c.sev] : '') + '</td><td>' + ((o.h || []).map(function(x){ return fdt(isoToMs(x.d)) + ' ' + esc(OCEV[x.ev] || x.ev); }).join('<br>') || '—') + '</td><td>' + (o.st === 'res' ? 'resolvida' : 'ativa') + '</td></tr>'; }).join('')
         + '</tbody></table><p class="rnote">Perda na reboleira: ordem de grandeza pela densidade informada e pela competitividade da espécie (literatura brasileira); vale só para a área infestada.</p></div>'; }
     // talhões
-    h += '<div class="rsec"><h2>Talhões: condições, manejo e resultado</h2><table class="rtab rsm"><thead><tr><th>Talhão</th><th>Cultivar</th><th>Sistema · palha</th><th>Adubação</th><th>Semeadura</th><th>Colheita</th><th>Estande</th><th>Chuva</th><th>Projetado</th><th>Colhido</th><th>Mais limitou</th></tr></thead><tbody>'
+    if (!resumido) h += '<div class="rsec"><h2>Talhões: condições, manejo e resultado</h2><table class="rtab rsm"><thead><tr><th>Talhão</th><th>Cultivar</th><th>Sistema · palha</th><th>Adubação</th><th>Semeadura</th><th>Colheita</th><th>Estande</th><th>Chuva</th><th>Projetado</th><th>Colhido</th><th>Mais limitou</th></tr></thead><tbody>'
       + D.all.slice().sort(function(a, b){ return String(a.faz).localeCompare(String(b.faz), 'pt-BR') || String(a.nome).localeCompare(String(b.nome), 'pt-BR'); }).map(function(x){
           var df = x.real != null && x.proj ? (x.real - x.proj) / x.proj * 100 : null;
           return '<tr><td><b>' + esc(x.nome) + '</b><br><span>' + esc(x.faz) + ' · ' + fmt(x.area, 1) + ' ha</span></td><td>' + esc(shortV(x.vi)) + '</td><td>' + esc(PREPARO[x.prep] ? PREPARO[x.prep].nome : '—') + '<br><span>' + fmt(x.palha, 1) + ' t/ha</span></td><td>' + esc(relAdub(x)) + '</td>'
@@ -4903,11 +5058,26 @@ function run(inp){
     var gP = relGroup(H, function(x){ return x.palha < 4 ? 'Até 4 t/ha' : x.palha < 9 ? '4 a 9 t/ha' : 'Acima de 9 t/ha'; });
     var gE = relGroup(H, function(x){ var d = new Date(x.sowMs), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); return md <= 1020 ? 'Até 20/10' : md <= 1110 ? '21/10 a 10/11' : 'Depois de 10/11'; });
     var gC = relGroup(H.filter(function(x){ return x.chuva != null; }), function(x){ return x.chuva < 500 ? 'Menos de 500 mm' : x.chuva < 800 ? '500 a 800 mm' : '800 mm ou mais'; });
-    h += '<div class="rsec"><h2>Manejo e ambiente</h2><p class="rnote">Médias ponderadas pela área. Com poucos talhões, a diferença pode vir da cultivar ou do local, e não só do manejo.</p>'
+    if (!resumido) h += '<div class="rsec"><h2>Manejo e ambiente</h2><p class="rnote">Médias ponderadas pela área. Com poucos talhões, a diferença pode vir da cultivar ou do local, e não só do manejo.</p>'
       + gBlock('Sistema de preparo', gS) + gBlock('Palhada na semeadura', gP) + gBlock('Época de semeadura', gE) + gBlock('Chuva no ciclo', gC) + '</div>';
     // modelo x real
-    if (hp.length) h += '<div class="rsec"><h2>Modelo × colheita</h2><p>Projeção gravada antes da colheita comparada ao colhido. Erro médio de <b>' + fmt(mae, 1) + '%</b>; em média o colhido ficou ' + (bias >= 0 ? fmt(bias, 1) + '% acima' : fmt(-bias, 1) + '% abaixo') + ' da projeção.'
-      + (Math.abs(bias) >= 8 ? ' <b>Sugestão:</b> ' + (bias > 0 ? 'subir' : 'baixar') + ' o potencial de referência das cultivares em cerca de ' + fmt(Math.abs(bias), 0) + '% para a próxima safra, ou rever os fatores que mais pesaram.' : ' O modelo ficou bem calibrado para estas áreas.') + '</p></div>';
+    if (hp.length){
+      var gD = function(tit, keyf){
+        var G = colGrupo(hp, keyf, function(x){ return +x.real || 0; }).filter(function(g){ return g.proj != null; });
+        return G.length ? '<div class="rgrp"><h3>' + tit + '</h3>' + G.map(function(g){ var d = colDelta(g);
+          return '<div class="rgr"><span>' + esc(g.k) + '</span><span><b>' + fmt(g.mProj, 1) + '</b> <span class="rexp">/ ' + fmt(g.proj, 1) + '</span></span><span>' + colDTxt(d) + ' · ' + fmt(g.ha, 1) + ' ha</span></div>'; }).join('') + '</div>' : '';
+      };
+      var mxE = Math.max.apply(null, hp.map(function(x){ return Math.max(x.real, x.proj); }).concat([1]));
+      h += '<div class="rsec"><h2>Expectativa × realidade</h2><p>Projeção gravada no dia em que a colheita foi registrada, comparada ao colhido. Erro médio de <b>' + fmt(mae, 1) + '%</b>; em média o colhido ficou ' + (bias >= 0 ? fmt(bias, 1) + '% acima' : fmt(-bias, 1) + '% abaixo') + ' da projeção.'
+        + (Math.abs(bias) >= 8 ? ' <b>Sugestão:</b> ' + (bias > 0 ? 'subir' : 'baixar') + ' o potencial de referência das cultivares em cerca de ' + fmt(Math.abs(bias), 0) + '% para a próxima safra, ou rever os fatores que mais pesaram.' : ' O modelo ficou bem calibrado para estas áreas.') + '</p>'
+        + (resumido ? '' : '<div class="rgrp"><h3>Talhão a talhão</h3>' + hp.slice().sort(function(a, b){ return (b.real - b.proj) / b.proj - (a.real - a.proj) / a.proj; }).map(function(x){
+            var d = (x.real - x.proj) / x.proj * 100;
+            return '<div class="drow"><span class="dn">' + esc(x.nome) + '</span><span class="dv">' + fmt(x.real, 1) + ' <span class="rexp">/ ' + fmt(x.proj, 1) + '</span></span>'
+              + '<span class="dbar" aria-hidden="true"><i style="width:' + (x.real / mxE * 100).toFixed(1) + '%"></i><u style="left:' + (x.proj / mxE * 100).toFixed(1) + '%"></u></span>'
+              + '<span class="dd">colhido ' + fmt(x.real, 1) + ' · esperado ' + fmt(x.proj, 1) + ' (traço) · ' + colDTxt(d) + '</span></div>'; }).join('') + '</div>')
+        + gD('Por fazenda', function(x){ return x.faz; }) + gD('Por cultivar', function(x){ return x.v.nome; })
+        + '<p class="rnote">Barra e primeiro número: colhido. Traço e segundo número: o que o modelo esperava.</p></div>';
+    }
     // próxima safra
     var S = [];
     if (VV.length > 1) S.push('Manter ou ampliar ' + esc(VV[0].v.nome) + (VV[0].f.some(function(s){ return s.indexOf('Rústica') === 0; }) ? ', inclusive nas áreas mais restritivas' : '') + '; reavaliar ' + esc(VV[VV.length - 1].v.nome) + ' antes de repetir em área grande.');
@@ -4919,6 +5089,11 @@ function run(inp){
     h += '<div class="rsec"><h2>Para a próxima safra</h2><ul>' + S.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="rsec rfoot"><p>Glycine Lab · relatório gerado a partir das colheitas registradas, das visitas e do clima (Open-Meteo e pluviômetro). Projeções e pontos fortes são estimativas do modelo do app e ficam mais confiáveis com mais talhões e safras. Uso pessoal, não comercial.</p></div></div>';
     $('relBody').innerHTML = head + h;
+    var mb = $('relModo'); if (mb) mb.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      relModo = b.dataset.v; try { localStorage.setItem('gl-relmodo', relModo); } catch(err){}
+      renderRel(y); window.scrollTo(0, 0);
+    });
     var pb = $('relPrint'); if (pb) pb.addEventListener('click', function(){ document.title = 'Glycine Lab - Relatorio safra ' + safraNome(y).replace('/', '-'); window.print(); setTimeout(function(){ document.title = 'Glycine Lab'; }, 1500); });
   }
   // ===================== MAPA DOS TALHÕES =====================
@@ -5482,7 +5657,7 @@ function run(inp){
     }
     $('dlgS').hidden = true; setSafra(y); renderSafras();
   });
-  function renderGAnd(){ $('mkToast').hidden = true; try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
+  function renderGAnd(){ $('mkToast').hidden = true; try { colCard(); } catch(e){} try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
 
   // ===== Chuva dos pluviômetros em lote (checklist por local de clima) =====
   // c.pt[data] = quando a leitura daquela data foi gravada (para avisar antes de substituir)
@@ -6449,6 +6624,31 @@ function run(inp){
 })();
 </script>
 <style>
+
+/* Colheita */
+.rtools .relmd{margin:0}
+.rtools .relmd button{min-height:38px;font-size:13px}
+@media print{.rtools{display:none}}
+.rexp{color:var(--muted);font-weight:400;font-size:.9em}
+.colres .dkpi{margin-bottom:8px}
+.cgl{display:grid;gap:10px;margin-top:6px}
+.cgr{display:grid;gap:4px}
+.cgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cgh b{font-size:14.5px}
+.cgh .num{font-size:15px;font-weight:700}
+.cgh .num small{font-size:11.5px;font-weight:400;color:var(--muted)}
+.cgb{position:relative;height:10px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.cgb i{display:block;height:100%;border-radius:5px;background:var(--good,#2f8f4e)}
+.cgb u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn,#e0a526);text-decoration:none}
+.cprog{height:12px;border-radius:6px;overflow:visible}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow b{font-size:14.5px;display:block}
+.crow .cs{display:block;line-height:1.35}
+.crow .btn{min-height:38px;font-size:13.5px;padding:0 12px;flex:none}
+.cval{display:flex;align-items:center;gap:10px;flex:none}
+.cval .num{font-size:17px;font-weight:700}
+a.colcard{display:block;text-decoration:none;color:inherit}
 /* Sanidade: pragas e doenças */
 .fscov{display:grid;gap:6px;background:var(--track);border-radius:12px;padding:10px}
 .fscovh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
