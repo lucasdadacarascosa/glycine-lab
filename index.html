@@ -756,7 +756,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 72</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 75</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -853,13 +853,22 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <div class="dlg" id="dlgFsA" hidden><div class="dbox hbox" role="dialog" aria-labelledby="fsAT">
   <div class="hhead"><h2 id="fsAT">Aplicação</h2><button type="button" class="btn ghost" id="fsAX">Fechar</button></div>
   <label class="fl">Talhão<select id="fsATal"></select></label>
+  <div class="fbtn" style="margin:0 0 6px"><button type="button" class="btn ghost" id="fsASug" style="min-height:42px;font-size:13.5px">Sugerir calda para este talhão</button></div>
+  <div id="fsASugB"></div>
   <label class="fl">Produto<select id="fsAProd"></select></label>
   <div class="ocinfo" id="fsAInfo" hidden></div>
   <div class="ocl">Alvos desta aplicação</div><div class="occh" id="fsAAlvos" role="group" aria-label="Alvos"></div>
   <div class="frow"><label class="fl">Dose aplicada<input id="fsADose" placeholder="0,5 L/ha"></label><label class="fl">Data<input type="date" id="fsAD"></label></div>
   <div class="frow"><label class="fl">Residual (dias)<input id="fsARes" type="number" inputmode="numeric" min="0" max="60" step="1"></label><label class="fl">Carência (dias)<input id="fsACar" type="number" inputmode="numeric" min="0" max="120" step="1"></label></div>
   <label class="fl">Eficiência esperada<select id="fsAEf"></select></label>
-  <label class="fl">Observação<textarea id="fsAObs" rows="2" placeholder="Volume de calda, hora da aplicação, adjuvante"></textarea></label>
+  <div class="frow"><label class="fl">Volume de calda (L/ha)<input id="fsAVol" type="number" inputmode="numeric" min="20" max="600" step="5" placeholder="150"></label><label class="fl">Tanque (L)<input id="fsATq" type="number" inputmode="numeric" min="100" max="20000" step="100"></label></div>
+  <label class="fl">Área aplicada (ha)<input id="fsAHa" type="number" inputmode="decimal" min="0" step="0.1" placeholder="automático"></label>
+  <div class="ocl">Na mesma calda</div><div class="occh" id="fsAMix" role="group" aria-label="Produtos na mesma calda"></div>
+  <div class="cs" id="fsAMixR"></div>
+  <div class="ocl">Aplicar também em</div>
+  <div class="sortp" id="fsAQuick"><button type="button" data-q="pd">Plantio direto</button><button type="button" data-q="mei">Meiosi</button><button type="button" data-q="all">Todos</button><button type="button" data-q="none">Só este</button></div>
+  <div class="occh fsatal" id="fsAOutros" role="group" aria-label="Outros talhões"></div>
+  <label class="fl">Observação<textarea id="fsAObs" rows="2" placeholder="Hora da aplicação, ponta, condição do tempo"></textarea></label>
   <div class="cs" id="fsACarAv"></div>
   <p class="ferr" id="fsAErr" role="alert"></p>
   <div class="fbtn"><button type="button" class="btn ghost" id="fsADel" hidden>Excluir</button><button type="button" class="btn" id="fsASave">Salvar</button></div>
@@ -975,7 +984,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v72</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v75</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1029,7 +1038,8 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
     <div id="sanRel"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px"><button type="button" class="btn" id="sanNewM" style="min-height:48px">+ Monitoramento</button><button type="button" class="btn ghost" id="sanNewA" style="min-height:48px">+ Aplicação</button></div>
     <div class="clist" id="sanList"></div>
-    <p class="note" style="margin-top:14px">Os níveis de ação são os do MIP-Soja da Embrapa (caderneta de campo, 2ª edição). O peso de cada alvo na produtividade vem de funções de dano publicadas, citadas em cada ficha do catálogo, e continua sendo uma estimativa: no campo o resultado depende da cultivar, do clima e da hora da aplicação.</p>
+    <p class="note" style="margin-top:14px"><b>Controlar não soma produtividade.</b> O potencial do talhão é definido pelos outros fatores — água, nutrição, estande, ambiente e manejo. A praga ou a doença só <b>desconta</b> desse potencial. Aplicar na hora certa zera o desconto e devolve a lavoura ao número que os outros fatores já determinaram; por isso o app mostra <b>perda evitada</b>, nunca ganho. Aplicação em dia assegura o que já estava definido.</p>
+    <p class="note" style="margin-top:10px">Os níveis de ação são os do MIP-Soja da Embrapa (caderneta de campo, 2ª edição). O peso de cada alvo na produtividade vem de funções de dano publicadas, citadas em cada ficha do catálogo, e continua sendo uma estimativa: no campo o resultado depende da cultivar, do clima e da hora da aplicação.</p>
   </div>
   <div id="sanApl" hidden>
     <button type="button" class="btn" id="sanNewA2" style="width:100%;min-height:48px;margin:10px 0 12px">+ Registrar aplicação</button>
@@ -1048,13 +1058,14 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 72 · 21/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 75 · 22/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
     <div class="ccard" id="bkCard"><h2>Backup dos dados</h2><div class="cs">Exporta todas as safras, fazendas, áreas, talhões, visitas, colheitas e clima num arquivo. Importar junta o arquivo aos dados atuais (registros com o mesmo código são substituídos pelos do arquivo). Também aceita a planilha da safra (.json): você escolhe qual talhão do app é cada linha.</div>
       <div class="sfoot"><button type="button" class="btn ghost" id="bkExp">Exportar backup</button><button type="button" class="btn ghost" id="bkImpB">Importar backup ou planilha</button><input type="file" id="bkImp" accept="application/json,.json" hidden></div><div class="cs" id="bkMsg" role="status"></div></div>
     <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
+    <div class="ccard" id="planCard" hidden><h2>Talhões a plantar</h2><div class="cs" id="planTx"></div><div class="fsbtns" style="margin-top:8px"><button type="button" class="btn ghost" id="planMark">Marcar os sem mapa como não plantados</button><button type="button" class="btn ghost" id="planClear" hidden>Desmarcar todos</button></div><div class="cs fsnota" style="margin-top:6px">Talhão marcado fica fora do monitoramento, dos avisos de sanidade, dos marcos e da colheita, mas continua no cadastro com a área e o plano.</div></div>
     <div class="ccard"><h2>Uso sem sinal</h2><div class="cs" id="offSt">Verificando…</div><div class="cs" id="offNote" style="margin-top:6px">No campo, tudo o que você lançar fica guardado no aparelho e sobe sozinho quando o sinal voltar. Não precisa fazer nada.</div></div>
     <div class="ccard"><h2>Sobre o modelo</h2><div class="cs">Protótipo de uso pessoal. Os coeficientes de perda são ilustrativos e não foram calibrados; os ciclos seguem as fichas das cultivares e o ensaio de Fernandópolis-SP. Use os números para ver o comportamento do modelo, não para decidir manejo. Clima diário: Open-Meteo, gratuito para uso não comercial.</div></div>
   </div>
@@ -1171,6 +1182,8 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <div class="frow"><label class="fl">Estande final (mil pl/ha)<input id="fPop" type="number" min="50" max="600" step="5" inputmode="numeric"></label><label class="fl">Falhas na linha (%)<input id="fFal" type="number" min="0" max="80" step="1" inputmode="numeric"></label></div>
   <div class="hint" style="margin-top:-6px" id="fPopHint"></div>
   <label class="fl" id="fManL">Manejo e solo (ponto de partida)<select id="fMan"></select></label>
+  <label class="hnb" style="margin:2px 0 0"><input type="checkbox" id="fPlan"> Ainda não plantado (a data de semeadura é previsão)</label>
+  <div class="hint" style="margin-top:-2px">Marcado, o talhão fica fora do monitoramento, dos avisos de sanidade, dos marcos e da colheita até você desmarcar. A área e o plano continuam contando no planejamento.</div>
   <p class="ferr" id="fErr" role="alert"></p>
   <div class="fbtn"><button type="button" class="btn ghost" id="fCancel">Cancelar</button><button type="submit" class="btn">Salvar</button></div>
 </form></div>
@@ -1200,6 +1213,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
     <div class="wcard" id="hWx"></div>
     <div class="repl" id="replMain" hidden></div>
     <div class="risk" id="hRisk"></div>
+    <div class="mkbox" id="hPlan" hidden style="margin-bottom:10px"><div class="mkh"><span class="mkdot" style="background:var(--warn)"></span><b>Ainda não plantado</b></div><div class="cs">A data de semeadura é previsão. Este talhão está fora do monitoramento, dos avisos de sanidade, dos marcos e da colheita. Desmarque em Editar talhão quando semear.</div></div>
     <div class="tiles ring3" id="hTiles"></div>
     <div class="hsplit" id="hSplit"></div>
     <button type="button" class="more" id="openWx" hidden style="margin-top:-4px">Clima diário (Open-Meteo)</button>
@@ -2015,8 +2029,14 @@ const FSPROD = [
   { k:'trico', t:'bio', n:'Trichoderma spp.', pc:'biológico', gr:'fungo antagonista', ia:'T. harzianum / asperellum', d:'conforme o rótulo, na palhada antes do fechamento', res:30, car:0, alvos:['mof'] },
   { k:'bsub', t:'bio', n:'Bacillus subtilis / amyloliquefaciens', pc:'biológico', gr:'bactéria antagonista', ia:'Bacillus spp.', d:'conforme o rótulo', res:10, car:0, alvos:['fer','malv','dfc','mof'] },
   { k:'beau', t:'bio', n:'Beauveria bassiana / Metarhizium', pc:'biológico', gr:'fungo entomopatogênico', ia:'B. bassiana, M. anisopliae', d:'conforme o rótulo', res:10, car:0, alvos:['pmar','pvp','mbr','aca'] },
+  // ----- Produtos usados na fazenda (dose por hectare, calculada a partir do tanque de 20 ha) -----
+  { k:'fz_tilt', t:'fung', fz:1, n:'Tilt', pc:'Syngenta', gr:'FRAC 3 (triazol)', ia:'propiconazol 250 g/L', d:'0,625 L/ha (12,5 L para 20 ha) · 156 g i.a./ha', res:12, car:null, alvos:['fer','malv','dfc','oid'] },
+  { k:'fz_zapp', t:'herb', fz:1, n:'Zapp QI', pc:'Syngenta', gr:'HRAC 9 (inibidor da EPSPS)', ia:'glifosato sal de potássio 620 g/L', d:'2,5 L/ha (50 L para 20 ha) · cerca de 1.250 g e.a./ha', res:0, car:null, alvos:[] },
+  { k:'fz_viance', t:'herb', fz:1, n:'Viance', pc:'Tecnomyl', gr:'HRAC 1 (ACCase, grupo DIM)', ia:'cletodim 240 g/L', d:'1,0 L/ha (20 L para 20 ha) · 240 g i.a./ha', res:0, car:null, alvos:[] },
+  { k:'fz_oleo', t:'adj', fz:1, n:'Óleo mineral', pc:'adjuvante', gr:'óleo mineral parafínico', ia:'óleo mineral', d:'1,0 L/ha (20 L para 20 ha) · 0,67% da calda a 150 L/ha', res:0, car:0, alvos:[] },
+  { k:'fz_trend', t:'adj', fz:1, n:'Brandt Trend', pc:'adjuvante', gr:'surfatante não iônico', ia:'surfatante', d:'0,1 L/ha (2 L para 20 ha) · 0,067% da calda a 150 L/ha', res:0, car:0, alvos:[] },
 ];
-const FSPT = { ins:'Inseticida', fung:'Fungicida', bio:'Biológico', out:'Outro' };
+const FSPT = { ins:'Inseticida', fung:'Fungicida', bio:'Biológico', herb:'Herbicida', adj:'Adjuvante', fol:'Foliar', out:'Outro' };
 function fsProds(){ var L = FSPROD.slice(); try { var o = window.GL_PRODS ? window.GL_PRODS() : null; if (o) Object.keys(o).forEach(function(k){ var p = o[k]; if (p) L.push(Object.assign({}, p, { k: k, own: true })); }); } catch(e){} return L; }
 function fsProd(k){ var L = fsProds(); for (var i = 0; i < L.length; i++) if (L[i].k === k) return L[i]; return null; }
 function fsItem(k){ for (var i = 0; i < FSCAT_ITENS.length; i++) if (FSCAT_ITENS[i].k === k) return FSCAT_ITENS[i]; return null; }
@@ -2852,6 +2872,7 @@ function run(inp){
     // ordena pelo que mais pesa: o que não tira nada vai para o fim, com o ícone apagado
     var ordem = Object.keys(TN).filter(function(k){ return k !== 'mei' || state.preparo === 2; });
     ordem.sort(function(a, b){ return (g[b] || 0) - (g[a] || 0); });
+    $('hPlan').hidden = !(curId && talhoes[curId] && talhoes[curId].plan);
     $('hTiles').innerHTML = ordem.map(function(k){
       var pp = g[k]/pot*100, s2 = pp < 1 ? 'good' : pp < 4 ? 'warn' : 'crit';
       var zero = g[k] < 0.05, txt = zero ? 'sem perda' : '−'+fmt(g[k],1)+' sc/ha';
@@ -3343,7 +3364,7 @@ function run(inp){
   function marcos(maxD, all){
     var t0 = isoToMs(state.today), out = [];
     Object.keys(talhoes).forEach(function(k){
-      var t = talhoes[k]; if (!t || t.colheita) return;
+      var t = talhoes[k]; if (!t || t.colheita || t.plan) return;
       var e = evalT(t), s = e.s, ph = phenology(Object.assign({}, s, { auto: true })), sow = DAY0 + s.sow * 864e5, cum = [0];
       for (var i = 0; i < ph.dur.length; i++) cum.push(cum[i] + ph.dur[i]);
       MARCOS.forEach(function(m){ var ms = sow + Math.round(m[0] >= 11 ? ph.cyc : cum[m[0]]) * 864e5, dd = Math.round((ms - t0) / 864e5);
@@ -3402,7 +3423,7 @@ function run(inp){
       if ((used && pp[y] == null) || (!up || Date.now() - up > 2 * 864e5)) late++; }); } catch(e){}
     try {
       var nS = 0;
-      Object.keys(talhoes).forEach(function(id){ if (talhoes[id].colheita) return; var e = fsEval(id); if (e) nS += e.alerta; });
+      Object.keys(talhoes).forEach(function(id){ if (talhoes[id].colheita || talhoes[id].plan) return; var e = fsEval(id); if (e) nS += e.alerta; });
       var sa = document.querySelector('#bnav a[data-v="viewSan"]'), sb = sa.querySelector('.bdgn');
       if (nS && !sb){ sb = document.createElement('span'); sb.className = 'bdgn'; sa.appendChild(sb); }
       if (sb){ if (nS) sb.textContent = nS > 9 ? '9+' : String(nS); else sb.remove(); }
@@ -3436,7 +3457,7 @@ function run(inp){
   function fsId(){ return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function fsEval(id){ var t = talhoes[id]; if (!t) return null; try { return evalT(t).fs; } catch(e){ return null; } }
   function sanIds(){
-    return Object.keys(talhoes).filter(function(k){ return !talhoes[k].colheita; }).sort(function(a, b){
+    return Object.keys(talhoes).filter(function(k){ return !talhoes[k].colheita && !talhoes[k].plan; }).sort(function(a, b){
       return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
   }
   function fsTalSel(el, val){
@@ -3543,7 +3564,7 @@ function run(inp){
         + (e.apls.length ? '<div class="cs fsapl"><b>Aplicações</b>' + e.apls.slice().reverse().slice(0, 4).map(function(a){
               var d = a.fim - e.dasNow;
               return '<div>' + esc(fdt(isoToMs(a.d))) + ' · ' + esc(fsPnome(a.prod)) + (a.dose ? ' · ' + esc(a.dose) : '') + ' · ' + (d >= 0 ? 'residual até ' + esc(fdt(isoToMs(a.d) + (a.res || 0) * 864e5)) : 'residual encerrado') + '</div>'; }).join('') + '</div>' : '')
-        + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsm="' + esc(id) + '">+ Monitoramento</button><button type="button" class="btn ghost" data-fsa="' + esc(id) + '">+ Aplicação</button><a class="btn ghost" href="#t-' + esc(id) + '">Abrir talhão</a></div>'
+        + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsm="' + esc(id) + '">+ Monitoramento</button><button type="button" class="btn ghost" data-fssug="' + esc(id) + '">Sugerir calda</button><a class="btn ghost" href="#t-' + esc(id) + '">Abrir talhão</a></div>'
         + '</div></details>';
     }).join('');
   }
@@ -3557,7 +3578,7 @@ function run(inp){
       + (o.sevProj != null ? '<div class="cs">Severidade projetada: <b>' + fmt(o.sev7, 1) + '%</b> daqui a 7 dias, <b>' + fmt(o.sevProj, 1) + '%</b> em R6 sem nova aplicação e <b>' + fmt(o.sevCtl, 1) + '%</b> em R6 aplicando hoje.</div>' : '')
       + '<div class="fsnum"><span>já consolidado <b>' + (sc >= 0.05 ? '−' + fmt(sc, 1) : '0') + ' sc/ha</b></span><span>no modelo (7 dias) <b>' + (sc7 >= 0.05 ? '−' + fmt(sc7, 1) : '0') + ' sc/ha</b></span>'
       + (scP > sc7 + 0.3 ? '<span>se não controlar até R6 <b>−' + fmt(scP, 1) + ' sc/ha</b></span>' : '')
-      + (ganho != null ? '<span>ganho de aplicar hoje <b>+' + fmt(ganho, 1) + ' sc/ha</b></span>' : '') + '</div>'
+      + (ganho != null ? '<span>perda evitada se aplicar hoje <b>' + fmt(ganho, 1) + ' sc/ha</b></span>' : '') + '</div>'
       + (o.acima && !o.prot && (o.p7 != null ? o.p7 : o.perda) * teto < 0.5 ? '<div class="cs fsnota">Está acima do nível de ação, mas a perda estimada ainda é quase zero: o nível é <b>preventivo</b>, feito para você controlar antes do dano aparecer. '
           + (o.it.dano === 'desf' || o.it.dano === 'vag' ? 'A soja compensa até ' + FSTOL[o.si] + '% de desfolha neste estádio; passando disso a perda começa a contar.' : 'Se a população seguir crescendo, a perda entra nas próximas leituras.') + '</div>' : '')
       + (o.nota ? '<div class="cs fsnota">' + esc(o.nota) + '</div>' : '')
@@ -3633,7 +3654,8 @@ function run(inp){
       var passa = car != null && e && (Math.round((ms - (DAY0 + evalT(t).s.sow * 864e5)) / 864e5) + car) > e.dFim;
       return '<div class="ccard"><h2>' + esc(p ? p.n : a.prod) + '</h2>'
         + '<div class="cs">' + esc(t.nome) + ' · ' + esc(fdt(ms)) + (a.dose ? ' · ' + esc(a.dose) : '') + (p ? ' · ' + esc(p.gr) : '') + '</div>'
-        + '<div class="cs">Alvos: ' + esc((a.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || 'não informado') + '</div>'
+        + '<div class="cs">Alvos: ' + esc((a.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || 'sem alvo de praga ou doença (manejo)') + '</div>'
+        + ((a.mix || []).length || a.vol ? '<div class="cs">Calda: ' + esc([(p ? p.n : a.prod)].concat((a.mix || []).map(function(m){ var pm = fsProd(m.k); return pm ? pm.n : m.k; })).join(' + ')) + (a.vol ? ' · ' + fmt(a.vol, 0) + ' L/ha' : '') + '</div>' : '')
         + '<div class="cs">Residual ' + (a.res || 0) + ' dias (até ' + esc(fdt(ms + (a.res || 0) * 864e5)) + ')'
         + (car != null ? ' · carência ' + car + ' dias (libera em ' + esc(fdt(ms + car * 864e5)) + ')' : ' · carência não informada') + '</div>'
         + (passa ? '<div class="cs fsalerta">A carência passa da colheita prevista para este talhão.</div>' : '')
@@ -3644,7 +3666,7 @@ function run(inp){
 
   // ---------- Produtos ----------
   function renderPrList(){
-    var L = fsProds(), own = L.filter(function(p){ return p.own; }), base = L.filter(function(p){ return !p.own; });
+    var L = fsProds(), own = L.filter(function(p){ return p.own; }), fz = L.filter(function(p){ return p.fz; }), base = L.filter(function(p){ return !p.own && !p.fz; });
     var card = function(p){
       return '<div class="ccard"><h2>' + esc(p.n) + '</h2><div class="cs">' + esc(FSPT[p.t] || 'Produto') + ' · ' + esc(p.gr || 'grupo não informado') + '</div>'
         + (p.ia ? '<div class="cs">' + esc(p.ia) + '</div>' : '')
@@ -3652,7 +3674,8 @@ function run(inp){
         + '<div class="cs">Alvos: ' + esc((p.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || '—') + '</div>'
         + (p.own ? '<div class="fsbtns"><button type="button" class="btn ghost" data-fspe="' + esc(p.k) + '">Editar</button></div>' : '') + '</div>';
     };
-    $('prList').innerHTML = (own.length ? '<h2 class="fsh2">Meus produtos</h2>' + own.map(card).join('') : '')
+    $('prList').innerHTML = (fz.length ? '<h2 class="fsh2">Produtos da fazenda</h2>' + fz.map(card).join('') : '')
+      + (own.length ? '<h2 class="fsh2">Meus produtos</h2>' + own.map(card).join('') : '')
       + '<h2 class="fsh2">Referências do app</h2>' + base.map(card).join('');
   }
 
@@ -3705,6 +3728,89 @@ function run(inp){
     FSM.val = $('fsMVal') ? $('fsMVal').value : FSM.val; FSM.d = $('fsMD').value; FSM.obs = $('fsMObs').value.trim();
   }
 
+
+  // ===== Sugestão de calda: o que o talhão precisa agora, com produto, dose e quanto vai no tanque =====
+  var TANQUE = (function(){ try { return +localStorage.getItem('gl-tanque') || 3000; } catch(e){ return 3000; } })();
+  // volume de calda recomendado por tipo de alvo
+  function sugVol(temDoenca, temPraga){ return temDoenca ? 150 : temPraga ? 120 : 120; }
+  function sugGrupos(e, dias){
+    // grupos de modo de ação usados nas aplicações recentes, para não repetir
+    var us = {};
+    (e.apls || []).forEach(function(a){ if (e.dasNow - a.dd > (dias || 45)) return;
+      fsGrupos((fsProd(a.prod) || {}).gr).forEach(function(g){ us[g] = true; });
+      (a.mix || []).forEach(function(m){ fsGrupos((fsProd(m.k) || {}).gr).forEach(function(g){ us[g] = true; }); }); });
+    return us;
+  }
+  function fsSugerir(id){
+    var t = talhoes[id]; if (!t) return null;
+    var ev = evalT(t), e = ev.fs || fsCalc(t, ev.s), si = e.siNow, prot = e.prot || [];
+    var temProt = function(k){ return prot.some(function(p){ return p.k === k && p.fim >= e.dasNow; }); };
+    var alvos = [], por = [];
+    // 1) o que o monitoramento acusou
+    (e.itens || []).forEach(function(o){
+      if (o.st === 0 || temProt(o.k)) return;
+      alvos.push(o.k);
+      por.push(o.it.n + ': ' + fsValTx(o) + (o.nv ? ' contra nível de ' + fmt(o.nv[1], o.nv[1] % 1 ? 1 : 0) + ' ' + FSMED[o.nv[0]].u : '') + (o.st === 2 ? ' (acima do nível)' : ' (perto do nível)'));
+    });
+    // 2) ferrugem preventiva: do fechamento a R6, sem proteção ativa
+    if (si >= 3 && si <= 9 && alvos.indexOf('fer') < 0 && !temProt('fer')){
+      alvos.push('fer');
+      por.push('Ferrugem-asiática: ' + (si <= 4 ? 'primeira aplicação do programa, no fechamento e início do florescimento' : 'janela crítica de ' + STAGES[si].k + ', sem residual ativo') + (e.risco && e.risco.r === 2 ? '; clima favorável (' + e.risco.tx + ')' : '') + '. O controle é preventivo.');
+    }
+    // 3) complexo foliar que anda junto com a ferrugem no reprodutivo
+    if (si >= 5 && alvos.indexOf('fer') >= 0){ ['malv', 'dfc'].forEach(function(k){ if (alvos.indexOf(k) < 0 && !temProt(k)) alvos.push(k); }); }
+    if (!alvos.length) return { id: id, vazio: true, e: e, si: si };
+    var doen = alvos.filter(function(k){ var i2 = fsItem(k); return i2 && i2.c === 'doenca'; });
+    var prag = alvos.filter(function(k){ var i2 = fsItem(k); return i2 && i2.c === 'praga'; });
+    var usados = sugGrupos(e, 45), P = fsProds(), itens = [];
+    var pontua = function(p, ks){
+      var cob = ks.filter(function(k){ return (p.alvos || []).indexOf(k) >= 0; }).length;
+      if (!cob) return -1;
+      var gs = fsGrupos(p.gr), rep = gs.filter(function(g){ return usados[g]; }).length;
+      var multi = gs.some(function(g){ return g.indexOf(':M') >= 0; });
+      return cob * 10 + gs.length - rep * 6 - (multi ? 8 : 0);
+    };
+    // fungicida de sítio específico
+    if (doen.length){
+      var fung = P.filter(function(p){ return p.t === 'fung' && !fsGrupos(p.gr).some(function(g){ return g.indexOf(':M') >= 0; }); })
+        .map(function(p){ return { p: p, s: pontua(p, doen) }; }).filter(function(x){ return x.s > 0; }).sort(function(a, b){ return b.s - a.s; })[0];
+      if (fung){
+        var gsf = fsGrupos(fung.p.gr), rep1 = gsf.filter(function(g){ return usados[g]; });
+        itens.push({ k: fung.p.k, papel: 'Fungicida de sítio específico', por: 'cobre ' + doen.filter(function(k){ return (fung.p.alvos || []).indexOf(k) >= 0; }).map(function(k){ return fsItem(k).n.toLowerCase(); }).join(', ')
+          + (gsf.length >= 2 ? '; mistura de ' + gsf.length + ' modos de ação (' + gsf.map(function(g){ return g.replace(':', ' '); }).join(' + ') + ')' : '')
+          + (rep1.length ? '; atenção: repete ' + rep1.map(function(g){ return g.replace(':', ' '); }).join(' e ') + ' das últimas aplicações' : '') });
+      }
+      // multissítio sempre junto, para proteger os sítios específicos
+      var ms = P.filter(function(p){ return p.t === 'fung' && fsGrupos(p.gr).some(function(g){ return g.indexOf(':M') >= 0; }) && doen.some(function(k){ return (p.alvos || []).indexOf(k) >= 0; }); })[0];
+      if (ms) itens.push({ k: ms.k, papel: 'Multissítio', por: 'protege o sítio específico da perda de sensibilidade do fungo; a Embrapa recomenda multissítio na mistura e rodízio de grupos em todo programa de ferrugem' });
+    }
+    // inseticida só se tem praga acima ou perto do nível
+    if (prag.length){
+      var ins = P.filter(function(p){ return p.t === 'ins'; }).map(function(p){ return { p: p, s: pontua(p, prag) }; })
+        .filter(function(x){ return x.s > 0; }).sort(function(a, b){ return b.s - a.s; })[0];
+      if (ins) itens.push({ k: ins.p.k, papel: 'Inseticida', por: 'alvo ' + prag.filter(function(k){ return (ins.p.alvos || []).indexOf(k) >= 0; }).map(function(k){ return fsItem(k).n.toLowerCase(); }).join(', ')
+        + '; grupo ' + fsGrupos(ins.p.gr).map(function(g){ return g.replace(':', ' '); }).join(' + ') });
+    }
+    // adjuvante: o que a fazenda já usa
+    var adj = P.filter(function(p){ return p.t === 'adj' && p.fz; });
+    adj.slice(0, 1).forEach(function(p){ itens.push({ k: p.k, papel: 'Adjuvante', por: 'melhora o espalhamento e a penetração; use a porcentagem da bula sobre o volume de calda' }); });
+    if (!itens.length) return { id: id, vazio: true, e: e, si: si };
+    return { id: id, e: e, si: si, alvos: alvos, itens: itens, por: por, vol: sugVol(doen.length, prag.length), ha: +t.area || 0, doen: doen, prag: prag };
+  }
+  function sugHTML(S){
+    if (!S) return '';
+    var t = talhoes[S.id];
+    if (S.vazio) return '<div class="cs">Nada pedindo aplicação agora em ' + esc(t.nome) + ': sem alvo acima do nível e com a janela de ferrugem coberta ou fora dela (' + esc(STAGES[S.si].k) + ').</div>';
+    var nTq = S.ha && S.vol ? (S.ha * S.vol) / TANQUE : 0;
+    return '<div class="sugbox">'
+      + '<div class="cs"><b>Por que aplicar agora</b></div><ul class="fsul">' + S.por.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      + '<div class="cs"><b>Calda sugerida</b> · ' + fmt(S.vol, 0) + ' L/ha em ' + fmt(S.ha, 1) + ' ha' + (nTq ? ' · ' + fmt(nTq, 1) + ' tanque' + (nTq >= 2 ? 's' : '') + ' de ' + fmt(TANQUE, 0) + ' L' : '') + '</div>'
+      + '<div class="fsprod">' + S.itens.map(function(x){ var p = fsProd(x.k); if (!p) return '';
+          return '<div><b>' + esc(p.n) + '</b><span class="cs">' + esc(x.papel) + ' · ' + esc(p.gr || '') + ' · ' + esc(p.d || 'dose na bula') + '</span><span class="cs">' + esc(x.por) + '</span></div>'; }).join('') + '</div>'
+      + '<div class="cs fsnota">Sugestão montada com as referências de ensaio do catálogo, o que o seu monitoramento mostra e os grupos já usados nos últimos 45 dias. Dose, mistura e compatibilidade precisam da bula, do registro no Agrofit e do receituário agronômico antes de aplicar.</div>'
+      + '</div>';
+  }
+
   // ---------- Formulário de aplicação ----------
   function fsAOpen(id, alvo, aid){
     var t = talhoes[id] || null, rec = null;
@@ -3714,14 +3820,16 @@ function run(inp){
     var p = fsProd(pk);
     FSA = { id: id || '', aid: aid || null, prod: pk, alvos: rec ? (rec.alvos || []).slice() : (alvo ? [alvo] : (p && p.alvos ? p.alvos.slice(0, 1) : [])),
       dose: rec ? rec.dose : (p ? p.d : ''), d: rec ? rec.d : state.today, res: rec ? rec.res : (p ? p.res : 14),
-      car: rec && rec.car != null ? rec.car : (p && p.car != null ? p.car : ''), ef: rec && rec.ef != null ? rec.ef : 0.75, obs: rec ? rec.obs : '' };
+      car: rec && rec.car != null ? rec.car : (p && p.car != null ? p.car : ''), ef: rec && rec.ef != null ? rec.ef : 0.75, obs: rec ? rec.obs : '',
+      vol: rec && rec.vol != null ? rec.vol : '', ha: rec && rec.ha != null ? rec.ha : '', mix: rec && rec.mix ? rec.mix.map(function(x){ return Object.assign({}, x); }) : [], outros: [] };
     fsAFill();
   }
   function fsAFill(){
     $('fsAT').textContent = FSA.aid ? 'Aplicação' : 'Nova aplicação';
     fsTalSel($('fsATal'), FSA.id);
     var P = fsProds(), gs = {}, ord = [];
-    P.forEach(function(p){ var g = (p.own ? 'Meus produtos — ' : '') + (FSPT[p.t] || 'Outro'); if (!gs[g]){ gs[g] = []; ord.push(g); } gs[g].push(p); });
+    P.forEach(function(p){ var g = p.fz ? 'Produtos da fazenda' : (p.own ? 'Meus produtos — ' : '') + (FSPT[p.t] || 'Outro'); if (!gs[g]){ gs[g] = []; ord.push(g); } gs[g].push(p); });
+    ord.sort(function(a, b){ return (a === 'Produtos da fazenda' ? 0 : 1) - (b === 'Produtos da fazenda' ? 0 : 1); });
     $('fsAProd').innerHTML = ord.map(function(g){ return '<optgroup label="' + esc(g) + '">' + gs[g].map(function(p){ return '<option value="' + esc(p.k) + '"' + (FSA.prod === p.k ? ' selected' : '') + '>' + esc(p.n) + '</option>'; }).join('') + '</optgroup>'; }).join('');
     var p = fsProd(FSA.prod);
     $('fsAInfo').hidden = !p;
@@ -3733,10 +3841,38 @@ function run(inp){
     $('fsARes').value = FSA.res != null ? FSA.res : ''; $('fsACar').value = FSA.car != null ? FSA.car : '';
     $('fsAEf').innerHTML = [[0.9, 'Alta (90%) — aplicação no momento certo, alvo pequeno'], [0.75, 'Boa (75%) — padrão dos ensaios'], [0.55, 'Média (55%) — alvo já instalado ou condição ruim'], [0.3, 'Baixa (30%) — aplicação tardia, resistência suspeita']]
       .map(function(x){ return '<option value="' + x[0] + '"' + (Math.abs(FSA.ef - x[0]) < 0.01 ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('');
+    // produtos que podem entrar na mesma calda
+    $('fsAMix').innerHTML = P.filter(function(x){ return x.k !== FSA.prod; }).map(function(x){
+      var on = FSA.mix.some(function(m){ return m.k === x.k; });
+      return '<button type="button" data-fsmix="' + esc(x.k) + '" aria-pressed="' + on + '">' + esc(x.n) + '<small> · ' + esc(FSPT[x.t] || '') + '</small></button>'; }).join('');
+    fsAMixR();
+    // outros talhões da safra
+    var outros = Object.keys(talhoes).filter(function(k){ return k !== FSA.id && !talhoes[k].colheita && !talhoes[k].plan; })
+      .sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
+    $('fsAOutros').innerHTML = FSA.aid ? '' : outros.map(function(k){
+      var mi = (talhoes[k].scn && talhoes[k].scn.m) != null ? talhoes[k].scn.m : Object.assign({}, DEF, talhoes[k].inputs).preparo;
+      var mn = mi === 2 ? 'Meiosi' : mi === 1 ? 'PD' : 'conv.';
+      return '<button type="button" data-fsot="' + esc(k) + '" aria-pressed="' + (FSA.outros.indexOf(k) >= 0) + '">' + esc(talhoes[k].nome) + '<small> · ' + mn + ' · ' + esc(fmt(+talhoes[k].area || 0, 1)) + ' ha</small></button>'; }).join('');
+    $('fsAOutros').previousElementSibling.hidden = !!FSA.aid; $('fsAOutros').hidden = !!FSA.aid; $('fsAQuick').hidden = !!FSA.aid;
+    $('fsAVol').value = FSA.vol != null ? FSA.vol : ''; $('fsAHa').value = FSA.ha != null ? FSA.ha : ''; $('fsATq').value = TANQUE;
     $('fsAObs').value = FSA.obs || ''; $('fsAErr').textContent = '';
     $('fsADel').hidden = !FSA.aid; $('fsADel').dataset.arm = ''; $('fsADel').textContent = 'Excluir';
-    fsACar();
+    $('fsASug').hidden = !!FSA.aid;
+    fsAMixR(); fsACar();
     $('dlgFsA').hidden = false;
+  }
+  function fsAMixR(){
+    var ha = +$('fsAHa').value || fsAHaSel(), vol = +$('fsAVol').value || 0;
+    var L = [FSA.prod].concat(FSA.mix.map(function(m){ return m.k; }));
+    var nomes = L.map(function(k){ var p = fsProd(k); return p ? p.n : k; });
+    var tx = 'Calda: ' + nomes.join(' + ') + (ha ? ' · ' + fmt(ha, 1) + ' ha' : '') + (vol ? ' · ' + fmt(vol, 0) + ' L/ha' : '');
+    if (ha && vol){ tx += ' · ' + fmt(ha * vol, 0) + ' L de calda'; if (TANQUE >= 100) tx += ' · ' + fmt(ha * vol / TANQUE, 1) + ' tanque' + (ha * vol / TANQUE >= 2 ? 's' : '') + ' de ' + fmt(TANQUE, 0) + ' L'; }
+    $('fsAMixR').textContent = tx;
+  }
+  function fsAHaSel(){
+    var ha = +((talhoes[FSA.id] || {}).area) || 0;
+    FSA.outros.forEach(function(k){ ha += +((talhoes[k] || {}).area) || 0; });
+    return ha;
   }
   function fsACar(){
     var id = $('fsATal').value, t = talhoes[id], car = +$('fsACar').value || 0, d = $('fsAD').value;
@@ -3750,6 +3886,7 @@ function run(inp){
     FSA.id = $('fsATal').value; FSA.prod = $('fsAProd').value; FSA.dose = $('fsADose').value.trim();
     FSA.d = $('fsAD').value; FSA.res = $('fsARes').value === '' ? 0 : +$('fsARes').value;
     FSA.car = $('fsACar').value === '' ? null : +$('fsACar').value; FSA.ef = +$('fsAEf').value; FSA.obs = $('fsAObs').value.trim();
+    FSA.vol = $('fsAVol').value === '' ? null : +$('fsAVol').value; FSA.ha = $('fsAHa').value === '' ? null : +$('fsAHa').value;
   }
 
   // ---------- Formulário de produto ----------
@@ -3780,6 +3917,7 @@ function run(inp){
     if (safraFechada(curSafra)) return;
     if (b.dataset.fsm != null){ e.preventDefault(); fsMOpen(b.dataset.fsm, null, null); return; }
     if (b.dataset.fsa != null){ e.preventDefault(); var a = b.dataset.fsa.split('|'); fsAOpen(a[0], a[1] || null, null); return; }
+    if (b.dataset.fssug != null){ e.preventDefault(); fsAOpen(b.dataset.fssug, null, null); setTimeout(function(){ $('fsASug').click(); }, 60); return; }
     if (b.dataset.fsme != null){ e.preventDefault(); var m = b.dataset.fsme.split('|'); fsMOpen(m[0], null, m[1]); return; }
     if (b.dataset.fsae != null){ e.preventDefault(); var p = b.dataset.fsae.split('|'); fsAOpen(p[0], null, p[1]); return; }
     if (b.dataset.fspe != null){ e.preventDefault(); fsPOpen(b.dataset.fspe); return; }
@@ -3818,15 +3956,62 @@ function run(inp){
   $('fsAAlvos').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var k = b.dataset.fsal, i = FSA.alvos.indexOf(k);
     if (i >= 0) FSA.alvos.splice(i, 1); else FSA.alvos.push(k); b.setAttribute('aria-pressed', String(i < 0)); });
   ['fsACar', 'fsAD', 'fsATal'].forEach(function(id){ $(id).addEventListener('change', fsACar); });
+  $('fsAMix').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset.fsmix, i = -1;
+    FSA.mix.forEach(function(m, q){ if (m.k === k) i = q; });
+    if (i >= 0) FSA.mix.splice(i, 1); else { var p = fsProd(k); FSA.mix.push({ k: k, dose: p ? p.d : '' }); }
+    b.setAttribute('aria-pressed', String(i < 0)); fsAMixR();
+  });
+  $('fsAOutros').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset.fsot, i = FSA.outros.indexOf(k);
+    if (i >= 0) FSA.outros.splice(i, 1); else FSA.outros.push(k);
+    b.setAttribute('aria-pressed', String(i < 0)); fsAMixR();
+  });
+  $('fsAQuick').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var q = b.dataset.q;
+    FSA.id = $('fsATal').value;
+    var pool = Object.keys(talhoes).filter(function(k){ return k !== FSA.id && !talhoes[k].colheita && !talhoes[k].plan; });
+    FSA.outros = q === 'none' ? [] : pool.filter(function(k){
+      if (q === 'all') return true;
+      var m = (talhoes[k].scn && talhoes[k].scn.m) != null ? talhoes[k].scn.m : Object.assign({}, DEF, talhoes[k].inputs).preparo;
+      return q === 'mei' ? m === 2 : m === 1;
+    });
+    fsAFill();
+  });
+  ['fsAVol', 'fsAHa', 'fsATq'].forEach(function(id){ $(id).addEventListener('input', function(){ if (id === 'fsATq'){ var v = +$('fsATq').value; if (v >= 100){ TANQUE = v; try { localStorage.setItem('gl-tanque', String(v)); } catch(err){} } } fsAMixR(); }); });
+  $('fsASug').addEventListener('click', function(){
+    FSA.id = $('fsATal').value;
+    var S = fsSugerir(FSA.id);
+    $('fsASugB').innerHTML = sugHTML(S);
+    if (!S || S.vazio) return;
+    FSA.prod = S.itens[0].k; FSA.mix = S.itens.slice(1).map(function(x){ var p = fsProd(x.k); return { k: x.k, dose: p ? p.d : '' }; });
+    var p0 = fsProd(FSA.prod);
+    FSA.dose = p0 ? p0.d : ''; FSA.res = p0 ? p0.res : 14; FSA.car = p0 && p0.car != null ? p0.car : '';
+    FSA.alvos = S.alvos.filter(function(k){ return (p0 && p0.alvos || []).indexOf(k) >= 0; });
+    FSA.vol = S.vol; FSA.ha = '';
+    var keep = $('fsASugB').innerHTML;
+    fsAFill(); $('fsASugB').innerHTML = keep;
+  });
   $('fsASave').addEventListener('click', function(){
     fsACollect();
     if (!FSA.id || !talhoes[FSA.id]){ $('fsAErr').textContent = 'Escolha o talhão.'; return; }
-    if (!FSA.alvos.length){ $('fsAErr').textContent = 'Marque pelo menos um alvo da aplicação.'; return; }
+    var pSel = fsProd(FSA.prod), semAlvo = !pSel || !(pSel.alvos || []).length;
+    if (!FSA.alvos.length && !semAlvo){ $('fsAErr').textContent = 'Marque pelo menos um alvo da aplicação.'; return; }
     if (!FSA.d){ $('fsAErr').textContent = 'Informe a data da aplicação.'; return; }
-    var rec = { id: FSA.aid || fsId(), prod: FSA.prod, alvos: FSA.alvos.slice(), dose: FSA.dose, d: FSA.d, res: FSA.res, car: FSA.car, ef: FSA.ef, obs: FSA.obs };
-    var id = FSA.id;
-    fsPut(id, function(fs){ fs.apl = (fs.apl || []).filter(function(x){ return x.id !== rec.id; }); fs.apl.push(rec); });
-    sanFoco = id; $('dlgFsA').hidden = true; FSA = null;
+    var base = { prod: FSA.prod, alvos: FSA.alvos.slice(), dose: FSA.dose, d: FSA.d, res: FSA.res, car: FSA.car, ef: FSA.ef, obs: FSA.obs,
+      vol: FSA.vol, mix: FSA.mix.map(function(m){ return { k: m.k, dose: m.dose }; }) };
+    var id = FSA.id, alvosT = [id].concat(FSA.aid ? [] : FSA.outros.filter(function(k){ return talhoes[k]; }));
+    alvosT.forEach(function(k, q){
+      var rec = Object.assign({}, base, { id: q === 0 && FSA.aid ? FSA.aid : fsId() });
+      if (FSA.ha != null && alvosT.length === 1) rec.ha = FSA.ha;
+      fsPut(k, function(fs){ fs.apl = (fs.apl || []).filter(function(x){ return x.id !== rec.id; }); fs.apl.push(rec); });
+    });
+    sanFoco = id; $('dlgFsA').hidden = true;
+    if (alvosT.length > 1) alert('Aplicação lançada em ' + alvosT.length + ' talhões.');
+    FSA = null;
   });
   $('fsADel').addEventListener('click', function(){
     var b = this; if (b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Toque de novo para excluir'; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Excluir'; }, 3000); return; }
@@ -3893,7 +4078,9 @@ function run(inp){
   function renderColheita(){
     if ($('viewCol').hidden) return;
     Array.prototype.forEach.call($('colBase').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === colBase)); });
-    var D = relData(curSafra), all = D.all, H = D.H, falta = all.filter(function(x){ return x.real == null; });
+    var D = relData(curSafra), all = D.all, H = D.H;
+    var aPlantar = all.filter(function(x){ return x.real == null && talhoes[x.id] && talhoes[x.id].plan; });
+    var falta = all.filter(function(x){ return x.real == null && !(talhoes[x.id] && talhoes[x.id].plan); });
     $('colSub').textContent = 'Safra ' + safraNome(curSafra) + ' · feche talhão por talhão e acompanhe as médias';
     if (!all.length){ $('colBody').innerHTML = '<p class="note">Nenhum talhão nesta safra.</p>'; return; }
     var haT = all.reduce(function(a, x){ return a + (x.area || 0); }, 0), haC = H.reduce(function(a, x){ return a + (x.area || 0); }, 0);
@@ -3951,6 +4138,9 @@ function run(inp){
     }
     // lista de talhões
     var ordF = falta.slice().sort(function(a, b){ return String(a.faz).localeCompare(String(b.faz), 'pt-BR') || String(a.nome).localeCompare(String(b.nome), 'pt-BR'); });
+    if (aPlantar.length) h += '<div class="ccard"><h2>Ainda não plantados (' + aPlantar.length + ')</h2>'
+      + aPlantar.map(function(x){ return '<div class="crow"><div><b>' + esc(x.nome) + '</b><span class="cs">' + esc(x.faz) + ' · ' + fmt(x.area, 1) + ' ha · semeadura prevista</span></div></div>'; }).join('')
+      + '<div class="cs fsnota">Fora das contas de colheita, de sanidade e dos marcos. Para trazer de volta, desmarque "Ainda não plantado" no cadastro do talhão.</div></div>';
     h += '<div class="ccard"><h2>A colher' + (ordF.length ? ' (' + ordF.length + ')' : '') + '</h2>'
       + (ordF.length ? ordF.map(function(x){
           var e = null; try { if (talhoes[x.id]) e = evalT(talhoes[x.id]).r.yield; } catch(err){}
@@ -3991,6 +4181,35 @@ function run(inp){
       + '<div class="cgb cprog"><i style="width:' + (haT ? (haC / haT * 100).toFixed(1) : 0) + '%"></i></div>'
       + '<div class="cs">' + (nC.length ? 'Média de ' + fmt(haC ? scT / haC : 0, 1) + ' sc/ha corrigida a 13% · ' + fmt(scT, 0) + ' sacas. Toque para fechar talhões e ver por fazenda, variedade e manejo.' : 'Toque para fechar os talhões colhidos e acompanhar a média por fazenda, variedade e manejo.') + '</div></a>';
   }
+
+
+  // ===== Talhões ainda não plantados =====
+  function planCard(){
+    var el = $('planCard'); if (!el) return;
+    var ks = Object.keys(talhoes), semMapa = ks.filter(function(k){ return !(talhoes[k].polys && talhoes[k].polys.length) && !talhoes[k].plan && !talhoes[k].colheita; });
+    var marcados = ks.filter(function(k){ return talhoes[k].plan; });
+    el.hidden = !ks.length;
+    var haM = marcados.reduce(function(a, k){ return a + (+talhoes[k].area || 0); }, 0);
+    $('planTx').innerHTML = (marcados.length ? '<b>' + marcados.length + (marcados.length === 1 ? ' talhão marcado' : ' talhões marcados') + ' como não plantados</b> (' + fmt(haM, 1) + ' ha): ' + esc(marcados.map(function(k){ return talhoes[k].nome; }).join(', ')) + '. ' : '')
+      + (semMapa.length ? semMapa.length + (semMapa.length === 1 ? ' talhão sem mapa' : ' talhões sem mapa') + ' no cadastro: ' + esc(semMapa.map(function(k){ return talhoes[k].nome; }).join(', ')) + '.' : 'Todos os talhões em andamento têm mapa.');
+    $('planMark').hidden = !semMapa.length; $('planClear').hidden = !marcados.length;
+    $('planMark').dataset.ids = semMapa.join(',');
+  }
+  $('planMark').addEventListener('click', function(){
+    if (safraFechada(curSafra)) return;
+    var ids = (this.dataset.ids || '').split(',').filter(Boolean); if (!ids.length) return;
+    if (this.dataset.arm !== '1'){ this.dataset.arm = '1'; this.textContent = 'Confirmar: marcar ' + ids.length; var b = this; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Marcar os sem mapa como não plantados'; }, 4000); return; }
+    saveNow();
+    ids.forEach(function(k){ var u = clone(talhoes[k]); u.plan = 1; u.atualizado = new Date().toISOString(); putT(k, u); });
+    this.dataset.arm = ''; this.textContent = 'Marcar os sem mapa como não plantados';
+    planCard(); refresh();
+  });
+  $('planClear').addEventListener('click', function(){
+    if (safraFechada(curSafra)) return;
+    saveNow();
+    Object.keys(talhoes).forEach(function(k){ if (!talhoes[k].plan) return; var u = clone(talhoes[k]); delete u.plan; u.atualizado = new Date().toISOString(); putT(k, u); });
+    planCard(); refresh();
+  });
 
   function route(){
     var h = location.hash.slice(1), m;
@@ -5987,6 +6206,7 @@ function run(inp){
     rd.readAsText(f);
   });
   function renderAj(){
+    try { planCard(); } catch(e){}
     Array.prototype.forEach.call($('ajTema').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (theme || ''))); });
     var off = false; try { off = localStorage.getItem('gl-splash-off') === '1'; } catch(e){}
     Array.prototype.forEach.call($('ajSplash').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (off ? '0' : '1'))); });
@@ -6216,6 +6436,7 @@ function run(inp){
     fillVar(pid, t ? +t.inputs.vari : null);
     $('fVar').value = String(t ? t.inputs.vari : projCult(pid)[0]);
     var fr = sowRng(t ? t.inputs : DEF); $('fSow').value = isoOfOffset(fr[0]); $('fSowF').value = fr[1] > fr[0] ? isoOfOffset(fr[1]) : '';
+    $('fPlan').checked = !!(t && t.plan);
     $('fPot').value = t ? t.inputs.pot : DEF.pot; potTouched = !!t;
     $('fPop').value = t && t.inputs.pop != null ? t.inputs.pop : '';
     $('fFal').value = t && t.inputs.fal != null ? t.inputs.fal : 0;
@@ -6278,7 +6499,7 @@ function run(inp){
         if (naid !== oldA && sibs.length){ var src = talhoes[sibs[0]]; AREA_KEYS.forEach(function(x){ t.inputs[x] = src.inputs[x]; }); t.scn = clone(src.scn || {}); } }
       else delete t.areaId;
       var mvd = t.lat !== c[0] || t.lon !== c[1]; t.nome = nome; t.area = area; t.lat = c[0]; t.lon = c[1]; t.alt = alt; if (alt != null && $('fAlt').dataset.auto === '1') t.altAuto = true; else delete t.altAuto; if (semLoc) t.semLoc = true; else delete t.semLoc;
-      t.inputs.vari = vari; setSow(t.inputs, sow, sowF); t.inputs.pot = pot; t.inputs.pop = pop; t.inputs.fal = fal; t.atualizado = new Date().toISOString();
+      t.inputs.vari = vari; setSow(t.inputs, sow, sowF); t.inputs.pot = pot; t.inputs.pop = pop; t.inputs.fal = fal; if ($('fPlan').checked) t.plan = 1; else delete t.plan; t.atualizado = new Date().toISOString();
       putT(id, t); if (mvd) delete altTried[id]; if (alt == null || (mvd && t.altAuto)) setTimeout(function(){ altFill(id, alt != null); }, 0); if (t.areaId) shareTo(areaTalhoes(t.areaId).filter(function(k){ return k !== id; }), t.inputs, null); closeForm();
       if (id === curId){ curProj = projOf(t); applyT(t); setHeader(); render(); } else refresh();
     } else {
@@ -6731,6 +6952,14 @@ function run(inp){
 </script>
 <style>
 
+
+.fsatal{max-height:190px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.fsatal button{font-size:12px}
+#fsAQuick{margin:0 0 6px}
+#fsAQuick button{min-height:34px;font-size:12.5px}
+
+.sugbox{background:var(--track);border-radius:12px;padding:10px 12px;margin:0 0 10px;display:grid;gap:6px}
+.sugbox .fsprod>div{background:var(--surface)}
 /* Colheita */
 .rtools .relmd{margin:0}
 .rtools .relmd button{min-height:38px;font-size:13px}
