@@ -756,7 +756,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 77</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 78</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -992,7 +992,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v77</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v78</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1051,6 +1051,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   </div>
   <div id="sanApl" hidden>
     <button type="button" class="btn" id="sanNewA2" style="width:100%;min-height:48px;margin:10px 0 12px">+ Registrar aplicação</button>
+    <label class="fl" id="aplFiltroL" style="margin-bottom:10px">Ver talhão<select id="aplFiltro"></select></label>
     <div class="clist" id="aplList"></div>
     <p class="note" style="margin-top:14px">A carência é contada da aplicação até a colheita prevista pelo modelo. Onde o produto não traz a carência gravada, informe a que está na bula.</p>
   </div>
@@ -1066,7 +1067,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 77 · 22/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 78 · 22/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3656,26 +3657,62 @@ function run(inp){
   }
 
   // ---------- Aplicações ----------
-  function renderAplList(){
-    var L = [];
-    Object.keys(talhoes).forEach(function(id){ (fsOf(talhoes[id]).apl || []).forEach(function(a){ L.push({ id: id, a: a }); }); });
-    L.sort(function(x, y){ return String(y.a.d).localeCompare(String(x.a.d)); });
-    $('aplList').innerHTML = L.length ? L.map(function(x){
-      var t = talhoes[x.id], a = x.a, p = fsProd(a.prod), e = fsEval(x.id);
-      var car = a.car != null ? a.car : (p ? p.car : null), ms = isoToMs(a.d);
-      var passa = car != null && e && (Math.round((ms - (DAY0 + evalT(t).s.sow * 864e5)) / 864e5) + car) > e.dFim;
-      return '<div class="ccard"><h2>' + esc(p ? p.n : a.prod) + '</h2>'
-        + '<div class="cs">' + esc(t.nome) + ' · ' + esc(fdt(ms)) + (a.estD != null ? ' (data estimada pelo estádio ' + esc(STAGES[a.estD].k) + (a.estM ? ', meio da fase' : '') + ')' : '') + (a.dose ? ' · ' + esc(a.dose) : '') + (p ? ' · ' + esc(p.gr) : '') + '</div>'
-        + '<div class="cs">Alvos: ' + esc((a.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || 'sem alvo de praga ou doença (manejo)') + '</div>'
-        + ((a.mix || []).length || a.vol ? '<div class="cs">Calda: ' + esc([(p ? p.n : a.prod)].concat((a.mix || []).map(function(m){ var pm = fsProd(m.k); return pm ? pm.n : m.k; })).join(' + ')) + (a.vol ? ' · ' + fmt(a.vol, 0) + ' L/ha' : '') + '</div>' : '')
-        + '<div class="cs">Residual ' + (a.res || 0) + ' dias (até ' + esc(fdt(ms + (a.res || 0) * 864e5)) + ')'
-        + (car != null ? ' · carência ' + car + ' dias (libera em ' + esc(fdt(ms + car * 864e5)) + ')' : ' · carência não informada') + '</div>'
-        + (passa ? '<div class="cs fsalerta">A carência passa da colheita prevista para este talhão.</div>' : '')
-        + (a.obs ? '<div class="cs">' + esc(a.obs) + '</div>' : '')
-        + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsae="' + esc(x.id) + '|' + esc(a.id) + '">Editar</button></div></div>';
-    }).join('') : '<p class="note">Nenhuma aplicação lançada nesta safra.</p>';
+  // Aplicações agrupadas por talhão: o histórico completo de cada um, com data, produto e calda
+  var aplTal = '';
+  function doseNum(txt){
+    var m = String(txt || '').match(/^\s*([\d.,]+)\s*(L|kg|mL|g)\s*\/\s*ha/i);
+    if (!m) return null;
+    return { v: parseFloat(m[1].replace('.', '').replace(',', '.')), u: m[2] };
   }
-
+  function aplRow(id, a){
+    var t = talhoes[id], p = fsProd(a.prod), e = fsEval(id), ms = isoToMs(a.d);
+    var car = a.car != null ? a.car : (p ? p.car : null);
+    var passa = car != null && e && (Math.round((ms - (DAY0 + evalT(t).s.sow * 864e5)) / 864e5) + car) > e.dFim;
+    var fim = ms + (a.res || 0) * 864e5, ativo = fim >= isoToMs(state.today);
+    return '<div class="aplr"><div class="aplh"><b>' + esc(fdt(ms)) + '</b><span>' + esc(p ? p.n : a.prod) + '</span>'
+      + (ativo ? '<i class="aplon">residual ativo</i>' : '') + '</div>'
+      + '<div class="cs">' + (p && p.gr ? esc(p.gr) + ' · ' : '') + esc(a.dose || 'dose não informada')
+      + (a.estD != null ? ' · data estimada pelo estádio ' + esc(STAGES[a.estD].k) + (a.estM ? ', meio da fase' : '') : '') + '</div>'
+      + '<div class="cs">Alvos: ' + esc((a.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || 'sem alvo de praga ou doença (manejo)') + '</div>'
+      + ((a.mix || []).length || a.vol ? '<div class="cs">Calda: ' + esc([(p ? p.n : a.prod)].concat((a.mix || []).map(function(m){ var pm = fsProd(m.k); return pm ? pm.n : m.k; })).join(' + ')) + (a.vol ? ' · ' + fmt(a.vol, 0) + ' L/ha' : '') + '</div>' : '')
+      + '<div class="cs">Residual ' + (a.res || 0) + ' dias, até ' + esc(fdt(fim))
+      + (car != null ? ' · carência ' + car + ' dias, libera em ' + esc(fdt(ms + car * 864e5)) : ' · carência não informada') + '</div>'
+      + (passa ? '<div class="cs fsalerta">A carência passa da colheita prevista.</div>' : '')
+      + (a.obs ? '<div class="cs fsnota">' + esc(a.obs) + '</div>' : '')
+      + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsae="' + esc(id) + '|' + esc(a.id) + '">Editar</button></div></div>';
+  }
+  function aplCard(id){
+    var t = talhoes[id], A = (fsOf(t).apl || []).slice().sort(function(x, y){ return String(y.d).localeCompare(String(x.d)); });
+    var ha = +t.area || 0, gs = {}, tot = {};
+    A.forEach(function(a){
+      [{ k: a.prod, dose: a.dose }].concat(a.mix || []).forEach(function(m){
+        var p = fsProd(m.k), d = doseNum(m.dose || (p ? p.d : ''));
+        if (d){ var key = (p ? p.n : m.k) + '|' + d.u; tot[key] = (tot[key] || 0) + d.v * ha; }
+      });
+      fsGrupos((fsProd(a.prod) || {}).gr).forEach(function(g){ gs[g] = (gs[g] || 0) + 1; });
+    });
+    var gk = Object.keys(gs);
+    return '<details class="acard" ' + (aplTal === id ? 'open' : '') + '><summary><b>' + esc(t.nome) + '</b>'
+      + '<span class="cs">' + esc(projData(projOf(t)).nome) + ' · ' + fmt(ha, 1) + ' ha · ' + A.length + (A.length === 1 ? ' aplicação' : ' aplicações') + '</span></summary>'
+      + '<div class="fsbody">'
+      + (gk.length ? '<div class="cs">Grupos já usados: ' + esc(gk.map(function(g){ return g.replace(':', ' ') + (gs[g] > 1 ? ' (' + gs[g] + 'x)' : ''); }).join(' · ')) + '</div>' : '')
+      + (Object.keys(tot).length ? '<div class="cs">Produto gasto no talhão: ' + esc(Object.keys(tot).map(function(k){ var pr = k.split('|'); return pr[0] + ' ' + fmt(tot[k], 1) + ' ' + pr[1]; }).join(' · ')) + '</div>' : '')
+      + A.map(function(a){ return aplRow(id, a); }).join('')
+      + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsa="' + esc(id) + '">+ Aplicação</button><button type="button" class="btn ghost" data-fssug="' + esc(id) + '">Sugerir calda</button></div>'
+      + '</div></details>';
+  }
+  function renderAplList(){
+    var com = Object.keys(talhoes).filter(function(k){ return (fsOf(talhoes[k]).apl || []).length; })
+      .sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
+    var sem = Object.keys(talhoes).filter(function(k){ return !(fsOf(talhoes[k]).apl || []).length && !talhoes[k].plan && !talhoes[k].colheita; })
+      .sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
+    $('aplFiltro').innerHTML = '<option value="">Todos os talhões (' + com.length + ')</option>'
+      + com.map(function(k){ return '<option value="' + esc(k) + '"' + (aplTal === k ? ' selected' : '') + '>' + esc(talhoes[k].nome) + ' · ' + (fsOf(talhoes[k]).apl || []).length + '</option>'; }).join('');
+    $('aplFiltroL').hidden = !com.length;
+    var mostra = aplTal && talhoes[aplTal] ? [aplTal] : com;
+    $('aplList').innerHTML = (mostra.length ? mostra.map(aplCard).join('') : '<p class="note">Nenhuma aplicação lançada nesta safra.</p>')
+      + (!aplTal && sem.length ? '<div class="ccard"><h2>Sem aplicação nesta safra (' + sem.length + ')</h2><div class="cs">' + esc(sem.map(function(k){ return talhoes[k].nome; }).join(', ')) + '</div></div>' : '');
+  }
   // ---------- Produtos ----------
   function renderPrList(){
     var L = fsProds(), own = L.filter(function(p){ return p.own; }), fz = L.filter(function(p){ return p.fz; }), base = L.filter(function(p){ return !p.own && !p.fz; });
@@ -3967,6 +4004,7 @@ function run(inp){
   // ---------- Eventos da página de Sanidade ----------
   $('sanTab').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; sanTab = b.dataset.v; renderSan(); window.scrollTo(0, 0); });
   $('catBusca').addEventListener('input', function(){ catQ = this.value; renderCatList(); });
+  $('aplFiltro').addEventListener('change', function(){ aplTal = this.value; renderAplList(); window.scrollTo(0, 0); });
   $('sanNewM').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsMOpen(sanFoco || sanIds()[0] || '', null, null); });
   $('sanNewA').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsAOpen(sanFoco || sanIds()[0] || '', null, null); });
   $('sanNewA2').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsAOpen(sanFoco || sanIds()[0] || '', null, null); });
@@ -7045,6 +7083,13 @@ function run(inp){
 
 .sugbox{background:var(--track);border-radius:12px;padding:10px 12px;margin:0 0 10px;display:grid;gap:6px}
 .sugbox .fsprod>div{background:var(--surface)}
+
+.aplr{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:4px}
+.aplr:first-of-type{border-top:0}
+.aplh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.aplh b{font-size:14.5px}
+.aplh span{font-size:14px;font-weight:600}
+.aplon{font-style:normal;font-size:11.5px;font-weight:600;color:var(--good,#2f8f4e);border:1px solid currentColor;border-radius:999px;padding:1px 7px}
 /* Colheita */
 .rtools .relmd{margin:0}
 .rtools .relmd button{min-height:38px;font-size:13px}
