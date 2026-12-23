@@ -756,7 +756,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 75</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 77</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -858,7 +858,15 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <label class="fl">Produto<select id="fsAProd"></select></label>
   <div class="ocinfo" id="fsAInfo" hidden></div>
   <div class="ocl">Alvos desta aplicação</div><div class="occh" id="fsAAlvos" role="group" aria-label="Alvos"></div>
-  <div class="frow"><label class="fl">Dose aplicada<input id="fsADose" placeholder="0,5 L/ha"></label><label class="fl">Data<input type="date" id="fsAD"></label></div>
+  <div class="sortp" id="fsADMode"><button type="button" data-v="fix">Data única</button><button type="button" data-v="st">Data pelo estádio</button></div>
+  <div class="frow"><label class="fl">Dose aplicada<input id="fsADose" placeholder="0,5 L/ha"></label><label class="fl" id="fsADL">Data<input type="date" id="fsAD"></label></div>
+  <div id="fsAStB" hidden>
+    <div class="ocl">Estádio em que cada talhão foi aplicado</div>
+    <div class="occh" id="fsAStage" role="group" aria-label="Estádio da aplicação"></div>
+    <label class="hnb" style="margin:4px 0"><input type="checkbox" id="fsAMeio"> No meio da fase (ex.: V2 marcado com o meio dá o V3)</label>
+    <div class="frow"><label class="fl">Não antes de<input type="date" id="fsADe"></label><label class="fl">Não depois de<input type="date" id="fsAAte"></label></div>
+    <div class="cs" id="fsAStPrev"></div>
+  </div>
   <div class="frow"><label class="fl">Residual (dias)<input id="fsARes" type="number" inputmode="numeric" min="0" max="60" step="1"></label><label class="fl">Carência (dias)<input id="fsACar" type="number" inputmode="numeric" min="0" max="120" step="1"></label></div>
   <label class="fl">Eficiência esperada<select id="fsAEf"></select></label>
   <div class="frow"><label class="fl">Volume de calda (L/ha)<input id="fsAVol" type="number" inputmode="numeric" min="20" max="600" step="5" placeholder="150"></label><label class="fl">Tanque (L)<input id="fsATq" type="number" inputmode="numeric" min="100" max="20000" step="100"></label></div>
@@ -984,7 +992,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v75</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v77</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1058,14 +1066,18 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 75 · 22/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 77 · 22/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
     <div class="ccard" id="bkCard"><h2>Backup dos dados</h2><div class="cs">Exporta todas as safras, fazendas, áreas, talhões, visitas, colheitas e clima num arquivo. Importar junta o arquivo aos dados atuais (registros com o mesmo código são substituídos pelos do arquivo). Também aceita a planilha da safra (.json): você escolhe qual talhão do app é cada linha.</div>
       <div class="sfoot"><button type="button" class="btn ghost" id="bkExp">Exportar backup</button><button type="button" class="btn ghost" id="bkImpB">Importar backup ou planilha</button><input type="file" id="bkImp" accept="application/json,.json" hidden></div><div class="cs" id="bkMsg" role="status"></div></div>
     <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
-    <div class="ccard" id="planCard" hidden><h2>Talhões a plantar</h2><div class="cs" id="planTx"></div><div class="fsbtns" style="margin-top:8px"><button type="button" class="btn ghost" id="planMark">Marcar os sem mapa como não plantados</button><button type="button" class="btn ghost" id="planClear" hidden>Desmarcar todos</button></div><div class="cs fsnota" style="margin-top:6px">Talhão marcado fica fora do monitoramento, dos avisos de sanidade, dos marcos e da colheita, mas continua no cadastro com a área e o plano.</div></div>
+    <div class="ccard" id="planCard" hidden><h2>Talhões a plantar</h2><div class="cs" id="planTx"></div>
+      <div class="ocl">Toque nos que ainda não foram plantados</div>
+      <div class="occh fsatal" id="planSel" role="group" aria-label="Talhões ainda não plantados"></div>
+      <div class="fsbtns" style="margin-top:8px"><button type="button" class="btn ghost" id="planMark">Salvar marcação</button></div>
+      <div class="cs fsnota" style="margin-top:6px">Talhão marcado fica fora do monitoramento, dos avisos de sanidade, dos marcos, da sugestão de calda e da colheita, mas continua no cadastro com a área e o plano. Desmarque quando semear.</div></div>
     <div class="ccard"><h2>Uso sem sinal</h2><div class="cs" id="offSt">Verificando…</div><div class="cs" id="offNote" style="margin-top:6px">No campo, tudo o que você lançar fica guardado no aparelho e sobe sozinho quando o sinal voltar. Não precisa fazer nada.</div></div>
     <div class="ccard"><h2>Sobre o modelo</h2><div class="cs">Protótipo de uso pessoal. Os coeficientes de perda são ilustrativos e não foram calibrados; os ciclos seguem as fichas das cultivares e o ensaio de Fernandópolis-SP. Use os números para ver o comportamento do modelo, não para decidir manejo. Clima diário: Open-Meteo, gratuito para uso não comercial.</div></div>
   </div>
@@ -3653,7 +3665,7 @@ function run(inp){
       var car = a.car != null ? a.car : (p ? p.car : null), ms = isoToMs(a.d);
       var passa = car != null && e && (Math.round((ms - (DAY0 + evalT(t).s.sow * 864e5)) / 864e5) + car) > e.dFim;
       return '<div class="ccard"><h2>' + esc(p ? p.n : a.prod) + '</h2>'
-        + '<div class="cs">' + esc(t.nome) + ' · ' + esc(fdt(ms)) + (a.dose ? ' · ' + esc(a.dose) : '') + (p ? ' · ' + esc(p.gr) : '') + '</div>'
+        + '<div class="cs">' + esc(t.nome) + ' · ' + esc(fdt(ms)) + (a.estD != null ? ' (data estimada pelo estádio ' + esc(STAGES[a.estD].k) + (a.estM ? ', meio da fase' : '') + ')' : '') + (a.dose ? ' · ' + esc(a.dose) : '') + (p ? ' · ' + esc(p.gr) : '') + '</div>'
         + '<div class="cs">Alvos: ' + esc((a.alvos || []).map(function(k){ var i2 = fsItem(k); return i2 ? i2.n : k; }).join(', ') || 'sem alvo de praga ou doença (manejo)') + '</div>'
         + ((a.mix || []).length || a.vol ? '<div class="cs">Calda: ' + esc([(p ? p.n : a.prod)].concat((a.mix || []).map(function(m){ var pm = fsProd(m.k); return pm ? pm.n : m.k; })).join(' + ')) + (a.vol ? ' · ' + fmt(a.vol, 0) + ' L/ha' : '') + '</div>' : '')
         + '<div class="cs">Residual ' + (a.res || 0) + ' dias (até ' + esc(fdt(ms + (a.res || 0) * 864e5)) + ')'
@@ -3811,7 +3823,47 @@ function run(inp){
       + '</div>';
   }
 
+
+  // ===== Data da aplicação calculada pelo estádio de cada talhão =====
+  // Serve para operação que andou do talhão mais velho ao mais novo, conforme cada um atingiu o estádio.
+  function fsDataEst(id, si, meio, de, ate){
+    var t = talhoes[id]; if (!t) return null;
+    var inp = Object.assign({}, DEF, t.inputs, { today: state.today });
+    var ph = phenology(Object.assign({}, inp, { auto: true, vis: t.visitas || [] }));
+    var cum = 0; for (var i = 0; i < si && i < ph.dur.length; i++) cum += ph.dur[i];
+    var dias = cum + (meio ? (ph.dur[si] || 0) / 2 : 0);
+    var ms = DAY0 + (sowRng(inp)[0] + Math.round(dias)) * 864e5;
+    if (de && ms < isoToMs(de)) ms = isoToMs(de);
+    if (ate && ms > isoToMs(ate)) ms = isoToMs(ate);
+    var hoje = isoToMs(state.today); if (ms > hoje) ms = hoje;
+    return isoOfMs(ms);
+  }
+  function fsStPrev(){
+    if (!FSA || FSA.dmode !== 'st'){ $('fsAStPrev').textContent = ''; return; }
+    var ids = [FSA.id].concat(FSA.outros).filter(function(k){ return talhoes[k]; });
+    var L = ids.map(function(k){ return { k: k, d: fsDataEst(k, FSA.si, FSA.meio, FSA.de, FSA.ate) }; })
+      .filter(function(x){ return x.d; }).sort(function(a, b){ return String(a.d).localeCompare(String(b.d)); });
+    if (!L.length){ $('fsAStPrev').textContent = ''; return; }
+    var ini = L[0].d, fim = L[L.length - 1].d;
+    $('fsAStPrev').innerHTML = '<b>' + L.length + (L.length === 1 ? ' talhão' : ' talhões') + '</b>, de ' + esc(fdt(isoToMs(ini))) + ' a ' + esc(fdt(isoToMs(fim))) + ', do mais velho ao mais novo:<br>'
+      + L.map(function(x){ return esc(talhoes[x.k].nome) + ' ' + esc(fdt(isoToMs(x.d))); }).join(' · ');
+  }
+
   // ---------- Formulário de aplicação ----------
+  // Eficiência esperada padrão: um triazol sozinho contra ferrugem não entrega o mesmo que uma mistura
+  // de três modos de ação. Sem isso, o app acharia a lavoura protegida mais do que está.
+  function fsEfPadrao(p, alvos){
+    if (!p) return 0.75;
+    if (p.t === 'bio') return 0.5;
+    var gs = fsGrupos(p.gr), multi = gs.some(function(g){ return g.indexOf(':M') >= 0; });
+    if (p.t === 'fung'){
+      if (multi && gs.length === 1) return 0.5;
+      if (gs.length === 1) return (alvos || []).indexOf('fer') >= 0 ? 0.45 : 0.55;
+      return gs.length >= 3 ? 0.8 : 0.75;
+    }
+    if (p.t === 'ins') return gs.length >= 2 ? 0.8 : 0.7;
+    return 0.75;
+  }
   function fsAOpen(id, alvo, aid){
     var t = talhoes[id] || null, rec = null;
     if (aid && t) rec = (fsOf(t).apl || []).filter(function(x){ return x.id === aid; })[0] || null;
@@ -3820,8 +3872,9 @@ function run(inp){
     var p = fsProd(pk);
     FSA = { id: id || '', aid: aid || null, prod: pk, alvos: rec ? (rec.alvos || []).slice() : (alvo ? [alvo] : (p && p.alvos ? p.alvos.slice(0, 1) : [])),
       dose: rec ? rec.dose : (p ? p.d : ''), d: rec ? rec.d : state.today, res: rec ? rec.res : (p ? p.res : 14),
-      car: rec && rec.car != null ? rec.car : (p && p.car != null ? p.car : ''), ef: rec && rec.ef != null ? rec.ef : 0.75, obs: rec ? rec.obs : '',
-      vol: rec && rec.vol != null ? rec.vol : '', ha: rec && rec.ha != null ? rec.ha : '', mix: rec && rec.mix ? rec.mix.map(function(x){ return Object.assign({}, x); }) : [], outros: [] };
+      car: rec && rec.car != null ? rec.car : (p && p.car != null ? p.car : ''), ef: rec && rec.ef != null ? rec.ef : fsEfPadrao(p, rec ? rec.alvos : (alvo ? [alvo] : (p && p.alvos))), obs: rec ? rec.obs : '',
+      vol: rec && rec.vol != null ? rec.vol : '', ha: rec && rec.ha != null ? rec.ha : '', mix: rec && rec.mix ? rec.mix.map(function(x){ return Object.assign({}, x); }) : [], outros: [],
+      dmode: 'fix', si: 1, meio: true, de: '', ate: '' };
     fsAFill();
   }
   function fsAFill(){
@@ -3839,7 +3892,7 @@ function run(inp){
     $('fsAAlvos').innerHTML = alv.map(function(k){ var i2 = fsItem(k); return i2 ? '<button type="button" data-fsal="' + k + '" aria-pressed="' + (FSA.alvos.indexOf(k) >= 0) + '">' + esc(i2.n) + '</button>' : ''; }).join('');
     $('fsADose').value = FSA.dose || ''; $('fsAD').value = FSA.d || state.today;
     $('fsARes').value = FSA.res != null ? FSA.res : ''; $('fsACar').value = FSA.car != null ? FSA.car : '';
-    $('fsAEf').innerHTML = [[0.9, 'Alta (90%) — aplicação no momento certo, alvo pequeno'], [0.75, 'Boa (75%) — padrão dos ensaios'], [0.55, 'Média (55%) — alvo já instalado ou condição ruim'], [0.3, 'Baixa (30%) — aplicação tardia, resistência suspeita']]
+    $('fsAEf').innerHTML = [[0.9, 'Alta (90%) — momento certo, alvo pequeno'], [0.8, 'Muito boa (80%) — mistura de 3 modos de ação'], [0.75, 'Boa (75%) — padrão dos ensaios'], [0.55, 'Média (55%) — alvo instalado ou um só modo de ação'], [0.45, 'Limitada (45%) — triazol sozinho contra ferrugem'], [0.3, 'Baixa (30%) — aplicação tardia, resistência suspeita']]
       .map(function(x){ return '<option value="' + x[0] + '"' + (Math.abs(FSA.ef - x[0]) < 0.01 ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('');
     // produtos que podem entrar na mesma calda
     $('fsAMix').innerHTML = P.filter(function(x){ return x.k !== FSA.prod; }).map(function(x){
@@ -3855,6 +3908,12 @@ function run(inp){
       return '<button type="button" data-fsot="' + esc(k) + '" aria-pressed="' + (FSA.outros.indexOf(k) >= 0) + '">' + esc(talhoes[k].nome) + '<small> · ' + mn + ' · ' + esc(fmt(+talhoes[k].area || 0, 1)) + ' ha</small></button>'; }).join('');
     $('fsAOutros').previousElementSibling.hidden = !!FSA.aid; $('fsAOutros').hidden = !!FSA.aid; $('fsAQuick').hidden = !!FSA.aid;
     $('fsAVol').value = FSA.vol != null ? FSA.vol : ''; $('fsAHa').value = FSA.ha != null ? FSA.ha : ''; $('fsATq').value = TANQUE;
+    $('fsADMode').hidden = !!FSA.aid;
+    Array.prototype.forEach.call($('fsADMode').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === FSA.dmode)); });
+    $('fsAStB').hidden = FSA.dmode !== 'st' || !!FSA.aid; $('fsADL').hidden = FSA.dmode === 'st' && !FSA.aid;
+    $('fsAStage').innerHTML = STAGES.slice(0, 10).map(function(st, i){ return '<button type="button" data-fsst="' + i + '" aria-pressed="' + (FSA.si === i) + '">' + st.k + '</button>'; }).join('');
+    $('fsAMeio').checked = !!FSA.meio; $('fsADe').value = FSA.de || ''; $('fsAAte').value = FSA.ate || '';
+    fsStPrev();
     $('fsAObs').value = FSA.obs || ''; $('fsAErr').textContent = '';
     $('fsADel').hidden = !FSA.aid; $('fsADel').dataset.arm = ''; $('fsADel').textContent = 'Excluir';
     $('fsASug').hidden = !!FSA.aid;
@@ -3887,6 +3946,7 @@ function run(inp){
     FSA.d = $('fsAD').value; FSA.res = $('fsARes').value === '' ? 0 : +$('fsARes').value;
     FSA.car = $('fsACar').value === '' ? null : +$('fsACar').value; FSA.ef = +$('fsAEf').value; FSA.obs = $('fsAObs').value.trim();
     FSA.vol = $('fsAVol').value === '' ? null : +$('fsAVol').value; FSA.ha = $('fsAHa').value === '' ? null : +$('fsAHa').value;
+    FSA.meio = $('fsAMeio').checked; FSA.de = $('fsADe').value; FSA.ate = $('fsAAte').value;
   }
 
   // ---------- Formulário de produto ----------
@@ -3950,12 +4010,24 @@ function run(inp){
   $('fsAX').addEventListener('click', function(){ $('dlgFsA').hidden = true; FSA = null; });
   $('fsAProd').addEventListener('change', function(){
     fsACollect(); var p = fsProd(FSA.prod);
-    if (p){ FSA.dose = p.d || ''; FSA.res = p.res || 0; FSA.car = p.car != null ? p.car : ''; FSA.alvos = FSA.alvos.filter(function(k){ return (p.alvos || []).indexOf(k) >= 0; }); if (!FSA.alvos.length && p.alvos && p.alvos.length) FSA.alvos = [p.alvos[0]]; }
+    if (p){ FSA.dose = p.d || ''; FSA.res = p.res || 0; FSA.car = p.car != null ? p.car : ''; FSA.alvos = FSA.alvos.filter(function(k){ return (p.alvos || []).indexOf(k) >= 0; }); if (!FSA.alvos.length && p.alvos && p.alvos.length) FSA.alvos = [p.alvos[0]]; FSA.ef = fsEfPadrao(p, FSA.alvos); }
     fsAFill();
   });
   $('fsAAlvos').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var k = b.dataset.fsal, i = FSA.alvos.indexOf(k);
     if (i >= 0) FSA.alvos.splice(i, 1); else FSA.alvos.push(k); b.setAttribute('aria-pressed', String(i < 0)); });
   ['fsACar', 'fsAD', 'fsATal'].forEach(function(id){ $(id).addEventListener('change', fsACar); });
+  $('fsADMode').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    fsACollect(); FSA.dmode = b.dataset.v; fsAFill();
+  });
+  $('fsAStage').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    FSA.si = +b.dataset.fsst;
+    Array.prototype.forEach.call($('fsAStage').children, function(x){ x.setAttribute('aria-pressed', String(+x.dataset.fsst === FSA.si)); });
+    fsStPrev();
+  });
+  $('fsAMeio').addEventListener('change', function(){ FSA.meio = this.checked; fsStPrev(); });
+  ['fsADe', 'fsAAte'].forEach(function(id){ $(id).addEventListener('change', function(){ FSA.de = $('fsADe').value; FSA.ate = $('fsAAte').value; fsStPrev(); }); });
   $('fsAMix').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
     var k = b.dataset.fsmix, i = -1;
@@ -4000,12 +4072,18 @@ function run(inp){
     if (!FSA.id || !talhoes[FSA.id]){ $('fsAErr').textContent = 'Escolha o talhão.'; return; }
     var pSel = fsProd(FSA.prod), semAlvo = !pSel || !(pSel.alvos || []).length;
     if (!FSA.alvos.length && !semAlvo){ $('fsAErr').textContent = 'Marque pelo menos um alvo da aplicação.'; return; }
-    if (!FSA.d){ $('fsAErr').textContent = 'Informe a data da aplicação.'; return; }
+    if (FSA.dmode !== 'st' && !FSA.d){ $('fsAErr').textContent = 'Informe a data da aplicação.'; return; }
     var base = { prod: FSA.prod, alvos: FSA.alvos.slice(), dose: FSA.dose, d: FSA.d, res: FSA.res, car: FSA.car, ef: FSA.ef, obs: FSA.obs,
       vol: FSA.vol, mix: FSA.mix.map(function(m){ return { k: m.k, dose: m.dose }; }) };
     var id = FSA.id, alvosT = [id].concat(FSA.aid ? [] : FSA.outros.filter(function(k){ return talhoes[k]; }));
+    var porEst = FSA.dmode === 'st' && !FSA.aid;
     alvosT.forEach(function(k, q){
       var rec = Object.assign({}, base, { id: q === 0 && FSA.aid ? FSA.aid : fsId() });
+      if (porEst){
+        var dd = fsDataEst(k, FSA.si, FSA.meio, FSA.de, FSA.ate);
+        if (!dd) return;
+        rec.d = dd; rec.estD = FSA.si; if (FSA.meio) rec.estM = 1;
+      }
       if (FSA.ha != null && alvosT.length === 1) rec.ha = FSA.ha;
       fsPut(k, function(fs){ fs.apl = (fs.apl || []).filter(function(x){ return x.id !== rec.id; }); fs.apl.push(rec); });
     });
@@ -4184,30 +4262,37 @@ function run(inp){
 
 
   // ===== Talhões ainda não plantados =====
+  var PLANSEL = null;
   function planCard(){
     var el = $('planCard'); if (!el) return;
-    var ks = Object.keys(talhoes), semMapa = ks.filter(function(k){ return !(talhoes[k].polys && talhoes[k].polys.length) && !talhoes[k].plan && !talhoes[k].colheita; });
-    var marcados = ks.filter(function(k){ return talhoes[k].plan; });
-    el.hidden = !ks.length;
-    var haM = marcados.reduce(function(a, k){ return a + (+talhoes[k].area || 0); }, 0);
-    $('planTx').innerHTML = (marcados.length ? '<b>' + marcados.length + (marcados.length === 1 ? ' talhão marcado' : ' talhões marcados') + ' como não plantados</b> (' + fmt(haM, 1) + ' ha): ' + esc(marcados.map(function(k){ return talhoes[k].nome; }).join(', ')) + '. ' : '')
-      + (semMapa.length ? semMapa.length + (semMapa.length === 1 ? ' talhão sem mapa' : ' talhões sem mapa') + ' no cadastro: ' + esc(semMapa.map(function(k){ return talhoes[k].nome; }).join(', ')) + '.' : 'Todos os talhões em andamento têm mapa.');
-    $('planMark').hidden = !semMapa.length; $('planClear').hidden = !marcados.length;
-    $('planMark').dataset.ids = semMapa.join(',');
+    var ks = Object.keys(talhoes).filter(function(k){ return !talhoes[k].colheita; })
+      .sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
+    el.hidden = !ks.length; if (!ks.length) return;
+    if (!PLANSEL) PLANSEL = ks.filter(function(k){ return talhoes[k].plan; });
+    var haM = PLANSEL.reduce(function(a, k){ return a + (+((talhoes[k] || {}).area) || 0); }, 0);
+    $('planTx').innerHTML = PLANSEL.length
+      ? '<b>' + PLANSEL.length + (PLANSEL.length === 1 ? ' talhão' : ' talhões') + '</b> (' + fmt(haM, 1) + ' ha) marcado como ainda não plantado.'
+      : 'Nenhum talhão marcado como não plantado.';
+    $('planSel').innerHTML = ks.map(function(k){
+      var semM = !(talhoes[k].polys && talhoes[k].polys.length);
+      return '<button type="button" data-plan="' + esc(k) + '" aria-pressed="' + (PLANSEL.indexOf(k) >= 0) + '">' + esc(talhoes[k].nome) + '<small> · ' + esc(fmt(+talhoes[k].area || 0, 1)) + ' ha' + (semM ? ' · sem mapa' : '') + '</small></button>'; }).join('');
   }
-  $('planMark').addEventListener('click', function(){
-    if (safraFechada(curSafra)) return;
-    var ids = (this.dataset.ids || '').split(',').filter(Boolean); if (!ids.length) return;
-    if (this.dataset.arm !== '1'){ this.dataset.arm = '1'; this.textContent = 'Confirmar: marcar ' + ids.length; var b = this; setTimeout(function(){ b.dataset.arm = ''; b.textContent = 'Marcar os sem mapa como não plantados'; }, 4000); return; }
-    saveNow();
-    ids.forEach(function(k){ var u = clone(talhoes[k]); u.plan = 1; u.atualizado = new Date().toISOString(); putT(k, u); });
-    this.dataset.arm = ''; this.textContent = 'Marcar os sem mapa como não plantados';
-    planCard(); refresh();
+  $('planSel').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset.plan, i = PLANSEL.indexOf(k);
+    if (i >= 0) PLANSEL.splice(i, 1); else PLANSEL.push(k);
+    b.setAttribute('aria-pressed', String(i < 0)); planCard();
   });
-  $('planClear').addEventListener('click', function(){
-    if (safraFechada(curSafra)) return;
+  $('planMark').addEventListener('click', function(){
+    if (safraFechada(curSafra) || !PLANSEL) return;
     saveNow();
-    Object.keys(talhoes).forEach(function(k){ if (!talhoes[k].plan) return; var u = clone(talhoes[k]); delete u.plan; u.atualizado = new Date().toISOString(); putT(k, u); });
+    Object.keys(talhoes).forEach(function(k){
+      var quer = PLANSEL.indexOf(k) >= 0, tem = !!talhoes[k].plan;
+      if (quer === tem) return;
+      var u = clone(talhoes[k]); if (quer) u.plan = 1; else delete u.plan;
+      u.atualizado = new Date().toISOString(); putT(k, u);
+    });
+    this.textContent = 'Marcação salva'; var b = this; setTimeout(function(){ b.textContent = 'Salvar marcação'; }, 2500);
     planCard(); refresh();
   });
 
@@ -6206,7 +6291,7 @@ function run(inp){
     rd.readAsText(f);
   });
   function renderAj(){
-    try { planCard(); } catch(e){}
+    try { PLANSEL = null; planCard(); } catch(e){}
     Array.prototype.forEach.call($('ajTema').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (theme || ''))); });
     var off = false; try { off = localStorage.getItem('gl-splash-off') === '1'; } catch(e){}
     Array.prototype.forEach.call($('ajSplash').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (off ? '0' : '1'))); });
