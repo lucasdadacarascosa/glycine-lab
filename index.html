@@ -164,6 +164,7 @@ input[type=date] { width: 100%; min-height: 44px; padding: 6px 10px; border-radi
 .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 28px 18px; text-align: center; color: var(--muted); }
 .empty p { margin: 0 0 14px; }
 .card .pill { color: var(--state); }
+#dlgAef { z-index: 22; }
 .dlg { position: fixed; inset: 0; z-index: 20; background: rgba(10,20,14,.45); display: flex; align-items: flex-start; justify-content: center; padding: calc(24px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .dlg[hidden] { display: none; }
 .dlg > .dbox { margin: auto 0; }
@@ -756,7 +757,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 78</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 80</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -899,6 +900,24 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <div id="fsIBody"></div>
 </div></div>
 
+<div class="dlg" id="dlgAef" hidden><div class="dbox hbox" role="dialog" aria-labelledby="aefT">
+  <div class="hhead"><h2 id="aefT">Calcular área plantada</h2><button type="button" class="btn ghost" id="aefX">Fechar</button></div>
+  <p class="cs">Quando a imagem de satélite está velha ou a cana divide o talhão em faixas, o consumo de insumo diz a área melhor que o mapa.</p>
+  <div class="chips" id="aefModo"><button type="button" class="chip on" data-am="sem">Pela semente</button><button type="button" class="chip" data-am="ins">Pelo insumo ou calda</button></div>
+  <div id="aefSem">
+    <label class="fl">Semente usada no talhão (kg)<input id="aefKg" type="number" inputmode="decimal" min="0" step="0.1"></label>
+    <label class="fl">PMS — peso de mil sementes (g)<input id="aefPms" type="number" inputmode="decimal" min="1" step="0.1" placeholder="ex.: 180"></label>
+    <label class="fl">Sementes por hectare reguladas na plantadeira<input id="aefSh" type="number" inputmode="numeric" min="1" step="1000"></label>
+    <div class="hint" id="aefShH"></div>
+  </div>
+  <div id="aefIns" hidden>
+    <label class="fl">Total aplicado no talhão (L ou kg)<input id="aefTot" type="number" inputmode="decimal" min="0" step="0.1"></label>
+    <label class="fl">Dose por hectare (na mesma unidade)<input id="aefDose" type="number" inputmode="decimal" min="0" step="0.01"></label>
+    <div class="hint">Vale para calda, herbicida, fertilizante — qualquer insumo cuja dose por hectare você conheça. Com 3.000 L de calda a 150 L/ha, por exemplo, saem 20 ha.</div>
+  </div>
+  <div class="fsnum" style="margin-top:10px"><span>área calculada <b id="aefOut">—</b></span><span id="aefCmp" class="cs"></span></div>
+  <div class="hrow" style="margin-top:10px"><button type="button" class="btn" id="aefUse" disabled>Usar este valor</button></div>
+</div></div>
 <div class="dlg" id="dlgOc" hidden><div class="dbox hbox" role="dialog" aria-labelledby="ocTitle">
   <div class="hhead"><h2 id="ocTitle">Nova ocorrência</h2><button type="button" class="btn ghost" id="ocClose">Fechar</button></div>
   <div class="ocwhere"><span class="cs" id="ocWhere"></span><button type="button" class="btn ghost" id="ocGps">Usar minha posição</button></div>
@@ -992,7 +1011,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v78</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v80</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1067,7 +1086,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 78 · 22/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 80 · 24/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1195,6 +1214,9 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <div class="frow"><label class="fl">Estande final (mil pl/ha)<input id="fPop" type="number" min="50" max="600" step="5" inputmode="numeric"></label><label class="fl">Falhas na linha (%)<input id="fFal" type="number" min="0" max="80" step="1" inputmode="numeric"></label></div>
   <div class="hint" style="margin-top:-6px" id="fPopHint"></div>
   <label class="fl" id="fManL">Manejo e solo (ponto de partida)<select id="fMan"></select></label>
+  <label class="fl">Área plantada com soja (ha)<input id="fAreaEf" type="number" inputmode="decimal" min="0" step="0.01" placeholder="igual à área total"></label>
+  <div class="hrow" style="margin:-4px 0 2px"><button type="button" class="vedit" id="fAreaEfCalc">Calcular pelo consumo de insumo</button></div>
+  <div class="hint" id="fAreaEfH" style="margin-top:-2px"></div>
   <label class="hnb" style="margin:2px 0 0"><input type="checkbox" id="fPlan"> Ainda não plantado (a data de semeadura é previsão)</label>
   <div class="hint" style="margin-top:-2px">Marcado, o talhão fica fora do monitoramento, dos avisos de sanidade, dos marcos e da colheita até você desmarcar. A área e o plano continuam contando no planejamento.</div>
   <p class="ferr" id="fErr" role="alert"></p>
@@ -2507,6 +2529,54 @@ function run(inp){
       ? 'Estádio corrigido para ' + STAGES[i].k + ' em ' + fdt(isoToMs(d)) + '. O ciclo foi recalibrado e segue automático daqui em diante.'
       : 'Anotei ' + STAGES[i].k + ' em ' + fdt(isoToMs(d)) + ', mas o ciclo só pode ser esticado ou encurtado até certo ponto, então o modelo parou em ' + STAGES[state.stage].k + '. Se a diferença for real no campo, confira a data de semeadura do talhão.';
   }
+  // Área plantada: o cadastro é a gleba inteira; a soja pode ocupar só parte dela (cana em faixas,
+  // carreador, reboleira, APP). Os totais em sacas, produto e calda usam a área plantada.
+  function areaPl(t){ return t ? (t.areaEf != null && +t.areaEf > 0 ? +t.areaEf : (+t.area || 0)) : 0; }
+  function fAreaEfHint(t){
+    var el = $('fAreaEfH'); if (!el) return;
+    var tot = +$('fArea').value || (t ? +t.area : 0) || 0;
+    var pi = t ? multiInfo(tParts(t)) : null;
+    var tx = 'Deixe vazio se a soja ocupa a gleba inteira. Entra nos totais de sacas, produto e calda; a produtividade por hectare não muda.';
+    if (pi && tot > 0){
+      var dif = (pi.ha - tot) / tot * 100;
+      tx += ' O mapa mede <b>' + fmt(pi.ha, 1) + ' ha</b> em ' + pi.n + (pi.n === 1 ? ' polígono' : ' polígonos') + ', ' + (Math.abs(dif) < 0.05 ? 'igual ao' : (dif > 0 ? fmt(dif, 1) + '% acima do' : fmt(-dif, 1) + '% abaixo do')) + ' cadastro.';
+      if (dif < -3) tx += ' <button type="button" class="vedit" id="fAreaEfUse" style="margin-top:6px">Usar ' + fmt(pi.ha, 1) + ' ha como área plantada</button>';
+    }
+    el.innerHTML = tx;
+    var b = $('fAreaEfUse');
+    if (b) b.addEventListener('click', function(){ $('fAreaEf').value = Math.round(pi.ha * 100) / 100; });
+  }
+  var AEF = { modo: 'sem', ha: null };
+  function aefOpen(){
+    var t = talhoes[curId] || {}, ip = t.inputs || {};
+    AEF.modo = 'sem'; AEF.ha = null;
+    $('aefModo').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.dataset.am === 'sem'); });
+    $('aefSem').hidden = false; $('aefIns').hidden = true;
+    ['aefKg','aefPms','aefTot','aefDose'].forEach(function(k){ $(k).value = ''; });
+    var pop = +ip.pop || 0;
+    $('aefSh').value = pop > 0 ? Math.round(pop * 1000 / 0.9 / 1000) * 1000 : '';
+    $('aefShH').innerHTML = pop > 0
+      ? 'Pré-preenchido com ' + fmt(pop, 0) + ' mil plantas/ha do cadastro mais 10% de perda na emergência. Se você regulou outro número, troque — é o da plantadeira que vale.'
+      : 'Número de sementes que a plantadeira distribuiu por hectare, não a população final.';
+    aefCalc(); $('dlgAef').hidden = false; $('aefKg').focus();
+  }
+  function aefCalc(){
+    var ha = null;
+    if (AEF.modo === 'sem'){
+      var kg = +$('aefKg').value, pms = +$('aefPms').value, sh = +$('aefSh').value;
+      if (kg > 0 && pms > 0 && sh > 0) ha = kg * 1e6 / (sh * pms);
+    } else {
+      var tot = +$('aefTot').value, dz = +$('aefDose').value;
+      if (tot > 0 && dz > 0) ha = tot / dz;
+    }
+    AEF.ha = ha;
+    $('aefOut').textContent = ha != null ? fmt(ha, 1) + ' ha' : '—';
+    var tot0 = +$('fArea').value || 0;
+    $('aefCmp').textContent = ha != null && tot0 > 0
+      ? (Math.abs(ha - tot0) < 0.05 ? 'a gleba inteira' : fmt(ha / tot0 * 100, 0) + '% da gleba de ' + fmt(tot0, 1) + ' ha')
+      : '';
+    $('aefUse').disabled = !(ha > 0);
+  }
   function pressChips(id, idx){ var k = $(id).children; for (var i=0;i<k.length;i++) k[i].setAttribute('aria-pressed', String(i===idx)); }
   function pressSeg(id, key){
     var kids = $(id).children;
@@ -2952,7 +3022,8 @@ function run(inp){
     var r = run(state);
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
-    $('totSc').textContent = cur ? fmt(r.yield*cur.area,0)+' sc em '+fmt(cur.area,1)+' ha' : '';
+    var curPl = cur ? areaPl(cur) : 0;
+    $('totSc').textContent = cur ? fmt(r.yield*curPl,0)+' sc em '+fmt(curPl,1)+' ha'+(Math.abs(curPl-(+cur.area||0))>0.01 ? ' de soja ('+fmt(+cur.area||0,1)+' ha de gleba)' : '') : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
     var st = STAGES[state.stage];
     // controles
@@ -3339,7 +3410,8 @@ function run(inp){
     var ai = areaOf(t), sib = siblings(curId);
     $('sheetArea').hidden = !ai;
     if (ai) $('sheetArea').textContent = 'Solo, preparo, adubação, plantas daninhas e clima valem para a área '+areas[ai].nome+(sib.length ? ' e mudam junto '+(sib.length === 1 ? 'no outro talhão' : 'nos outros '+sib.length+' talhões')+' dela' : '')+'. Cultivar, semeadura, estande e potencial são só deste talhão.';
-    $('tMeta').textContent = (pd ? pd.nome+' · ' : '')+(ai ? areas[ai].nome+' · ' : '')+fmt(t.area,1)+' ha · '+fcoord(t)+(t.alt!=null && t.alt!=='' ? ' · '+fmt(+t.alt)+' m' : '');
+    var aPl = areaPl(t), difA = Math.abs(aPl - (+t.area || 0)) > 0.01;
+    $('tMeta').textContent = (pd ? pd.nome+' · ' : '')+(ai ? areas[ai].nome+' · ' : '')+fmt(t.area,1)+' ha'+(difA ? ' ('+fmt(aPl,1)+' ha de soja)' : '')+' · '+fcoord(t)+(t.alt!=null && t.alt!=='' ? ' · '+fmt(+t.alt)+' m' : '');
     $('toList').textContent = '← '+(pd ? pd.nome : 'Projeto');
     renderVisits();
     // ao escolher a cultivar no projeto, o talhão mostra só as cultivares do projeto
@@ -3683,7 +3755,7 @@ function run(inp){
   }
   function aplCard(id){
     var t = talhoes[id], A = (fsOf(t).apl || []).slice().sort(function(x, y){ return String(y.d).localeCompare(String(x.d)); });
-    var ha = +t.area || 0, gs = {}, tot = {};
+    var ha = areaPl(t), gs = {}, tot = {};
     A.forEach(function(a){
       [{ k: a.prod, dose: a.dose }].concat(a.mix || []).forEach(function(m){
         var p = fsProd(m.k), d = doseNum(m.dose || (p ? p.d : ''));
@@ -3693,7 +3765,7 @@ function run(inp){
     });
     var gk = Object.keys(gs);
     return '<details class="acard" ' + (aplTal === id ? 'open' : '') + '><summary><b>' + esc(t.nome) + '</b>'
-      + '<span class="cs">' + esc(projData(projOf(t)).nome) + ' · ' + fmt(ha, 1) + ' ha · ' + A.length + (A.length === 1 ? ' aplicação' : ' aplicações') + '</span></summary>'
+      + '<span class="cs">' + esc(projData(projOf(t)).nome) + ' · ' + fmt(ha, 1) + ' ha plantados · ' + A.length + (A.length === 1 ? ' aplicação' : ' aplicações') + '</span></summary>'
       + '<div class="fsbody">'
       + (gk.length ? '<div class="cs">Grupos já usados: ' + esc(gk.map(function(g){ return g.replace(':', ' ') + (gs[g] > 1 ? ' (' + gs[g] + 'x)' : ''); }).join(' · ')) + '</div>' : '')
       + (Object.keys(tot).length ? '<div class="cs">Produto gasto no talhão: ' + esc(Object.keys(tot).map(function(k){ var pr = k.split('|'); return pr[0] + ' ' + fmt(tot[k], 1) + ' ' + pr[1]; }).join(' · ')) + '</div>' : '')
@@ -3966,8 +4038,8 @@ function run(inp){
     $('fsAMixR').textContent = tx;
   }
   function fsAHaSel(){
-    var ha = +((talhoes[FSA.id] || {}).area) || 0;
-    FSA.outros.forEach(function(k){ ha += +((talhoes[k] || {}).area) || 0; });
+    var ha = areaPl(talhoes[FSA.id]);
+    FSA.outros.forEach(function(k){ ha += areaPl(talhoes[k]); });
     return ha;
   }
   function fsACar(){
@@ -4021,6 +4093,20 @@ function run(inp){
     if (b.dataset.fspe != null){ e.preventDefault(); fsPOpen(b.dataset.fspe); return; }
   });
   $('fsIX').addEventListener('click', function(){ $('dlgFsI').hidden = true; });
+  $('aefX').addEventListener('click', function(){ $('dlgAef').hidden = true; });
+  $('aefModo').addEventListener('click', function(e){
+    var b = e.target.closest('[data-am]'); if (!b) return;
+    AEF.modo = b.dataset.am;
+    $('aefModo').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c === b); });
+    $('aefSem').hidden = AEF.modo !== 'sem'; $('aefIns').hidden = AEF.modo !== 'ins';
+    aefCalc();
+  });
+  ['aefKg','aefPms','aefSh','aefTot','aefDose'].forEach(function(k){ $(k).addEventListener('input', aefCalc); });
+  $('aefUse').addEventListener('click', function(){
+    if (!(AEF.ha > 0)) return;
+    $('fAreaEf').value = Math.round(AEF.ha * 100) / 100;
+    $('dlgAef').hidden = true;
+  });
   // monitoramento
   $('fsMX').addEventListener('click', function(){ $('dlgFsM').hidden = true; FSM = null; });
   $('fsMCls').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; fsMCollect(); FSM.cls = b.dataset.fscls; fsMFill(); });
@@ -5272,7 +5358,7 @@ function run(inp){
   function renderDes(){
     var H = Object.keys(allT).filter(function(k){ return allT[k].colheita && allT[k].colheita.sc != null; }).map(function(k){
       var t = allT[k], c = t.colheita, rt = c.retrato || t.retrato || {};
-      return { id: k, t: t, nome: t.nome, base: t.base || k, safra: tSafra(t), area: +t.area || 0, real: +c.sc, proj: rt.yield != null ? +rt.yield : null, rt: rt,
+      return { id: k, t: t, nome: t.nome, base: t.base || k, safra: tSafra(t), area: areaPl(t), real: +c.sc, proj: rt.yield != null ? +rt.yield : null, rt: rt,
         vari: rt.vari != null ? rt.vari : +(t.inputs || {}).vari, prep: rt.preparo != null ? rt.preparo : (t.inputs || {}).preparo, palha: rt.palhaT, proj_id: t.proj || SEM };
     });
     var nS = {}; H.forEach(function(x){ nS[x.safra] = 1; });
@@ -5323,8 +5409,8 @@ function run(inp){
       var vi = rt && rt.vari != null ? +rt.vari : +inp.vari, sr = sowRng(inp), sowMs = DAY0 + sr[0] * 864e5, harvMs = c && c.data ? isoToMs(c.data) : null;
       var perdaV = (t.visitas || []).filter(function(x){ return +x.perda > 0; }).map(function(x){ return { pct: +x.perda, causa: CAUSAS[x.causa] || '', dist: !!x.dist, d: x.d }; });
       var rc = null; try { if (talhoes[k]) rc = rainCycle(k); } catch(e){}
-      return { id: k, nome: t.nome, faz: projData(t.proj || SEM) ? projData(t.proj || SEM).nome : 'Sem fazenda', area: +t.area || 0, vi: vi, v: VARIETIES[vi] || { nome: 'Cultivar ' + vi, potRef: 90, ref: 0 },
-        real: c && c.sc != null ? +c.sc : null, umid: c ? c.umid : null, imp: c && c.imp != null ? +c.imp : null, dataC: c && c.data ? c.data : null, proj: rt && rt.yield != null ? +rt.yield : null, pot: rt && rt.pot != null ? +rt.pot : +inp.pot,
+      return { id: k, nome: t.nome, faz: projData(t.proj || SEM) ? projData(t.proj || SEM).nome : 'Sem fazenda', area: areaPl(t), vi: vi, v: VARIETIES[vi] || { nome: 'Cultivar ' + vi, potRef: 90, ref: 0 },
+        real: c && c.sc != null ? +c.sc : null, umid: c ? c.umid : null, imp: c && c.imp != null ? +c.imp : null, dataC: c && c.data ? c.data : null, areaT: +t.area || 0, areaEf: t.areaEf != null ? +t.areaEf : null, proj: rt && rt.yield != null ? +rt.yield : null, pot: rt && rt.pot != null ? +rt.pot : +inp.pot,
         ret: rt && rt.retained != null ? +rt.retained : null, perdas: rt && rt.perdas ? rt.perdas : {}, prep: rt && rt.preparo != null ? rt.preparo : inp.preparo,
         palha: rt && rt.palhaT != null ? +rt.palhaT : palhaT0(inp), form: rt && rt.form != null ? rt.form : inp.form, dose: rt && rt.dose != null ? rt.dose : inp.dose, kcl: rt && rt.kcl != null ? rt.kcl : inp.kcl,
         pop: rt && rt.pop != null ? +rt.pop : +inp.pop, sowMs: sowMs, sowB: sr[1] > sr[0] ? DAY0 + sr[1] * 864e5 : null, harvMs: harvMs, ciclo: harvMs ? Math.round((harvMs - sowMs) / 864e5) : null,
@@ -6559,6 +6645,10 @@ function run(inp){
     fillVar(pid, t ? +t.inputs.vari : null);
     $('fVar').value = String(t ? t.inputs.vari : projCult(pid)[0]);
     var fr = sowRng(t ? t.inputs : DEF); $('fSow').value = isoOfOffset(fr[0]); $('fSowF').value = fr[1] > fr[0] ? isoOfOffset(fr[1]) : '';
+    $('fAreaEf').value = t && t.areaEf != null ? t.areaEf : '';
+    fAreaEfHint(t);
+    $('fArea').oninput = function(){ fAreaEfHint(t); };
+    $('fAreaEfCalc').onclick = aefOpen;
     $('fPlan').checked = !!(t && t.plan);
     $('fPot').value = t ? t.inputs.pot : DEF.pot; potTouched = !!t;
     $('fPop').value = t && t.inputs.pop != null ? t.inputs.pop : '';
@@ -6622,7 +6712,10 @@ function run(inp){
         if (naid !== oldA && sibs.length){ var src = talhoes[sibs[0]]; AREA_KEYS.forEach(function(x){ t.inputs[x] = src.inputs[x]; }); t.scn = clone(src.scn || {}); } }
       else delete t.areaId;
       var mvd = t.lat !== c[0] || t.lon !== c[1]; t.nome = nome; t.area = area; t.lat = c[0]; t.lon = c[1]; t.alt = alt; if (alt != null && $('fAlt').dataset.auto === '1') t.altAuto = true; else delete t.altAuto; if (semLoc) t.semLoc = true; else delete t.semLoc;
-      t.inputs.vari = vari; setSow(t.inputs, sow, sowF); t.inputs.pot = pot; t.inputs.pop = pop; t.inputs.fal = fal; if ($('fPlan').checked) t.plan = 1; else delete t.plan; t.atualizado = new Date().toISOString();
+      t.inputs.vari = vari; setSow(t.inputs, sow, sowF); t.inputs.pot = pot; t.inputs.pop = pop; t.inputs.fal = fal; if ($('fPlan').checked) t.plan = 1; else delete t.plan;
+      var aef = $('fAreaEf').value === '' ? null : +$('fAreaEf').value;
+      if (aef != null && aef > 0 && Math.abs(aef - (+t.area || 0)) > 0.005) t.areaEf = Math.round(aef * 100) / 100; else delete t.areaEf;
+      t.atualizado = new Date().toISOString();
       putT(id, t); if (mvd) delete altTried[id]; if (alt == null || (mvd && t.altAuto)) setTimeout(function(){ altFill(id, alt != null); }, 0); if (t.areaId) shareTo(areaTalhoes(t.areaId).filter(function(k){ return k !== id; }), t.inputs, null); closeForm();
       if (id === curId){ curProj = projOf(t); applyT(t); setHeader(); render(); } else refresh();
     } else {
