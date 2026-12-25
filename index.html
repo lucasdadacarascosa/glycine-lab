@@ -584,7 +584,16 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   .rtab th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rkpi div,.rchart{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
-.hbox{max-height:88vh;display:flex;flex-direction:column;gap:8px}.hhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.hhead h2{margin:0;font-size:17px}
+.hbox{max-height:88vh;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.hbox>.hhead{position:sticky;top:0;z-index:3;background:var(--surface);margin:-18px -18px 0;padding:16px 18px 10px;box-shadow:0 -20px 0 var(--surface),0 6px 10px -8px rgba(0,0,0,.18)}
+/* Listas internas de diálogo: com overflow próprio elas são itens flex sem min-height automático,
+   e o flex as espremia até 0 px — a lista sumia e o toque ia parar na página de trás.
+   Agora quem rola é a caixa do diálogo, uma superfície de rolagem só. */
+.hbox #rList,.hbox #hList{overflow:visible;max-height:none;flex:0 0 auto}
+/* O histórico de chuva é longo demais para alongar o diálogo: mantém rolagem própria,
+   mas com altura mínima para o flex não espremer, e sem encadear no fundo. */
+.hbox #rhList{flex:1 1 auto;min-height:180px;overscroll-behavior:contain}
+body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.hhead h2{margin:0;font-size:17px}
 .hnb{display:flex;align-items:center;gap:8px;font-size:13.5px;min-height:36px}.hnb input{width:20px;height:20px}
 #hList{overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;gap:10px;padding-bottom:6px}
 .hcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.hct{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px}.hct b{font-size:15.5px}.hct span{font-size:12.5px;color:var(--muted)}.hct em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--line)}
@@ -660,7 +669,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 .mptals button[aria-pressed="true"]{border-color:var(--ink,#123321);border-width:2px;font-weight:600}
 .mplbl{font-size:12px;color:var(--muted);align-self:center;white-space:nowrap}
 .rst{font-size:13.5px}.rok{color:var(--good);font-weight:600}.rpend{font-size:13px;margin-top:4px;line-height:1.5}.rpend small{color:var(--muted)}
-.rrow.pend{border-left:4px solid var(--warn)}.rtag{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(242,144,47,.15);color:var(--warn);margin-left:4px;vertical-align:1px}.rtag.ok{background:rgba(47,122,74,.12);color:var(--good)}
+.rrow.pend{border-left:4px solid var(--warn)}.rtag{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(242,144,47,.15);color:var(--warn);margin-left:4px;vertical-align:1px;white-space:nowrap;display:inline-block}.rtag.ok{background:rgba(47,122,74,.12);color:var(--good)}
 .rstat{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-size:13.5px}.rsh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .rpl{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:3px}.rpl span{font-size:12px;color:var(--muted);margin-right:4px}
 .rstat:has(.rok){border-left-color:var(--good)}
@@ -757,7 +766,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 80</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 82</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1011,7 +1020,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v80</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v82</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1030,6 +1039,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
     <div class="sortp" id="gandSort"><button type="button" data-v="fase">Fase</button><button type="button" data-v="prod">Produtividade</button></div>
   </div>
   <div id="gandCol"></div>
+  <div id="gandJan"></div>
   <div id="gandMk"></div>
   <p class="note" id="gandNote" style="margin:10px 0"></p>
   <div class="alist" id="gandList"></div>
@@ -1040,6 +1050,19 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
   <div id="vMode"></div>
   <div class="clist" id="vList"></div>
   <p class="note" style="margin-top:14px">Tela só de consulta. Ciclos marcados como estimados vêm do grupo de maturação, sem ensaio próprio na região.</p>
+</div>
+
+<div class="lv" id="viewJan" hidden>
+  <div class="lhead"><div><h1>Janela de plantio</h1><div class="sub">O que custa cada dia de espera, e qual cultivar sofre menos</div></div></div>
+  <div class="ccard" id="janPrazo"></div>
+  <div class="ccard">
+    <h2>Semear em</h2>
+    <div class="hrow"><input id="janData" type="date" style="flex:1"><button type="button" class="btn ghost" id="janHoje">Hoje</button></div>
+    <div class="ocl" style="margin-top:10px">Talhão (para usar o potencial real)</div>
+    <select id="janTal" style="width:100%"></select>
+  </div>
+  <div id="janOut"></div>
+  <p class="note" style="margin-top:14px">A perda de época sai do mesmo modelo que já roda nos talhões: fora da janela ideal (10/out a 20/nov) o teto cai por dia de atraso, com o ciclo encurtando pelo fotoperíodo. Os ciclos de cultivares marcadas como estimadas vêm do grupo de maturação, sem ensaio próprio em semeadura tardia — confira com o RT da semente antes de decidir área grande.</p>
 </div>
 
 <div class="lv" id="viewClima" hidden>
@@ -1086,7 +1109,7 @@ details.acard .abody { display: grid; gap: 10px; padding-top: 8px; }
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 80 · 24/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 82 · 25/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3418,10 +3441,10 @@ function run(inp){
     var allow = projCult(projOf(t)), kids = $('vari').children;
     for (var i=0;i<kids.length;i++) kids[i].hidden = allow.indexOf(i) < 0 && i !== state.vari;
   }
-  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewSan: 0, viewCol: 1, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
+  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewSan: 0, viewCol: 1, viewJan: 1, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
   function show(view){
     var dir = curView == null || curView === view ? 0 : VDEPTH[view] > VDEPTH[curView] ? 1 : VDEPTH[view] < VDEPTH[curView] ? -1 : 0;
-    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewSan','viewCol','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
+    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewSan','viewCol','viewJan','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
     var nav = view !== 'viewDetail' && view !== 'viewRel', top = view === 'viewList' || view === 'viewSafras' || view === 'viewDes' ? 'viewProj' : view;
     $('bnav').hidden = !nav; document.body.classList.toggle('hasnav', nav);
     Array.prototype.forEach.call($('bnav').children, function(a){ if (a.dataset.v === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -4093,6 +4116,20 @@ function run(inp){
     if (b.dataset.fspe != null){ e.preventDefault(); fsPOpen(b.dataset.fspe); return; }
   });
   $('fsIX').addEventListener('click', function(){ $('dlgFsI').hidden = true; });
+  // Trava a página enquanto um diálogo está aberto: sem isso o toque rola o fundo
+  // e o conteúdo do diálogo fica inalcançável (iOS encadeia a rolagem no body).
+  var DLG_Y = 0;
+  function dlgLock(){
+    var n = document.querySelectorAll('.dlg:not([hidden])').length, on = document.body.classList.contains('dlgon');
+    if (n && !on){ DLG_Y = window.scrollY || window.pageYOffset || 0; document.body.style.top = (-DLG_Y) + 'px'; document.body.classList.add('dlgon');
+      try { $('mkToast').hidden = true; } catch(e){} }
+    else if (!n && on){ document.body.classList.remove('dlgon'); document.body.style.top = ''; window.scrollTo(0, DLG_Y); }
+  }
+  try {
+    var dlgObs = new MutationObserver(dlgLock);
+    document.querySelectorAll('.dlg').forEach(function(d){ dlgObs.observe(d, { attributes: true, attributeFilter: ['hidden'] }); });
+  } catch(e){}
+  try { janBind(); } catch(e){}
   $('aefX').addEventListener('click', function(){ $('dlgAef').hidden = true; });
   $('aefModo').addEventListener('click', function(e){
     var b = e.target.closest('[data-am]'); if (!b) return;
@@ -4385,6 +4422,86 @@ function run(inp){
   }
 
 
+  // ===== Janela de plantio =====
+  // Prazo do calendário de semeadura (Portaria SDA/MAPA 1.124/2024 e 1.579/2026). Araraquara está na
+  // Região 2 de SP, cujo prazo vai até 10 de janeiro. Editável porque a data é oficial e muda por safra.
+  var JAN_FIM = '2027-01-10'; try { JAN_FIM = localStorage.getItem('gl-janela-fim') || JAN_FIM; } catch(e){}
+  var JAN = { data: null, tal: '' };
+  function janNaoPlant(){ return Object.keys(talhoes).filter(function(k){ return talhoes[k].plan; }); }
+  function janDias(d){ return Math.round((isoToMs(JAN_FIM) - isoToMs(d)) / 864e5); }
+  function janCard(){
+    var el = $('gandJan'); if (!el) return;
+    var ks = janNaoPlant();
+    if (!ks.length){ el.innerHTML = ''; return; }
+    var ha = ks.reduce(function(a, k){ return a + areaPl(talhoes[k]); }, 0);
+    var dias = janDias(state.today), v = VARIETIES[4] || VARIETIES[0];
+    var perda = epocaLoss(4, Math.round((isoToMs(state.today) - DAY0) / 864e5));
+    el.innerHTML = '<a class="mkbox colcard" href="#plantio"><div class="mkh"><span class="mkdot" style="background:var(--' + (dias <= 7 ? 'bad' : dias <= 20 ? 'warn' : 'muted') + ')"></span><b>Janela de plantio</b>'
+      + '<span class="cs">' + ks.length + (ks.length === 1 ? ' talhão' : ' talhões') + ' · ' + fmt(ha, 1) + ' ha a semear</span></div>'
+      + '<div class="cs">' + (dias < 0 ? 'O calendário de semeadura encerrou em ' + fdt(isoToMs(JAN_FIM)) + '.' : 'Faltam ' + dias + (dias === 1 ? ' dia' : ' dias') + ' para o fim do calendário de semeadura (' + fdt(isoToMs(JAN_FIM)) + ').')
+      + ' Semeando hoje o teto já cai cerca de ' + fmt(perda * 100, 0) + '%. Toque para comparar as cultivares e o custo de esperar.</div></a>';
+  }
+  function janLinhas(ms, pot){
+    return VARIETIES.map(function(v, i){
+      var off = Math.round((ms - DAY0) / 864e5), L = epocaLoss(i, off), c = cycleFor(i, off);
+      return { i: i, v: v, L: L, cyc: c, teto: pot * (1 - L), col: ms + c * 864e5 };
+    }).sort(function(a, b){ return b.teto - a.teto || a.cyc - b.cyc; });
+  }
+  function renderJanela(){
+    var ks = janNaoPlant(), sel = $('janTal');
+    if (!JAN.data) JAN.data = state.today;
+    $('janData').value = JAN.data;
+    var opts = ks.concat(Object.keys(talhoes).filter(function(k){ return ks.indexOf(k) < 0; }));
+    sel.innerHTML = opts.map(function(k){ return '<option value="' + k + '"' + (k === JAN.tal ? ' selected' : '') + '>' + esc(talhoes[k].nome) + (talhoes[k].plan ? ' · a plantar' : '') + '</option>'; }).join('');
+    if (!JAN.tal || !talhoes[JAN.tal]){ JAN.tal = opts[0] || ''; sel.value = JAN.tal; }
+    var t = talhoes[JAN.tal], pot = t ? (+((t.inputs || {}).pot) || 90) : 90, ha = t ? areaPl(t) : 0;
+    var dias = janDias(JAN.data), ms = isoToMs(JAN.data);
+    $('janPrazo').innerHTML = '<h2>Calendário de semeadura</h2>'
+      + '<div class="cs">' + (dias < 0 ? '<b>Prazo encerrado em ' + fdt(isoToMs(JAN_FIM)) + '.</b> Semear depois do calendário é infração à Portaria SDA/MAPA 1.124/2024.'
+        : 'Araraquara está na Região 2 de São Paulo, cujo prazo vai até <b>' + fdt(isoToMs(JAN_FIM)) + '</b> — faltam <b>' + dias + (dias === 1 ? ' dia' : ' dias') + '</b> a partir da data escolhida.')
+      + ' Confirme na Defesa Agropecuária: a data é oficial e muda por safra.</div>'
+      + '<div class="hrow" style="margin-top:8px"><input id="janFim" type="date" value="' + JAN_FIM + '" style="flex:1"><button type="button" class="btn ghost" id="janFimS">Salvar prazo</button></div>';
+    var L = janLinhas(ms, pot), base = L[0];
+    var h = '<div class="ccard"><h2>Cultivares em ' + fdt(ms) + '</h2>'
+      + '<div class="cs">Teto calculado sobre o potencial de ' + fmt(pot, 0) + ' sc/ha de ' + esc(t ? t.nome : '—') + (ha ? ' (' + fmt(ha, 1) + ' ha)' : '') + '.</div>';
+    // Fora do último ponto medido da curva (28/dez) o ciclo é extrapolação, não ensaio.
+    var extrap = ms > D(SAFRA_Y, 12, 28);
+    var dif = base.teto - (L[1] ? L[1].teto : base.teto);
+    if (dif < 0.1) h += '<div class="cs fsnota" style="margin:8px 0">O modelo <b>não separa estas cultivares</b> na perda de época nesta data — só a Batalha carrega um coeficiente maior. O que muda de verdade entre elas aqui é o ciclo e a data de colheita, e é por aí que vale decidir.</div>';
+    L.forEach(function(r){
+      var d0 = base.teto - r.teto;
+      h += '<div class="aplr"><div class="aplh"><b>' + esc(r.v.nome) + '</b><span class="cs">GM ' + fmt(r.v.gm, 1) + (r.v.est ? ' · ciclo estimado' : '') + '</span></div>'
+        + '<div class="fsnum"><span>ciclo <b>' + fmt(r.cyc, 0) + ' dias</b>' + (extrap ? ' <span class="aplon">extrapolado</span>' : '') + '</span>'
+        + '<span>colheita <b>' + fdt(r.col) + '</b></span>'
+        + '<span>perda de época <b>' + fmt(r.L * 100, 1) + '%</b></span><span>teto <b>' + fmt(r.teto, 1) + ' sc/ha</b></span>'
+        + (ha ? '<span>no talhão <b>' + fmt(r.teto * ha, 0) + ' sc</b></span>' : '')
+        + (d0 >= 0.1 ? '<span class="aplon">−' + fmt(d0, 1) + ' sc/ha vs a melhor</span>' : '') + '</div></div>';
+    });
+    if (extrap) h += '<div class="cs fsnota" style="margin-top:8px">O último ponto medido das curvas de ciclo é 28/dez. Depois dessa data o ciclo é extrapolado e tende a ficar curto demais: trate como ordem de grandeza e confirme com o RT da semente.</div>';
+    h += '</div>';
+    var esp = [7, 14].filter(function(d){ return janDias(addDays(JAN.data, d)) >= 0; });
+    if (esp.length){
+      h += '<div class="ccard"><h2>Custo de esperar</h2><div class="fsnum">';
+      esp.forEach(function(d){
+        var L2 = janLinhas(ms + d * 864e5, pot), b2 = L2[0];
+        h += '<span>+' + d + ' dias <b>−' + fmt(base.teto - b2.teto, 1) + ' sc/ha</b>' + (ha ? ' · −' + fmt((base.teto - b2.teto) * ha, 0) + ' sc' : '') + '</span>';
+      });
+      h += '</div><div class="cs fsnota" style="margin-top:6px">Comparado com a melhor cultivar da data escolhida. Só a perda de época: chuva, solo e sanidade entram no talhão.</div></div>';
+    }
+    $('janOut').innerHTML = h;
+    $('janFimS').addEventListener('click', function(){
+      var nv = $('janFim').value; if (!nv) return;
+      JAN_FIM = nv; try { localStorage.setItem('gl-janela-fim', nv); } catch(e){}
+      renderJanela(); try { janCard(); } catch(e){}
+    });
+  }
+
+  function janBind(){
+    $('janData').addEventListener('change', function(e){ if (!e.target.value) return; JAN.data = e.target.value; renderJanela(); });
+    $('janHoje').addEventListener('click', function(){ JAN.data = state.today; renderJanela(); });
+    $('janTal').addEventListener('change', function(e){ JAN.tal = e.target.value; renderJanela(); });
+  }
+
   // ===== Talhões ainda não plantados =====
   var PLANSEL = null;
   function planCard(){
@@ -4433,6 +4550,7 @@ function run(inp){
     else if ((m = h.match(/^mapa-p-(.+)$/))) showSimple('viewMapa', function(){ renderMapa({ p: m[1] }); });
     else if (h === 'variedades') showSimple('viewVar', renderVar);
     else if (h === 'colheita') showSimple('viewCol', renderColheita);
+    else if (h === 'plantio') showSimple('viewJan', function(){ renderJanela(); });
     else if (h === 'sanidade'){ sanFoco = null; showSimple('viewSan', renderSan); }
     else if ((m = h.match(/^sanidade-t-(.+)$/))){ sanFoco = talhoes[m[1]] ? m[1] : null; sanTab = 'mon'; showSimple('viewSan', renderSan); }
     else if (h === 'clima') showSimple('viewClima', renderClima);
@@ -6137,7 +6255,7 @@ function run(inp){
     }
     $('dlgS').hidden = true; setSafra(y); renderSafras();
   });
-  function renderGAnd(){ $('mkToast').hidden = true; try { colCard(); } catch(e){} try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
+  function renderGAnd(){ $('mkToast').hidden = true; try { colCard(); } catch(e){} try { janCard(); } catch(e){} try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
 
   // ===== Chuva dos pluviômetros em lote (checklist por local de clima) =====
   // c.pt[data] = quando a leitura daquela data foi gravada (para avisar antes de substituir)
