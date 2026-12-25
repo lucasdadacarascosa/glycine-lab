@@ -766,7 +766,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 82</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 89</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -909,6 +909,27 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <div id="fsIBody"></div>
 </div></div>
 
+<div class="dlg" id="dlgRet" hidden><form class="dbox hbox" id="fRet">
+  <div class="hhead"><h2>Curva de retenção e tensiômetro</h2><button type="button" class="btn ghost" id="retX">Fechar</button></div>
+  <p class="cs" id="retSub"></p>
+  <div class="chips" id="retTab"><button type="button" class="chip on" data-rt="curva">Curva</button><button type="button" class="chip" data-rt="tens">Tensiômetro</button></div>
+  <div id="retCurva">
+    <div class="cs">Umidade volumétrica (cm³/cm³) em cada tensão, do laudo do laboratório. Preencha ao menos três.</div>
+    <div class="ocl" style="margin-top:10px">Sem laudo? Preencher com a literatura</div>
+    <div class="chips" id="retLit"><button type="button" class="chip" data-lit="LV">Latossolo Vermelho</button><button type="button" class="chip" data-lit="LVA">Latossolo Vermelho-Amarelo</button></div>
+    <div class="cs fsnota" id="retLitN" style="margin:6px 0 2px">Medianas de van Genuchten compiladas para Latossolos brasileiros (Maia, 2016, UnB), com capacidade de campo a −10 kPa e murcha a −1.500 kPa. São valores provisórios, de ordem de grandeza: a dispersão entre perfis é grande, e em Jaboticabal, a 60 km daqui, Beutler et al. (2002) mediram água disponível de 0,079 m³/m³ num Latossolo Vermelho distrófico de textura média sob cultivo — abaixo das duas medianas. Trate como faixa, não como número, e substitua assim que tiver laudo do seu solo.</div>
+    <div id="retPts"></div>
+    <label class="fl">Capacidade de campo em<select id="retCC"><option value="6">−6 kPa (arenoso)</option><option value="10" selected>−10 kPa (médio)</option><option value="33">−33 kPa (argiloso)</option></select></label>
+    <div id="retOut"></div>
+    <div class="hrow" style="margin-top:8px"><button type="button" class="btn" id="retSave">Salvar curva</button><button type="button" class="btn ghost" id="retDel">Remover</button></div>
+  </div>
+  <div id="retTens" hidden>
+    <div class="cs">Leituras do tensiômetro. O app converte pela curva e compara com o esgotamento que o modelo previu para o mesmo dia.</div>
+    <div class="cs fsnota" style="margin-top:6px">Compare com cuidado: o tensiômetro lê uma profundidade, o modelo trabalha com a média da zona radicular. Um a 20 cm quase sempre marca mais seco que a média, principalmente em dia quente. Para julgar o modelo, use dois (20 e 40 cm) e olhe a tendência ao longo das semanas, não o valor de um dia.</div>
+    <div class="hrow" style="margin-top:8px"><input id="retTD" type="date"><input id="retTZ" type="number" placeholder="cm" min="5" max="100" step="5" style="width:80px"><input id="retTK" type="number" placeholder="kPa" min="0" max="1500" step="1" style="width:88px"><button type="button" class="btn" id="retTAdd">Lançar</button></div>
+    <div id="retTOut"></div>
+  </div>
+</form></div>
 <div class="dlg" id="dlgAef" hidden><div class="dbox hbox" role="dialog" aria-labelledby="aefT">
   <div class="hhead"><h2 id="aefT">Calcular área plantada</h2><button type="button" class="btn ghost" id="aefX">Fechar</button></div>
   <p class="cs">Quando a imagem de satélite está velha ou a cana divide o talhão em faixas, o consumo de insumo diz a área melhor que o mapa.</p>
@@ -1020,7 +1041,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v82</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v89</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1109,7 +1130,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 82 · 25/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 89 · 25/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1280,6 +1301,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     <button type="button" class="btn ghost" id="openHist" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de visitas</button>
     <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
     <button type="button" class="btn ghost" id="openOc" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ocorrências</button>
+    <button type="button" class="btn ghost" id="openRet" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Curva de retenção e tensiômetro</button>
     <button type="button" class="btn ghost" id="openFs" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Pragas e doenças</button>
     <button type="button" class="btn ghost" id="openT3" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ver lavoura em 3D</button>
     <button type="button" class="btn ghost" id="openHarv" style="min-height:48px;font-size:15px;margin-top:8px;width:100%">Registrar colheita</button>
@@ -1631,7 +1653,105 @@ const TEXTURA = [
   { nome: 'Média (franco-argilo-arenosa)', aw: 1.0, crit: 2.2 },
   { nome: 'Arenosa',          aw: 0.85, crit: 2.0 },
 ];
-const ROOT_CM = 45, DEPLETION = 0.55; // profundidade efetiva (40 a 50 cm) e fração de esgotamento da soja (grupo 4)
+// --- Curva de retenção de água no solo (van Genuchten, 1980) ---
+// θ(h) = θr + (θs − θr) / [1 + (α·h)^n]^(1−1/n), com h em cm de coluna d'água.
+// Os pontos vêm do laboratório (−6, −10, −33, −100, −500, −1500 kPa); o app ajusta os
+// quatro parâmetros por mínimos quadrados. Não há função de pedotransferência aqui:
+// sem a curva medida, o app segue com a tabela por textura.
+const KPA_CM = 10.197;
+function vgTheta(p, kpa){
+  // Fora da faixa medida o ajuste extrapola mal, então a consulta é limitada a ela.
+  if (p.kmin) kpa = Math.max(p.kmin, kpa);
+  if (p.kmax) kpa = Math.min(p.kmax, kpa);
+  var h = Math.max(0.1, kpa * KPA_CM), m = 1 - 1 / p.n;
+  return p.thr + (p.ths - p.thr) / Math.pow(1 + Math.pow(p.a * h, p.n), m);
+}
+function vgSSE(p, pts){
+  if (!(p.ths > p.thr) || !(p.n > 1.01) || !(p.a > 0)) return 1e9;
+  var e = 0; pts.forEach(function(x){ var d = vgTheta(p, x.kpa) - x.th; e += d * d; });
+  return e;
+}
+// Nelder-Mead sobre (θr, θs, log α, log(n−1)) — poucos pontos, superfície bem comportada.
+function vgFit(pts){
+  pts = (pts || []).filter(function(x){ return x && x.kpa > 0 && x.th > 0 && x.th < 1; });
+  if (pts.length < 3) return null;
+  var ths0 = Math.max.apply(null, pts.map(function(x){ return x.th; })) * 1.05;
+  var thr0 = Math.min.apply(null, pts.map(function(x){ return x.th; })) * 0.6;
+  var dec = function(v){ return { thr: Math.max(0, Math.min(0.45, v[0])), ths: Math.max(0.05, Math.min(0.8, v[1])), a: Math.exp(v[2]), n: 1 + Math.exp(v[3]) }; };
+  var f = function(v){ return vgSSE(dec(v), pts); };
+  var x0 = [thr0, ths0, Math.log(0.02), Math.log(0.5)], sx = [0.05, 0.05, 0.6, 0.6];
+  var sim = [x0.slice()];
+  for (var i = 0; i < 4; i++){ var y = x0.slice(); y[i] += sx[i]; sim.push(y); }
+  var fv = sim.map(f);
+  for (var it = 0; it < 600; it++){
+    var ord = sim.map(function(_, i){ return i; }).sort(function(a, b){ return fv[a] - fv[b]; });
+    sim = ord.map(function(i){ return sim[i]; }); fv = ord.map(function(i){ return fv[i]; });
+    if (Math.abs(fv[4] - fv[0]) < 1e-12) break;
+    var c = [0, 0, 0, 0];
+    for (var j = 0; j < 4; j++) for (var k = 0; k < 4; k++) c[k] += sim[j][k] / 4;
+    var refl = c.map(function(v, k){ return v + (v - sim[4][k]); }), fr = f(refl);
+    if (fr < fv[0]){
+      var exp2 = c.map(function(v, k){ return v + 2 * (v - sim[4][k]); }), fe = f(exp2);
+      if (fe < fr){ sim[4] = exp2; fv[4] = fe; } else { sim[4] = refl; fv[4] = fr; }
+    } else if (fr < fv[3]){ sim[4] = refl; fv[4] = fr; }
+    else {
+      var con = c.map(function(v, k){ return v + 0.5 * (sim[4][k] - v); }), fc = f(con);
+      if (fc < fv[4]){ sim[4] = con; fv[4] = fc; }
+      else { for (var q = 1; q < 5; q++){ sim[q] = sim[q].map(function(v, k){ return sim[0][k] + 0.5 * (v - sim[0][k]); }); fv[q] = f(sim[q]); } }
+    }
+  }
+  var best = dec(sim[0]);
+  if (!(best.ths > best.thr) || vgSSE(best, pts) > 0.05) return null;
+  best.kmin = Math.min.apply(null, pts.map(function(x){ return x.kpa; }));
+  best.kmax = Math.max.apply(null, pts.map(function(x){ return x.kpa; }));
+  best.sse = vgSSE(best, pts); best.n_pts = pts.length;
+  best.rmse = Math.sqrt(best.sse / pts.length);
+  return best;
+}
+// Água disponível em mm/cm: (θ na capacidade de campo − θ no ponto de murcha) × 10.
+function vgAW(p, ccKpa){
+  if (!p) return null;
+  var cc = vgTheta(p, ccKpa || 10), pm = vgTheta(p, 1500);
+  return { cc: cc, pmp: pm, aw: Math.max(0.1, (cc - pm) * 10) };
+}
+// Leitura de tensiômetro -> esgotamento do perfil, na mesma escala do modelo (0 = cheio, 1 = em p).
+function tensDep(p, ccKpa, kpa){
+  var v = vgAW(p, ccKpa); if (!v || v.aw <= 0) return null;
+  var th = vgTheta(p, Math.max(1, kpa));
+  return Math.max(0, Math.min(1.5, (v.cc - th) / (v.cc - v.pmp)));
+}
+// --- Calibração hídrica (FAO-56 / FAO-33 / SCS-CN) ---
+// p da soja na Tab. 22 da FAO-56 é 0,50, corrigido pela ETc do dia: p = 0,50 + 0,04(5 − ETc), limitado a 0,1–0,8.
+const P_TAB = 0.50;
+function pDia(etc){ return Math.max(0.1, Math.min(0.8, P_TAB + 0.04 * (5 - etc))); }
+// Raiz cresce de 25 cm na semeadura até o máximo em R1 (FAO-56 dá 0,3 a 1,0 m para soja).
+// O máximo é cortado pela compactação, pelo mesmo fator que já reduzia a profundidade fixa.
+const ROOT0 = 25, ROOT_MAX = 60;
+function zrDia(d, dR1, zMax){ return Math.min(zMax, ROOT0 + (zMax - ROOT0) * Math.min(1, d / Math.max(1, dR1))); }
+// Ky sazonal da soja (FAO-33, Tab. 1): 1 − Ya/Ym = Ky(1 − ETa/ETm).
+const KY_AGUA = 0.85;
+// Curva-Número (SCS). Latossolo Vermelho/Vermelho-Amarelo/Amarelo = Grupo Hidrológico A
+// (Sartori et al., 2005, classificação para solos brasileiros). Base: cultura em linha, boa condição.
+// Palhada e plantio direto abaixam; preparo convencional e compactação levantam.
+const CN_BASE = 67, CN_TEX = [1, 0, -2];
+function cnII(inp, cov, tx){
+  var cn = CN_BASE + (CN_TEX[inp.textura] || 0) - 8 * cov;
+  if (inp.preparo === 0) cn += 6;
+  cn += Math.min(10, Math.max(0, (+inp.rp || 0) - tx.crit) * 5);
+  return Math.max(50, Math.min(88, cn));
+}
+// Umidade antecedente pelos 5 dias anteriores (faixas de período de crescimento).
+function cnAMC(cn, p5){
+  if (p5 < 36) return 4.2 * cn / (10 - 0.058 * cn);
+  if (p5 > 53) return 23 * cn / (10 + 0.13 * cn);
+  return cn;
+}
+// Chuva excedente: Q = (P − Ia)² / (P − Ia + S), com Ia = 0,2·S e S = 25400/CN − 254.
+function runoffCN(p, cn){
+  if (!(p > 0)) return 0;
+  var S = 25400 / cn - 254, Ia = 0.2 * S;
+  return p > Ia ? Math.pow(p - Ia, 2) / (p - Ia + S) : 0;
+}
 const PALHA   = [ 0.85, 1.0, 1.15 ];
 // Palhada em t/ha (matéria seca na semeadura; dessecação suposta perto da semeadura). Talhões antigos: baixa 3, média 7, alta 12,5 t/ha.
 // Decomposição: meia-vida de 86 dias (U. ruziziensis, Diniz et al. 2019). Cobertura do solo: 1 − e^(−0,3·M) (forma de Gregory, coeficiente suposto).
@@ -1731,9 +1851,11 @@ function epocaLoss(varIdx, offset){
 const TREF = 29;
 function devRate(tmax){ const tm = Math.min(30, tmax - 5.5), tr = TREF - 5.5; return Math.max(0.85, Math.min(1.15, 1 + 0.4 * ((tm - 10) / (tr - 10) - 1))); }
 function climFactors(inp, base){
-  const f = devRate(inp.tmax), tx = TEXTURA[inp.textura];
+  const f = devRate(inp.tmax), tx0c = TEXTURA[inp.textura];
+  const rcC = inp.ret && inp.ret.vg ? vgAW(inp.ret.vg, inp.ret.cc || 10) : null;
+  const tx = rcC ? Object.assign({}, tx0c, { aw: rcC.aw }) : tx0c;
   const rootF = Math.max(0.5, 1 - 0.25 * Math.max(0, inp.rp - tx.crit));
-  const buffer = tx.aw * ROOT_CM * DEPLETION * rootF * palhaF(inp);
+  const buffer = tx.aw * ROOT_MAX * rootF * P_TAB * palhaF(inp);
   return STAGES.map((st, i) => {
     let m = i <= 8 ? 1 / f : 1 / (1 + (f - 1) * 0.5);
     if (i === 8 || i === 9){
@@ -2325,12 +2447,15 @@ function run(inp){
   // Ambiente Meiosi: perda fixa sobre o teto (resíduo de herbicida da cana, nematoides, vizinhança da cana). Provisória: 10% + 5% com sintoma observado.
   const sMei = inp.preparo === 2 ? Math.min(0.5, ((inp.mAmb || 0) + (inp.mSint ? 5 : 0)) / 100) : 0;
   const teto = tetoE * (1 - sMei);
-  const tx = TEXTURA[inp.textura];
+  const tx0 = TEXTURA[inp.textura];
+  // Curva de retenção medida substitui a tabela por textura, quando o talhão tem uma.
+  const rc = inp.ret && inp.ret.vg ? vgAW(inp.ret.vg, inp.ret.cc || 10) : null;
+  const tx = rc ? Object.assign({}, tx0, { aw: rc.aw }) : tx0;
   const sComp = compactStress(inp.rp, inp.textura), sFert = fertStress(inp.v, inp.pot), sPrep = PREPARO[inp.preparo].s;
   const nu = nutri(inp), sNut = nu.s, kf = kcFactor(inp.pot);
   const ps = popStress(inp), sPop = ps.s;
   const rootF = Math.max(0.5, 1 - 0.25 * Math.max(0, inp.rp - tx.crit));
-  const buffer = tx.aw * ROOT_CM * DEPLETION * rootF * palhaF(inp);
+  const buffer = tx.aw * ROOT_MAX * rootF * P_TAB * palhaF(inp);
   // Teto sustentado: maior potencial em que V%, P, K e água (R1 a R5, condições atuais mantidas) atendem a exigência sem perda.
   const potOf = t => t * 1000 / 60;
   const lim = {
@@ -2354,14 +2479,18 @@ function run(inp){
   const per = vis.map(x => { const o = { a: prevMs, b: x.ms, noRain: x.chuva == null || x.chuva === '', rain: (+x.chuva || 0) / Math.max(1, (x.ms - prevMs) / 864e5), tmax: x.tmax != null && x.tmax !== '' ? +x.tmax : null, ev: +x.clima || 0, weed: x.weed != null && x.weed !== '' ? +x.weed : null }; prevMs = x.ms; return o; });
   // com dados diários automáticos, a chuva de cada visita (pluviômetro) mantém o total do período e usa a distribuição diária do modelo
   if (wxd) per.forEach(o => { if (o.noRain) return; let sm = 0; for (let t = o.a; t < o.b; t += 864e5){ const w = wxd[isoOf(t + 432e5)]; if (w) sm += +w[0] || 0; } o.scale = sm > 0.5 ? (o.rain * Math.max(1, (o.b - o.a) / 864e5)) / sm : null; });
-  const TAW = tx.aw * ROOT_CM * rootF * palhaF(inp), RAW = TAW * DEPLETION;
+  // Perfil variável: a raiz cresce, então TAW muda a cada dia. O teto sustentado segue com a
+  // profundidade máxima, porque é uma conta de regime, não de um dia.
+  const zMax = ROOT_MAX * rootF, dR1 = dur.slice(0, 4).reduce((a, b) => a + b, 0), pf0 = palhaF(inp);
+  const TAW = tx.aw * zMax * pf0, RAW = TAW * P_TAB;
   const agg = STAGES.map(() => ({ days: 0, ks: 0, heat: 0, ev: 0, weed: 0, rec: 0, auto: 0, etc: 0, rain: 0, pop: 0, popd: 0, fito: 0 }));
   // estande ao longo do ciclo: contagens e perdas registradas nas visitas valem a partir da data da visita
   const pev = vis.filter(x => x.pop != null || x.fal != null || +x.perda > 0 || +x.fito > 0);
   const stand = { pop: inp.pop, fal: inp.fal || 0, mul: 1, late: 0 }, fitoS = STAGES.map(() => 0);
   let ei = 0, psNow = popStress(inp);
   const standLog = [];
-  let S = TAW, si = 0, s0 = 0, pi = 0;
+  let S = tx.aw * zrDia(0, dR1, zMax) * pf0, tawPrev = S, si = 0, s0 = 0, pi = 0;
+  const p5q = [];
   const wS = [], wD = [];
   const nDays = Math.max(1, Math.round(cyc));
   const cen = inp.cm >= 0 ? CEN[inp.cm] : null;
@@ -2393,14 +2522,25 @@ function run(inp){
     const cov = coverOf(palhaAt(inp, d));
     const etcD = eto * STAGES[si].kc * kf * (1 - 0.18 * cov * (1 - CANOPY[si]));
     const rainG = rain;
-    if (rain > 15) rain -= (rain - 15) * 0.3 * (1 - cov);
-    S = Math.min(TAW, S + rain);
-    const Dp = TAW - S, ks = Dp <= RAW ? 1 : Math.max(0, (TAW - Dp) / (TAW - RAW));
+    // Escoamento superficial pela Curva-Número, com umidade antecedente dos 5 dias anteriores.
+    const p5 = p5q.reduce((a, b) => a + b, 0);
+    const cnD = cnAMC(cnII(inp, cov, tx), p5);
+    const roD = runoffCN(rainG, cnD);
+    rain = Math.max(0, rainG - roD);
+    p5q.push(rainG); if (p5q.length > 5) p5q.shift();
+    // Perfil do dia: a camada nova explorada pela raiz entra na capacidade de campo (FAO-56 §8.3),
+    // isto é, o esgotamento acumulado não muda quando a raiz desce.
+    const tawD = tx.aw * zrDia(d, dR1, zMax) * pf0;
+    if (tawD > tawPrev) S += tawD - tawPrev;
+    tawPrev = tawD;
+    S = Math.min(tawD, S + rain);
+    const rawD = tawD * pDia(etcD);
+    const Dp = tawD - S, ks = Dp <= rawD ? 1 : Math.max(0, (tawD - Dp) / (tawD - rawD));
     const etaD = Math.min(S, ks * etcD); S = Math.max(0, S - etaD);
     wD.push({ ms: ms, r: rainG, e: etcD, a: etaD, k: eto > 0 ? etcD / eto : 0, si: si, s: S, src: au ? (au[4] ? 'p' : 'o') : wx ? 'v' : (cen ? 'c' : 'm') });
-    wS.push(TAW > 0 ? S / TAW : 1);
+    wS.push(tawD > 0 ? S / tawD : 1);
     const a = agg[si];
-    a.days++; a.ks += ks; a.heat += heatStress(tmax, si); a.ev += CLIMA[ev] ? CLIMA[ev][si] : 0; a.weed += WEED[weed] || 0; a.rec += wx ? 1 : 0; a.auto += au ? 1 : 0; a.etc += etcD; a.rain += rain;
+    a.days++; a.ks += ks; a.ro = (a.ro || 0) + roD; a.heat += heatStress(tmax, si); a.ev += CLIMA[ev] ? CLIMA[ev][si] : 0; a.weed += WEED[weed] || 0; a.rec += wx ? 1 : 0; a.auto += au ? 1 : 0; a.etc += etcD; a.rain += rain;
     a.pop += 1 - (1 - psNow.s) * (1 - stand.late); a.popd += psNow.d;
   }
   const rows = [];
@@ -2413,7 +2553,8 @@ function run(inp){
   STAGES.forEach((st, i) => {
     const a = agg[i], n = a.days || 1, sd = dur[i];
     const R = a.days ? a.ks / n : 1;
-    const sw = 1 - R;
+    // FAO-33: a perda relativa é Ky vezes o déficit relativo de transpiração, não o déficit puro.
+    const sw = Math.max(0, Math.min(0.99, KY_AGUA * (1 - R)));
     const sPopI = a.days ? a.pop / n : sPop, pdI = a.days ? a.popd / n : ps.d;
     const sm = Math.min(0.9, (a.days ? a.weed / n : WEED[inp.weed]) * st.weed * (1 + 1.5 * pdI));
     const sc = 1 - (1 - (a.days ? a.ev / n : 0)) * (1 - (a.days ? a.heat / n : heatStress(inp.tmax, i))) * (1 - fitoS[i]);
@@ -2438,7 +2579,7 @@ function run(inp){
   const yieldSc = teto * (1 - total * scale);
   return {
     pot: v.pot, teto, eLoss, buffer, rows, nu, kf, lim, ps, sMei, vT: vTarget(inp.pot), water: dur.reduce((a, d, i) => a + d * inp.eto * STAGES[i].kc * kf, 0), cycle: cyc, cycleBase: ph.cycB, rate: ph.rate, r1: r1d, dur, photoSow: photoperiod(DAY0 + inp.sow*864e5), photoR1: photoperiod(DAY0 + (inp.sow + r1d)*864e5), harvest: new Date(DAY0 + (inp.sow + cyc)*864e5),
-    yield: yieldSc, retained: yieldSc / v.pot, lossPast: teto * (sumPast + p0) * scale, lossFut: teto * (sum - sumPast) * scale, byPast: (() => { const o = {}; for (const k in accP) o[k] = teto * accP[k] * scale; o.p0 = teto * p0 * scale; return o; })(), byFut: (() => { const o = {}; for (const k in accF) o[k] = teto * accF[k] * scale; return o; })(), palha: { t0: palhaT0(inp), c0: coverOf(palhaT0(inp)), tR5: palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0)), cR5: coverOf(palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0))), dR5: Math.round(dur.slice(0, 8).reduce((x, y) => x + y, 0)) }, fracCur, nVis: vis.length, stand: standLog.length ? standLog[standLog.length - 1] : null, fitoMax: Math.max.apply(null, fitoS), wat: { taw: TAW, raw: RAW, ser: wS, days: wD }, wxLast: wxd ? Object.keys(wxd).sort().pop() : null,
+    yield: yieldSc, retained: yieldSc / v.pot, lossPast: teto * (sumPast + p0) * scale, lossFut: teto * (sum - sumPast) * scale, byPast: (() => { const o = {}; for (const k in accP) o[k] = teto * accP[k] * scale; o.p0 = teto * p0 * scale; return o; })(), byFut: (() => { const o = {}; for (const k in accF) o[k] = teto * accF[k] * scale; return o; })(), palha: { t0: palhaT0(inp), c0: coverOf(palhaT0(inp)), tR5: palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0)), cR5: coverOf(palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0))), dR5: Math.round(dur.slice(0, 8).reduce((x, y) => x + y, 0)) }, fracCur, nVis: vis.length, stand: standLog.length ? standLog[standLog.length - 1] : null, fitoMax: Math.max.apply(null, fitoS), wat: { taw: TAW, raw: RAW, ser: wS, days: wD, ro: agg.reduce((a, x) => a + (x.ro || 0), 0), rain: agg.reduce((a, x) => a + (x.rain || 0), 0) }, wxLast: wxd ? Object.keys(wxd).sort().pop() : null,
     loss: {
       epoca: v.pot - tetoE,
       meiosi: tetoE - teto,
@@ -2569,6 +2710,67 @@ function run(inp){
     var b = $('fAreaEfUse');
     if (b) b.addEventListener('click', function(){ $('fAreaEf').value = Math.round(pi.ha * 100) / 100; });
   }
+  // ===== Curva de retenção e tensiômetro =====
+  var RET_K = [6, 10, 33, 100, 500, 1500], RET_SRC = 'lab';
+  // Curvas da literatura para Latossolos (medianas de van Genuchten, Maia 2016).
+  // α publicado em kPa⁻¹; aqui a curva trabalha com h em cm, por isso a divisão.
+  var RET_LIT = {
+    LV: { nome: 'Latossolo Vermelho', vg: { thr: 0.2422, ths: 0.5800, a: 0.5605 / KPA_CM, n: 1.6255 } },
+    LVA: { nome: 'Latossolo Vermelho-Amarelo', vg: { thr: 0.1540, ths: 0.4740, a: 0.3900 / KPA_CM, n: 1.4890 } }
+  };
+  function retOpen(){
+    var t = talhoes[curId]; if (!t) return;
+    var r = t.ret || {}; RET_SRC = r.src || 'lab';
+    $('retSub').textContent = t.nome + ' · hoje o app usa ' + fmt(TEXTURA[(t.inputs || {}).textura].aw, 2) + ' mm/cm da tabela por textura.';
+    $('retPts').innerHTML = RET_K.map(function(k){
+      var v = (r.pts || []).filter(function(x){ return x.kpa === k; })[0];
+      return '<label class="fl" style="margin:4px 0">−' + k + ' kPa<input type="number" data-retk="' + k + '" min="0.01" max="0.95" step="0.001" placeholder="cm³/cm³" value="' + (v ? v.th : '') + '"></label>';
+    }).join('');
+    $('retCC').value = String(r.cc || 10);
+    retCalc(); retTensList();
+    $('retTab').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.dataset.rt === 'curva'); });
+    $('retCurva').hidden = false; $('retTens').hidden = true;
+    $('retTD').value = state.today; $('retTZ').value = 20; $('retTK').value = '';
+    $('dlgRet').hidden = false;
+  }
+  function retPts(){
+    return RET_K.map(function(k){ var el = $('retPts').querySelector('[data-retk="' + k + '"]'); return { kpa: k, th: el && el.value !== '' ? +el.value : null }; })
+      .filter(function(x){ return x.th > 0 && x.th < 1; });
+  }
+  function retCalc(){
+    var pts = retPts(), cc = +$('retCC').value || 10, el = $('retOut');
+    if (pts.length < 3){ el.innerHTML = '<div class="cs">Faltam pontos: o ajuste precisa de três ou mais.</div>'; return null; }
+    var p = vgFit(pts);
+    if (!p){ el.innerHTML = '<div class="cs rwarn">Não consegui ajustar a curva nesses pontos. Confira se a umidade cai conforme a tensão aumenta.</div>'; return null; }
+    var v = vgAW(p, cc), tab = TEXTURA[(talhoes[curId].inputs || {}).textura].aw, dif = (v.aw - tab) / tab * 100;
+    el.innerHTML = '<div class="fsnum" style="margin-top:8px"><span>capacidade de campo <b>' + fmt(v.cc, 3) + '</b></span><span>ponto de murcha <b>' + fmt(v.pmp, 3) + '</b></span>'
+      + '<span>água disponível <b>' + fmt(v.aw, 2) + ' mm/cm</b></span><span>' + (dif >= 0 ? '+' : '') + fmt(dif, 0) + '% vs a tabela</span>'
+      + '<span>perfil a 60 cm <b>' + fmt(v.aw * 60, 0) + ' mm</b></span><span>erro do ajuste <b>' + fmt(p.rmse, 4) + '</b></span></div>'
+      + '<div class="cs" style="margin-top:6px">' + (RET_SRC.indexOf('lit:') === 0 ? '<b>Curva da literatura</b>, provisória — ' : 'Curva medida — ')
+      + 'entre −' + p.kmin + ' e −' + p.kmax + ' kPa ela vale; fora disso o app não extrapola.</div>';
+    return { vg: p, cc: cc, pts: pts, src: RET_SRC };
+  }
+  function retTensList(){
+    var t = talhoes[curId] || {}, L = (t.tens || []).slice().sort(function(a, b){ return String(b.d).localeCompare(String(a.d)); });
+    if (!L.length){ $('retTOut').innerHTML = '<div class="cs" style="margin-top:8px">Nenhuma leitura ainda.</div>'; return; }
+    var vg = t.ret && t.ret.vg ? t.ret.vg : null, cc = t.ret ? t.ret.cc : 10;
+    var ser = null; try { ser = evalT(t).r.wat; } catch(e){}
+    var sowMs = isoToMs(((t.inputs || {}).sow != null) ? isoOfDay(DAY0 + (t.inputs.sow) * 864e5) : state.today);
+    $('retTOut').innerHTML = L.slice(0, 12).map(function(x){
+      var med = vg ? tensDep(vg, cc, +x.kpa) : null;
+      var mod = null;
+      if (ser && ser.ser && ser.ser.length){
+        var di = Math.round((isoToMs(x.d) - sowMs) / 864e5);
+        if (di >= 0 && di < ser.ser.length) mod = 1 - ser.ser[di];
+      }
+      return '<div class="aplr"><div class="aplh"><b>' + fdt(isoToMs(x.d)) + '</b><span class="cs">' + x.z + ' cm · ' + fmt(x.kpa, 0) + ' kPa</span></div>'
+        + '<div class="fsnum">' + (med != null ? '<span>medido <b>' + fmt(med * 100, 0) + '% esgotado</b></span>' : '<span class="cs">sem curva: só a tensão</span>')
+        + (mod != null ? '<span>modelo <b>' + fmt(mod * 100, 0) + '%</b></span>' : '')
+        + (med != null && mod != null ? '<span class="aplon">' + (med > mod ? 'campo mais seco' : 'campo mais úmido') + ' (' + fmt(Math.abs(med - mod) * 100, 0) + ' pontos)</span>' : '')
+        + '<button type="button" class="vedit" data-rtdel="' + esc(x.d) + '|' + x.z + '">Apagar</button></div></div>';
+    }).join('');
+  }
+  function isoOfDay(ms){ var d = new Date(ms); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
   var AEF = { modo: 'sem', ha: null };
   function aefOpen(){
     var t = talhoes[curId] || {}, ip = t.inputs || {};
@@ -2890,8 +3092,16 @@ function run(inp){
     var t = talhoes[k]; if (!t) return '';
     try { var e = evalT(t), ph = phenology(Object.assign({}, e.s, { auto: true })), cyc = ph.dur.reduce(function(a, b){ return a + b; }, 0), das = ph.das, phase = das < 0 ? 'antes' : das >= cyc ? 'fim' : 'curso', o = aguaHTML(e.r, das, phase, k); } catch(err){ return ''; }
     if (!o) return '<div class="cs">Água no ciclo · '+esc(t.nome)+': começa a contar na semeadura.</div>';
-    return '<details class="acard"'+(AOPEN[k] ? ' open' : '')+' data-agua="'+esc(k)+'"><summary><span>Água no ciclo · '+esc(t.nome)+'</span><span class="ast '+o.cls+'">'+ACLS[o.cls]+'</span></summary><div class="abody">'+o.html+'</div></details>';
+    return '<details class="acard"'+(AOPEN[k] ? ' open' : '')+' data-agua="'+esc(k)+'"><summary><span>Água no ciclo · '+esc(t.nome)+'</span><span class="ast '+o.cls+'">'+ACLS[o.cls]+'</span></summary><div class="abody">'+o.html+roHTML(e.r)+'</div></details>';
   }
+  // Escoamento superficial do ciclo: quanto da chuva não entrou no perfil (Curva-Número).
+  function roHTML(r){
+    var w = r && r.wat; if (!w || !(w.rain > 0)) return '';
+    var pc = w.ro / w.rain * 100;
+    return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
+      + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
+  }
+  var APPV = 89;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3269,12 +3479,29 @@ function run(inp){
   // dados diários automáticos (Open-Meteo), gravados pela tarefa agendada: um documento por área ou por talhão avulso
   // Chuva do pluviômetro (registro rápido) substitui a chuva da Open-Meteo naquele dia
   function wxFor(id){ var t = talhoes[id]; if (!t) return null; var c = clima[wxKey(id)] || clima[id]; if (!c || (!c.d && !c.p)) return null;
-    var pp = {}; wxGroup(id).concat([wxKey(id)]).forEach(function(k){ if (clima[k] && clima[k].p) Object.assign(pp, clima[k].p); }); if (c.p) Object.assign(pp, c.p);
-    var bz = c.corr ? wxBias(c.d, pp) : null, useC = bz && bz.ok;
+    // Espelho: área sem pluviômetro próprio usa a leitura de uma vizinha, com fator. Entra por baixo —
+    // qualquer leitura própria ou do grupo sobrescreve — e fica de fora do aprendizado do viés,
+    // que só pode ser calculado com medida do lugar.
+    // Leitura feita de manhã mede a chuva da véspera. Com 'shift' ligado, cada leitura
+    // é lançada no dia anterior, que é onde a chuva realmente caiu.
+    var shiftP = function(o, sh){
+      if (!sh || !o) return o || {};
+      var r = {}; Object.keys(o).forEach(function(k){ r[addDays(k, -1)] = o[k]; }); return r;
+    };
+    var pp = {}, ppRef = {};
+    if (c.ref && c.ref !== wxKey(id) && clima[c.ref] && clima[c.ref].p){
+      var rf = c.refF != null ? +c.refF : 1;
+      var rp = shiftP(clima[c.ref].p, clima[c.ref].shift);
+      Object.keys(rp).forEach(function(k){ pp[k] = Math.round(+rp[k] * rf * 10) / 10; ppRef[k] = 1; });
+    }
+    wxGroup(id).concat([wxKey(id)]).forEach(function(k){ var g = clima[k] && clima[k].p ? shiftP(clima[k].p, clima[k].shift) : null; if (g) Object.keys(g).forEach(function(x){ pp[x] = g[x]; delete ppRef[x]; }); });
+    var cps = shiftP(c.p, c.shift); if (c.p) Object.keys(cps).forEach(function(x){ pp[x] = cps[x]; delete ppRef[x]; });
+    var ppOwn = {}; Object.keys(pp).forEach(function(k){ if (!ppRef[k]) ppOwn[k] = pp[k]; });
+    var bz = c.corr ? wxBias(c.d, ppOwn) : null, useC = bz && bz.ok;
     if (!Object.keys(pp).length && !useC) return c.d; var d = Object.assign({}, c.d || {});
     // Correção aprendida (opcional, só com 10+ leituras): dias sem leitura do pluviômetro, inclusive previsão.
     if (useC) Object.keys(d).forEach(function(k){ if (pp[k] != null || !d[k] || d[k][0] == null) return; var o = d[k].slice(), om = +o[0]; o[0] = om < bz.thr && bz.zeroRate >= 0.7 ? 0 : Math.round(om * bz.ratio * 10) / 10; o[5] = 'c'; d[k] = o; });
-    Object.keys(pp).forEach(function(k){ var o = d[k] ? d[k].slice() : [null, null, null, null, 0]; o[0] = +pp[k]; o[4] = 0; o[5] = 'p'; d[k] = o; });
+    Object.keys(pp).forEach(function(k){ var o = d[k] ? d[k].slice() : [null, null, null, null, 0]; o[0] = +pp[k]; o[4] = 0; o[5] = ppRef[k] ? 'e' : 'p'; d[k] = o; });
     return d; }
   // Pluviômetro × Open-Meteo: compara os dias com leitura (só dias já observados, não previsão).
   var BIAS_MIN = 10, DRIZ = 2;
@@ -4129,6 +4356,59 @@ function run(inp){
     var dlgObs = new MutationObserver(dlgLock);
     document.querySelectorAll('.dlg').forEach(function(d){ dlgObs.observe(d, { attributes: true, attributeFilter: ['hidden'] }); });
   } catch(e){}
+  // Apagar uma leitura de pluviômetro: o dia volta a usar a Open-Meteo.
+  $('rhList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-rhdel]'); if (!b) return;
+    var dia = b.dataset.rhdel, k = wxKey(curId), c = clima[k];
+    if (!c || !c.p || c.p[dia] === undefined) return;
+    if (!confirm('Apagar a leitura de ' + fdt(isoToMs(dia)) + '? O dia volta a usar a Open-Meteo.')) return;
+    var cc = clone(c); delete cc.p[dia];
+    if (cc.pt) delete cc.pt[dia];
+    putC(k, cc); render(); if ($('openRainH')) $('openRainH').click();
+  });
+  $('openRet').addEventListener('click', retOpen);
+  $('retX').addEventListener('click', function(){ $('dlgRet').hidden = true; });
+  $('fRet').addEventListener('submit', function(e){ e.preventDefault(); });
+  $('retTab').addEventListener('click', function(e){
+    var b = e.target.closest('[data-rt]'); if (!b) return;
+    $('retTab').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c === b); });
+    $('retCurva').hidden = b.dataset.rt !== 'curva'; $('retTens').hidden = b.dataset.rt !== 'tens';
+    if (b.dataset.rt === 'tens') retTensList();
+  });
+  $('retLit').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lit]'); if (!b) return;
+    var L = RET_LIT[b.dataset.lit]; if (!L) return;
+    $('retLit').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c === b); });
+    RET_K.forEach(function(k){
+      var el = $('retPts').querySelector('[data-retk="' + k + '"]');
+      if (el) el.value = vgTheta(Object.assign({}, L.vg), k).toFixed(3);
+    });
+    $('retCC').value = '10'; RET_SRC = 'lit:' + b.dataset.lit; retCalc();
+  });
+  $('retPts').addEventListener('input', function(){ RET_SRC = 'lab'; retCalc(); });
+  $('retCC').addEventListener('change', retCalc);
+  $('retSave').addEventListener('click', function(){
+    var r = retCalc(); if (!r) return;
+    var u = clone(talhoes[curId]); u.ret = r; u.atualizado = new Date().toISOString();
+    putT(curId, u); $('dlgRet').hidden = true; render();
+  });
+  $('retDel').addEventListener('click', function(){
+    var u = clone(talhoes[curId]); delete u.ret; u.atualizado = new Date().toISOString();
+    putT(curId, u); $('dlgRet').hidden = true; render();
+  });
+  $('retTAdd').addEventListener('click', function(){
+    var d = $('retTD').value, z = +$('retTZ').value, k = +$('retTK').value;
+    if (!d || !(z > 0) || !(k >= 0)) return;
+    var u = clone(talhoes[curId]); u.tens = (u.tens || []).filter(function(x){ return !(x.d === d && +x.z === z); });
+    u.tens.push({ d: d, z: z, kpa: k }); u.atualizado = new Date().toISOString();
+    putT(curId, u); $('retTK').value = ''; retTensList();
+  });
+  $('retTOut').addEventListener('click', function(e){
+    var b = e.target.closest('[data-rtdel]'); if (!b) return;
+    var pr = b.dataset.rtdel.split('|'), u = clone(talhoes[curId]);
+    u.tens = (u.tens || []).filter(function(x){ return !(x.d === pr[0] && String(x.z) === pr[1]); });
+    u.atualizado = new Date().toISOString(); putT(curId, u); retTensList();
+  });
   try { janBind(); } catch(e){}
   $('aefX').addEventListener('click', function(){ $('dlgAef').hidden = true; });
   $('aefModo').addEventListener('click', function(e){
@@ -4302,6 +4582,18 @@ function run(inp){
     }).sort(function(a, b){ return b.m - a.m; });
   }
   function colDelta(g){ return g.proj && g.mProj != null ? (g.mProj - g.proj) / g.proj * 100 : null; }
+  // Diz contra o que a realidade está sendo comparada, para ninguém ler retrovisor como previsão.
+  function snapNota(L){
+    var fix = L.filter(function(x){ return x.projFix; }).length, n = L.filter(function(x){ return x.proj != null; }).length;
+    if (!n) return '';
+    if (fix === n){
+      var ds = {}; L.forEach(function(x){ if (x.projFix && x.projD) ds[x.projD] = 1; });
+      var k = Object.keys(ds).sort();
+      return '<div class="cs fsnota" style="margin-top:6px">Comparado com a projeção congelada em ' + k.map(function(d){ return fdt(isoToMs(d)); }).join(' e ') + ', feita antes da colheita.</div>';
+    }
+    if (!fix) return '<div class="cs fsnota" style="margin-top:6px">Comparado com o cálculo de hoje, não com uma previsão guardada: o modelo mudou desde então, então isso mede menos do que parece.</div>';
+    return '<div class="cs fsnota" style="margin-top:6px">' + fix + ' de ' + n + ' comparam contra projeção congelada; o resto compara contra o cálculo de hoje.</div>';
+  }
   function colDTxt(d){ return d == null ? '' : (d >= 0 ? '+' : '−') + fmt(Math.abs(d), 1) + '%'; }
   function colLinhas(G, tot){
     var mx = Math.max.apply(null, G.map(function(g){ return Math.max(g.m, g.proj || 0); }).concat([1]));
@@ -4313,6 +4605,36 @@ function run(inp){
         + (tot > 0 ? ' · ' + fmt(g.ha / tot * 100, 0) + '% da área colhida' : '')
         + (d != null ? ' · esperado ' + fmt(g.proj, 1) + ', deu <b>' + colDTxt(d) + '</b>' : ' · sem projeção gravada') + '</div></div>';
     }).join('') + '</div>';
+  }
+  // Congelar a projeção: sem isso o relatório compararia a colheita contra um modelo
+  // que mudou depois da previsão, o que é retrovisor, não validação.
+  function snapIds(){ return Object.keys(talhoes).filter(function(k){ var t = talhoes[k]; return !t.plan && tSafra(t) === curSafra; }); }
+  function snapCard(){
+    var ks = snapIds(); if (!ks.length) return '';
+    var fix = ks.filter(function(k){ return talhoes[k].snap; });
+    var livres = ks.length - fix.length;
+    var datas = {};
+    fix.forEach(function(k){ var d = talhoes[k].snap.d; datas[d] = (datas[d] || 0) + 1; });
+    var dl = Object.keys(datas).sort().map(function(d){ return fdt(isoToMs(d)) + ' (' + datas[d] + ')'; }).join(', ');
+    return '<div class="ccard"><h2>Projeção congelada</h2>'
+      + '<div class="cs">' + (fix.length ? '<b>' + fix.length + ' de ' + ks.length + '</b> com projeção guardada — ' + dl + '.' : 'Nenhuma projeção guardada ainda.')
+      + (livres ? ' Os outros ' + livres + ' ainda comparam contra o cálculo do dia, que muda quando o modelo muda.' : '')
+      + '</div>'
+      + '<div class="cs fsnota" style="margin-top:6px">Guarda a produtividade projetada de hoje para cada talhão. No fim da safra o relatório compara a colheita contra esse número, e não contra o modelo já alterado. Congele uma vez por talhão: refazer apaga a previsão anterior e tira o sentido da comparação.</div>'
+      + '<div class="hrow" style="margin-top:10px"><button type="button" class="btn" id="snapGo">' + (livres ? 'Congelar os ' + livres + ' que faltam' : 'Recongelar todos') + '</button>'
+      + (fix.length ? '<button type="button" class="btn ghost" id="snapClr">Limpar</button>' : '') + '</div></div>';
+  }
+  function snapDo(todos){
+    var ks = snapIds().filter(function(k){ return todos || !talhoes[k].snap; }), n = 0;
+    ks.forEach(function(k){
+      var t = talhoes[k], y = null;
+      try { y = evalT(t).r.yield; } catch(e){}
+      if (y == null) return;
+      var u = clone(t);
+      u.snap = { d: state.today, sc: Math.round(y * 10) / 10, ver: APPV };
+      u.atualizado = new Date().toISOString(); putT(k, u); n++;
+    });
+    return n;
   }
   function renderColheita(){
     if ($('viewCol').hidden) return;
@@ -4395,7 +4717,18 @@ function run(inp){
               + (d != null ? ' · <b>' + colDTxt(d) + '</b> do esperado' : '') + '</span></div>'
               + '<div class="cval"><b class="num">' + fmt(colVal(x), 1) + '</b><button type="button" class="btn ghost" data-colh="' + esc(x.id) + '">Editar</button></div></div>'; }).join('') + '</div>';
     }
+    h += snapCard();
     $('colBody').innerHTML = h;
+    var sg = $('snapGo'); if (sg) sg.addEventListener('click', function(){
+      var todos = sg.textContent.indexOf('Recongelar') === 0;
+      if (todos && !confirm('Recongelar apaga a projeção guardada antes e põe a de hoje no lugar. A comparação com a colheita perde o sentido. Continuar?')) return;
+      snapDo(todos); renderColheita();
+    });
+    var sc2 = $('snapClr'); if (sc2) sc2.addEventListener('click', function(){
+      if (!confirm('Apagar as projeções guardadas desta safra?')) return;
+      snapIds().forEach(function(k){ if (talhoes[k].snap){ var u = clone(talhoes[k]); delete u.snap; u.atualizado = new Date().toISOString(); putT(k, u); } });
+      renderColheita();
+    });
   }
   $('colBase').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
@@ -4560,7 +4893,7 @@ function run(inp){
   window.addEventListener('hashchange', route);
   function evalT(t){
     var wid = null; for (var k in talhoes){ if (talhoes[k] === t){ wid = k; break; } }
-    var s = Object.assign({}, DEF, t.inputs || {}, { today: state.today, vis: t.visitas || [], wx: t.wx !== undefined ? t.wx : (wid ? wxFor(wid) : null) });
+    var s = Object.assign({}, DEF, t.inputs || {}, { today: state.today, vis: t.visitas || [], ret: t.ret || null, wx: t.wx !== undefined ? t.wx : (wid ? wxFor(wid) : null) });
     if (s.stage === null) s.stage = 0;
     var old = LAT; LAT = typeof t.lat === 'number' ? t.lat : old;
     try { var fe = fsCalc(t, s); s.fsL = fe.L; s.fsP = fe.P; s.fsE = fe; } catch(e){ s.fsL = 0; s.fsP = 0; }
@@ -5476,7 +5809,7 @@ function run(inp){
   function renderDes(){
     var H = Object.keys(allT).filter(function(k){ return allT[k].colheita && allT[k].colheita.sc != null; }).map(function(k){
       var t = allT[k], c = t.colheita, rt = c.retrato || t.retrato || {};
-      return { id: k, t: t, nome: t.nome, base: t.base || k, safra: tSafra(t), area: areaPl(t), real: +c.sc, proj: rt.yield != null ? +rt.yield : null, rt: rt,
+      return { id: k, t: t, nome: t.nome, base: t.base || k, safra: tSafra(t), area: areaPl(t), real: +c.sc, proj: t.snap && t.snap.sc != null ? +t.snap.sc : (rt.yield != null ? +rt.yield : null), projFix: !!(t.snap && t.snap.sc != null), projD: t.snap ? t.snap.d : null, projVivo: rt.yield != null ? +rt.yield : null, rt: rt,
         vari: rt.vari != null ? rt.vari : +(t.inputs || {}).vari, prep: rt.preparo != null ? rt.preparo : (t.inputs || {}).preparo, palha: rt.palhaT, proj_id: t.proj || SEM };
     });
     var nS = {}; H.forEach(function(x){ nS[x.safra] = 1; });
@@ -5528,7 +5861,7 @@ function run(inp){
       var perdaV = (t.visitas || []).filter(function(x){ return +x.perda > 0; }).map(function(x){ return { pct: +x.perda, causa: CAUSAS[x.causa] || '', dist: !!x.dist, d: x.d }; });
       var rc = null; try { if (talhoes[k]) rc = rainCycle(k); } catch(e){}
       return { id: k, nome: t.nome, faz: projData(t.proj || SEM) ? projData(t.proj || SEM).nome : 'Sem fazenda', area: areaPl(t), vi: vi, v: VARIETIES[vi] || { nome: 'Cultivar ' + vi, potRef: 90, ref: 0 },
-        real: c && c.sc != null ? +c.sc : null, umid: c ? c.umid : null, imp: c && c.imp != null ? +c.imp : null, dataC: c && c.data ? c.data : null, areaT: +t.area || 0, areaEf: t.areaEf != null ? +t.areaEf : null, proj: rt && rt.yield != null ? +rt.yield : null, pot: rt && rt.pot != null ? +rt.pot : +inp.pot,
+        real: c && c.sc != null ? +c.sc : null, umid: c ? c.umid : null, imp: c && c.imp != null ? +c.imp : null, dataC: c && c.data ? c.data : null, areaT: +t.area || 0, areaEf: t.areaEf != null ? +t.areaEf : null, proj: t.snap && t.snap.sc != null ? +t.snap.sc : (rt && rt.yield != null ? +rt.yield : null), projFix: !!(t.snap && t.snap.sc != null), projD: t.snap ? t.snap.d : null, pot: rt && rt.pot != null ? +rt.pot : +inp.pot,
         ret: rt && rt.retained != null ? +rt.retained : null, perdas: rt && rt.perdas ? rt.perdas : {}, prep: rt && rt.preparo != null ? rt.preparo : inp.preparo,
         palha: rt && rt.palhaT != null ? +rt.palhaT : palhaT0(inp), form: rt && rt.form != null ? rt.form : inp.form, dose: rt && rt.dose != null ? rt.dose : inp.dose, kcl: rt && rt.kcl != null ? rt.kcl : inp.kcl,
         pop: rt && rt.pop != null ? +rt.pop : +inp.pop, sowMs: sowMs, sowB: sr[1] > sr[0] ? DAY0 + sr[1] * 864e5 : null, harvMs: harvMs, ciclo: harvMs ? Math.round((harvMs - sowMs) / 864e5) : null,
@@ -5666,7 +5999,7 @@ function run(inp){
           return '<div class="rgr"><span>' + esc(g.k) + '</span><span><b>' + fmt(g.mProj, 1) + '</b> <span class="rexp">/ ' + fmt(g.proj, 1) + '</span></span><span>' + colDTxt(d) + ' · ' + fmt(g.ha, 1) + ' ha</span></div>'; }).join('') + '</div>' : '';
       };
       var mxE = Math.max.apply(null, hp.map(function(x){ return Math.max(x.real, x.proj); }).concat([1]));
-      h += '<div class="rsec"><h2>Expectativa × realidade</h2><p>Projeção gravada no dia em que a colheita foi registrada, comparada ao colhido. Erro médio de <b>' + fmt(mae, 1) + '%</b>; em média o colhido ficou ' + (bias >= 0 ? fmt(bias, 1) + '% acima' : fmt(-bias, 1) + '% abaixo') + ' da projeção.'
+      h += '<div class="rsec"><h2>Expectativa × realidade</h2>' + snapNota(hp) + '<p>Erro médio de <b>' + fmt(mae, 1) + '%</b>; em média o colhido ficou ' + (bias >= 0 ? fmt(bias, 1) + '% acima' : fmt(-bias, 1) + '% abaixo') + ' da projeção.'
         + (Math.abs(bias) >= 8 ? ' <b>Sugestão:</b> ' + (bias > 0 ? 'subir' : 'baixar') + ' o potencial de referência das cultivares em cerca de ' + fmt(Math.abs(bias), 0) + '% para a próxima safra, ou rever os fatores que mais pesaram.' : ' O modelo ficou bem calibrado para estas áreas.') + '</p>'
         + (resumido ? '' : '<div class="rgrp"><h3>Talhão a talhão</h3>' + hp.slice().sort(function(a, b){ return (b.real - b.proj) / b.proj - (a.real - a.proj) / a.proj; }).map(function(x){
             var d = (x.real - x.proj) / x.proj * 100;
@@ -6407,9 +6740,66 @@ function run(inp){
       + '<div class="cs">'+(lastP ? 'Pluviômetro: última leitura '+fdt(isoToMs(lastP.k))+' ('+fmt(lastP.mm, lastP.mm < 10 ? 1 : 0)+' mm)' : 'Sem leituras de pluviômetro: usa a Open-Meteo')+'</div>'
       + (bz.n >= 3 && bz.pct != null ? '<div class="cbias"><div class="cs">Open-Meteo marcou <b>'+fmt(Math.abs(bz.pct), 0)+'% '+(bz.pct >= 0 ? 'a mais' : 'a menos')+'</b> que o pluviômetro ('+bz.n+' leituras'+(bz.nz ? '; '+Math.round(bz.zeroRate * 100)+'% das garoas não caíram' : '')+').</div>'
           + (bz.ok ? '<label class="hnb"><input type="checkbox" data-corr="'+esc(key)+'"'+(c.corr ? ' checked' : '')+'> Corrigir os dias sem leitura e a previsão</label>' : '<div class="cs">Correção automática libera com '+BIAS_MIN+' leituras (faltam '+(BIAS_MIN - bz.n)+').</div>')+'</div>' : '')
+      + climaMesHTML(c) + climaShiftHTML(key, c) + climaRefHTML(key, c)
       + '<div class="cupd'+(age != null && age >= 2 ? ' old' : '')+'">'+(upd ? (age === 0 ? 'Open-Meteo atualizada hoje às '+hm : age === 1 ? 'Open-Meteo atualizada ontem às '+hm : 'Open-Meteo sem atualizar há '+age+' dias: abra com internet') : 'Open-Meteo ainda não buscada: abra o app com internet')+'</div></div>';
   }
-  $('cList').addEventListener('change', function(e){ var c = e.target.closest('[data-corr]'); if (!c) return; var k = c.dataset.corr, cc = clone(clima[k] || {}); if (c.checked) cc.corr = 1; else delete cc.corr; putC(k, cc); renderClima(); });
+  // Nome legível de cada documento de clima, pelos talhões que o usam
+  function climaNomes(){
+    var m = {};
+    Object.keys(talhoes).forEach(function(id){ var k = wxKey(id); (m[k] = m[k] || []).push(talhoes[id].nome); });
+    return m;
+  }
+  // Fecha o mês dos dois lados. Divergência grande não é viés da previsão: é leitura em data errada,
+  // leitura perdida ou copo transbordado. Por isso avisa em vez de corrigir sozinho.
+  function climaMesHTML(c){
+    var d = c.d || {}, p = c.p || {}, hoje = state.today, ms = {};
+    Object.keys(p).forEach(function(k){ var m = k.slice(0, 7); (ms[m] = ms[m] || { pl: 0, om: 0, n: 0 }).pl += +p[k] || 0; ms[m].n++; });
+    Object.keys(ms).forEach(function(m){
+      Object.keys(d).forEach(function(k){ if (k.slice(0, 7) === m && k <= hoje && d[k] && d[k][0] != null && !d[k][4]) ms[m].om += +d[k][0] || 0; });
+    });
+    var keys = Object.keys(ms).sort().slice(-3);
+    if (!keys.length) return '';
+    var MM = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    var linhas = keys.map(function(m){
+      var x = ms[m], dif = x.om > 5 ? (x.pl - x.om) / x.om * 100 : null, al = dif != null && Math.abs(dif) >= 20;
+      return '<div class="cs' + (al ? ' rwarn' : '') + '">' + MM[+m.slice(5, 7) - 1] + ': pluviômetro <b>' + fmt(x.pl, 0) + ' mm</b> × Open-Meteo <b>' + fmt(x.om, 0) + ' mm</b>'
+        + (dif != null ? ' (' + (dif >= 0 ? '+' : '') + fmt(dif, 0) + '%)' : '') + ' · ' + x.n + (x.n === 1 ? ' leitura' : ' leituras') + '</div>';
+    }).join('');
+    var alerta = keys.some(function(m){ var x = ms[m]; return x.om > 5 && Math.abs((x.pl - x.om) / x.om) >= 0.2; });
+    return '<details class="cbias"><summary class="cs">Conferência do mês' + (alerta ? ' <span class="rtag">divergência</span>' : '') + '</summary>' + linhas
+      + '<div class="cs" style="margin-top:6px">O total do mês é o teste honesto: nele a previsão costuma acertar. Diferença grande quase sempre é leitura lançada na data errada, dia esquecido ou copo transbordado — não erro da previsão. Se você lê o pluviômetro de manhã, marque a opção abaixo.</div></details>';
+  }
+  function climaShiftHTML(key, c){
+    if (!c.p || !Object.keys(c.p).length) return '';
+    return '<label class="hnb"><input type="checkbox" data-shift="' + esc(key) + '"' + (c.shift ? ' checked' : '') + '> Leio o pluviômetro de manhã: lançar como chuva do dia anterior</label>';
+  }
+  function climaRefHTML(key, c){
+    var m = climaNomes(), cand = Object.keys(clima).filter(function(k){
+      return k !== key && clima[k] && clima[k].p && Object.keys(clima[k].p).length >= 3;
+    }).sort(function(a, b){ return Object.keys(clima[b].p).length - Object.keys(clima[a].p).length; });
+    var own = c.p ? Object.keys(c.p).length : 0, ref = c.ref || '', f = c.refF != null ? +c.refF : 1;
+    if (!cand.length) return '';
+    var lbl = function(k){ return (m[k] || [k]).join(', ').slice(0, 34); };
+    return '<details class="cbias" ' + (ref ? 'open' : '') + '><summary class="cs">'
+      + (ref ? 'Espelha o pluviômetro de <b>' + esc(lbl(ref)) + '</b>' + (f !== 1 ? ' × ' + fmt(f, 2) : '') : 'Sem pluviômetro próprio? Espelhar o de uma área vizinha')
+      + '</summary>'
+      + '<div class="hrow" style="margin-top:8px"><select data-ref="' + esc(key) + '" style="flex:1"><option value="">Não espelhar</option>'
+      + cand.map(function(k){ return '<option value="' + esc(k) + '"' + (k === ref ? ' selected' : '') + '>' + esc(lbl(k)) + ' (' + Object.keys(clima[k].p).length + ')</option>'; }).join('')
+      + '</select><input type="number" data-reff="' + esc(key) + '" value="' + f + '" min="0.1" max="2" step="0.05" style="width:78px" aria-label="fator"></div>'
+      + '<div class="cs" style="margin-top:6px">A leitura da vizinha entra só nos dias em que esta área não tem leitura própria'
+      + (own ? ' — hoje são ' + own + ' dias com leitura aqui, que continuam valendo' : '') + '. O fator multiplica o valor: 1 copia igual, 0,8 desconta 20%. Dia espelhado não entra no aprendizado do viés.</div></details>';
+  }
+  $('cList').addEventListener('change', function(e){
+    var r = e.target.closest('[data-ref]'), rf = e.target.closest('[data-reff]');
+    if (r || rf){
+      var k = (r || rf).dataset.ref || (r || rf).dataset.reff, cc = clone(clima[k] || {});
+      if (r){ if (r.value) cc.ref = r.value; else { delete cc.ref; delete cc.refF; } }
+      else { var v = +rf.value; if (v > 0 && v !== 1) cc.refF = Math.round(v * 100) / 100; else delete cc.refF; }
+      putC(k, cc); renderClima(); return;
+    }
+    var sh = e.target.closest('[data-shift]');
+    if (sh){ var sk = sh.dataset.shift, sc2 = clone(clima[sk] || {}); if (sh.checked) sc2.shift = 1; else delete sc2.shift; putC(sk, sc2); renderClima(); return; }
+    var c = e.target.closest('[data-corr]'); if (!c) return; var k = c.dataset.corr, cc = clone(clima[k] || {}); if (c.checked) cc.corr = 1; else delete cc.corr; putC(k, cc); renderClima(); });
   $('cList').addEventListener('click', function(e){ var b = e.target.closest('[data-ct]'); if (!b) return; pendingWx = true; location.hash = 't-' + b.dataset.ct; });
   function bkData(){ return { app: 'Glycine Lab', versao: 1, exportado: new Date().toISOString(), safras: safras, projetos: projetos, areas: areas, talhoes: allT, clima: clima, prods: prods }; }
   $('bkExp').addEventListener('click', function(){
@@ -7128,7 +7518,8 @@ function run(inp){
         var w = WD[new Date(x.ms).getUTCDay()];
         if (x.none) return '<tr class="rhn"><td>' + fdt(x.ms) + ' <small>' + w + '</small></td><td>—</td><td>sem dados</td><td></td></tr>';
         return '<tr class="' + (x.src === 'p' ? 'rhp' : x.acc == null ? 'rhn' : '') + '"><td>' + fdt(x.ms) + ' <small>' + w + '</small></td><td><b>' + fmt(x.mm, x.mm < 10 ? 1 : 0) + '</b> mm</td><td>' + SRC[x.src]
-          + (x.src === 'p' && x.om != null ? '<br><small>Open-Meteo marcou ' + fmt(x.om, 1) + '</small>' : '') + (x.src === 'p' && pt[x.k] ? '<br><small>lançado ' + whenTxt(pt[x.k]) + '</small>' : '') + '</td><td>' + (x.acc != null ? fmt(x.acc, 0) : '') + '</td></tr>'; }).join('') + '</tbody></table>'
+          + (x.src === 'p' && x.om != null ? '<br><small>Open-Meteo marcou ' + fmt(x.om, 1) + '</small>' : '') + (x.src === 'p' && pt[x.k] ? '<br><small>lançado ' + whenTxt(pt[x.k]) + '</small>' : '')
+          + (x.src === 'p' && !safraFechada(curSafra) ? '<br><button type="button" class="vedit" data-rhdel="' + esc(x.k) + '">Apagar leitura</button>' : '') + '</td><td>' + (x.acc != null ? fmt(x.acc, 0) : '') + '</td></tr>'; }).join('') + '</tbody></table>'
       : '<p class="cs">Nenhum dia neste filtro.</p>';
   }
   $('openRainH').addEventListener('click', function(){ rhF = 'all'; document.querySelectorAll('#rhF [data-rhf]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.rhf === 'all')); }); renderRainH(); $('dlgRainH').hidden = false; });
