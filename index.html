@@ -694,6 +694,9 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 .vmb .bar.na i{background:repeating-linear-gradient(90deg,#9db88f 0 5px,transparent 5px 9px)}.v3d{justify-self:start;min-height:36px;padding:0 14px;font-size:13px}
 .vstrip{overflow-x:auto}.vstrip svg{display:block;min-width:330px}.vleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.vleg i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1px solid #999}
 #v3c{display:block;width:100%;height:min(62vh,440px);touch-action:none;border-radius:12px;background:var(--track)}
+.arow-plan{border:1px dashed var(--warn,#f2902f);background:rgba(242,144,47,.06)}
+.arow-plan .atrack{opacity:.45}
+.aplant{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(242,144,47,.18);color:var(--warn,#f2902f);margin-left:6px;white-space:nowrap;display:inline-block;vertical-align:1px}
 .mpmed{margin:6px 0 2px;padding:9px 11px;border-radius:12px;background:var(--surface2,rgba(127,127,127,.12));border:1px solid var(--line,rgba(127,127,127,.25))}
 .mpocbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mpocbar .btn{min-height:38px;padding:0 12px;font-size:13px}
 .mpimg{font-size:12px;color:var(--muted);margin:6px 0 2px}.mpimg b{color:var(--text);font-weight:600}
@@ -767,7 +770,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 93</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 94</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1042,7 +1045,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v93</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v94</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1132,7 +1135,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 93 · 25/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 94 · 25/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1304,6 +1307,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
     <button type="button" class="btn ghost" id="openOc" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ocorrências</button>
     <button type="button" class="btn ghost" id="openRet" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Curva de retenção e tensiômetro</button>
+    <button type="button" class="btn ghost" id="planT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
     <button type="button" class="btn ghost" id="snapT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
     <div class="hint" id="snapTH" style="margin-top:4px"></div>
     <button type="button" class="btn ghost" id="openFs" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Pragas e doenças</button>
@@ -3105,7 +3109,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 93;
+  var APPV = 94;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3259,7 +3263,7 @@ function run(inp){
     var r = run(state);
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
-    try { snapTUI(); } catch(e){}
+    try { snapTUI(); planTUI(); } catch(e){}
     var curPl = cur ? areaPl(cur) : 0;
     $('totSc').textContent = cur ? fmt(r.yield*curPl,0)+' sc em '+fmt(curPl,1)+' ha'+(Math.abs(curPl-(+cur.area||0))>0.01 ? ' de soja ('+fmt(+cur.area||0,1)+' ha de gleba)' : '') : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
@@ -4373,6 +4377,7 @@ function run(inp){
   });
   $('openRet').addEventListener('click', retOpen);
   $('snapT').addEventListener('click', snapT1);
+  $('planT').addEventListener('click', planT1);
   $('retX').addEventListener('click', function(){ $('dlgRet').hidden = true; });
   $('fRet').addEventListener('submit', function(e){ e.preventDefault(); });
   $('retTab').addEventListener('click', function(e){
@@ -4644,6 +4649,24 @@ function run(inp){
       b.textContent = 'Congelar a projeção deste talhão';
       h.textContent = 'Guarda a produtividade projetada de hoje para comparar com a colheita no fim da safra. Faça uma vez, quando o talhão estiver com os dados certos.';
     }
+  }
+  // Marcar/desmarcar "ainda não plantado" sem abrir o formulário — em janeiro isso vai ser usado
+  // toda semana, conforme as áreas forem entrando.
+  function planTUI(){
+    var b = $('planT'), t = talhoes[curId]; if (!b || !t) return;
+    b.textContent = t.plan ? 'Marcar como plantado' : 'Marcar como ainda não plantado';
+  }
+  function planT1(){
+    var t = talhoes[curId]; if (!t) return;
+    var u = clone(t);
+    if (u.plan){
+      delete u.plan;
+      if (!confirm('Marcar ' + t.nome + ' como plantado? A data de semeadura continua a do cadastro (' + fdt(DAY0 + ((t.inputs || {}).sow || 0) * 864e5) + '). Se não for essa, corrija no formulário antes de congelar.')) return;
+    } else {
+      if (u.snap && !confirm('Este talhão tem projeção congelada. Marcando como não plantado ele sai das contas e do relatório. Continuar?')) return;
+      u.plan = 1;
+    }
+    u.atualizado = new Date().toISOString(); putT(curId, u); render();
   }
   function snapT1(){
     var t = talhoes[curId]; if (!t || t.plan) return;
@@ -5088,10 +5111,13 @@ function run(inp){
     });
     var items;
     if (andBy === 'talhao'){
-      items = rows.map(function(x){ return { key: x.id, link: 't-'+x.id, t: x.nome, m: shortV(x.vi)+' · '+fmt(x.a,1)+' ha', pct: x.pct, y: x.y, ret: x.ret, sc: x.y*x.a,
-        si: x.phase === 'curso' ? x.st : x.phase === 'fim' ? 10 : -1,
-        stage: x.phase === 'antes' ? '—' : x.phase === 'fim' ? 'Fim' : STAGES[x.st].k,
-        fs: x.phase === 'antes' ? (x.sowT.indexOf('andamento') === 0 ? 'semeadura '+x.sowT : 'semeadura em '+x.sowT) : x.phase === 'fim' ? 'colhida ~'+fdt(x.harv) : 'dia '+fmt(Math.floor(x.das)+1)+' de '+fmt(Math.round(x.cyc))+' · colheita ~'+fdt(x.harv) }; });
+      items = rows.map(function(x){ var tp = talhoes[x.id], pl = !!(tp && tp.plan);
+        return { key: x.id, link: 't-'+x.id, t: x.nome, plan: pl, m: shortV(x.vi)+' · '+fmt(x.a,1)+' ha', pct: pl ? 0 : x.pct, y: x.y, ret: x.ret, sc: x.y*x.a,
+        si: pl ? -1 : (x.phase === 'curso' ? x.st : x.phase === 'fim' ? 10 : -1),
+        stage: pl ? 'a semear' : (x.phase === 'antes' ? '—' : x.phase === 'fim' ? 'Fim' : STAGES[x.st].k),
+        fs: pl ? (function(){ var sm = DAY0 + ((talhoes[x.id].inputs || {}).sow || 0) * 864e5;
+            return sm < isoToMs(state.today) ? 'ainda não semeado · data do cadastro (' + fdt(sm) + ') já passou' : 'ainda não semeado · previsto ~' + fdt(sm); })()
+          : x.phase === 'antes' ? (x.sowT.indexOf('andamento') === 0 ? 'semeadura '+x.sowT : 'semeadura em '+x.sowT) : x.phase === 'fim' ? 'colhida ~'+fdt(x.harv) : 'dia '+fmt(Math.floor(x.das)+1)+' de '+fmt(Math.round(x.cyc))+' · colheita ~'+fdt(x.harv) }; });
     } else {
       var g = {}, byA = andBy === 'area';
       rows.forEach(function(x){ var k = byA ? projOf(talhoes[x.id]) : x.vi; (g[k] = g[k] || []).push(x); });
@@ -5114,10 +5140,10 @@ function run(inp){
     $(P+'andList').innerHTML = items.map(function(x, i){
       var prod = andSort === 'prod', lv = lvl(x.ret);
       var inner = '<span class="apos">'+(i+1)+'º</span>' + (x.si >= 0 ? '<span class="aico">'+icoSvg(ST_ICO[x.si])+'</span>' : '')
-        + '<span class="amain"><span class="ahead"><b>'+esc(x.t)+'</b><span class="aval num">'+(prod ? fmt(x.y,1)+' <small>sc/ha</small>' : esc(x.stage))+'</span></span>'
+        + '<span class="amain"><span class="ahead"><b>'+esc(x.t)+'</b>'+(x.plan ? '<span class="aplant">a plantar</span>' : '')+'<span class="aval num">'+(prod ? fmt(x.y,1)+' <small>sc/ha</small>' : esc(x.stage))+'</span></span>'
         + '<span class="atrack'+(prod ? ' state-'+lv : '')+'"><i style="width:'+((prod ? Math.max(0,Math.min(100,x.ret)) : x.pct*100).toFixed(1))+'%"></i></span>'
         + '<small class="cmeta">'+esc(x.m)+' · '+(prod ? fmt(x.ret,0)+'% do potencial · '+fmt(x.sc,0)+' sc' : esc(x.fs))+'</small></span>';
-      return x.link ? '<a class="arow" href="#'+x.link+'">'+inner+'</a>' : '<div class="arow">'+inner+'</div>';
+      return x.link ? '<a class="arow'+(x.plan ? ' arow-plan' : '')+'" href="#'+x.link+'">'+inner+'</a>' : '<div class="arow">'+inner+'</div>';
     }).join('');
   }
   Array.prototype.forEach.call($('andBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderProject(); }); });
