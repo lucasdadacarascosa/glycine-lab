@@ -3,7 +3,7 @@
 // Bibliotecas externas (Firebase, fontes, Three.js): cache próprio 'gl-lib', que NÃO é apagado quando o app
 // atualiza de versão. Sem isso, toda atualização deixava o app sem as bibliotecas até a próxima abertura com
 // sinal, e offline ele abria sem conseguir ler os dados. Firestore cuida dos próprios dados offline.
-const V = 'gl-v92';
+const V = 'gl-v93';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 const LIB = [
   'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',

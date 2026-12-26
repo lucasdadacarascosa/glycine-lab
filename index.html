@@ -767,7 +767,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 92</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 93</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1042,7 +1042,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v92</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v93</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1132,7 +1132,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 92 · 25/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 93 · 25/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1304,6 +1304,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
     <button type="button" class="btn ghost" id="openOc" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ocorrências</button>
     <button type="button" class="btn ghost" id="openRet" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Curva de retenção e tensiômetro</button>
+    <button type="button" class="btn ghost" id="snapT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
+    <div class="hint" id="snapTH" style="margin-top:4px"></div>
     <button type="button" class="btn ghost" id="openFs" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Pragas e doenças</button>
     <button type="button" class="btn ghost" id="openT3" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ver lavoura em 3D</button>
     <button type="button" class="btn ghost" id="openHarv" style="min-height:48px;font-size:15px;margin-top:8px;width:100%">Registrar colheita</button>
@@ -3103,7 +3105,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 92;
+  var APPV = 93;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3257,6 +3259,7 @@ function run(inp){
     var r = run(state);
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
+    try { snapTUI(); } catch(e){}
     var curPl = cur ? areaPl(cur) : 0;
     $('totSc').textContent = cur ? fmt(r.yield*curPl,0)+' sc em '+fmt(curPl,1)+' ha'+(Math.abs(curPl-(+cur.area||0))>0.01 ? ' de soja ('+fmt(+cur.area||0,1)+' ha de gleba)' : '') : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
@@ -4369,6 +4372,7 @@ function run(inp){
     putC(k, cc); render(); if ($('openRainH')) $('openRainH').click();
   });
   $('openRet').addEventListener('click', retOpen);
+  $('snapT').addEventListener('click', snapT1);
   $('retX').addEventListener('click', function(){ $('dlgRet').hidden = true; });
   $('fRet').addEventListener('submit', function(e){ e.preventDefault(); });
   $('retTab').addEventListener('click', function(e){
@@ -4625,6 +4629,29 @@ function run(inp){
       + '<div class="cs fsnota" style="margin-top:6px">Guarda a produtividade projetada de hoje para cada talhão. No fim da safra o relatório compara a colheita contra esse número, e não contra o modelo já alterado. Congele uma vez por talhão: refazer apaga a previsão anterior e tira o sentido da comparação.</div>'
       + '<div class="hrow" style="margin-top:10px"><button type="button" class="btn" id="snapGo">' + (livres ? 'Congelar os ' + livres + ' que faltam' : 'Recongelar todos') + '</button>'
       + (fix.length ? '<button type="button" class="btn ghost" id="snapClr">Limpar</button>' : '') + '</div></div>';
+  }
+  // Congelamento de um talhão só: cada área entra no plantio em data diferente,
+  // e a projeção guardada tem que ser a do dia em que ela foi feita.
+  function snapTUI(){
+    var b = $('snapT'), h = $('snapTH'), t = talhoes[curId];
+    if (!b || !t) return;
+    if (t.plan){ b.hidden = true; h.hidden = true; return; }
+    b.hidden = false; h.hidden = false;
+    if (t.snap){
+      b.textContent = 'Refazer a projeção congelada';
+      h.innerHTML = 'Congelada em <b>' + fdt(isoToMs(t.snap.d)) + '</b> com <b>' + fmt(t.snap.sc, 1) + ' sc/ha</b>. É contra esse número que a colheita vai ser comparada.';
+    } else {
+      b.textContent = 'Congelar a projeção deste talhão';
+      h.textContent = 'Guarda a produtividade projetada de hoje para comparar com a colheita no fim da safra. Faça uma vez, quando o talhão estiver com os dados certos.';
+    }
+  }
+  function snapT1(){
+    var t = talhoes[curId]; if (!t || t.plan) return;
+    if (t.snap && !confirm('Já existe projeção congelada em ' + fdt(isoToMs(t.snap.d)) + ' com ' + fmt(t.snap.sc, 1) + ' sc/ha. Refazer apaga a anterior e tira o sentido da comparação. Continuar?')) return;
+    var y = null; try { y = evalT(t).r.yield; } catch(e){}
+    if (y == null) return;
+    var u = clone(t); u.snap = { d: state.today, sc: Math.round(y * 10) / 10, ver: APPV };
+    u.atualizado = new Date().toISOString(); putT(curId, u); render();
   }
   function snapDo(todos){
     var ks = snapIds().filter(function(k){ return todos || !talhoes[k].snap; }), n = 0;
