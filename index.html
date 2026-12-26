@@ -770,7 +770,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 94</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 95</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -913,6 +913,10 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <div id="fsIBody"></div>
 </div></div>
 
+<div class="dlg" id="dlgTraj" hidden><div class="dbox hbox" role="dialog" aria-labelledby="trajT">
+  <div class="hhead"><h2 id="trajT">Trajetória do potencial</h2><button type="button" class="btn ghost" id="trajX">Fechar</button></div>
+  <div id="trajBody"></div>
+</div></div>
 <div class="dlg" id="dlgRet" hidden><form class="dbox hbox" id="fRet">
   <div class="hhead"><h2>Curva de retenção e tensiômetro</h2><button type="button" class="btn ghost" id="retX">Fechar</button></div>
   <p class="cs" id="retSub"></p>
@@ -1045,7 +1049,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v94</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v95</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1135,7 +1139,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 94 · 25/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 95 · 26/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1307,6 +1311,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     <button type="button" class="btn ghost" id="openRainH" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Histórico de chuva</button>
     <button type="button" class="btn ghost" id="openOc" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Ocorrências</button>
     <button type="button" class="btn ghost" id="openRet" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Curva de retenção e tensiômetro</button>
+    <button type="button" class="btn ghost" id="openTraj" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Trajetória do potencial</button>
     <button type="button" class="btn ghost" id="planT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
     <button type="button" class="btn ghost" id="snapT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
     <div class="hint" id="snapTH" style="margin-top:4px"></div>
@@ -3109,7 +3114,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 94;
+  var APPV = 95;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -4378,6 +4383,8 @@ function run(inp){
   $('openRet').addEventListener('click', retOpen);
   $('snapT').addEventListener('click', snapT1);
   $('planT').addEventListener('click', planT1);
+  $('openTraj').addEventListener('click', trajOpen);
+  $('trajX').addEventListener('click', function(){ $('dlgTraj').hidden = true; });
   $('retX').addEventListener('click', function(){ $('dlgRet').hidden = true; });
   $('fRet').addEventListener('submit', function(e){ e.preventDefault(); });
   $('retTab').addEventListener('click', function(e){
@@ -4667,6 +4674,94 @@ function run(inp){
       u.plan = 1;
     }
     u.atualizado = new Date().toISOString(); putT(curId, u); render();
+  }
+  // ===== Trajetória do potencial =====
+  // Grava um ponto quando o estádio muda, e também se passaram 7 dias desde o último.
+  // Adensa sozinho nas fases longas (R5) e fica ralo nas curtas. Silencioso: não avisa nada.
+  var TRAJ_MAX = 48;
+  function trajL(r){
+    var l = r.loss || {};
+    return { agua: +(l.agua || 0), calor: +(l.clima || 0), solo: +((l.compact || 0) + (l.prep || 0)),
+      nutri: +((l.fert || 0) + (l.nutri || 0)), mato: +(l.mato || 0), pop: +(l.pop || 0),
+      praga: +(l.praga || 0), mei: +(l.meiosi || 0) };
+  }
+  function trajTick(){
+    var hoje = state.today, hojeMs = isoToMs(hoje), n = 0;
+    Object.keys(talhoes).forEach(function(k){
+      var t = talhoes[k];
+      if (t.plan || t.colheita) return;
+      var e; try { e = evalT(t); } catch(err){ return; }
+      if (!e || !e.r || e.r.yield == null) return;
+      if (e.dv && e.dv.phase === 'antes') return;
+      var tr = t.traj || [], ult = tr.length ? tr[tr.length - 1] : null;
+      var st = e.s.stage;
+      if (ult){
+        var dias = Math.round((hojeMs - isoToMs(ult.d)) / 864e5);
+        if (ult.st === st && dias < 7) return;
+        if (dias < 1) return;
+      }
+      var u = clone(t);
+      u.traj = (u.traj || []).concat([{ d: hoje, st: st, sc: Math.round(e.r.yield * 10) / 10, L: trajL(e.r) }]);
+      if (u.traj.length > TRAJ_MAX) u.traj = u.traj.slice(-TRAJ_MAX);
+      putT(k, u); n++;
+    });
+    return n;
+  }
+  // Gráfico simples: linha do potencial no tempo, com marca onde o estádio mudou.
+  function trajSVG(tr){
+    if (tr.length < 2) return '';
+    var W = 320, H = 130, pl = 34, pr = 8, pt = 10, pb = 20;
+    var xs = tr.map(function(p){ return isoToMs(p.d); });
+    var x0 = xs[0], x1 = xs[xs.length - 1] || x0 + 1;
+    var ys = tr.map(function(p){ return p.sc; });
+    var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    if (ymax - ymin < 2){ ymax += 1; ymin -= 1; }
+    var px = function(ms){ return pl + (W - pl - pr) * (x1 > x0 ? (ms - x0) / (x1 - x0) : 0.5); };
+    var py = function(v){ return pt + (H - pt - pb) * (1 - (v - ymin) / (ymax - ymin)); };
+    var d = tr.map(function(p, i){ return (i ? 'L' : 'M') + px(isoToMs(p.d)).toFixed(1) + ' ' + py(p.sc).toFixed(1); }).join(' ');
+    var pts = tr.map(function(p, i){
+      var mudou = i > 0 && tr[i - 1].st !== p.st;
+      return '<circle cx="' + px(isoToMs(p.d)).toFixed(1) + '" cy="' + py(p.sc).toFixed(1) + '" r="' + (mudou ? 3.6 : 2.2) + '" fill="' + (mudou ? '#f2902f' : 'var(--accent,#2f6b25)') + '"/>'
+        + (mudou ? '<text x="' + px(isoToMs(p.d)).toFixed(1) + '" y="' + (H - 6) + '" font-size="9" fill="currentColor" opacity=".7" text-anchor="middle">' + esc(STAGES[p.st].k) + '</text>' : '');
+    }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="Trajetória do potencial">'
+      + '<line x1="' + pl + '" y1="' + py(ymax).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + py(ymax).toFixed(1) + '" stroke="currentColor" opacity=".12"/>'
+      + '<line x1="' + pl + '" y1="' + py(ymin).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + py(ymin).toFixed(1) + '" stroke="currentColor" opacity=".12"/>'
+      + '<text x="4" y="' + (py(ymax) + 3).toFixed(1) + '" font-size="9" fill="currentColor" opacity=".6">' + fmt(ymax, 0) + '</text>'
+      + '<text x="4" y="' + (py(ymin) + 3).toFixed(1) + '" font-size="9" fill="currentColor" opacity=".6">' + fmt(ymin, 0) + '</text>'
+      + '<path d="' + d + '" fill="none" stroke="var(--accent,#2f6b25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+      + pts + '</svg>';
+  }
+  function trajOpen(){
+    var t = talhoes[curId]; if (!t) return;
+    var tr = (t.traj || []).slice();
+    var box = $('trajBody');
+    if (tr.length < 2){
+      box.innerHTML = '<div class="cs">Ainda não há pontos suficientes. O app grava um a cada mudança de estádio e, dentro das fases longas, a cada sete dias. Com um ciclo em curso, a linha aparece em alguns dias.</div>';
+    } else {
+      var TNL2 = { agua: 'água', calor: 'calor', solo: 'solo', nutri: 'nutrição', mato: 'daninhas', pop: 'estande', praga: 'sanidade', mei: 'Meiosi' };
+      var h = trajSVG(tr);
+      var p0 = tr[0], pN = tr[tr.length - 1];
+      h += '<div class="fsnum" style="margin-top:8px"><span>de <b>' + fmt(p0.sc, 1) + ' sc/ha</b> em ' + fdt(isoToMs(p0.d)) + ' (' + esc(STAGES[p0.st].k) + ')</span>'
+        + '<span>para <b>' + fmt(pN.sc, 1) + ' sc/ha</b> em ' + fdt(isoToMs(pN.d)) + ' (' + esc(STAGES[pN.st].k) + ')</span>'
+        + '<span class="aplon">' + (pN.sc >= p0.sc ? '+' : '') + fmt(pN.sc - p0.sc, 1) + ' sc/ha</span></div>';
+      h += '<div class="ocl" style="margin-top:12px">Intervalo a intervalo</div>';
+      for (var i = tr.length - 1; i > 0; i--){
+        var a = tr[i - 1], b2 = tr[i], dif = b2.sc - a.sc;
+        var sub = [];
+        Object.keys(TNL2).forEach(function(kk){
+          var d2 = (b2.L && b2.L[kk] != null ? b2.L[kk] : 0) - (a.L && a.L[kk] != null ? a.L[kk] : 0);
+          if (Math.abs(d2) >= 0.1) sub.push(TNL2[kk] + ' ' + (d2 > 0 ? '+' : '') + fmt(d2, 1));
+        });
+        h += '<div class="aplr"><div class="aplh"><b>' + fdt(isoToMs(a.d)) + ' → ' + fdt(isoToMs(b2.d)) + '</b>'
+          + '<span class="cs">' + esc(STAGES[a.st].k) + (a.st !== b2.st ? ' → ' + esc(STAGES[b2.st].k) : '') + '</span></div>'
+          + '<div class="fsnum"><span>potencial <b>' + (dif >= 0 ? '+' : '') + fmt(dif, 1) + ' sc/ha</b></span>'
+          + (sub.length ? '<span class="cs">perdas: ' + esc(sub.join(' · ')) + '</span>' : '<span class="cs">sem mudança nas perdas</span>') + '</div></div>';
+      }
+      h += '<div class="cs fsnota" style="margin-top:10px">A diferença entre dois pontos é <b>quanto a projeção mudou naquele intervalo</b>, não a perda isolada daquele estádio: dentro de uma fase os fatores se multiplicam e o teto muda junto. As perdas vêm em pontos percentuais do teto.</div>';
+      box.innerHTML = h;
+    }
+    $('dlgTraj').hidden = false;
   }
   function snapT1(){
     var t = talhoes[curId]; if (!t || t.plan) return;
@@ -6692,7 +6787,7 @@ function run(inp){
     }
     $('dlgS').hidden = true; setSafra(y); renderSafras();
   });
-  function renderGAnd(){ $('mkToast').hidden = true; try { colCard(); } catch(e){} try { janCard(); } catch(e){} try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
+  function renderGAnd(){ $('mkToast').hidden = true; try { trajTick(); } catch(e){} try { colCard(); } catch(e){} try { janCard(); } catch(e){} try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
 
   // ===== Chuva dos pluviômetros em lote (checklist por local de clima) =====
   // c.pt[data] = quando a leitura daquela data foi gravada (para avisar antes de substituir)
