@@ -767,7 +767,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 91</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 92</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1042,7 +1042,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v91</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v92</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1092,6 +1092,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <div class="cauto"><span id="cAutoTx">A Open-Meteo atualiza sozinha ao abrir o app com internet.</span><button type="button" class="wup" id="cNow">Atualizar agora</button></div>
   <div class="rstat" id="cRainSt" hidden></div>
   <button type="button" class="btn" data-rain="1" style="width:100%;min-height:48px;margin:4px 0 12px">Lançar chuva dos pluviômetros</button>
+  <input id="cBusca" type="search" placeholder="Buscar área ou fazenda" autocomplete="off" style="width:100%;margin:0 0 10px">
   <div class="clist" id="cList"></div>
   <p class="note" style="margin-top:14px">O clima é buscado sozinho e vale para todos os talhões a até 2 km uns dos outros. Importe de novo de tempos em tempos (a cada visita ou uma vez por semana) para trazer a chuva que caiu e a previsão nova.</p>
 </div>
@@ -1131,7 +1132,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 91 · 25/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 92 · 25/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3102,7 +3103,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 91;
+  var APPV = 92;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -6741,6 +6742,7 @@ function run(inp){
   }
   $('cNow').addEventListener('click', function(){ autoTry = {}; $('cAutoTx').textContent = 'Buscando a Open-Meteo…'; autoWx(null, function(n){ $('cAutoTx').textContent = 'Atualizado agora (' + n + (n === 1 ? ' local' : ' locais') + ').'; renderClima(); }, true);
     setTimeout(function(){ if (/Buscando/.test($('cAutoTx').textContent)) $('cAutoTx').textContent = navigator.onLine === false ? 'Sem internet agora: tente de novo com conexão.' : 'A Open-Meteo não respondeu; tente de novo em instantes.'; }, 12000); });
+  var CBUSCA = '';
   function renderClima(){
     try { var hs = safraFechada(curSafra) ? '' : rainStatusHTML(); $('cRainSt').innerHTML = hs; $('cRainSt').hidden = !hs; } catch(e){ $('cRainSt').hidden = true; }
     autoWx(null, function(n){ if (!$('viewClima').hidden) renderClima(); });
@@ -6750,9 +6752,15 @@ function run(inp){
       var gs = {}, ord = [];
       tids.forEach(function(k){ var g = wxKey(k); if (!gs[g]){ gs[g] = []; ord.push(g); } gs[g].push(k); });
       ord.forEach(function(g){ var ts = gs[g], nm = ts.length > 1 ? ts.map(function(k){ return talhoes[k].nome; }).join(', ') : talhoes[ts[0]].nome;
+        if (CBUSCA){
+          // busca por talhão, fazenda e cultivar — é por esses três nomes que se procura uma área
+          var vs = ts.map(function(k){ var vi = (talhoes[k].inputs || {}).vari; return VARIETIES[vi] ? VARIETIES[vi].nome : ''; }).join(' ');
+          if ((nm + ' ' + pn + ' ' + vs).toLowerCase().indexOf(CBUSCA) < 0) return;
+        }
         html.push(cCard(nm, pn+' · '+(ts.length > 1 ? ts.length+' talhões vizinhos, mesmo clima' : 'talhão'), ts[0], ts.length > 1 ? ts : null)); });
     });
-    $('cList').innerHTML = html.length ? html.join('') : '<div class="empty"><p>Cadastre uma área ou talhão para importar o clima.</p></div>';
+    $('cList').innerHTML = html.length ? html.join('')
+      : '<div class="empty"><p>' + (CBUSCA ? 'Nenhuma área com “' + esc(CBUSCA) + '”.' : 'Cadastre uma área ou talhão para importar o clima.') + '</p></div>';
   }
   // Chuva acumulada no ciclo: da semeadura até hoje; fecha na colheita (ou no encerramento da safra)
   function rainCycle(tid){
@@ -6870,6 +6878,9 @@ function run(inp){
       + '<div class="cs" style="margin-top:6px">A leitura da vizinha entra só nos dias em que esta área não tem leitura própria'
       + (own ? ' — hoje são ' + own + ' dias com leitura aqui, que continuam valendo' : '') + '. O fator multiplica o valor: 1 copia igual, 0,8 desconta 20%. Dia espelhado não entra no aprendizado do viés.</div></details>';
   }
+  $('cBusca').addEventListener('input', function(e){
+    CBUSCA = String(e.target.value || '').trim().toLowerCase(); renderClima();
+  });
   $('cList').addEventListener('click', function(e){
     var pc = e.target.closest('[data-pclr]'); if (!pc) return;
     var pk = pc.dataset.pclr, pcc = clone(clima[pk] || {}), qn = Object.keys(pcc.p || {}).length;
