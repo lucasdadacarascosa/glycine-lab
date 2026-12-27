@@ -770,7 +770,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 98</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 99</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -927,6 +927,15 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <label class="fl" style="margin-top:10px">Entra na conta da soja?</label>
   <div class="chips" id="subProd"><button type="button" class="chip" data-sp="1">Sim, é área plantada</button><button type="button" class="chip" data-sp="0">Não, desconta da gleba</button></div>
   <div class="cs" id="subProdH" style="margin-top:4px"></div>
+  <div class="ocl" style="margin-top:12px">Largura da faixa</div>
+  <div class="hrow"><input id="subLarg" type="number" step="0.5" min="1" style="flex:1" placeholder="metros"><button type="button" class="vedit" id="subLargB">Ajustar</button></div>
+  <div class="cs" id="subLargH" style="margin-top:4px"></div>
+  <div class="ocl" style="margin-top:12px">Repetir a faixa</div>
+  <div class="cs">Copia esta faixa na perpendicular, para cobrir as demais de uma vez.</div>
+  <div class="hrow" style="margin-top:6px"><input id="subRepN" type="number" min="1" max="40" style="flex:1" placeholder="quantas cópias"><input id="subRepD" type="number" min="1" step="1" style="flex:1" placeholder="passo, centro a centro (m)"></div>
+  <div class="chips" id="subRepL" style="margin-top:6px"><button type="button" class="chip on" data-srl="1">Para um lado</button><button type="button" class="chip" data-srl="-1">Para o outro</button><button type="button" class="chip" data-srl="2">Para os dois</button></div>
+  <div class="cs" id="subRepH" style="margin-top:4px"></div>
+  <button type="button" class="vedit" id="subRepB" style="margin-top:6px">Criar as faixas</button>
   <label class="fl" for="subObs" style="margin-top:10px">Observação</label>
   <textarea id="subObs" rows="2" maxlength="180" placeholder="ex.: área inutilizada para a nossa produção"></textarea>
   <div class="hrow" style="margin-top:12px"><button type="button" class="btn" id="subSalvar">Salvar</button><button type="button" class="vedit" id="subRem">Remover sub-área</button></div>
@@ -1063,7 +1072,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v98</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v99</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1153,7 +1162,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 98 · 27/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 99 · 27/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2728,10 +2737,70 @@ function run(inp){
   var SUB_PROD0 = { soja: true };
   function subProd(o){ return o.prod != null ? !!o.prod : !!SUB_PROD0[o.tp]; }
   function perimM(P){ var s = 0; for (var i = 0; i < P.length; i++){ var a = P[i], b = P[(i + 1) % P.length]; s += kmBetween({ lat: a[0], lon: a[1] }, { lat: b[0], lon: b[1] }); } return s * 1000; }
+  function llM(P){
+    var n = P.length, la0 = 0, lo0 = 0;
+    P.forEach(function(p){ la0 += p[0]; lo0 += p[1]; }); la0 /= n; lo0 /= n;
+    var ky = 111320, kx = 111320 * Math.cos(la0 * Math.PI / 180);
+    return { pts: P.map(function(p){ return [(p[1] - lo0) * kx, (p[0] - la0) * ky]; }), la0: la0, lo0: lo0, kx: kx, ky: ky };
+  }
+  function mLL(q, M){ return [M.la0 + q[1] / M.ky, M.lo0 + q[0] / M.kx]; }
+  // Eixo maior da faixa por componentes principais; v é a perpendicular, que é por onde a faixa se repete.
+  function faixaEixo(pts){
+    var n = pts.length, cx = 0, cy = 0;
+    pts.forEach(function(p){ cx += p[0]; cy += p[1]; }); cx /= n; cy /= n;
+    var sxx = 0, sxy = 0, syy = 0;
+    pts.forEach(function(p){ var dx = p[0] - cx, dy = p[1] - cy; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; });
+    var th = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+    var u = [Math.cos(th), Math.sin(th)], v = [-Math.sin(th), Math.cos(th)];
+    var pu = pts.map(function(p){ return (p[0] - cx) * u[0] + (p[1] - cy) * u[1]; });
+    var pv = pts.map(function(p){ return (p[0] - cx) * v[0] + (p[1] - cy) * v[1]; });
+    return { c: [cx, cy], u: u, v: v, comp: Math.max.apply(null, pu) - Math.min.apply(null, pu), larg: Math.max.apply(null, pv) - Math.min.apply(null, pv) };
+  }
+  function faixaLarg(o){ var I = subInfo(o); return I ? I.larg : 0; }
+  // Reescala a faixa na largura, mantendo o comprimento e o centro.
+  function faixaSetLarg(o, alvo){
+    var P = ptsOf(o.p), M = llM(P), E = faixaEixo(M.pts), atual = faixaLarg(o);
+    if (!(atual > 0.01) || !(alvo > 0)) return null;
+    var f = alvo / atual;
+    return M.pts.map(function(p){
+      var du = (p[0] - E.c[0]) * E.u[0] + (p[1] - E.c[1]) * E.u[1];
+      var dv = ((p[0] - E.c[0]) * E.v[0] + (p[1] - E.c[1]) * E.v[1]) * f;
+      var q = [E.c[0] + E.u[0] * du + E.v[0] * dv, E.c[1] + E.u[1] * du + E.v[1] * dv];
+      var ll = mLL(q, M); return { y: +ll[0].toFixed(6), x: +ll[1].toFixed(6) };
+    });
+  }
+  // Copia a faixa deslocando na perpendicular, de passo em passo.
+  function dentroDe(lat, lon, P){
+    var d = false;
+    for (var i = 0, j = P.length - 1; i < P.length; j = i++){
+      var yi = P[i][0], xi = P[i][1], yj = P[j][0], xj = P[j][1];
+      if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) d = !d;
+    }
+    return d;
+  }
+  function dentroDoTalhao(t, lat, lon){
+    var ps = tParts(t); if (!ps.length) return true;
+    for (var i = 0; i < ps.length; i++) if (dentroDe(lat, lon, ps[i])) return true;
+    return false;
+  }
+  function faixaRepetir(o, n, passo, lados){
+    var P = ptsOf(o.p), M = llM(P), E = faixaEixo(M.pts), out = [];
+    var ks = [];
+    if (lados === 2){ for (var i = 1; i <= n; i++){ ks.push(i); ks.push(-i); } ks = ks.slice(0, n); }
+    else { for (var j = 1; j <= n; j++) ks.push(j); }
+    ks.forEach(function(k){
+      out.push(M.pts.map(function(p){
+        var q = [p[0] + E.v[0] * passo * k, p[1] + E.v[1] * passo * k];
+        var ll = mLL(q, M); return { y: +ll[0].toFixed(6), x: +ll[1].toFixed(6) };
+      }));
+    });
+    return out;
+  }
   function subInfo(o){
     var P = ptsOf(o.p), pi = polyInfo(P); if (!pi) return null;
-    var per = perimM(P), meio = per / 2, larg = meio > 0 ? pi.ha * 10000 / meio : 0;
-    return { ha: pi.ha, per: per, larg: larg, fina: meio > 0 && larg < meio * 0.25, comp: meio };
+    var E = faixaEixo(llM(P).pts), comp = E.comp;
+    var larg = comp > 0 ? pi.ha * 10000 / comp : 0;
+    return { ha: pi.ha, per: perimM(P), larg: larg, comp: comp, fina: comp > 0 && larg < comp * 0.25 };
   }
   // Sub-áreas desenhadas no mapa. Desenhando faixas de soja, a útil é a soma delas;
   // desenhando o que não é soja (cana, carreador, APP), a útil é a gleba menos isso.
@@ -3163,7 +3232,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 98;
+  var APPV = 99;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3317,7 +3386,7 @@ function run(inp){
     var r = run(state);
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
-    try { snapTUI(); planTUI(); subUI(); } catch(e){}
+    try { snapTUI(); planTUI(); subUI(); setHeader(); } catch(e){}
     var curPl = cur ? areaPl(cur) : 0;
     $('totSc').textContent = cur ? fmt(r.yield*curPl,0)+' sc em '+fmt(curPl,1)+' ha'+(Math.abs(curPl-(+cur.area||0))>0.01 ? ' de soja ('+fmt(+cur.area||0,1)+' ha de gleba)' : '') : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
@@ -4454,6 +4523,53 @@ function run(inp){
     if (!u.sub.length) delete u.sub;
     u.atualizado = new Date().toISOString(); putT(curId, u); $('dlgSub').hidden = true; render();
   });
+  function subRepLado(){ var c = document.querySelector('#subRepL .chip.on'); return c ? +c.dataset.srl : 1; }
+  function subRepH(){
+    var t = talhoes[curId], el = $('subRepH'); if (!el) return;
+    var n = +$('subRepN').value || 0, d = +$('subRepD').value || 0;
+    if (!t || SUB_I < 0 || !n || !d){ el.textContent = 'O passo é do centro de uma faixa até o centro da seguinte: largura da cana mais a faixa de soja entre elas.'; return; }
+    var I = subInfo(t.sub[SUB_I]);
+    el.innerHTML = 'Vai criar <b>' + n + '</b> ' + (n === 1 ? 'faixa' : 'faixas') + ' de ' + fmt(I ? I.ha : 0, 2) + ' ha, somando <b>' + fmt((I ? I.ha : 0) * n, 2) + ' ha</b> além desta.';
+  }
+  $('subRepN').addEventListener('input', subRepH);
+  $('subRepD').addEventListener('input', subRepH);
+  $('subRepL').addEventListener('click', function(e){
+    var c = e.target.closest('[data-srl]'); if (!c) return;
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
+    c.classList.add('on');
+  });
+  $('subLargB').addEventListener('click', function(){
+    var t = talhoes[curId]; if (!t || SUB_I < 0) return;
+    var alvo = +$('subLarg').value || 0; if (!(alvo > 0)) return;
+    var np = faixaSetLarg(t.sub[SUB_I], alvo); if (!np) return;
+    var u = clone(t); u.sub[SUB_I].p = np; u.atualizado = new Date().toISOString(); putT(curId, u);
+    var I = subInfo(u.sub[SUB_I]);
+    $('subMed').innerHTML = I ? '<span>área <b>' + fmt(I.ha, 2) + ' ha</b></span><span>perímetro <b>' + subFmtM(I.per) + '</b></span><span>comprimento <b>' + subFmtM(I.comp) + '</b></span><span>largura média <b>' + fmt(I.larg, 1) + ' m</b></span>' : '';
+    $('subLargH').innerHTML = 'Largura ajustada para <b>' + fmt(alvo, 1) + ' m</b>: a faixa passou a ter ' + fmt(I ? I.ha : 0, 2) + ' ha.';
+    subRepH(); render();
+  });
+  $('subRepB').addEventListener('click', function(){
+    var t = talhoes[curId]; if (!t || SUB_I < 0) return;
+    var n = Math.min(40, Math.max(1, Math.round(+$('subRepN').value || 0)));
+    var d = +$('subRepD').value || 0;
+    if (!n || !(d > 0)){ alert('Preencha quantas cópias e o passo em metros.'); return; }
+    var base = t.sub[SUB_I];
+    var novas = faixaRepetir(base, n, d, subRepLado());
+    if (!novas.length) return;
+    var u = clone(t);
+    var fora = 0;
+    novas.forEach(function(p){
+      var o = { tp: base.tp, prod: subProd(base), p: p };
+      if (base.nome) o.nome = base.nome + ' ' + (u.sub.length + 1);
+      if (base.obs) o.obs = base.obs;
+      var ci = polyInfo(ptsOf(p));
+      if (ci && !dentroDoTalhao(u, ci.lat, ci.lon)) fora++;
+      u.sub.push(o);
+    });
+    u.atualizado = new Date().toISOString(); putT(curId, u);
+    $('dlgSub').hidden = true; render();
+    if (fora) setTimeout(function(){ alert(fora + (fora === 1 ? ' faixa caiu' : ' faixas caíram') + ' fora do contorno do talhão. Confira o passo e o lado, ou remova as que sobraram.'); }, 300);
+  });
   $('subTp').addEventListener('click', function(e){
     var c = e.target.closest('[data-stp]'); if (!c) return;
     Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
@@ -4755,6 +4871,9 @@ function run(inp){
     $('subObs').value = o.obs || '';
     $('subTp').innerHTML = Object.keys(SUB_NOME).map(function(k){ return '<button type="button" class="chip' + (k === o.tp ? ' on' : '') + '" data-stp="' + k + '">' + esc(SUB_NOME[k]) + '</button>'; }).join('');
     subProdUI(subProd(o));
+    $('subLarg').value = I ? Math.round(faixaLarg(o) * 10) / 10 : '';
+    $('subLargH').textContent = 'Reescala a faixa na largura, sem mexer no comprimento nem no centro.';
+    $('subRepN').value = ''; $('subRepD').value = ''; subRepH();
     $('dlgSub').hidden = false;
   }
   function subProdUI(v){
