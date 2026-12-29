@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 106</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 107</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v106</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v107</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 106 · 29/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 107 · 29/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3264,7 +3264,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 106;
+  var APPV = 107;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -5667,7 +5667,7 @@ function run(inp){
     Object.keys(talhoes).forEach(function(k){ var vi = +talhoes[k].inputs.vari; if (usedV.indexOf(vi) < 0) usedV.push(vi); });
     if (pFilt !== 'all' && usedV.indexOf(+pFilt) < 0) pFilt = 'all';
     $('pFilt').innerHTML = usedV.length > 1 ? [['all','Todas']].concat(usedV.sort(function(a, b){ return a - b; }).map(function(vi){ return [String(vi), shortV(vi)]; })).map(function(o){ return '<button type="button" data-f="'+o[0]+'" aria-pressed="'+(String(pFilt) === o[0])+'">'+esc(o[1])+'</button>'; }).join('') : '';
-    $('pCards').innerHTML = ids.map(function(pid){
+    var cardP = function(pid){
       var p = projData(pid), tids = talhoesOf(pid), o = tot(tids), ret = o.pot ? o.prod/o.pot*100 : 0;
       allA += o.area; allP += o.prod;
       var ar = areasOf(pid), nA = ar.filter(function(a){ return tids.some(function(k){ return talhoes[k].areaId === a; }); }).length;
@@ -5685,7 +5685,25 @@ function run(inp){
         + (tids.length ? '<span class="pr"><b class="num">'+fmt(o.area ? o.prod/o.area : 0,1)+'</b><span>sc/ha · '+fmt(ret,0)+'%</span></span>' : '')+'</a>'
         + (tids.length ? '<button type="button" class="pmapb" data-tomap="mapa-p-'+esc(pid)+'">'+MAPI+' Ver a fazenda no mapa</button><div class="tlist">'+rows.join('')+'</div>' : '<div class="pnone">Sem talhões ainda. Toque no nome da fazenda para cadastrar talhões.</div>')
         + '</div>';
-    }).join('') + (allA ? '<div class="pleg"><span><i style="background:var(--good)"></i>preservado</span><span><i style="background:var(--warn)"></i>atenção</span><span><i style="background:var(--crit)"></i>risco</span></div>' : '');
+    };
+    var gMapa = [], gSem = [], gFora = [];
+    ids.forEach(function(pid){
+      var tids = talhoesOf(pid);
+      if (tids.length && tids.every(function(k){ return talhoes[k].fora; })) gFora.push(pid);
+      else if (tids.some(function(k){ return !talhoes[k].fora && !tParts(talhoes[k]).length; })) gSem.push(pid);
+      else gMapa.push(pid);
+    });
+    var umGrupo = [gMapa, gSem, gFora].filter(function(g){ return g.length; }).length < 2;
+    var blocoP = function(tit, L, nota){
+      if (!L.length) return '';
+      var hb = L.reduce(function(a, pid){ return a + tot(talhoesOf(pid)).area; }, 0);
+      return (umGrupo ? '' : '<h2 class="fsh2">' + esc(tit) + ' · ' + L.length + ' · ' + fmt(hb, 1) + ' ha</h2>'
+        + (nota ? '<p class="note" style="margin:0 0 8px">' + nota + '</p>' : '')) + L.map(cardP).join('');
+    };
+    $('pCards').innerHTML = blocoP('Com contorno no mapa', gMapa, '')
+      + blocoP('Sem contorno', gSem, 'Têm talhão que aparece só como ponto no mapa. Abra o talhão e use Desenhar contorno, ou importe um KML.')
+      + blocoP('Fora desta safra', gFora, 'Guardadas, sem entrar em contas, alertas nem relatório.')
+      + (allA ? '<div class="pleg"><span><i style="background:var(--good)"></i>preservado</span><span><i style="background:var(--warn)"></i>atenção</span><span><i style="background:var(--crit)"></i>risco</span></div>' : '');
     $('pSum').textContent = ids.length+(ids.length === 1 ? ' fazenda' : ' fazendas')+(allA ? ' · '+fmt(allA,0)+' ha · '+fmt(allP,0)+' sc projetadas' : '');
   }
 
@@ -5743,7 +5761,26 @@ function run(inp){
       $('cards').innerHTML = '<div class="empty"><p>Nenhum talhão nesta fazenda. Cadastre o primeiro: localização, cultivar e semeadura. Para outro talhão parecido, abra um talhão e use Duplicar.</p><button type="button" class="btn" data-new="t">+ Talhão</button></div>';
       return;
     }
-    $('cards').innerHTML = '<div class="cards">'+ids.map(cardT).join('')+'</div>';
+    // Mesma lógica da aba Andamento: o que está em produção primeiro, o resto separado e no fim.
+    var comMapa = [], semMapa = [], fora = [];
+    ids.forEach(function(k){
+      var t = talhoes[k];
+      if (t.fora) fora.push(k);
+      else if (tParts(t).length) comMapa.push(k);
+      else semMapa.push(k);
+    });
+    var umSo = [comMapa, semMapa, fora].filter(function(g){ return g.length; }).length < 2;
+    function bloco(tit, L, nota){
+      if (!L.length) return '';
+      if (umSo) return '<div class="cards">' + L.map(cardT).join('') + '</div>';
+      var ha = L.reduce(function(a, k){ return a + (+talhoes[k].area || 0); }, 0);
+      return '<h2 class="fsh2">' + esc(tit) + ' · ' + L.length + ' · ' + fmt(ha, 1) + ' ha</h2>'
+        + (nota ? '<p class="note" style="margin:0 0 8px">' + nota + '</p>' : '')
+        + '<div class="cards">' + L.map(cardT).join('') + '</div>';
+    }
+    $('cards').innerHTML = bloco('Com contorno no mapa', comMapa, '')
+      + bloco('Sem contorno', semMapa, 'Aparecem como ponto no mapa. Abra o talhão e use Desenhar contorno, ou importe um KML.')
+      + bloco('Fora desta safra', fora, 'Guardados, sem entrar em contas, alertas nem relatório.');
   }
   $('cards').addEventListener('click', function(e){
     var el = e.target.closest('[data-id],[data-tog],[data-ae],[data-an],[data-new]'); if (!el) return;
