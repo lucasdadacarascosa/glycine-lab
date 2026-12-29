@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 108</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 111</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v108</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v111</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,10 +1176,13 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 108 · 29/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 111 · 29/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
+    <div class="ccard"><h2>Cadastro travado</h2><div class="cs">O cadastro guarda o que foi decidido para a safra: estande na emergência, variedade, data, solo, drenagem. Travado, ele só abre com confirmação e volta a travar ao salvar. O que acontece depois se registra em visitas, que seguem livres.</div>
+      <div id="lockTot" class="fsnum" style="margin-top:8px"></div>
+      <div class="sfoot"><button type="button" class="btn ghost" id="lockAll">Travar todos os talhões</button><button type="button" class="vedit" id="unlockAll">Destravar todos</button></div></div>
     <div class="ccard" id="bkCard"><h2>Backup dos dados</h2><div class="cs">Exporta todas as safras, fazendas, áreas, talhões, visitas, colheitas e clima num arquivo. Importar junta o arquivo aos dados atuais (registros com o mesmo código são substituídos pelos do arquivo). Também aceita a planilha da safra (.json): você escolhe qual talhão do app é cada linha.</div>
       <div class="sfoot"><button type="button" class="btn ghost" id="bkExp">Exportar backup</button><button type="button" class="btn ghost" id="bkImpB">Importar backup ou planilha</button><input type="file" id="bkImp" accept="application/json,.json" hidden></div><div class="cs" id="bkMsg" role="status"></div></div>
     <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
@@ -1304,7 +1307,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <label class="ck" style="margin-top:6px"><input type="checkbox" id="fVMed"> V% veio de análise de solo deste talhão</label>
   <div class="cs" id="fVMedH" style="margin-top:2px">Sem marcar, o app trata o V% como estimado e mostra uma faixa de incerteza na projeção.</div>
   <div class="hint" id="fPotHint" style="margin-top:-6px"></div>
-  <div class="frow"><label class="fl">Estande final (mil pl/ha)<input id="fPop" type="number" min="50" max="600" step="5" inputmode="numeric"></label><label class="fl">Falhas na linha (%)<input id="fFal" type="number" min="0" max="80" step="1" inputmode="numeric"></label></div>
+  <div class="hint">O estande com que a lavoura começou, distribuído por igual. Planta que morreu depois não se desconta aqui: isso vai em <b>visita</b>, com data e como as plantas sumiram, porque perder tarde e em reboleira custa muito mais que nascer com menos.</div>
+  <div class="frow"><label class="fl">Estande na emergência (mil pl/ha)<input id="fPop" type="number" min="50" max="600" step="5" inputmode="numeric"></label><label class="fl">Falhas na linha (%)<input id="fFal" type="number" min="0" max="80" step="1" inputmode="numeric"></label></div>
   <div class="hint" style="margin-top:-6px" id="fPopHint"></div>
   <label class="fl" id="fManL">Manejo e solo (ponto de partida)<select id="fMan"></select></label>
   <label class="fl">Área plantada com soja (ha)<input id="fAreaEf" type="number" inputmode="decimal" min="0" step="0.01" placeholder="igual à área total"></label>
@@ -1355,6 +1359,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     <div id="subBox" style="margin-top:10px"></div>
     <button type="button" class="btn ghost" id="openTraj" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">Trajetória do potencial</button>
     <button type="button" class="btn ghost" id="planT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
+    <button type="button" class="btn ghost" id="tLock" aria-pressed="false" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px">🔓 Destravado</button>
+    <div class="hint" id="tLockH" style="margin-top:4px"></div>
     <button type="button" class="btn ghost" id="foraT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
     <div class="hint" id="foraTH" style="margin-top:4px"></div>
     <button type="button" class="btn ghost" id="snapT" style="min-height:46px;width:100%;margin-top:8px;font-size:14.5px"></button>
@@ -3290,7 +3296,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 108;
+  var APPV = 111;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3444,7 +3450,7 @@ function run(inp){
     var r = run(state);
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
-    try { snapTUI(); planTUI(); subUI(); areaFichaUI(); setHeader(); } catch(e){}
+    try { snapTUI(); planTUI(); subUI(); areaFichaUI(); lockUI(); setHeader(); } catch(e){}
     var curPl = cur ? areaPl(cur) : 0;
     $('totSc').textContent = cur ? fmt(r.yield*curPl,0)+' sc em '+fmt(curPl,1)+' ha'+(Math.abs(curPl-(+cur.area||0))>0.01 ? ' de soja ('+fmt(+cur.area||0,1)+' ha de gleba)' : '') : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
@@ -3853,7 +3859,7 @@ function run(inp){
     if (ai) $('sheetArea').textContent = 'Solo, preparo, adubação, plantas daninhas e clima valem para a área '+areas[ai].nome+(sib.length ? ' e mudam junto '+(sib.length === 1 ? 'no outro talhão' : 'nos outros '+sib.length+' talhões')+' dela' : '')+'. Cultivar, semeadura, estande e potencial são só deste talhão.';
     var aPl = areaPl(t), difA = Math.abs(aPl - (+t.area || 0)) > 0.01;
     $('tMeta').textContent = (pd ? pd.nome+' · ' : '')+(ai ? areas[ai].nome+' · ' : '')+fmt(t.area,1)+' ha'+(difA ? ' ('+fmt(aPl,1)+' ha de soja)' : '')+' · '+fcoord(t)+(t.alt!=null && t.alt!=='' ? ' · '+fmt(+t.alt)+' m' : '');
-    $('toList').textContent = '← '+(pd ? pd.nome : 'Projeto');
+    $('toList').textContent = '← ' + (tFrom ? tFrom[1] : (pd ? pd.nome : 'Projeto'));
     renderVisits();
     // ao escolher a cultivar no projeto, o talhão mostra só as cultivares do projeto
     var allow = projCult(projOf(t)), kids = $('vari').children;
@@ -3878,8 +3884,20 @@ function run(inp){
     el.classList.add(dir > 0 ? 'vin-f' : dir < 0 ? 'vin-b' : 'vin-0');
     curView = view;
   }
+  // De onde o talhão foi aberto, para o botão de voltar devolver no mesmo lugar.
+  var VBACK = { viewAnd: ['andamento', 'Andamento'], viewSan: ['sanidade', 'Sanidade'], viewClima: ['clima', 'Clima'],
+    viewMapa: ['mapa', 'Mapa'], viewVar: ['variedades', 'Variedades'], viewCol: ['colheita', 'Colheita'], viewJan: ['plantio', 'Janela de plantio'] };
+  var tFrom = null;
   function openT(id){
+    if (!id) { location.hash = 'projetos'; return; }
+    // Talhão de outra safra: troca a safra em vez de abrir uma tela vazia.
+    if (!talhoes[id] && allT && allT[id]){ var sy = tSafra(allT[id]); if (sy && sy !== curSafra) setSafra(sy); }
+    if (!talhoes[id]){
+      if (mode === 'carregando'){ setTimeout(function(){ if (talhoes[id]) openT(id); else location.hash = 'projetos'; }, 1200); return; }
+      location.hash = 'projetos'; return;
+    }
     saveNow(); closeSheet(true);
+    if (curView !== 'viewDetail') tFrom = (VBACK && VBACK[curView]) || null;
     curId = id; curProj = projOf(talhoes[id]); applyT(talhoes[id]); sel = null; disarm();
     show('viewDetail');
     $('ringFill').setAttribute('stroke-dasharray', '0 629'); void $('ringFill').getBoundingClientRect();
@@ -3967,7 +3985,7 @@ function run(inp){
     if (!late && b) b.remove();
     a.setAttribute('aria-label', 'Clima' + (late ? ': ' + late + (late === 1 ? ' local pendente' : ' locais pendentes') : ''));
   }
-  function showSimple(view, fn){ saveNow(); closeSheet(true); curId = null; curProj = null; show(view); mapFull(view === 'viewMapa'); fn(); window.scrollTo(0, 0); }
+  function showSimple(view, fn){ saveNow(); closeSheet(true); curId = null; curProj = null; if (view !== 'viewDetail') tFrom = null; show(view); mapFull(view === 'viewMapa'); fn(); window.scrollTo(0, 0); }
   function showProjects(){ saveNow(); closeSheet(true); curId = null; curProj = null; show('viewProj'); renderProjects(); }
   function showProject(pid, tab){
     saveNow(); closeSheet(true); curId = null; curProj = pid; curTab = tab || 'talhoes'; pDisarm();
@@ -5348,9 +5366,10 @@ function run(inp){
     if (t.snap && !confirm('Já existe projeção congelada em ' + fdt(isoToMs(t.snap.d)) + ' com ' + fmt(t.snap.sc, 1) + ' sc/ha. Refazer apaga a anterior e tira o sentido da comparação. Continuar?')) return;
     var y = null; try { y = evalT(t).r.yield; } catch(e){}
     if (y == null) return;
-    var u = clone(t); u.snap = { d: state.today, sc: Math.round(y * 10) / 10, ver: APPV };
+    var u = lockPorSnap(clone(t)); u.snap = { d: state.today, sc: Math.round(y * 10) / 10, ver: APPV };
     u.atualizado = new Date().toISOString(); putT(curId, u); render();
   }
+  function lockPorSnap(u){ if (!u.lock) u.lock = { d: state.today, por: 'congelamento' }; return u; }
   function snapDo(todos){
     var ks = snapIds().filter(function(k){ return todos || !talhoes[k].snap; }), n = 0;
     ks.forEach(function(k){
@@ -5358,7 +5377,7 @@ function run(inp){
       try { y = evalT(t).r.yield; } catch(e){}
       if (y == null) return;
       var u = clone(t);
-      u.snap = { d: state.today, sc: Math.round(y * 10) / 10, ver: APPV };
+      lockPorSnap(u); u.snap = { d: state.today, sc: Math.round(y * 10) / 10, ver: APPV };
       u.atualizado = new Date().toISOString(); putT(k, u); n++;
     });
     return n;
@@ -7864,7 +7883,7 @@ function run(inp){
     };
     rd.readAsText(f);
   });
-  function renderAj(){
+  function renderAj(){ try { lockTotUI(); } catch(e){}
     try { PLANSEL = null; planCard(); } catch(e){}
     Array.prototype.forEach.call($('ajTema').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (theme || ''))); });
     var off = false; try { off = localStorage.getItem('gl-splash-off') === '1'; } catch(e){}
@@ -8168,6 +8187,7 @@ function run(inp){
       var aef = $('fAreaEf').value === '' ? null : +$('fAreaEf').value;
       if (aef != null && aef > 0 && Math.abs(aef - (+t.area || 0)) > 0.005) t.areaEf = Math.round(aef * 100) / 100; else delete t.areaEf;
       t.atualizado = new Date().toISOString();
+      if (t.lockOff){ t.lock = { d: state.today }; delete t.lockOff; }
       putT(id, t); if (mvd) delete altTried[id]; if (alt == null || (mvd && t.altAuto)) setTimeout(function(){ altFill(id, alt != null); }, 0); if (t.areaId) shareTo(areaTalhoes(t.areaId).filter(function(k){ return k !== id; }), t.inputs, null); closeForm();
       if (id === curId){ curProj = projOf(t); applyT(t); setHeader(); render(); } else refresh();
     } else {
@@ -8189,8 +8209,56 @@ function run(inp){
   $('dlg').addEventListener('click', function(e){ if (e.target === $('dlg')) closeForm(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ if (!$('dlg').hidden) closeForm(); if (!$('dlgP').hidden) closePForm(); if (!$('dlgA').hidden) closeAForm(); if (!$('dlgV').hidden) closeVisit(); if (!$('dlgW').hidden) closeWx(); } });
   $('newT').addEventListener('click', function(){ openForm(null); });
-  $('toList').addEventListener('click', function(){ location.hash = 'p-' + (curProj || SEM); });
-  $('tEdit').addEventListener('click', function(){ if (curId) openForm(curId); });
+  $('toList').addEventListener('click', function(){ location.hash = tFrom ? tFrom[0] : ('p-' + (curProj || SEM)); });
+  $('tEdit').addEventListener('click', function(){
+    if (!curId) return;
+    var t = talhoes[curId];
+    if (t && t.lock){
+      if (!confirm('Cadastro travado desde ' + fdt(isoToMs(t.lock.d)) + '.\n\nEle guarda o que foi decidido para esta safra: estande na emergência, variedade, data, solo, drenagem. O que aconteceu depois se registra em visitas, não aqui.\n\nDestravar mesmo assim?')) return;
+      var u = clone(t); u.lockOff = state.today; delete u.lock;
+      u.atualizado = new Date().toISOString(); putT(curId, u);
+      alert('Destravado. Ao salvar, ele trava de novo sozinho.');
+      render();
+    }
+    openForm(curId);
+  });
+  function lockUI(){
+    var b = $('tLock'), t = talhoes[curId]; if (!b || !t) return;
+    var on = !!t.lock;
+    b.textContent = on ? '🔒 Travado' : '🔓 Destravado';
+    b.setAttribute('aria-pressed', String(on));
+    var h = $('tLockH');
+    if (h) h.innerHTML = on
+      ? 'Travado em <b>' + fdt(isoToMs(t.lock.d)) + '</b>' + (t.lock.por === 'congelamento' ? ', junto com o congelamento' : '') + '. Editar pede confirmação, e ao salvar ele trava de novo.'
+      : 'Trava o que foi decidido para a safra: estande na emergência, variedade, data, solo, drenagem. Visitas, chuva, sanidade e congelamento seguem livres.';
+  }
+  function lockSet(on){
+    var t = talhoes[curId]; if (!t) return;
+    if (!on && !confirm('Destravar o cadastro de ' + t.nome + '?')) return;
+    var u = clone(t);
+    if (on) u.lock = { d: state.today }; else { u.lockOff = state.today; delete u.lock; }
+    u.atualizado = new Date().toISOString(); putT(curId, u); render();
+  }
+  $('tLock').addEventListener('click', function(){ lockSet(!(talhoes[curId] || {}).lock); });
+  function lockTotUI(){
+    var el = $('lockTot'); if (!el) return;
+    var ids = Object.keys(talhoes), n = ids.filter(function(k){ return talhoes[k].lock; }).length;
+    el.innerHTML = '<span>travados <b>' + n + '</b></span><span>abertos <b>' + (ids.length - n) + '</b></span><span>de <b>' + ids.length + '</b></span>';
+  }
+  $('lockAll').addEventListener('click', function(){
+    var ids = Object.keys(talhoes).filter(function(k){ return !talhoes[k].lock; });
+    if (!ids.length){ alert('Todos já estão travados.'); return; }
+    if (!confirm('Travar o cadastro de ' + ids.length + (ids.length === 1 ? ' talhão' : ' talhões') + '?\n\nCada um volta a abrir individualmente, com confirmação, pelo cadeado na página do talhão.')) return;
+    ids.forEach(function(k){ var u = clone(talhoes[k]); u.lock = { d: state.today, por: 'em massa' }; u.atualizado = new Date().toISOString(); putT(k, u); });
+    lockTotUI(); alert(ids.length + (ids.length === 1 ? ' talhão travado.' : ' talhões travados.'));
+  });
+  $('unlockAll').addEventListener('click', function(){
+    var ids = Object.keys(talhoes).filter(function(k){ return talhoes[k].lock; });
+    if (!ids.length){ alert('Nenhum está travado.'); return; }
+    if (!confirm('Destravar ' + ids.length + '? Eles ficam abertos para edição até você travar de novo.')) return;
+    ids.forEach(function(k){ var u = clone(talhoes[k]); delete u.lock; delete u.lockOff; u.atualizado = new Date().toISOString(); putT(k, u); });
+    lockTotUI();
+  });
   $('tMap').addEventListener('click', function(){ if (curId){ saveNow(); location.hash = 'mapa-t-' + curId; } });
   $('tNav').addEventListener('click', function(){ var k = curId; if (!k) return; saveNow(); location.hash = 'mapa-t-' + k; setTimeout(function(){ if (talhoes[k]) mpNavStart(k); }, 450); });
   $('tDup').addEventListener('click', function(){ if (curId){ saveNow(); openDup(curId); } });
