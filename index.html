@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 104</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 105</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -790,14 +790,20 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <button type="button" class="mktoast" id="mkToast" hidden></button>
 <div class="lv" id="viewMapa" hidden>
-  <div class="lhead"><div><h1>Mapa</h1><div class="sub">Talhões da safra no satélite</div></div>
-    <label class="btn ghost mpimp" id="mpImpL">Importar KML<input type="file" id="mpFile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden></label></div>
-  <div class="mpareas" id="mpAreas" role="group" aria-label="Escolher fazenda"></div>
-  <div class="mptals" id="mpTals" role="group" aria-label="Escolher talhão"></div>
-  <div class="sortp mpmodes" id="mpModes"><span class="mplbl">Cor por</span><button type="button" data-mm="lav">Lavoura</button><button type="button" data-mm="faz">Fazenda</button><button type="button" data-mm="tal">Talhão</button><button type="button" data-mm="var">Variedade</button><button type="button" data-mm="st">Estádio</button><button type="button" data-mm="pot">Potencial</button><button type="button" data-mm="mk">Marcos</button><button type="button" data-mm="oc">Ocorrências</button></div>
-  <div class="mpmed" id="mpMedBox" hidden></div><div class="mpocbar"><button type="button" class="btn" data-mp="med" id="mpMedB2">📏 Medir e dividir área</button><button type="button" class="btn ghost" data-mp="ntmap" id="mpNtB">+ Talhão no mapa</button><button type="button" class="btn ghost" data-mp="nthere">+ Talhão onde estou</button><button type="button" class="btn ghost" data-mp="oc" id="mpOcB">+ Ocorrência no mapa</button><button type="button" class="btn ghost" data-mp="ochere">Ocorrência onde estou</button><button type="button" class="btn ghost" data-mp="dl" id="mpDl">Baixar para offline</button></div>
-  <div class="mphere mpnav" id="mpNav" hidden></div>
-  <div class="mphere" id="mpHere" hidden></div>
+  <div class="mptop" id="mpTop">
+    <div class="mptopbar"><b class="mptitle">Mapa</b><button type="button" class="mptoggle" id="mpMais" aria-expanded="false">Opções ▾</button></div>
+    <div class="mpareas" id="mpAreas" role="group" aria-label="Escolher fazenda"></div>
+    <div class="mpextra" id="mpExtra" hidden>
+      <div class="mptals" id="mpTals" role="group" aria-label="Escolher talhão"></div>
+      <div class="sortp mpmodes" id="mpModes"><span class="mplbl">Cor por</span><button type="button" data-mm="lav">Lavoura</button><button type="button" data-mm="faz">Fazenda</button><button type="button" data-mm="tal">Talhão</button><button type="button" data-mm="var">Variedade</button><button type="button" data-mm="st">Estádio</button><button type="button" data-mm="pot">Potencial</button><button type="button" data-mm="mk">Marcos</button><button type="button" data-mm="oc">Ocorrências</button></div>
+      <div class="mpimpwrap"><label class="btn ghost mpimp" id="mpImpL">Importar KML<input type="file" id="mpFile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden></label></div>
+    </div>
+  </div>
+  <div class="mpbot" id="mpBot">
+    <div class="mpmed" id="mpMedBox" hidden></div><div class="mpocbar"><button type="button" class="btn" data-mp="med" id="mpMedB2">📏 Medir e dividir área</button><button type="button" class="btn ghost" data-mp="ntmap" id="mpNtB">+ Talhão no mapa</button><button type="button" class="btn ghost" data-mp="nthere">+ Talhão onde estou</button><button type="button" class="btn ghost" data-mp="oc" id="mpOcB">+ Ocorrência no mapa</button><button type="button" class="btn ghost" data-mp="ochere">Ocorrência onde estou</button><button type="button" class="btn ghost" data-mp="dl" id="mpDl">Baixar para offline</button></div>
+    <div class="mphere mpnav" id="mpNav" hidden></div>
+    <div class="mphere" id="mpHere" hidden></div>
+  </div>
   <div class="mpwrap">
     <div class="mpmap" id="mpMap" data-noswipe="1" role="application" aria-label="Mapa dos talhões. Arraste para mover, pinça para zoom, toque num talhão para ver a ficha.">
       <div class="mptiles" id="mpTiles"></div><svg class="mpsvg" id="mpSvg" aria-hidden="true"></svg><canvas class="mp3c" id="mp3c" aria-hidden="true"></canvas><div class="mplabs" id="mpLabs"></div>
@@ -868,6 +874,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="dlg" id="dlgFsA" hidden><div class="dbox hbox" role="dialog" aria-labelledby="fsAT">
   <div class="hhead"><h2 id="fsAT">Aplicação</h2><button type="button" class="btn ghost" id="fsAX">Fechar</button></div>
+  <div class="chips" id="fsAProg" style="margin-bottom:8px"><button type="button" class="chip" data-prog="0">Já foi aplicada</button><button type="button" class="chip" data-prog="1">Programada</button></div>
+  <div class="cs" id="fsAProgH" style="margin:-4px 0 8px"></div>
   <label class="fl">Talhão<select id="fsATal"></select></label>
   <div class="fbtn" style="margin:0 0 6px"><button type="button" class="btn ghost" id="fsASug" style="min-height:42px;font-size:13.5px">Sugerir calda para este talhão</button></div>
   <div id="fsASugB"></div>
@@ -1074,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v104</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v105</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1138,13 +1146,17 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewSan" hidden>
   <div class="lhead"><div><h1>Sanidade</h1><div class="sub">Pragas e doenças: monitoramento, nível de ação, dano por fase e controle</div></div></div>
-  <div class="seg" id="sanTab" role="tablist"><button type="button" role="tab" data-v="mon">Monitoramento</button><button type="button" role="tab" data-v="apl">Aplicações</button><button type="button" role="tab" data-v="cat">Catálogo</button><button type="button" role="tab" data-v="prod">Produtos</button></div>
+  <div class="seg" id="sanTab" role="tablist"><button type="button" role="tab" data-v="mon">Monitoramento</button><button type="button" role="tab" data-v="prog">Programação</button><button type="button" role="tab" data-v="apl">Aplicações</button><button type="button" role="tab" data-v="cat">Catálogo</button><button type="button" role="tab" data-v="prod">Produtos</button></div>
   <div id="sanMon">
     <div id="sanRel"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px"><button type="button" class="btn" id="sanNewM" style="min-height:48px">+ Monitoramento</button><button type="button" class="btn ghost" id="sanNewA" style="min-height:48px">+ Aplicação</button></div>
     <div class="clist" id="sanList"></div>
     <p class="note" style="margin-top:14px"><b>Controlar não soma produtividade.</b> O potencial do talhão é definido pelos outros fatores — água, nutrição, estande, ambiente e manejo. A praga ou a doença só <b>desconta</b> desse potencial. Aplicar na hora certa zera o desconto e devolve a lavoura ao número que os outros fatores já determinaram; por isso o app mostra <b>perda evitada</b>, nunca ganho. Aplicação em dia assegura o que já estava definido.</p>
     <p class="note" style="margin-top:10px">Os níveis de ação são os do MIP-Soja da Embrapa (caderneta de campo, 2ª edição). O peso de cada alvo na produtividade vem de funções de dano publicadas, citadas em cada ficha do catálogo, e continua sendo uma estimativa: no campo o resultado depende da cultivar, do clima e da hora da aplicação.</p>
+  </div>
+  <div id="sanProg" hidden>
+    <div class="fbtn" style="margin:10px 0 12px"><button type="button" class="btn" id="progNew" style="min-height:48px;width:100%">+ Programar aplicação</button></div>
+    <div id="progList"></div>
   </div>
   <div id="sanApl" hidden>
     <button type="button" class="btn" id="sanNewA2" style="width:100%;min-height:48px;margin:10px 0 12px">+ Registrar aplicação</button>
@@ -1164,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 104 · 27/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 105 · 29/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -2328,7 +2340,9 @@ const FSK = {
 function fsCalc(t, inp){
   var out = { itens: [], L: 0, P: 0, alerta: 0, ult: null, risco: null, apls: [], car: [] };
   if (!t) return out;
-  var fs = t.fs || {}, mon = (fs.mon || []).slice(), apl = (fs.apl || []).slice();
+  var fs = t.fs || {}, mon = (fs.mon || []).slice();
+  // Programada ainda não aconteceu: não entra no efeito, no residual nem na carência.
+  var apl = (fs.apl || []).filter(function(x){ return !x.prog; });
   var ph = phenology(Object.assign({}, inp, { auto: true })), sowMs = DAY0 + inp.sow * 864e5, hoje = isoToMs(inp.today);
   var cum = [0]; for (var i = 0; i < ph.dur.length; i++) cum.push(cum[i] + ph.dur[i]);
   var dasOf = function(iso){ return Math.round((isoToMs(iso) - sowMs) / 864e5); };
@@ -3250,7 +3264,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 104;
+  var APPV = 105;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3819,8 +3833,15 @@ function run(inp){
     var allow = projCult(projOf(t)), kids = $('vari').children;
     for (var i=0;i<kids.length;i++) kids[i].hidden = allow.indexOf(i) < 0 && i !== state.vari;
   }
+  function mapFull(on){
+    var v = $('viewMapa'); if (!v) return;
+    v.classList.toggle('mapfull', !!on);
+    document.body.classList.toggle('mapfullon', !!on);
+    if (on) setTimeout(function(){ try { mpRender(); } catch(e){} }, 60);
+  }
   var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewClima: 0, viewSan: 0, viewCol: 1, viewJan: 1, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
   function show(view){
+    if (view !== 'viewMapa') try { mapFull(false); } catch(e){}
     var dir = curView == null || curView === view ? 0 : VDEPTH[view] > VDEPTH[curView] ? 1 : VDEPTH[view] < VDEPTH[curView] ? -1 : 0;
     ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewClima','viewSan','viewCol','viewJan','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
     var nav = view !== 'viewDetail' && view !== 'viewRel', top = view === 'viewList' || view === 'viewSafras' || view === 'viewDes' ? 'viewProj' : view;
@@ -3920,7 +3941,7 @@ function run(inp){
     if (!late && b) b.remove();
     a.setAttribute('aria-label', 'Clima' + (late ? ': ' + late + (late === 1 ? ' local pendente' : ' locais pendentes') : ''));
   }
-  function showSimple(view, fn){ saveNow(); closeSheet(true); curId = null; curProj = null; show(view); fn(); window.scrollTo(0, 0); }
+  function showSimple(view, fn){ saveNow(); closeSheet(true); curId = null; curProj = null; show(view); mapFull(view === 'viewMapa'); fn(); window.scrollTo(0, 0); }
   function showProjects(){ saveNow(); closeSheet(true); curId = null; curProj = null; show('viewProj'); renderProjects(); }
   function showProject(pid, tab){
     saveNow(); closeSheet(true); curId = null; curProj = pid; curTab = tab || 'talhoes'; pDisarm();
@@ -3955,9 +3976,10 @@ function run(inp){
   // ---------- Monitoramento ----------
   function renderSan(){
     if ($('viewSan').hidden) return;
-    ['mon', 'apl', 'cat', 'prod'].forEach(function(v){ $(v === 'mon' ? 'sanMon' : v === 'apl' ? 'sanApl' : v === 'cat' ? 'sanCat' : 'sanProd').hidden = sanTab !== v; });
+    ['mon', 'prog', 'apl', 'cat', 'prod'].forEach(function(v){ $(v === 'mon' ? 'sanMon' : v === 'prog' ? 'sanProg' : v === 'apl' ? 'sanApl' : v === 'cat' ? 'sanCat' : 'sanProd').hidden = sanTab !== v; });
     Array.prototype.forEach.call($('sanTab').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === sanTab)); });
     if (sanTab === 'mon'){ renderSanRel(); renderSanList(); }
+    else if (sanTab === 'prog') renderProg();
     else if (sanTab === 'apl') renderAplList();
     else if (sanTab === 'cat') renderCatList();
     else renderPrList();
@@ -4174,6 +4196,122 @@ function run(inp){
       + '<div class="fsbtns"><button type="button" class="btn ghost" data-fsa="' + esc(id) + '">+ Aplicação</button><button type="button" class="btn ghost" data-fssug="' + esc(id) + '">Sugerir calda</button></div>'
       + '</div></details>';
   }
+  // ---------- Programação de aplicação ----------
+  function colhMs(t){
+    try { var e = evalT(t), ph = phenology(Object.assign({}, e.s, { auto: true }));
+      return DAY0 + e.s.sow * 864e5 + Math.round(ph.cyc) * 864e5; } catch(err){ return null; }
+  }
+  function progTodas(){
+    var out = [];
+    Object.keys(talhoes).forEach(function(k){
+      var t = talhoes[k]; if (t.fora) return;
+      (fsOf(t).apl || []).forEach(function(a){ if (a.prog) out.push({ k: k, a: a }); });
+    });
+    return out;
+  }
+  function progLotes(){
+    var g = {};
+    progTodas().forEach(function(x){
+      var a = x.a;
+      var key = (a.d || '—') + '|' + (a.prod || '') + '|' + (a.dose || '') + '|' + (a.mix || []).map(function(m){ return m.k + ':' + m.dose; }).join(',') + '|' + (a.alvos || []).join(',');
+      if (!g[key]) g[key] = { d: a.d, prod: a.prod, dose: a.dose, mix: a.mix || [], alvos: a.alvos || [], obs: a.obs, itens: [] };
+      g[key].itens.push(x);
+    });
+    return Object.keys(g).map(function(k){ return g[k]; }).sort(function(x, y){ return String(x.d || '9').localeCompare(String(y.d || '9')); });
+  }
+  function progCalda(L){ return [{ k: L.prod, dose: L.dose }].concat(L.mix || []); }
+  function progTotais(L){
+    var tot = {};
+    progCalda(L).forEach(function(m){
+      var p = fsProd(m.k), d = doseNum(m.dose || (p ? p.d : ''));
+      if (!d) return;
+      var ha = L.itens.reduce(function(s2, x){ return s2 + areaPl(talhoes[x.k]); }, 0);
+      var key = (p ? p.n : m.k) + '|' + d.u;
+      tot[key] = (tot[key] || 0) + d.v * ha;
+    });
+    return tot;
+  }
+  function progAvisos(L){
+    var av = [], hoje = isoToMs(state.today), dMs = L.d ? isoToMs(L.d) : null;
+    // carência: a aplicação não pode encostar na colheita
+    var carMax = 0;
+    progCalda(L).forEach(function(m){ var p = fsProd(m.k); if (p && p.car != null) carMax = Math.max(carMax, +p.car); });
+    if (dMs && carMax > 0){
+      L.itens.forEach(function(x){
+        var h = colhMs(talhoes[x.k]); if (!h) return;
+        var folga = Math.round((h - dMs) / 864e5);
+        if (folga < carMax) av.push({ t: 'crit', m: talhoes[x.k].nome + ': carência de ' + carMax + ' dias não cabe — faltam ' + folga + ' dias até a colheita prevista.' });
+      });
+    }
+    // mesmo grupo repetido: resistência
+    var grs = {};
+    progCalda(L).forEach(function(m){ fsGrupos((fsProd(m.k) || {}).gr).forEach(function(g){ grs[g] = 1; }); });
+    var gk = Object.keys(grs);
+    if (gk.length){
+      L.itens.forEach(function(x){
+        var feitas = (fsOf(talhoes[x.k]).apl || []).filter(function(a){ return !a.prog; });
+        var rep = [];
+        feitas.forEach(function(a){
+          [{ k: a.prod }].concat(a.mix || []).forEach(function(m){
+            fsGrupos((fsProd(m.k) || {}).gr).forEach(function(g){ if (gk.indexOf(g) >= 0 && rep.indexOf(g) < 0) rep.push(g); });
+          });
+        });
+        if (rep.length) av.push({ t: 'warn', m: talhoes[x.k].nome + ': grupo ' + rep.join(', ').replace(/:/g, ' ') + ' já foi usado nesta safra.' });
+      });
+    }
+    if (dMs && dMs < hoje) av.push({ t: 'warn', m: 'Data já passou. Marque como aplicada ou remarque.' });
+    return av;
+  }
+  function progCard(L, i){
+    var ha = L.itens.reduce(function(s2, x){ return s2 + areaPl(talhoes[x.k]); }, 0);
+    var tot = progTotais(L), av = progAvisos(L);
+    var nomes = L.itens.map(function(x){ return talhoes[x.k].nome; }).sort(function(a, b){ return a.localeCompare(b, 'pt-BR'); });
+    var dd = L.d ? isoToMs(L.d) : null, dias = dd ? Math.round((dd - isoToMs(state.today)) / 864e5) : null;
+    var quando = !L.d ? 'sem data' : dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : dias > 0 ? 'em ' + dias + ' dias' : 'atrasada ' + (-dias) + (dias === -1 ? ' dia' : ' dias');
+    return '<div class="ccard prog' + (dias != null && dias < 0 ? ' prog-atr' : '') + '">'
+      + '<div class="aplh"><b>' + (L.d ? fdt(dd) : 'Sem data') + '</b><span class="rtag">' + esc(quando) + '</span></div>'
+      + '<div class="cs" style="margin-top:4px">' + esc(progCalda(L).map(function(m){ return fsPnome(m.k) + (m.dose ? ' ' + m.dose : ''); }).join(' + ')) + '</div>'
+      + (L.alvos.length ? '<div class="cs">Alvos: ' + esc(L.alvos.map(function(k){ var it = fsItem(k); return it ? it.n : k; }).join(', ')) + '</div>' : '')
+      + '<div class="cs"><b>' + nomes.length + (nomes.length === 1 ? ' talhão' : ' talhões') + '</b> · ' + fmt(ha, 1) + ' ha · ' + esc(nomes.join(', ')) + '</div>'
+      + (Object.keys(tot).length ? '<div class="fsnum" style="margin-top:6px">' + Object.keys(tot).map(function(k2){ var pr = k2.split('|'); return '<span>' + esc(pr[0]) + ' <b>' + fmt(tot[k2], 1) + ' ' + esc(pr[1]) + '</b></span>'; }).join('') + '</div>' : '')
+      + (L.obs ? '<div class="cs fsnota">' + esc(L.obs) + '</div>' : '')
+      + av.map(function(a){ return '<div class="' + (a.t === 'crit' ? 'warn' : 'cs fsnota') + '" style="margin-top:6px">' + esc(a.m) + '</div>'; }).join('')
+      + '<div class="fsbtns" style="margin-top:8px"><button type="button" class="btn ghost" data-progok="' + i + '">Marcar como aplicada</button>'
+      + '<button type="button" class="vedit" data-progdel="' + i + '">Remover</button></div></div>';
+  }
+  var PROG_L = [];
+  function renderProg(){
+    PROG_L = progLotes();
+    var el = $('progList');
+    if (!PROG_L.length){ el.innerHTML = '<p class="note">Nada programado. Use <b>+ Programar aplicação</b> para montar a calda, escolher os talhões e a data. O app soma o produto necessário e confere carência e grupo antes de você ir a campo.</p>'; return; }
+    var hoje = isoToMs(state.today);
+    var atr = [], sem = [], dep = [];
+    PROG_L.forEach(function(L, i){
+      var dd = L.d ? isoToMs(L.d) : null, k = dd == null ? dep : dd < hoje ? atr : (dd - hoje) / 864e5 <= 7 ? sem : dep;
+      k.push(progCard(L, i));
+    });
+    el.innerHTML = (atr.length ? '<h2 class="fsh2">Atrasadas (' + atr.length + ')</h2>' + atr.join('') : '')
+      + (sem.length ? '<h2 class="fsh2">Próximos 7 dias (' + sem.length + ')</h2>' + sem.join('') : '')
+      + (dep.length ? '<h2 class="fsh2">Depois (' + dep.length + ')</h2>' + dep.join('') : '');
+  }
+  function progFeita(i){
+    var L = PROG_L[i]; if (!L) return;
+    if (!confirm('Marcar como aplicada em ' + L.itens.length + (L.itens.length === 1 ? ' talhão' : ' talhões') + '? Ela passa a contar no cálculo.')) return;
+    L.itens.forEach(function(x){
+      fsPut(x.k, function(fs){
+        (fs.apl || []).forEach(function(a){ if (a.id === x.a.id){ delete a.prog; if (!a.d) a.d = state.today; } });
+      });
+    });
+    renderProg();
+  }
+  function progRemover(i){
+    var L = PROG_L[i]; if (!L) return;
+    if (!confirm('Remover esta programação de ' + L.itens.length + (L.itens.length === 1 ? ' talhão' : ' talhões') + '?')) return;
+    L.itens.forEach(function(x){
+      fsPut(x.k, function(fs){ fs.apl = (fs.apl || []).filter(function(a){ return a.id !== x.a.id; }); });
+    });
+    renderProg();
+  }
   function renderAplList(){
     var com = Object.keys(talhoes).filter(function(k){ return (fsOf(talhoes[k]).apl || []).length; })
       .sort(function(a, b){ return String(talhoes[a].nome).localeCompare(String(talhoes[b].nome), 'pt-BR'); });
@@ -4380,7 +4518,7 @@ function run(inp){
     var P = fsProds();
     var pk = rec ? rec.prod : (alvo ? (P.filter(function(p){ return (p.alvos || []).indexOf(alvo) >= 0 && p.t !== 'bio'; })[0] || P[0]).k : P[0].k);
     var p = fsProd(pk);
-    FSA = { id: id || '', aid: aid || null, prod: pk, alvos: rec ? (rec.alvos || []).slice() : (alvo ? [alvo] : (p && p.alvos ? p.alvos.slice(0, 1) : [])),
+    FSA = { prog: rec ? !!rec.prog : null, id: id || '', aid: aid || null, prod: pk, alvos: rec ? (rec.alvos || []).slice() : (alvo ? [alvo] : (p && p.alvos ? p.alvos.slice(0, 1) : [])),
       dose: rec ? rec.dose : (p ? p.d : ''), d: rec ? rec.d : state.today, res: rec ? rec.res : (p ? p.res : 14),
       car: rec && rec.car != null ? rec.car : (p && p.car != null ? p.car : ''), ef: rec && rec.ef != null ? rec.ef : fsEfPadrao(p, rec ? rec.alvos : (alvo ? [alvo] : (p && p.alvos))), obs: rec ? rec.obs : '',
       vol: rec && rec.vol != null ? rec.vol : '', ha: rec && rec.ha != null ? rec.ha : '', mix: rec && rec.mix ? rec.mix.map(function(x){ return Object.assign({}, x); }) : [], outros: [],
@@ -4425,6 +4563,7 @@ function run(inp){
     $('fsAMeio').checked = !!FSA.meio; $('fsADe').value = FSA.de || ''; $('fsAAte').value = FSA.ate || '';
     fsStPrev();
     $('fsAObs').value = FSA.obs || ''; $('fsAErr').textContent = '';
+    fsAProgUI();
     $('fsADel').hidden = !FSA.aid; $('fsADel').dataset.arm = ''; $('fsADel').textContent = 'Excluir';
     $('fsASug').hidden = !!FSA.aid;
     fsAMixR(); fsACar();
@@ -4479,6 +4618,20 @@ function run(inp){
   $('catBusca').addEventListener('input', function(){ catQ = this.value; renderCatList(); });
   $('aplFiltro').addEventListener('change', function(){ aplTal = this.value; renderAplList(); window.scrollTo(0, 0); });
   $('sanNewM').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsMOpen(sanFoco || sanIds()[0] || '', null, null); });
+  $('mpMais').addEventListener('click', function(){
+    var x = $('mpExtra'), ab = x.hidden;
+    x.hidden = !ab; this.setAttribute('aria-expanded', String(ab));
+    this.textContent = ab ? 'Opções ▴' : 'Opções ▾';
+  });
+  $('progNew').addEventListener('click', function(){
+    if (safraFechada(curSafra)) return;
+    fsAOpen(sanFoco || sanIds()[0] || '', null, null);
+    if (FSA){ FSA.prog = true; try { fsAProgUI(); } catch(e){} }
+  });
+  $('progList').addEventListener('click', function(e){
+    var ok = e.target.closest('[data-progok]'); if (ok){ progFeita(+ok.dataset.progok); return; }
+    var dl = e.target.closest('[data-progdel]'); if (dl){ progRemover(+dl.dataset.progdel); return; }
+  });
   $('sanNewA').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsAOpen(sanFoco || sanIds()[0] || '', null, null); });
   $('sanNewA2').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsAOpen(sanFoco || sanIds()[0] || '', null, null); });
   $('prNew').addEventListener('click', function(){ fsPOpen(null); });
@@ -4749,13 +4902,32 @@ function run(inp){
     var keep = $('fsASugB').innerHTML;
     fsAFill(); $('fsASugB').innerHTML = keep;
   });
+  // Programada por padrão quando a data ainda não chegou: é o caso normal de quem está planejando.
+  function fsAProgAuto(){
+    if (FSA.prog != null) return FSA.prog;
+    if (FSA.dmode === 'st') return true;
+    return !!(FSA.d && FSA.d > state.today);
+  }
+  function fsAProgUI(){
+    if (!FSA) return;
+    var v = fsAProgAuto();
+    Array.prototype.forEach.call(document.querySelectorAll('#fsAProg .chip'), function(c){ c.classList.toggle('on', (c.dataset.prog === '1') === !!v); });
+    $('fsAProgH').textContent = v
+      ? 'Fica na Programação e não entra no cálculo até você marcar como aplicada.'
+      : 'Entra no cálculo agora: efeito, residual e carência contam a partir da data.';
+  }
+  $('fsAProg').addEventListener('click', function(e){
+    var c = e.target.closest('[data-prog]'); if (!c || !FSA) return;
+    FSA.prog = c.dataset.prog === '1'; fsAProgUI();
+  });
   $('fsASave').addEventListener('click', function(){
     fsACollect();
     if (!FSA.id || !talhoes[FSA.id]){ $('fsAErr').textContent = 'Escolha o talhão.'; return; }
     var pSel = fsProd(FSA.prod), semAlvo = !pSel || !(pSel.alvos || []).length;
     if (!FSA.alvos.length && !semAlvo){ $('fsAErr').textContent = 'Marque pelo menos um alvo da aplicação.'; return; }
     if (FSA.dmode !== 'st' && !FSA.d){ $('fsAErr').textContent = 'Informe a data da aplicação.'; return; }
-    var base = { prod: FSA.prod, alvos: FSA.alvos.slice(), dose: FSA.dose, d: FSA.d, res: FSA.res, car: FSA.car, ef: FSA.ef, obs: FSA.obs,
+    var ehProg = fsAProgAuto();
+    var base = { prog: ehProg ? 1 : undefined, prod: FSA.prod, alvos: FSA.alvos.slice(), dose: FSA.dose, d: FSA.d, res: FSA.res, car: FSA.car, ef: FSA.ef, obs: FSA.obs,
       vol: FSA.vol, mix: FSA.mix.map(function(m){ return { k: m.k, dose: m.dose }; }) };
     var id = FSA.id, alvosT = [id].concat(FSA.aid ? [] : FSA.outros.filter(function(k){ return talhoes[k]; }));
     var porEst = FSA.dmode === 'st' && !FSA.aid;
@@ -4770,7 +4942,8 @@ function run(inp){
       fsPut(k, function(fs){ fs.apl = (fs.apl || []).filter(function(x){ return x.id !== rec.id; }); fs.apl.push(rec); });
     });
     sanFoco = id; $('dlgFsA').hidden = true;
-    if (alvosT.length > 1) alert('Aplicação lançada em ' + alvosT.length + ' talhões.');
+    if (ehProg) sanTab = 'prog';
+    if (alvosT.length > 1) alert((ehProg ? 'Aplicação programada em ' : 'Aplicação lançada em ') + alvosT.length + ' talhões.');
     FSA = null;
   });
   $('fsADel').addEventListener('click', function(){
@@ -8395,6 +8568,40 @@ function run(inp){
 .aflin.dim{opacity:.72}
 .aflin.neg b{color:#c2722a}
 .aflin.tot{border-top:2px solid var(--line);border-bottom:0;margin-top:4px;padding-top:8px;font-size:16px;font-weight:700}
+/* mapa em tela cheia: o mapa ocupa tudo e os controles flutuam por cima */
+#viewMapa.mapfull{position:fixed;inset:0;padding:0;margin:0;max-width:none;overflow:hidden;z-index:4;background:#111}
+#viewMapa.mapfull .mpwrap{position:absolute;inset:0;margin:0}
+#viewMapa.mapfull .mpmap{height:100%;width:100%;border-radius:0;border:0}
+#viewMapa.mapfull .mptop{position:absolute;top:0;left:0;right:0;z-index:6;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;
+  background:linear-gradient(180deg,rgba(12,12,12,.82) 0%,rgba(12,12,12,.62) 60%,rgba(12,12,12,0) 100%);pointer-events:none}
+#viewMapa.mapfull .mptop > *{pointer-events:auto}
+#viewMapa.mapfull .mpbot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:6;padding:0 10px;display:grid;gap:8px;pointer-events:none}
+#viewMapa.mapfull .mpbot > *{pointer-events:auto}
+#viewMapa.mapfull .mpbot .mpocbar{background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border-radius:14px;padding:8px;gap:8px;overflow-x:auto}
+#viewMapa.mapfull .mpbot .mpmed{background:rgba(18,18,18,.9);backdrop-filter:blur(8px);border-radius:14px;padding:10px;color:#fff;max-height:42vh;overflow:auto}
+#viewMapa.mapfull .mpbot .mphere{background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border-radius:14px;padding:8px 10px;color:#fff}
+.mptopbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mptitle{color:#fff;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mptoggle{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;min-height:38px}
+#viewMapa.mapfull .mpareas,#viewMapa.mapfull .mptals{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#viewMapa.mapfull .mpareas::-webkit-scrollbar,#viewMapa.mapfull .mptals::-webkit-scrollbar{display:none}
+#viewMapa.mapfull .mpextra{display:grid;gap:8px;margin-top:8px;background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border-radius:14px;padding:10px;max-height:46vh;overflow:auto}
+#viewMapa.mapfull .mpimpwrap{display:flex}
+/* sobre o escuro, tudo em texto claro */
+#viewMapa.mapfull .mptop button,#viewMapa.mapfull .mptop label,#viewMapa.mapfull .mpbot button,
+#viewMapa.mapfull .mptop .mplbl,#viewMapa.mapfull .mpbot .cs,#viewMapa.mapfull .mpbot b{color:#fff}
+#viewMapa.mapfull .mptop button,#viewMapa.mapfull .mptop label.btn,#viewMapa.mapfull .mpbot .mpocbar button{
+  background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26)}
+#viewMapa.mapfull .mptop button[aria-pressed="true"],#viewMapa.mapfull .mptop button.on,
+#viewMapa.mapfull .mpbot .mpocbar button[aria-pressed="true"]{background:var(--accent,#2f6f4f);border-color:var(--accent,#2f6f4f);color:#fff}
+#viewMapa.mapfull .mpbot .mpocbar{display:flex;flex-wrap:nowrap}
+#viewMapa.mapfull .mpbot .mpocbar button{white-space:nowrap;flex:0 0 auto;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+#viewMapa.mapfull .mpbot .mpocbar button.btn:not(.ghost){background:var(--accent,#2f6f4f);border-color:var(--accent,#2f6f4f)}
+#viewMapa.mapfull .mphere{margin:0}
+#viewMapa.mapfull .mpdraw{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:7;background:rgba(18,18,18,.93);backdrop-filter:blur(8px);color:#fff;border-radius:14px;max-height:52vh;overflow:auto}
+.prog{border-left:3px solid var(--accent,#2f6f4f)}
+.prog-atr{border-left-color:var(--warn,#f2902f)}
+.fsh2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin:14px 0 6px}
 .card-fora{opacity:.55;filter:saturate(.35)}
 .card-fora .pill{background:var(--line);color:var(--ink)}
 .aplr{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:4px}
