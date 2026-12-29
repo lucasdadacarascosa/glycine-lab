@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 111</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 112</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v111</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v112</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 111 · 29/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 112 · 29/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -3296,7 +3296,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 111;
+  var APPV = 112;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3617,7 +3617,9 @@ function run(inp){
     var mx = Math.max(1, Math.max.apply(null, keys.map(function(k){return r.loss[k];})));
     $('break').innerHTML = keys.map(function(k){
       var v = r.loss[k];
-      return '<div class="brow"><span>'+NAMES[k]+'</span><span class="btrack"><span class="bfill" style="display:block;width:'+(v/mx*100)+'%"></span></span><output class="num">'+(v>0.05?'−':'')+fmt(v,1)+'</output></div>';
+      var lkOn = LOCK_CAMPOS[k] ? lockDe(talhoes[curId], k) : false;
+      var lkBt = LOCK_CAMPOS[k] ? '<button type="button" class="blk" data-lockc="'+k+'" aria-pressed="'+String(lkOn)+'" title="'+(lkOn?'Travado':'Aberto')+'">'+(lkOn?'\uD83D\uDD12':'\uD83D\uDD13')+'</button> ' : '';
+      return '<div class="brow"><span>'+lkBt+NAMES[k]+'</span><span class="btrack"><span class="bfill" style="display:block;width:'+(v/mx*100)+'%"></span></span><output class="num">'+(v>0.05?'−':'')+fmt(v,1)+'</output></div>';
     }).join('');
     renderHud(r, rows, worst, maxLoss, cyc0, durs0, das, phase, lv, lk, LN, level, label);
     maybeSave();
@@ -3656,6 +3658,21 @@ function run(inp){
     return chain[key];
   }
   function tSafra(t){ return +(t && t.safra) || 2026; }
+  // Cadeado por característica: declarado aqui no topo porque o desenho das barras
+  // pode rodar antes do corpo do arquivo terminar, na abertura direta num talhão.
+  var LOCK_CAMPOS = {
+    agua:    ['dren', 'eto', 'chuva'],
+    mato:    ['weed'],
+    compact: ['cm', 'rp'],
+    fert:    ['v'],
+    nutri:   ['p2o5', 'k2o', 'pCls', 'kCls', 'form', 'dose', 'kcl'],
+    pop:     ['fPop', 'fFal'],
+    prep:    ['preparo', 'palha', 'palhaT', 'textura'],
+    meiosi:  ['mAmb', 'mSint'],
+    clima:   ['clima', 'tmax'],
+    epoca:   ['fSow', 'fSowF', 'vari']
+  };
+  function lockDe(t, k){ return !!(t && (t.lock || (t.lockF && t.lockF[k]))); }
   function viewT(){
     talhoes = {}; Object.keys(allT).forEach(function(k){ if (tSafra(allT[k]) === curSafra) talhoes[k] = allT[k]; });
     setSafraYear(curSafra);
@@ -8116,6 +8133,7 @@ function run(inp){
     var fr = sowRng(t ? t.inputs : DEF); $('fSow').value = isoOfOffset(fr[0]); $('fSowF').value = fr[1] > fr[0] ? isoOfOffset(fr[1]) : '';
     $('fAreaEf').value = t && t.areaEf != null ? t.areaEf : '';
     fAreaEfHint(t); fAreaPolyUI(t);
+    try { lockForm(id); } catch(e){}
     $('fArea').oninput = function(){ fAreaEfHint(t); fAreaPolyUI(t); };
     $('fAreaEfCalc').onclick = aefOpen;
     $('fPlan').checked = !!(t && t.plan);
@@ -8222,6 +8240,28 @@ function run(inp){
     }
     openForm(curId);
   });
+  function lockCTog(k){
+    var t = talhoes[curId]; if (!t || !LOCK_CAMPOS[k]) return;
+    if (t.lock){ alert('O cadastro inteiro está travado. Abra pelo cadeado no fim da página e depois tranque característica por característica.'); return; }
+    var u = clone(t), m = Object.assign({}, u.lockF || {});
+    if (m[k]) delete m[k]; else m[k] = 1;
+    if (Object.keys(m).length) u.lockF = m; else delete u.lockF;
+    u.atualizado = new Date().toISOString(); putT(curId, u); render();
+  }
+  function lockFld(id, on){
+    var el = $(id); if (!el) return;
+    if (el.classList && el.classList.contains('seg')){
+      Array.prototype.forEach.call(el.querySelectorAll('button'), function(b){ b.disabled = on; });
+    } else el.disabled = on;
+    el.style.opacity = on ? '.5' : '';
+  }
+  function lockForm(id){
+    var t = id ? talhoes[id] : null;
+    Object.keys(LOCK_CAMPOS).forEach(function(k){
+      var on = !!t && lockDe(t, k);
+      LOCK_CAMPOS[k].forEach(function(f){ lockFld(f, on); });
+    });
+  }
   function lockUI(){
     var b = $('tLock'), t = talhoes[curId]; if (!b || !t) return;
     var on = !!t.lock;
@@ -8240,6 +8280,10 @@ function run(inp){
     u.atualizado = new Date().toISOString(); putT(curId, u); render();
   }
   $('tLock').addEventListener('click', function(){ lockSet(!(talhoes[curId] || {}).lock); });
+  $('break').addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-lockc]'); if (!b) return;
+    lockCTog(b.dataset.lockc);
+  });
   function lockTotUI(){
     var el = $('lockTot'); if (!el) return;
     var ids = Object.keys(talhoes), n = ids.filter(function(k){ return talhoes[k].lock; }).length;
@@ -8737,6 +8781,8 @@ function run(inp){
 #viewMapa.mapfull .mpbot .mpocbar button.btn:not(.ghost){background:var(--accent,#2f6f4f);border-color:var(--accent,#2f6f4f)}
 #viewMapa.mapfull .mphere{margin:0}
 #viewMapa.mapfull .mpdraw{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:7;background:rgba(18,18,18,.93);backdrop-filter:blur(8px);color:#fff;border-radius:14px;max-height:52vh;overflow:auto}
+.blk{background:none;border:0;padding:0 5px 0 0;font-size:13px;line-height:1;min-height:0;opacity:.7}
+.blk[aria-pressed="true"]{opacity:1}
 .prog{border-left:3px solid var(--accent,#2f6f4f)}
 .prog-atr{border-left-color:var(--warn,#f2902f)}
 .fsh2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin:14px 0 6px}
