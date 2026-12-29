@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 107</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 108</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v107</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v108</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 107 · 29/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 108 · 29/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1480,6 +1480,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       </div>
       <div class="field"><div class="label">Textura do solo</div><div class="seg" id="textura"></div>
         <div class="hint" id="texHint"></div></div>
+      <div class="field"><div class="label">Drenagem</div><div class="seg" id="dren"></div>
+        <div class="hint" id="drenHint">Quanto o perfil livra água depois da chuva. Com drenagem ruim o app passa a cobrar os dias de solo saturado: anoxia de raiz, planta travada. Marque ruim em baixada que alaga ou onde a água empoça depois de chuva forte.</div></div>
       <div class="field">
         <div class="label"><label for="rp">Compactação (resistência à penetração)</label><output id="rpOut" class="num"></output></div>
         <input type="range" id="rp" min="0.5" max="4.5" step="0.1">
@@ -1850,6 +1852,16 @@ const LATE = [0, 0, 0.05, 0.15, 0.30, 0.40, 0.55, 0.70, 0.80, 0.50, 0.10];
 // Perda concentrada em reboleiras ou faixas (falhas maiores que 30 cm): as vizinhas compensam menos. Embrapa Soja (CT 48):
 // cada 1% da linha em falhas tirou 0,5 a 0,8% da produção. Somamos metade da parte compensável como perda.
 const GAP_PEN = 0.5;
+// Excesso hídrico. A soja tolera cerca de dois dias de perfil saturado; a partir daí a
+// anoxia de raiz cobra, e cobra mais na fase reprodutiva, quando não há tempo de recuperar.
+const SAT_MM = 10;          // mm acima da capacidade de campo ainda presentes = perfil saturado
+const SAT_TOL = 2;          // dias tolerados antes de começar a perda
+const SAT_DIA = 0.014;      // perda por dia saturado além da tolerância, na fase de maior peso
+const SAT_CAP = 0.45;       // teto da perda por encharcamento
+const DREN_Q = [25, 15, 8]; // mm/dia que o perfil drena: boa, média, ruim
+const DREN_NOME = ['boa', 'média', 'ruim (baixada, alaga)'];
+// Peso por estádio: VE V2 V4 V6 R1 R2 R3 R4 R5 R6 R7
+const SAT_FASE = [0.35, 0.35, 0.45, 0.50, 0.70, 0.85, 1.00, 1.00, 0.95, 0.60, 0.25];
 // Causas de perda de plantas (ordem dos índices fixa: visitas antigas guardam o número). CAUSA_ORD é a ordem no formulário.
 const CAUSAS = ['Lagartas ou outras pragas','Doença (tombamento, podridão)','Animais ou pisoteio','Chuva forte ou granizo','Seca ou calor','Fitotoxicidade','Outra','Pombas ou outras aves','Encrostamento superficial','Erosão ou enxurrada','Envelopamento pela palha (plantio)'];
 const CAUSA_ORD = [7,0,8,9,10,1,2,3,4,5,6];
@@ -2552,6 +2564,8 @@ function run(inp){
   let S = tx.aw * zrDia(0, dR1, zMax) * pf0, tawPrev = S, si = 0, s0 = 0, pi = 0;
   const p5q = [];
   const wS = [], wD = [];
+  const drenIx = Math.max(0, Math.min(2, +inp.dren || 0));
+  let satQ = 0, satSeq = 0, satDias = 0, satStress = 0;
   const nDays = Math.max(1, Math.round(cyc));
   const cen = inp.cm >= 0 ? CEN[inp.cm] : null;
   const verA = cen && cen.ver ? Math.max(dur.slice(0, 7).reduce((a, b) => a + b, 0), Math.floor(ph.das) + 1) : -1, verB = verA >= 0 ? verA + cen.ver : -1;
@@ -2593,7 +2607,14 @@ function run(inp){
     const tawD = tx.aw * zrDia(d, dR1, zMax) * pf0;
     if (tawD > tawPrev) S += tawD - tawPrev;
     tawPrev = tawD;
-    S = Math.min(tawD, S + rain);
+    const antesS = S + rain;
+    S = Math.min(tawD, antesS);
+    // O que passou da capacidade de campo não some no mesmo dia: drena conforme o solo.
+    satQ = Math.max(0, satQ + Math.max(0, antesS - tawD) - DREN_Q[drenIx]);
+    if (satQ > SAT_MM){
+      satSeq++; satDias++;
+      if (satSeq > SAT_TOL) satStress += SAT_DIA * (SAT_FASE[si] != null ? SAT_FASE[si] : 0.5);
+    } else satSeq = 0;
     const rawD = tawD * pDia(etcD);
     const Dp = tawD - S, ks = Dp <= rawD ? 1 : Math.max(0, (tawD - Dp) / (tawD - rawD));
     const etaD = Math.min(S, ks * etcD); S = Math.max(0, S - etaD);
@@ -2604,9 +2625,9 @@ function run(inp){
     a.pop += 1 - (1 - psNow.s) * (1 - stand.late); a.popd += psNow.d;
   }
   const rows = [];
-  const acc = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0, praga: 0 };
+  const acc = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0, praga: 0, enchar: 0 };
   let sum = 0, sumPast = 0;
-  const accP = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0, praga: 0 }, accF = Object.assign({}, accP);
+  const accP = { agua: 0, mato: 0, compact: 0, fert: 0, nutri: 0, pop: 0, prep: 0, clima: 0, praga: 0, enchar: 0 }, accF = Object.assign({}, accP);
   // "já perdidas" cresce dia a dia: da fase atual, conta a fração de dias já vividos (com o estádio automático)
   const st0 = dur.slice(0, inp.stage).reduce((x, y) => x + y, 0);
   const fracCur = inp.auto && isFinite(ph.das) && dur[inp.stage] > 0 ? Math.max(0, Math.min(1, (ph.das - st0) / dur[inp.stage])) : 0;
@@ -2630,6 +2651,9 @@ function run(inp){
     rows.push({ i, days: sd, etc: a.days ? a.etc / n : inp.eto * st.kc * kf, supply: a.days ? a.rain / n : inp.chuva / 7, R, c, lf, loss: lf * teto, share, parts, past, rec: a.days ? a.rec / n : 0, auto: a.days ? a.auto / n : 0 });
   });
   // Pragas e doenças: perda do registro fitossanitário (fsCalc), em fração do potencial.
+  const sEnc = Math.min(SAT_CAP, satStress);
+  acc.enchar = sEnc; accP.enchar = sEnc;
+  sum += sEnc; sumPast += sEnc;
   const sFit = Math.max(0, Math.min(0.7, +inp.fsL || 0)), sFitP = Math.max(0, Math.min(sFit, +inp.fsP || 0));
   acc.praga = sFit; accP.praga = sFitP; accF.praga = sFit - sFitP;
   sum += sFit; sumPast += sFitP;
@@ -2639,7 +2663,7 @@ function run(inp){
   const yieldSc = teto * (1 - total * scale);
   return {
     pot: v.pot, teto, eLoss, buffer, rows, nu, kf, lim, ps, sMei, vT: vTarget(inp.pot), water: dur.reduce((a, d, i) => a + d * inp.eto * STAGES[i].kc * kf, 0), cycle: cyc, cycleBase: ph.cycB, rate: ph.rate, r1: r1d, dur, photoSow: photoperiod(DAY0 + inp.sow*864e5), photoR1: photoperiod(DAY0 + (inp.sow + r1d)*864e5), harvest: new Date(DAY0 + (inp.sow + cyc)*864e5),
-    yield: yieldSc, retained: yieldSc / v.pot, lossPast: teto * (sumPast + p0) * scale, lossFut: teto * (sum - sumPast) * scale, byPast: (() => { const o = {}; for (const k in accP) o[k] = teto * accP[k] * scale; o.p0 = teto * p0 * scale; return o; })(), byFut: (() => { const o = {}; for (const k in accF) o[k] = teto * accF[k] * scale; return o; })(), palha: { t0: palhaT0(inp), c0: coverOf(palhaT0(inp)), tR5: palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0)), cR5: coverOf(palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0))), dR5: Math.round(dur.slice(0, 8).reduce((x, y) => x + y, 0)) }, fracCur, nVis: vis.length, stand: standLog.length ? standLog[standLog.length - 1] : null, fitoMax: Math.max.apply(null, fitoS), wat: { taw: TAW, raw: RAW, ser: wS, days: wD, ro: agg.reduce((a, x) => a + (x.ro || 0), 0), rain: agg.reduce((a, x) => a + (x.rain || 0), 0) }, wxLast: wxd ? Object.keys(wxd).sort().pop() : null,
+    yield: yieldSc, retained: yieldSc / v.pot, lossPast: teto * (sumPast + p0) * scale, lossFut: teto * (sum - sumPast) * scale, byPast: (() => { const o = {}; for (const k in accP) o[k] = teto * accP[k] * scale; o.p0 = teto * p0 * scale; return o; })(), byFut: (() => { const o = {}; for (const k in accF) o[k] = teto * accF[k] * scale; return o; })(), palha: { t0: palhaT0(inp), c0: coverOf(palhaT0(inp)), tR5: palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0)), cR5: coverOf(palhaAt(inp, dur.slice(0, 8).reduce((x, y) => x + y, 0))), dR5: Math.round(dur.slice(0, 8).reduce((x, y) => x + y, 0)) }, fracCur, nVis: vis.length, stand: standLog.length ? standLog[standLog.length - 1] : null, fitoMax: Math.max.apply(null, fitoS), wat: { taw: TAW, raw: RAW, ser: wS, days: wD, satD: satDias, satP: sEnc, dren: drenIx, ro: agg.reduce((a, x) => a + (x.ro || 0), 0), rain: agg.reduce((a, x) => a + (x.rain || 0), 0) }, wxLast: wxd ? Object.keys(wxd).sort().pop() : null,
     loss: {
       epoca: v.pot - tetoE,
       meiosi: tetoE - teto,
@@ -2652,6 +2676,7 @@ function run(inp){
       clima: teto * acc.clima * scale,
       nutri: teto * acc.nutri * scale,
       pop: teto * acc.pop * scale,
+      enchar: teto * acc.enchar * scale,
       praga: teto * acc.praga * scale,
       pragaP: teto * accP.praga * scale,
     },
@@ -2671,6 +2696,7 @@ function run(inp){
     clima:   ['Nenhum','Vento forte','Granizo','Encharcamento'],
     preparo: PREPARO.map(function(p){return p.nome;}),
     textura: TEXTURA.map(function(x){return x.nome;}),
+    dren:    DREN_NOME.map(function(x){ return x.charAt(0).toUpperCase() + x.slice(1); }),
     pCls:    CLASSE.map(function(x){return x.nome;}),
     form:    FORMS.map(function(x){return x.n;}),
     kCls:    CLASSE.map(function(x){return x.nome;}),
@@ -3264,7 +3290,7 @@ function run(inp){
     return '<div class="cs" style="margin-top:8px">Da chuva do ciclo, <b>' + fmt(w.ro, 0) + ' mm escoaram</b> na superfície ('
       + fmt(pc, 0) + '%) e <b>' + fmt(w.rain - w.ro, 0) + ' mm infiltraram</b>. O escoamento sai da Curva-Número, que pesa palhada, preparo, compactação e quanto o solo já estava cheio nos 5 dias anteriores.</div>';
   }
-  var APPV = 107;
+  var APPV = 108;
   var AOPEN = {};
   document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.dataset && d.dataset.agua) AOPEN[d.dataset.agua] = d.open; }, true);
   $('hWx').addEventListener('click', function(e){
@@ -3424,7 +3450,7 @@ function run(inp){
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
     var st = STAGES[state.stage];
     // controles
-    ['vari','stage','preparo','textura','weed','clima','pCls','kCls','form'].forEach(function(k){ pressSeg(k, k); });
+    ['vari','stage','preparo','textura','dren','weed','clima','pCls','kCls','form'].forEach(function(k){ pressSeg(k, k); });
     var pt = presetText(); $('presetNote').textContent = pt; $('presetNote').style.display = pt ? '' : 'none';
     pressChips('manejo', scn.m); pressChips('climaSc', state.cm >= 0 ? state.cm : CEN.length); ['chuva','eto','tmax'].forEach(function(k){ $(k).closest('.field').hidden = state.cm >= 0; }); renderVars();
     $('tmax').value = state.tmax; $('tmaxOut').textContent = fmt(state.tmax,1)+' °C';
@@ -3592,12 +3618,12 @@ function run(inp){
   }
 
   // ---------- Projetos e talhões: dados, salvamento e telas ----------
-  var SAVE_KEYS = ['vari','auto','pot','sow','sowA','sowB','stage','eto','chuva','tmax','cm','textura','rp','v','preparo','palha','palhaT','weed','clima','p0','pCls','kCls','p2o5','k2o','pop','fal','form','dose','kcl','mAmb','mSint'];
+  var SAVE_KEYS = ['vari','auto','pot','sow','sowA','sowB','stage','eto','chuva','tmax','cm','textura','dren','rp','v','preparo','palha','palhaT','weed','clima','p0','pCls','kCls','p2o5','k2o','pop','fal','form','dose','kcl','mAmb','mSint'];
   var allT = {}, safras = {}, curSafra = 2026, talhoes = {}, projetos = {}, areas = {}, clima = {}, prods = {}, collapsed = {}, rScope = 'proj', editAId = null, curId = null, curProj = null, curTab = 'talhoes', store = null, mode = 'carregando', lastSaved = '', saveT = null, chain = {}, editId = null, editPId = null, delArm = null, pDelArm = null;
   var andBy = 'talhao', andSort = 'fase';
   var LSS = 'soja-safras-v1', LSC = 'soja-clima-v1', LS = 'soja-talhoes-v1', LSP = 'soja-projetos-v1', LSA = 'soja-areas-v1', LSPR = 'soja-prods-v1', SEM = 'semprojeto';
   // condições que valem para a área inteira (não variam entre os talhões dela)
-  var AREA_KEYS = ['eto','chuva','tmax','cm','clima','textura','rp','v','preparo','palha','palhaT','weed','pCls','kCls','p2o5','k2o','form','dose','kcl','mAmb'];
+  var AREA_KEYS = ['eto','chuva','tmax','cm','clima','textura','dren','rp','v','preparo','palha','palhaT','weed','pCls','kCls','p2o5','k2o','form','dose','kcl','mAmb'];
   function pick(o){ var r = {}; SAVE_KEYS.forEach(function(k){ r[k] = o[k] === undefined ? null : o[k]; }); return r; }
   function norm(inputs, sc){
     var i = pick(inputs); if (i.auto) i.stage = null;
@@ -5233,9 +5259,9 @@ function run(inp){
   // Grava um ponto quando o estádio muda, e também se passaram 7 dias desde o último.
   // Adensa sozinho nas fases longas (R5) e fica ralo nas curtas. Silencioso: não avisa nada.
   var TRAJ_MAX = 48;
-  function trajL(r){
+  function trajL(r){ // encharcamento entra no grupo de água, que é onde ele nasce
     var l = r.loss || {};
-    return { agua: +(l.agua || 0), calor: +(l.clima || 0), solo: +((l.compact || 0) + (l.prep || 0)),
+    return { agua: +((l.agua || 0) + (l.enchar || 0)), calor: +(l.clima || 0), solo: +((l.compact || 0) + (l.prep || 0)),
       nutri: +((l.fert || 0) + (l.nutri || 0)), mato: +(l.mato || 0), pop: +(l.pop || 0),
       praga: +(l.praga || 0), mei: +(l.meiosi || 0) };
   }
@@ -7445,7 +7471,7 @@ function run(inp){
     if (safraIds().indexOf(y) >= 0 && (safras['s' + y] || Object.keys(allT).some(function(k){ return tSafra(allT[k]) === y; }))){ $('fSErr').textContent = 'A safra '+safraNome(y)+' já existe.'; return; }
     putS('s' + y, { ano: y, nome: safraNome(y), status: 'aberta', criado: new Date().toISOString() });
     if ($('fSCopy').checked){
-      var KEEP = ['vari','textura','rp','v','preparo','palha','palhaT','pCls','kCls','form','dose','kcl','p2o5','k2o','pot','mAmb','eto','tmax','chuva','cm','auto'];
+      var KEEP = ['vari','textura','dren','rp','v','preparo','palha','palhaT','pCls','kCls','form','dose','kcl','p2o5','k2o','pot','mAmb','eto','tmax','chuva','cm','auto'];
       Object.keys(talhoes).forEach(function(k){
         var t = talhoes[k], ni = {}; KEEP.forEach(function(x){ if (t.inputs && t.inputs[x] !== undefined) ni[x] = t.inputs[x]; });
         ni.stage = null; ni.weed = 0; ni.clima = 0; ni.mSint = 0; ni.p0 = 0; ni.fal = 0;
