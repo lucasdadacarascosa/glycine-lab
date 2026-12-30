@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 114</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 115</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v114</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v115</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 114 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 115 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1192,10 +1192,10 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="fsbtns" style="margin-top:8px"><button type="button" class="btn ghost" id="planMark">Salvar marcação</button></div>
       <div class="cs fsnota" style="margin-top:6px">Talhão marcado fica fora do monitoramento, dos avisos de sanidade, dos marcos, da sugestão de calda e da colheita, mas continua no cadastro com a área e o plano. Desmarque quando semear.</div></div>
     <div class="ccard"><h2>Uso sem sinal</h2><div class="cs" id="offSt">Verificando…</div><div class="cs" id="offNote" style="margin-top:6px">No campo, tudo o que você lançar fica guardado no aparelho e sobe sozinho quando o sinal voltar. Não precisa fazer nada.</div></div>
-    <div class="ccard" id="satCard"><h2>Satélite (Copernicus)</h2><div class="cs">Leitura de radar do Sentinel-1. O radar atravessa nuvem, então entrega dado mesmo em semana fechada — diferente do NDVI. A credencial fica guardada só neste aparelho; em outro aparelho, preencha de novo.</div>
-      <div class="field"><div class="label">Client ID</div><input type="text" id="satId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole aqui"></div>
-      <div class="field"><div class="label">Client Secret</div><input type="password" id="satSec" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole aqui"></div>
-      <div class="sfoot"><button type="button" class="btn ghost" id="satSave">Guardar credencial</button><button type="button" class="btn ghost" id="satTest">Testar conexão</button></div>
+    <div class="ccard" id="satCard"><h2>Satélite (Copernicus)</h2><div class="cs">Leitura de radar do Sentinel-1. O radar atravessa nuvem, então entrega dado mesmo em semana fechada — diferente do NDVI. O navegador não deixa o app falar direto com o Copernicus, então o pedido passa pelo intermediário no Cloudflare, que é quem guarda a credencial. Aqui ficam só o endereço dele e a chave.</div>
+      <div class="field"><div class="label">Endereço do intermediário</div><input type="text" id="satUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="glycine.seu-nome.workers.dev"></div>
+      <div class="field"><div class="label">Chave (GL_KEY)</div><input type="password" id="satKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole aqui"></div>
+      <div class="sfoot"><button type="button" class="btn ghost" id="satSave">Guardar</button><button type="button" class="btn ghost" id="satTest">Testar conexão</button></div>
       <div class="cs" id="satMsg" role="status" style="margin-top:6px"></div>
       <div id="satBox" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
         <div class="cs">Busca de teste: escolha um talhão com contorno no mapa e veja os valores crus das passagens dos últimos 120 dias.</div>
@@ -7912,28 +7912,34 @@ function run(inp){
   });
   // ===== Satélite: Sentinel-1 via Copernicus Data Space =====
   // A credencial fica só no aparelho (localStorage), fora do Firestore e fora do repositório.
-  var SAT_LS = 'gl-sat-cred', SAT_TOKEN_URL = 'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token',
-      SAT_STATS_URL = 'https://sh.dataspace.copernicus.eu/api/v1/statistics', satTok = null, satOrb = 'ASCENDING', satBusy = false;
+  var SAT_LS = 'gl-sat-cred', satOrb = 'ASCENDING', satBusy = false;
 
   function satCred(){ try { return JSON.parse(localStorage.getItem(SAT_LS) || 'null'); } catch(e){ return null; } }
 
-  function satToken(){
+  // Aceita "glycine.x.workers.dev", com ou sem https:// e com ou sem barra no fim.
+  function satEndereco(u){
+    u = String(u || '').trim().replace(/\/+$/, '');
+    if (!u) return '';
+    return /^https?:\/\//i.test(u) ? u : 'https://' + u;
+  }
+
+  // Todo pedido passa pelo intermediário: é ele que guarda a credencial do Copernicus.
+  function satPost(op, body){
     var c = satCred();
-    if (!c || !c.id || !c.sec) return Promise.reject(new Error('Preencha o Client ID e o Client Secret primeiro.'));
-    if (satTok && satTok.exp > Date.now() + 60000) return Promise.resolve(satTok.t);
-    return fetch(SAT_TOKEN_URL, {
+    if (!c || !c.url || !c.key) return Promise.reject(new Error('Preencha o endereço do intermediário e a chave primeiro.'));
+    return fetch(satEndereco(c.url), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'grant_type=client_credentials&client_id=' + encodeURIComponent(c.id) + '&client_secret=' + encodeURIComponent(c.sec)
+      headers: { 'Content-Type': 'application/json', 'X-GL-Key': c.key },
+      body: JSON.stringify({ op: op, body: body || null })
     }).catch(function(e){
-      throw new Error('BLOQUEIO: o navegador não deixou o pedido do token sair (CORS ou rede). ' + ((e && e.message) || ''));
+      throw new Error('Não foi possível falar com o intermediário. Confira o endereço. ' + ((e && e.message) || ''));
     }).then(function(r){
       return r.text().then(function(tx){
         var j = null; try { j = JSON.parse(tx); } catch(e){}
-        if (!r.ok) throw new Error('O servidor recusou a credencial (' + r.status + '): ' + ((j && (j.error_description || j.error)) || tx.slice(0, 140)));
-        if (!j || !j.access_token) throw new Error('Resposta sem token: ' + tx.slice(0, 140));
-        satTok = { t: j.access_token, exp: Date.now() + ((+j.expires_in || 600) * 1000) };
-        return satTok.t;
+        if (r.status === 401) throw new Error('A chave não confere com a GL_KEY cadastrada no intermediário.');
+        if (!r.ok) throw new Error('Falhou (' + r.status + '): ' + ((j && (j.erro || (j.error && (j.error.message || j.error)))) || tx.slice(0, 200)));
+        if (j && j.erro) throw new Error(j.erro);
+        return j;
       });
     });
   }
@@ -7981,21 +7987,7 @@ function run(inp){
         evalscript: SAT_EVAL
       }
     };
-    return satToken().then(function(tok){
-      return fetch(SAT_STATS_URL, {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(body)
-      }).catch(function(e){
-        throw new Error('BLOQUEIO: o navegador não deixou o pedido dos dados sair (CORS ou rede). ' + ((e && e.message) || ''));
-      });
-    }).then(function(r){
-      return r.text().then(function(tx){
-        var j = null; try { j = JSON.parse(tx); } catch(e){}
-        if (!r.ok) throw new Error('A busca falhou (' + r.status + '): ' + ((j && (j.error && (j.error.message || j.error))) || tx.slice(0, 200)));
-        return satParse(j);
-      });
-    });
+    return satPost('stats', body).then(satParse);
   }
 
   // Converte a resposta em [{d, vv, vh, rz, n}] com vv/vh em decibéis.
@@ -8018,9 +8010,9 @@ function run(inp){
 
   function satUI(){
     var c = satCred() || {};
-    if ($('satId')) $('satId').value = c.id || '';
-    if ($('satSec')) $('satSec').value = c.sec || '';
-    if ($('satBox')) $('satBox').hidden = !(c.id && c.sec);
+    if ($('satUrl')) $('satUrl').value = c.url || '';
+    if ($('satKey')) $('satKey').value = c.key || '';
+    if ($('satBox')) $('satBox').hidden = !(c.url && c.key);
     var sel = $('satTal');
     if (sel){
       var atual = sel.value, ids = Object.keys(talhoes).filter(function(k){ return (tParts(talhoes[k]) || []).length > 0; });
@@ -8046,14 +8038,14 @@ function run(inp){
   function satBind(){
     var b;
     if ((b = $('satSave'))) b.addEventListener('click', function(){
-      var id = ($('satId').value || '').trim(), sec = ($('satSec').value || '').trim();
-      if (!id || !sec){ satMsg('Preencha os dois campos.', true); return; }
-      try { localStorage.setItem(SAT_LS, JSON.stringify({ id: id, sec: sec })); } catch(e){ satMsg('Não foi possível guardar neste aparelho.', true); return; }
-      satTok = null; satUI(); satMsg('Credencial guardada. Agora toque em Testar conexão.');
+      var url = ($('satUrl').value || '').trim(), key = ($('satKey').value || '').trim();
+      if (!url || !key){ satMsg('Preencha os dois campos.', true); return; }
+      try { localStorage.setItem(SAT_LS, JSON.stringify({ url: url, key: key })); } catch(e){ satMsg('Não foi possível guardar neste aparelho.', true); return; }
+      satUI(); satMsg('Guardado. Agora toque em Testar conexão.');
     });
     if ((b = $('satTest'))) b.addEventListener('click', function(){
-      if (satBusy) return; satBusy = true; satMsg('Pedindo o token…');
-      satToken().then(function(){ satMsg('Conexão certa: o token veio. Pode fazer a busca de teste abaixo.'); satUI(); })
+      if (satBusy) return; satBusy = true; satMsg('Falando com o intermediário…');
+      satPost('ping').then(function(){ satMsg('Conexão certa: o intermediário respondeu e a credencial do Copernicus funciona. Pode fazer a busca de teste abaixo.'); satUI(); })
         .catch(function(e){ satMsg((e && e.message) || 'Falhou.', true); })
         .then(function(){ satBusy = false; });
     });
