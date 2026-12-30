@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 117</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 118</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v117</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v118</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 117 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 118 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1199,10 +1199,10 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="cs" id="satMsg" role="status" style="margin-top:6px"></div>
       <div class="cs fsnota" id="satAuto" style="margin-top:6px"></div>
       <div id="satBox" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
-        <div class="cs">Busca de teste: escolha um talhão com contorno no mapa e veja os valores crus das passagens dos últimos 120 dias.</div>
+        <div class="cs">A série fica guardada no talhão. Escolhendo um, você também vê os valores crus das passagens.</div>
         <div class="field"><div class="label">Talhão</div><select id="satTal"></select></div>
         <div class="field"><div class="label">Órbita</div><div class="seg" id="satOrb"><button type="button" data-v="ASCENDING">Ascendente</button><button type="button" data-v="DESCENDING">Descendente</button></div></div>
-        <div class="sfoot"><button type="button" class="btn ghost" id="satGo">Buscar só este</button><button type="button" class="btn ghost" id="satAll">Atualizar todos</button></div>
+        <div class="sfoot"><button type="button" class="btn ghost" id="satGo">Buscar</button></div>
         <div id="satOut" style="margin-top:8px"></div>
         <div id="satComp" style="margin-top:12px"></div>
       </div></div>
@@ -8276,8 +8276,10 @@ function run(inp){
     if (sel){
       var atual = sel.value, ids = Object.keys(talhoes).filter(function(k){ return (tParts(talhoes[k]) || []).length > 0; });
       ids.sort(function(a, b){ return (talhoes[a].nome || '').localeCompare(talhoes[b].nome || '', 'pt'); });
-      sel.innerHTML = ids.map(function(k){ return '<option value="' + k + '">' + esc(talhoes[k].nome || k) + '</option>'; }).join('');
-      if (atual && ids.indexOf(atual) >= 0) sel.value = atual;
+      var aptos = ids.filter(function(k){ return sarApto(talhoes[k]); }).length;
+      sel.innerHTML = (ids.length ? '<option value="*">Todos os talhões (' + aptos + ')</option>' : '')
+        + ids.map(function(k){ return '<option value="' + k + '">' + esc(talhoes[k].nome || k) + '</option>'; }).join('');
+      if (atual && (atual === '*' || ids.indexOf(atual) >= 0)) sel.value = atual;
       if (!ids.length) sel.innerHTML = '<option value="">nenhum talhão com contorno</option>';
     }
     var sg = $('satOrb');
@@ -8289,7 +8291,7 @@ function run(inp){
     var h = '<div class="cs fsnota" style="margin-bottom:6px">' + pts.length + ' passagens · VH mede o volume do dossel, VV responde mais ao solo. Valores em decibéis (menos negativo = mais retorno).</div>';
     h += '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left"><th>Data</th><th>VH</th><th>VV</th><th>VH−VV</th></tr>';
     pts.forEach(function(p){
-      h += '<tr><td>' + p.d.split('-').reverse().join('/') + '</td><td>' + p.vh.toFixed(1) + '</td><td>' + p.vv.toFixed(1) + '</td><td>' + p.rz.toFixed(1) + '</td></tr>';
+      h += '<tr><td>' + p.d.split('-').reverse().join('/') + '</td><td>' + p.vh.toFixed(1) + '</td><td>' + p.vv.toFixed(1) + '</td><td>' + (p.vh - p.vv).toFixed(1) + '</td></tr>';
     });
     return h + '</table>';
   }
@@ -8310,17 +8312,23 @@ function run(inp){
     });
     var sg = $('satOrb');
     if (sg) Array.prototype.forEach.call(sg.children, function(x){ x.addEventListener('click', function(){ satOrb = x.dataset.v; satUI(); }); });
-    if ((b = $('satAll'))) b.addEventListener('click', function(){
-      if (satBusy) return; satBusy = true; $('satOut').innerHTML = '';
-      Promise.resolve(sarTodos()).then(function(){ satBusy = false; }, function(e){ satBusy = false; satMsg((e && e.message) || 'Falhou.', true); });
-    });
     if ((b = $('satGo'))) b.addEventListener('click', function(){
       if (satBusy) return;
-      var k = $('satTal') && $('satTal').value, t = k && talhoes[k];
+      var k = $('satTal') && $('satTal').value;
+      $('satOut').innerHTML = '';
+      if (k === '*'){
+        satBusy = true;
+        Promise.resolve(sarTodos()).then(function(){ satBusy = false; }, function(e){ satBusy = false; satMsg((e && e.message) || 'Falhou.', true); });
+        return;
+      }
+      var t = k && talhoes[k];
       if (!t){ satMsg('Escolha um talhão.', true); return; }
-      satBusy = true; satMsg('Buscando as passagens do Sentinel-1…'); $('satOut').innerHTML = '';
-      satSerie(t, 120).then(function(pts){
-        satMsg('Pronto.'); $('satOut').innerHTML = satTabela(pts, t);
+      if (sarSowMs(t) == null){ satMsg('Esse talhão não tem data de semeadura, então não dá para alinhar por idade. Preencha no cadastro.', true); return; }
+      satBusy = true; satMsg('Buscando as passagens do Sentinel-1…');
+      sarAtualizar(k).then(function(pts){
+        satMsg(pts.length ? pts.length + ' passagens guardadas no talhão.' : 'Nenhuma passagem com dado nessa órbita. Tente a outra.');
+        $('satOut').innerHTML = satTabela(pts, t);
+        sarCompUI();
       }).catch(function(e){
         satMsg((e && e.message) || 'Falhou.', true);
       }).then(function(){ satBusy = false; });
