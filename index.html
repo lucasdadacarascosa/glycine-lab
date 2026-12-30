@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 115</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 117</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v115</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v117</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 115 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 117 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1197,12 +1197,14 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="field"><div class="label">Chave (GL_KEY)</div><input type="password" id="satKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cole aqui"></div>
       <div class="sfoot"><button type="button" class="btn ghost" id="satSave">Guardar</button><button type="button" class="btn ghost" id="satTest">Testar conexão</button></div>
       <div class="cs" id="satMsg" role="status" style="margin-top:6px"></div>
+      <div class="cs fsnota" id="satAuto" style="margin-top:6px"></div>
       <div id="satBox" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
         <div class="cs">Busca de teste: escolha um talhão com contorno no mapa e veja os valores crus das passagens dos últimos 120 dias.</div>
         <div class="field"><div class="label">Talhão</div><select id="satTal"></select></div>
         <div class="field"><div class="label">Órbita</div><div class="seg" id="satOrb"><button type="button" data-v="ASCENDING">Ascendente</button><button type="button" data-v="DESCENDING">Descendente</button></div></div>
-        <div class="sfoot"><button type="button" class="btn ghost" id="satGo">Buscar</button></div>
+        <div class="sfoot"><button type="button" class="btn ghost" id="satGo">Buscar só este</button><button type="button" class="btn ghost" id="satAll">Atualizar todos</button></div>
         <div id="satOut" style="margin-top:8px"></div>
+        <div id="satComp" style="margin-top:12px"></div>
       </div></div>
     <div class="ccard"><h2>Sobre o modelo</h2><div class="cs">Protótipo de uso pessoal. Os coeficientes de perda são ilustrativos e não foram calibrados; os ciclos seguem as fichas das cultivares e o ensaio de Fernandópolis-SP. Use os números para ver o comportamento do modelo, não para decidir manejo. Clima diário: Open-Meteo, gratuito para uso não comercial.</div></div>
   </div>
@@ -1340,6 +1342,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   </div>
 
   <div id="areaFicha"></div>
+  <div id="sarFicha"></div>
   <section class="hud" id="hud">
     <div class="hlock" id="hLock" hidden></div>
     <div class="hcol" id="hCol" hidden></div>
@@ -3463,6 +3466,7 @@ function run(inp){
     var cur = curId ? talhoes[curId] : null; try { renderOcBtn(); renderSemLoc(); } catch(e){}
     try { renderCol(); } catch(e){}
     try { snapTUI(); planTUI(); subUI(); areaFichaUI(); lockUI(); lockSliders(); setHeader(); } catch(e){}
+    try { sarFichaUI(); } catch(e){}
     var curPl = cur ? areaPl(cur) : 0;
     $('totSc').textContent = cur ? fmt(r.yield*curPl,0)+' sc em '+fmt(curPl,1)+' ha'+(Math.abs(curPl-(+cur.area||0))>0.01 ? ' de soja ('+fmt(+cur.area||0,1)+' ha de gleba)' : '') : '';
     $('latNote').textContent = 'Latitude '+fmt(Math.abs(LAT),2)+'° '+(LAT<0?'S':'N')+(cur && cur.alt!=null && cur.alt!=='' ? ', altitude '+fmt(+cur.alt)+' m' : '')+'. O ciclo muda com a época de semeadura e refaz a duração de cada estádio.'+(Math.abs(LAT + 20.3) > 2.5 ? ' Atenção: a curva de ciclo vem de um ensaio a 20,3° S; nesta latitude as datas de floração e colheita perdem precisão.' : '');
@@ -7967,7 +7971,7 @@ function run(inp){
   function satISO(d){ return new Date(d).toISOString().slice(0, 10); }
 
   // Busca a série de retroespalhamento do talhão. dias = janela para trás.
-  function satSerie(t, dias){
+  function satSerie(t, dias, orb){
     var g = satGeo(t);
     if (!g) return Promise.reject(new Error('Esse talhão não tem contorno desenhado no mapa.'));
     var ate = new Date(), de = new Date(ate.getTime() - (dias || 120) * 86400000);
@@ -7976,7 +7980,7 @@ function run(inp){
         bounds: { geometry: g, properties: { crs: 'http://www.opengis.net/def/crs/OGC/1.3/CRS84' } },
         data: [{
           type: 'sentinel-1-grd',
-          dataFilter: { acquisitionMode: 'IW', polarization: 'DV', resolution: 'HIGH', orbitDirection: satOrb },
+          dataFilter: { acquisitionMode: 'IW', polarization: 'DV', resolution: 'HIGH', orbitDirection: (orb || satOrb) },
           processing: { backCoeff: 'GAMMA0_TERRAIN', orthorectify: true, demInstance: 'COPERNICUS_30' }
         }]
       },
@@ -8004,6 +8008,261 @@ function run(inp){
     });
     out.sort(function(x, y){ return x.d < y.d ? -1 : 1; });
     return out;
+  }
+
+  // ===== Série de radar guardada no talhão =====
+  // Guardamos a série crua em t.sar e derivamos três indicadores. Nenhum deles
+  // entra no cálculo de produtividade: o radar satura e não há calibração ainda.
+  // Servem para olhar, comparar e, na colheita, calibrar contra a produção real.
+  var SAR_LIM = 2.0,    // dB — amplitude de 3 passagens abaixo da qual o dossel está fechado
+      SAR_JAN = 150,    // dias na primeira busca de um talhão
+      SAR_MIN = 3;      // talhões vizinhos mínimos para a mediana da fazenda valer
+
+  function sarSowMs(t){ var i = (t && t.inputs) || {}; return i.sow == null ? null : DAY0 + (+i.sow) * 864e5; }
+  function sarDAS(t, iso){ var m = sarSowMs(t); return m == null ? null : Math.round((isoToMs(iso) - m) / 864e5); }
+  function sarGet(t){ return (t && t.sar && t.sar.pts && t.sar.pts.length) ? t.sar : null; }
+  function sarApto(t){ return t && !t.fora && !t.plan && (tParts(t) || []).length > 0 && sarSowMs(t) != null; }
+
+  // Busca só o que falta desde a última passagem guardada.
+  function sarAtualizar(id){
+    var t = talhoes[id];
+    if (!t) return Promise.reject(new Error('Talhão não encontrado.'));
+    var s = t.sar, orb = (s && s.orb) || satOrb, dias = SAR_JAN;
+    if (s && s.pts && s.pts.length){
+      var ult = isoToMs(s.pts[s.pts.length - 1].d);
+      dias = Math.max(12, Math.ceil((Date.now() - ult) / 864e5) + 6);
+    }
+    return satSerie(t, dias, orb).then(function(novos){
+      var m = {};
+      ((s && s.pts) || []).forEach(function(x){ m[x.d] = x; });
+      novos.forEach(function(x){
+        m[x.d] = { d: x.d, vh: Math.round(x.vh * 10) / 10, vv: Math.round(x.vv * 10) / 10, n: x.n };
+      });
+      var pts = Object.keys(m).sort().map(function(k){ return m[k]; });
+      if (!pts.length) return pts;   // nada a guardar: talhão sem passagem nessa órbita
+      t.sar = { orb: orb, upd: localISO(new Date()), pts: pts };
+      putT(id, t);
+      return pts;
+    });
+  }
+
+  // Amplitude de VH nas 3 passagens que terminam em i.
+  function sarAmp(p, i){
+    if (i < 2) return null;
+    var a = [p[i - 2].vh, p[i - 1].vh, p[i].vh];
+    return Math.max.apply(null, a) - Math.min.apply(null, a);
+  }
+
+  // Fechamento do dossel: primeira janela de 3 passagens em que a oscilação
+  // colapsa e continua colapsada. Devolvemos o PRIMEIRO ponto da janela, que é
+  // onde a mudança começou — não o terceiro, que chegaria 12 dias atrasado.
+  function sarFech(t){
+    var s = sarGet(t); if (!s || sarSowMs(t) == null) return null;
+    var p = s.pts.filter(function(x){ var d = sarDAS(t, x.d); return d != null && d >= 8; });
+    for (var i = 2; i < p.length; i++){
+      if (sarAmp(p, i) <= SAR_LIM && (i + 1 >= p.length || sarAmp(p, i + 1) <= SAR_LIM))
+        return { d: p[i - 2].d, das: sarDAS(t, p[i - 2].d) };
+    }
+    return null;
+  }
+
+  // Abertura: oscilação das 3 últimas passagens. Alta no fim do ciclo = solo à vista.
+  function sarAbert(t){
+    var s = sarGet(t); if (!s || s.pts.length < 3) return null;
+    return sarAmp(s.pts, s.pts.length - 1);
+  }
+
+  // Nuvem de (talhão, idade, VH) de todos os talhões que têm série.
+  function sarNuvem(){
+    var out = [];
+    Object.keys(talhoes).forEach(function(k){
+      var t = talhoes[k], s = sarGet(t);
+      if (!s || sarSowMs(t) == null) return;
+      s.pts.forEach(function(x){
+        var d = sarDAS(t, x.d);
+        if (d != null && d >= 0 && d <= 160) out.push({ k: k, das: d, vh: x.vh });
+      });
+    });
+    return out;
+  }
+
+  // Mediana da fazenda numa idade, excluindo o próprio talhão.
+  function sarMediana(nuvem, das, fora){
+    var v = [], viz = {};
+    nuvem.forEach(function(x){
+      if (x.k === fora || Math.abs(x.das - das) > 3) return;
+      v.push(x.vh); viz[x.k] = 1;
+    });
+    if (Object.keys(viz).length < SAR_MIN) return null;
+    v.sort(function(a, b){ return a - b; });
+    var m = v.length >> 1;
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+
+  // Desvio do talhão: média da diferença para a mediana nas 3 últimas passagens.
+  function sarDesvio(id, nuvem){
+    var t = talhoes[id], s = sarGet(t);
+    if (!s || sarSowMs(t) == null) return null;
+    var som = 0, n = 0;
+    s.pts.slice(-3).forEach(function(x){
+      var d = sarDAS(t, x.d); if (d == null || d < 0) return;
+      var med = sarMediana(nuvem, d, id);
+      if (med == null) return;
+      som += x.vh - med; n++;
+    });
+    return n ? som / n : null;
+  }
+
+  // Minigráfico de VH por idade.
+  function sarSpark(t){
+    var s = sarGet(t); if (!s) return '';
+    var p = s.pts.map(function(x){ return { x: sarDAS(t, x.d), y: x.vh }; })
+                 .filter(function(x){ return x.x != null && x.x >= 0; });
+    if (p.length < 2) return '';
+    var W = 300, H = 76, mx = 6, my = 8;
+    var xs = p.map(function(o){ return o.x; }), ys = p.map(function(o){ return o.y; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    if (x1 === x0) x1 = x0 + 1;
+    if (y1 - y0 < 3){ y0 -= 1.5; y1 += 1.5; }
+    var X = function(v){ return mx + (v - x0) / (x1 - x0) * (W - 2 * mx); };
+    var Y = function(v){ return H - my - (v - y0) / (y1 - y0) * (H - 2 * my); };
+    var d = p.map(function(o, i){ return (i ? 'L' : 'M') + fmt(X(o.x), 1) + ' ' + fmt(Y(o.y), 1); }).join(' ');
+    var f = sarFech(t), marca = '';
+    if (f && f.das != null && f.das >= x0 && f.das <= x1)
+      marca = '<line x1="' + fmt(X(f.das), 1) + '" y1="2" x2="' + fmt(X(f.das), 1) + '" y2="' + (H - 2) + '" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:76px;display:block;color:var(--acc,#6aa84f)" role="img" aria-label="Retroespalhamento VH ao longo do ciclo">'
+      + marca + '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<circle cx="' + fmt(X(p[p.length - 1].x), 1) + '" cy="' + fmt(Y(p[p.length - 1].y), 1) + '" r="3" fill="currentColor"/></svg>'
+      + '<div class="cs fsnota">' + x0 + ' a ' + x1 + ' dias após a semeadura · VH de ' + fmt(y0, 1) + ' a ' + fmt(y1, 1) + ' dB</div>';
+  }
+
+  function sarFichaUI(){
+    var el = $('sarFicha'); if (!el) return;
+    var t = talhoes[curId];
+    if (!t || t.fora || t.plan || !sarGet(t)){ el.innerHTML = ''; return; }
+    var f = sarFech(t), ab = sarAbert(t), dv = sarDesvio(curId, sarNuvem()), s = t.sar;
+    var h = '<div class="ccard"><h2>Radar do satélite</h2>'
+      + '<div class="cs">Sentinel-1, órbita ' + (s.orb === 'ASCENDING' ? 'ascendente' : 'descendente') + ' · ' + s.pts.length + ' passagens · atualizado em ' + (s.upd || '').split('-').reverse().join('/') + '</div>'
+      + sarSpark(t)
+      + '<div class="afic" style="margin-top:8px">'
+      + '<div class="aflin"><span>Fechamento do dossel</span><b>' + (f ? f.das + ' dias' : '—') + '</b></div>'
+      + '<div class="aflin"><span>Oscilação das 3 últimas</span><b>' + (ab == null ? '—' : fmt(ab, 1) + ' dB') + '</b></div>'
+      + '<div class="aflin"><span>Diferença para a fazenda</span><b>' + (dv == null ? '—' : (dv > 0 ? '+' : '') + fmt(dv, 1) + ' dB') + '</b></div>'
+      + '</div>';
+    if (dv == null)
+      h += '<div class="cs fsnota" style="margin-top:6px">A comparação com a fazenda precisa de pelo menos ' + SAR_MIN + ' talhões com série na mesma idade. Atualize mais talhões nos Ajustes.</div>';
+    h += '<div class="cs fsnota" style="margin-top:6px">Estes números não entram na projeção de produtividade. O radar satura quando o dossel fecha, e ainda não há colheita para calibrar a conversão. Servem para comparar talhões e para a calibração depois da safra.</div>'
+      + '<div class="sfoot"><button type="button" class="btn ghost" id="sarUpd">Atualizar este talhão</button></div>'
+      + '<div class="cs" id="sarMsg" role="status"></div></div>';
+    el.innerHTML = h;
+    var b = $('sarUpd');
+    if (b) b.addEventListener('click', function(){
+      if (satBusy) return; satBusy = true;
+      $('sarMsg').textContent = 'Buscando passagens novas…';
+      sarAtualizar(curId).then(function(){ satBusy = false; sarFichaUI(); })
+        .catch(function(e){ satBusy = false; var m = $('sarMsg'); if (m) m.textContent = (e && e.message) || 'Falhou.'; });
+    });
+  }
+
+  // ===== Coleta sozinha ao abrir o app =====
+  // Roda no máximo uma vez por dia e só mexe nos talhões cuja última passagem
+  // guardada já passou de 6 dias. O resultado fica registrado para consulta:
+  // processo invisível que falha calado é pior que não ter.
+  var SAR_AUTO = 'gl-sar-auto';
+
+  function sarAutoLer(){ try { return JSON.parse(localStorage.getItem(SAR_AUTO) || 'null'); } catch(e){ return null; } }
+  function sarAutoGravar(o){ try { localStorage.setItem(SAR_AUTO, JSON.stringify(o)); } catch(e){} sarAutoUI(); }
+
+  function sarVelho(t){
+    var s = sarGet(t);
+    if (!s) return true;
+    return (Date.now() - isoToMs(s.pts[s.pts.length - 1].d)) > 6.5 * 864e5;
+  }
+
+  function sarAutoUI(){
+    var el = $('satAuto'); if (!el) return;
+    var a = sarAutoLer();
+    if (!a){ el.textContent = 'Coleta automática: ainda não rodou neste aparelho.'; return; }
+    var dia = String(a.d || '').split('-').reverse().join('/');
+    if (a.rodando){ el.textContent = 'Coleta automática em andamento… ' + (a.msg || ''); return; }
+    if (a.erro){ el.textContent = 'Coleta automática em ' + dia + ': falhou. ' + a.erro; return; }
+    el.textContent = 'Coleta automática em ' + dia + ': ' + (a.ok ? a.ok + (a.ok === 1 ? ' talhão atualizado' : ' talhões atualizados') : 'nada a buscar, as séries já estavam em dia')
+      + (a.falhas ? ' · ' + a.falhas + ' falharam' : '') + '.';
+  }
+
+  function sarAutoRodar(){
+    if (satBusy) return;
+    if (!navigator.onLine) return;
+    var c = satCred(); if (!c || !c.url || !c.key) return;
+    var hoje = localISO(new Date()), a = sarAutoLer();
+    if (a && a.d === hoje && !a.erro) return;          // já rodou hoje
+    var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]) && sarVelho(talhoes[k]); });
+    if (!ids.length){ sarAutoGravar({ d: hoje, ok: 0, falhas: 0 }); return; }
+    satBusy = true;
+    var i = 0, ok = 0, falhas = 0, erro = '';
+    sarAutoGravar({ d: hoje, rodando: 1, msg: '0 de ' + ids.length });
+    function passo(){
+      if (i >= ids.length){
+        satBusy = false;
+        sarAutoGravar({ d: hoje, ok: ok, falhas: falhas, erro: (!ok && erro) ? erro : '' });
+        try { sarCompUI(); } catch(e){}
+        try { if (curView === 'viewDetail') sarFichaUI(); } catch(e){}
+        return;
+      }
+      var id = ids[i++];
+      sarAutoGravar({ d: hoje, rodando: 1, msg: i + ' de ' + ids.length });
+      return sarAtualizar(id).then(function(){ ok++; }, function(e){ falhas++; erro = (e && e.message) || 'erro'; })
+        .then(function(){ return new Promise(function(r){ setTimeout(r, 600); }); })
+        .then(passo);
+    }
+    passo();
+  }
+
+  // Varredura de todos os talhões aptos, um de cada vez.
+  function sarTodos(){
+    var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]); });
+    ids.sort(function(a, b){ return (talhoes[a].nome || '').localeCompare(talhoes[b].nome || '', 'pt'); });
+    if (!ids.length){ satMsg('Nenhum talhão com contorno e data de semeadura.', true); return Promise.resolve(); }
+    var i = 0, ok = 0, ruins = [];
+    function passo(){
+      if (i >= ids.length){
+        satMsg(ok + ' de ' + ids.length + ' atualizados.' + (ruins.length ? ' Falharam: ' + ruins.join('; ') : ''), ruins.length > 0);
+        sarCompUI();
+        return;
+      }
+      var id = ids[i++];
+      satMsg('Atualizando ' + (talhoes[id].nome || '') + ' (' + i + ' de ' + ids.length + ')…');
+      return sarAtualizar(id).then(function(){ ok++; }, function(e){ ruins.push((talhoes[id].nome || '') + ': ' + ((e && e.message) || 'erro')); })
+        .then(function(){ return new Promise(function(r){ setTimeout(r, 400); }); })
+        .then(passo);
+    }
+    return passo();
+  }
+
+  // Tela de comparação. É para olhar, não um alarme: a diferença para a mediana
+  // ainda não foi validada contra produção real.
+  function sarCompUI(){
+    var el = $('satComp'); if (!el) return;
+    var ids = Object.keys(talhoes).filter(function(k){ return sarGet(talhoes[k]) && sarSowMs(talhoes[k]) != null; });
+    if (!ids.length){ el.innerHTML = ''; return; }
+    var nuvem = sarNuvem();
+    var linhas = ids.map(function(k){
+      var t = talhoes[k], f = sarFech(t);
+      return { nome: t.nome || k, das: sarDAS(t, t.sar.pts[t.sar.pts.length - 1].d),
+               fech: f ? f.das : null, ab: sarAbert(t), dv: sarDesvio(k, nuvem) };
+    });
+    linhas.sort(function(a, b){
+      if (a.dv == null) return 1; if (b.dv == null) return -1; return a.dv - b.dv;
+    });
+    var h = '<div class="cs" style="font-weight:600;margin-bottom:4px">Comparação entre talhões</div>'
+      + '<div class="cs fsnota" style="margin-bottom:6px">Alinhados por dias após a semeadura. A diferença é para a mediana dos outros talhões na mesma idade. Serve para escolher onde olhar, não para concluir que há problema.</div>'
+      + '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left"><th>Talhão</th><th>Dias</th><th>Fecho</th><th>Oscil.</th><th>Dif.</th></tr>';
+    linhas.forEach(function(l){
+      h += '<tr><td>' + esc(l.nome) + '</td><td>' + (l.das == null ? '—' : l.das) + '</td><td>' + (l.fech == null ? '—' : l.fech) + '</td><td>'
+        + (l.ab == null ? '—' : fmt(l.ab, 1)) + '</td><td>' + (l.dv == null ? '—' : (l.dv > 0 ? '+' : '') + fmt(l.dv, 1)) + '</td></tr>';
+    });
+    el.innerHTML = h + '</table>';
   }
 
   function satMsg(tx, err){ var e = $('satMsg'); if (!e) return; e.textContent = tx || ''; e.style.color = err ? 'var(--bad, #c0392b)' : ''; }
@@ -8051,6 +8310,10 @@ function run(inp){
     });
     var sg = $('satOrb');
     if (sg) Array.prototype.forEach.call(sg.children, function(x){ x.addEventListener('click', function(){ satOrb = x.dataset.v; satUI(); }); });
+    if ((b = $('satAll'))) b.addEventListener('click', function(){
+      if (satBusy) return; satBusy = true; $('satOut').innerHTML = '';
+      Promise.resolve(sarTodos()).then(function(){ satBusy = false; }, function(e){ satBusy = false; satMsg((e && e.message) || 'Falhou.', true); });
+    });
     if ((b = $('satGo'))) b.addEventListener('click', function(){
       if (satBusy) return;
       var k = $('satTal') && $('satTal').value, t = k && talhoes[k];
@@ -8064,7 +8327,7 @@ function run(inp){
     });
   }
 
-  function renderAj(){ try { lockTotUI(); } catch(e){} try { satUI(); } catch(e){}
+  function renderAj(){ try { lockTotUI(); } catch(e){} try { satUI(); } catch(e){} try { sarCompUI(); } catch(e){} try { sarAutoUI(); } catch(e){}
     try { PLANSEL = null; planCard(); } catch(e){}
     Array.prototype.forEach.call($('ajTema').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (theme || ''))); });
     var off = false; try { off = localStorage.getItem('gl-splash-off') === '1'; } catch(e){}
@@ -8074,6 +8337,7 @@ function run(inp){
   Array.prototype.forEach.call($('ajSplash').children, function(b){ b.addEventListener('click', function(){ try { localStorage.setItem('gl-splash-off', b.dataset.v === '0' ? '1' : '0'); } catch(e){} renderAj(); }); });
   $('ajVer').addEventListener('click', function(){ if (window.glSplash) window.glSplash(); });
   try { satBind(); } catch(e){}
+  setTimeout(function(){ try { sarAutoRodar(); } catch(e){} }, 9000);
   Array.prototype.forEach.call($('andSort').children, function(b){ b.addEventListener('click', function(){ andSort = b.dataset.v; renderProject(); }); });
   $('rScope').addEventListener('change', function(){ rScope = this.value; renderProject(); });
   Array.prototype.forEach.call($('tabs').children, function(b){ b.addEventListener('click', function(){ location.hash = 'p-' + curProj + (b.dataset.tab === 'talhoes' ? '' : '-' + b.dataset.tab); }); });
