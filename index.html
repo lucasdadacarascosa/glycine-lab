@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 119</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 120</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v119</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v120</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 119 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 120 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1198,6 +1198,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="sfoot"><button type="button" class="btn ghost" id="satSave">Guardar</button><button type="button" class="btn ghost" id="satTest">Testar conexão</button></div>
       <div class="cs" id="satMsg" role="status" style="margin-top:6px"></div>
       <div class="cs fsnota" id="satAuto" style="margin-top:6px"></div>
+      <div class="cs fsnota" id="satCob" style="margin-top:4px"></div>
+      <div class="cs fsnota" id="satCota" style="margin-top:4px"></div>
       <div id="satBox" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
         <div class="cs">A série fica guardada no talhão. Escolhendo um, você também vê os valores crus das passagens.</div>
         <div class="field"><div class="label">Talhão</div><select id="satTal"></select></div>
@@ -7942,6 +7944,7 @@ function run(inp){
     }).then(function(r){
       return r.text().then(function(tx){
         var j = null; try { j = JSON.parse(tx); } catch(e){}
+        satPUReg(r.headers.get('X-GL-PU'));
         if (r.status === 401) throw new Error('A chave não confere com a GL_KEY cadastrada no intermediário.');
         if (!r.ok || (j && j.erro)){
           var e2 = new Error((j && (j.erro || (j.error && (j.error.message || j.error)))) || ('Falhou (' + r.status + '): ' + tx.slice(0, 200)));
@@ -8173,6 +8176,72 @@ function run(inp){
     });
   }
 
+  // ===== Consumo da cota do Copernicus =====
+  // A conta gratuita dá 10.000 unidades de processamento e 10.000 requisições
+  // por mês. O Sentinel Hub informa o custo de cada chamada num cabeçalho; o
+  // intermediário repassa e nós somamos aqui, por mês corrente.
+  var SAT_PU_LS = 'gl-sat-pu', SAT_PU_MES = 10000, SAT_REQ_MES = 10000;
+
+  function satPULer(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(SAT_PU_LS) || 'null'); } catch(e){}
+    var mes = localISO(new Date()).slice(0, 7);
+    if (!o || o.mes !== mes) o = { mes: mes, pu: 0, req: 0, ult: null, ultD: '' };
+    return o;
+  }
+  function satPUGravar(o){ try { localStorage.setItem(SAT_PU_LS, JSON.stringify(o)); } catch(e){} }
+
+  function satPUReg(cab){
+    var o = satPULer();
+    o.req += 1;
+    var v = parseFloat(cab);
+    if (isFinite(v) && v >= 0) o.pu += v;
+    satPUGravar(o);
+  }
+
+  // Custo de uma varredura: diferença do acumulado entre o início e o fim.
+  function satPUVarr(antes){
+    var o = satPULer();
+    o.ult = Math.max(0, o.pu - antes);
+    o.ultD = localISO(new Date());
+    satPUGravar(o);
+  }
+
+  function satCotaUI(){
+    var el = $('satCota'); if (!el) return;
+    var o = satPULer();
+    if (!o.req){ el.textContent = ''; return; }
+    var mes = o.mes.split('-').reverse().join('/');
+    var mil = function(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var t = 'Cota do Copernicus em ' + mes + ': ' + fmt(o.pu, 1) + ' de ' + mil(SAT_PU_MES) + ' unidades · '
+          + o.req + ' de ' + mil(SAT_REQ_MES) + ' requisições.';
+    if (o.ult != null) t += ' Última varredura: ' + fmt(o.ult, 1) + ' unidades.';
+    if (!o.pu) t += ' (O intermediário ainda não está repassando o custo: atualize o Worker.)';
+    el.textContent = t;
+  }
+
+  // Quantos talhões estão com dado recente. É isto que diz se a coleta está em
+  // dia — não existe uma varredura semanal única, cada talhão vence no seu tempo.
+  function satCobUI(){
+    var el = $('satCob'); if (!el) return;
+    var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]); });
+    if (!ids.length){ el.textContent = ''; return; }
+    var fresco = 0, pior = null, piorD = -1, sem = 0;
+    ids.forEach(function(k){
+      var sr = sarGet(talhoes[k]);
+      if (!sr){ sem++; return; }
+      var d = Math.floor((Date.now() - isoToMs(sr.pts[sr.pts.length - 1].d)) / 864e5);
+      if (d <= 7) fresco++;
+      if (d > piorD){ piorD = d; pior = talhoes[k].nome || k; }
+    });
+    var t = 'Cobertura: ' + fresco + ' de ' + ids.length + ' talhões com passagem dos últimos 7 dias';
+    if (sem) t += ' · ' + sem + ' ainda sem série';
+    if (pior && piorD > 7) t += ' · mais atrasado: ' + pior + ', ' + piorD + ' dias';
+    el.textContent = t + '.';
+  }
+
+  function satEstadoUI(){ try { satCobUI(); } catch(e){} try { satCotaUI(); } catch(e){} }
+
   // Repete o que falhou por motivo passageiro: servidor do Copernicus fora do ar,
   // limite de requisições, ou a rede do celular caindo no meio.
   var SAR_ESPERA = [1500, 4000, 9000];
@@ -8221,13 +8290,14 @@ function run(inp){
     var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]) && sarVelho(talhoes[k]); });
     if (!ids.length){ sarAutoGravar({ d: hoje, ok: 0, falhas: 0 }); return; }
     satBusy = true;
-    var i = 0, ok = 0, falhas = 0, erro = '';
+    var i = 0, ok = 0, falhas = 0, erro = '', puAntes = satPULer().pu;
     sarAutoGravar({ d: hoje, rodando: 1, msg: '0 de ' + ids.length });
     function passo(){
       if (i >= ids.length){
         satBusy = false;
+        satPUVarr(puAntes);
         sarAutoGravar({ d: hoje, ok: ok, falhas: falhas, erro: (!ok && erro) ? erro : '' });
-        try { sarCompUI(); } catch(e){}
+        try { sarCompUI(); } catch(e){} try { satEstadoUI(); } catch(e){}
         try { if (curView === 'viewDetail') sarFichaUI(); } catch(e){}
         return;
       }
@@ -8245,11 +8315,12 @@ function run(inp){
     var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]); });
     ids.sort(function(a, b){ return (talhoes[a].nome || '').localeCompare(talhoes[b].nome || '', 'pt'); });
     if (!ids.length){ satMsg('Nenhum talhão com contorno e data de semeadura.', true); return Promise.resolve(); }
-    var i = 0, ok = 0, ruins = [];
+    var i = 0, ok = 0, ruins = [], puAntes = satPULer().pu;
     function passo(){
       if (i >= ids.length){
+        satPUVarr(puAntes);
         satMsg(ok + ' de ' + ids.length + ' atualizados.' + (ruins.length ? ' Falharam: ' + ruins.join('; ') : ''), ruins.length > 0);
-        sarCompUI();
+        sarCompUI(); satEstadoUI();
         return;
       }
       var id = ids[i++];
@@ -8349,14 +8420,14 @@ function run(inp){
       sarAtualizar(k).then(function(pts){
         satMsg(pts.length ? pts.length + ' passagens guardadas no talhão.' : 'Nenhuma passagem com dado nessa órbita. Tente a outra.');
         $('satOut').innerHTML = satTabela(pts, t);
-        sarCompUI();
+        sarCompUI(); satEstadoUI();
       }).catch(function(e){
         satMsg((e && e.message) || 'Falhou.', true);
       }).then(function(){ satBusy = false; });
     });
   }
 
-  function renderAj(){ try { lockTotUI(); } catch(e){} try { satUI(); } catch(e){} try { sarCompUI(); } catch(e){} try { sarAutoUI(); } catch(e){}
+  function renderAj(){ try { lockTotUI(); } catch(e){} try { satUI(); } catch(e){} try { sarCompUI(); } catch(e){} try { sarAutoUI(); } catch(e){} try { satEstadoUI(); } catch(e){}
     try { PLANSEL = null; planCard(); } catch(e){}
     Array.prototype.forEach.call($('ajTema').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (theme || ''))); });
     var off = false; try { off = localStorage.getItem('gl-splash-off') === '1'; } catch(e){}
