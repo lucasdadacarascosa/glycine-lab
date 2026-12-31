@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 121</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 122</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v121</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v122</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 121 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 122 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8027,7 +8027,9 @@ function run(inp){
   // Servem para olhar, comparar e, na colheita, calibrar contra a produção real.
   var SAR_LIM = 2.0,    // dB — amplitude de 3 passagens abaixo da qual o dossel está fechado
       SAR_JAN = 150,    // dias na primeira busca de um talhão
-      SAR_MIN = 3;      // talhões vizinhos mínimos para a mediana da fazenda valer
+      SAR_MIN = 3,      // talhões vizinhos mínimos para a mediana da fazenda valer
+      SAR_MADURO = 55,  // dias a partir dos quais o dossel certamente já fechou
+      SAR_NIVEL_DIF = 1.5;  // dB que a janela estável pode ficar abaixo do nível da fazenda
 
   // fmt() devolve virgula decimal: serve para texto, nunca para coordenada de SVG.
   function nx(v){ return String(Math.round(v * 10) / 10); }
@@ -8060,6 +8062,26 @@ function run(inp){
     });
   }
 
+  // Nível de dossel fechado da própria fazenda: mediana de VH nos talhões bem
+  // passados do fechamento. É a régua que separa "plano porque o dossel fechou"
+  // de "plano porque não choveu" — solo nu numa quinzena seca também fica plano.
+  // Devolve null enquanto a amostra for pequena demais para servir de régua.
+  function sarNivel(){
+    var v = [], quais = {};
+    Object.keys(talhoes).forEach(function(k){
+      var t = talhoes[k], sr = sarGet(t);
+      if (!sr || sarSowMs(t) == null) return;
+      sr.pts.forEach(function(x){
+        var d = sarDAS(t, x.d);
+        if (d != null && d >= SAR_MADURO){ v.push(x.vh); quais[k] = 1; }
+      });
+    });
+    if (v.length < 8 || Object.keys(quais).length < 3) return null;
+    v.sort(function(a, b){ return a - b; });
+    var m = v.length >> 1;
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+
   // Amplitude de VH nas 3 passagens que terminam em i.
   function sarAmp(p, i){
     if (i < 2) return null;
@@ -8070,18 +8092,23 @@ function run(inp){
   // Fechamento do dossel: primeira janela de 3 passagens em que a oscilação
   // colapsa e continua colapsada. Devolvemos o PRIMEIRO ponto da janela, que é
   // onde a mudança começou — não o terceiro, que chegaria 12 dias atrasado.
-  function sarFech(t){
+  function sarFech(t, nivel){
     var s = sarGet(t); if (!s || sarSowMs(t) == null) return null;
     var p = s.pts.filter(function(x){ var d = sarDAS(t, x.d); return d != null && d >= 8; });
     if (p.length < 5) return null;        // série curta demais para datar coisa alguma
-    // Só dá para dizer QUANDO fechou se antes tivermos visto o talhão aberto.
-    // Sem isso, uma série que já começa plana vira um fechamento falso e precoce.
+    if (nivel === undefined) nivel = sarNivel();
+    // Duas condições, e as duas são necessárias:
+    // 1) o talhão tem de ter sido visto ABERTO antes, senão não há o que datar;
+    // 2) a janela estável tem de estar no nível de dossel fechado da fazenda,
+    //    senão é apenas solo descoberto numa quinzena sem chuva.
     var viuAberto = false;
     for (var i = 2; i < p.length; i++){
       if (sarAmp(p, i) > SAR_LIM){ viuAberto = true; continue; }
       if (!viuAberto) continue;
-      if (i + 1 >= p.length || sarAmp(p, i + 1) <= SAR_LIM)
-        return { d: p[i - 2].d, das: sarDAS(t, p[i - 2].d) };
+      if (i + 1 < p.length && sarAmp(p, i + 1) > SAR_LIM) continue;
+      var md = (p[i - 2].vh + p[i - 1].vh + p[i].vh) / 3;
+      if (nivel != null && md < nivel - SAR_NIVEL_DIF){ viuAberto = true; continue; }
+      return { d: p[i - 2].d, das: sarDAS(t, p[i - 2].d) };
     }
     return null;
   }
@@ -8409,9 +8436,9 @@ function run(inp){
     var el = $('satComp'); if (!el) return;
     var ids = Object.keys(talhoes).filter(function(k){ return sarGet(talhoes[k]) && sarSowMs(talhoes[k]) != null; });
     if (!ids.length){ el.innerHTML = ''; return; }
-    var nuvem = sarNuvem();
+    var nuvem = sarNuvem(), nivel = sarNivel();
     var linhas = ids.map(function(k){
-      var t = talhoes[k], f = sarFech(t);
+      var t = talhoes[k], f = sarFech(t, nivel);
       return { nome: t.nome || k, das: sarDAS(t, t.sar.pts[t.sar.pts.length - 1].d),
                fech: f ? f.das : null, ab: sarAbert(t), dv: sarDesvio(k, nuvem) };
     });
@@ -8422,7 +8449,9 @@ function run(inp){
     var h = '<div class="cs" style="font-weight:600;margin-bottom:4px">Comparação entre talhões</div>'
       + '<div class="cs fsnota" style="margin-bottom:6px">Alinhados por dias após a semeadura. A diferença é para a mediana dos outros talhões na mesma idade. Serve para escolher onde olhar, não para concluir que há problema.</div>';
     if (gc) h += '<div class="cs fsnota" style="margin-top:8px">Cada linha fina é um talhão; a grossa é a mediana da fazenda. O desenho ganha corpo a cada varredura.</div>' + gc;
-    if (gf) h += '<div class="cs fsnota" style="margin-top:10px">Dias até o dossel fechar. Destacados os que se afastam mais de 12 dias da mediana.</div>' + gf;
+    if (gf) h += '<div class="cs fsnota" style="margin-top:10px">Dias até o dossel fechar. Destacados os que se afastam mais de 12 dias da mediana.'
+      + (nivel != null ? ' Um talhão só conta como fechado quando estabiliza perto de ' + fmt(nivel, 1) + ' dB, que é o nível de dossel fechado medido nos seus próprios talhões.' : '')
+      + '</div>' + gf;
     h += ''
       + '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left"><th>Talhão</th><th>Dias</th><th>Fecho</th><th>Oscil.</th><th>Dif.</th></tr>';
     linhas.forEach(function(l){
