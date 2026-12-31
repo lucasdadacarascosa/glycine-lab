@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 129</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 131</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v129</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v131</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 129 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 131 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8887,22 +8887,28 @@ function run(inp){
       },
       aggregation: {
         timeRange: { from: satISO(de) + 'T00:00:00Z', to: satISO(ate) + 'T23:59:59Z' },
-        aggregationInterval: { of: 'P5D' },
+        aggregationInterval: { of: 'P10D' },
         resx: 0.0002, resy: 0.0002,
         evalscript: NDVI_EVAL
       }
     }).then(function(j){
-      var out = [];
+      var out = [], vazias = 0, total = 0;
       ((j && j.data) || []).forEach(function(it){
+        total++;
         var o = it && it.outputs && it.outputs.idx;
-        if (!o) return;
-        var st; try { st = o.bands.B0.stats; } catch(e){ return; }
-        if (!st || !st.sampleCount) return;
+        if (!o) { vazias++; return; }
+        var st; try { st = o.bands.B0.stats; } catch(e){ vazias++; return; }
+        if (!st || !st.sampleCount) { vazias++; return; }
         var val = st.sampleCount - (st.noDataCount || 0);
-        if (val < st.sampleCount * 0.4) return;        // pouca área limpa: descarta a janela
-        out.push({ d: (it.interval && it.interval.from || '').slice(0, 10), v: +st.mean.toFixed(3), n: val });
+        var cob = val / st.sampleCount;
+        // Antes eu exigia 40% do talhão limpo e jogava fora o resto. Em dezembro
+        // isso descarta quase tudo. Agora aceito a partir de 25% e guardo a
+        // cobertura, porque leitura de um pedaço não é leitura do talhão.
+        if (cob < 0.25) { vazias++; return; }
+        out.push({ d: (it.interval && it.interval.from || '').slice(0, 10), v: +st.mean.toFixed(3), n: val, c: +cob.toFixed(2) });
       });
       out.sort(function(a, b){ return a.d < b.d ? -1 : 1; });
+      out.vazias = vazias; out.total = total;
       return out;
     });
   }
@@ -8911,7 +8917,7 @@ function run(inp){
     var t = talhoes[id];
     return ndviSerie(t).then(function(pts){
       if (!pts.length) return pts;
-      t.ndvi = { upd: localISO(new Date()), geo: sarGeoID(t), pts: pts };
+      t.ndvi = { upd: localISO(new Date()), geo: sarGeoID(t), pts: pts, vazias: pts.vazias, total: pts.total };
       putT(id, t);
       return pts;
     });
@@ -8920,10 +8926,10 @@ function run(inp){
   // Emergência e começo da senescência. Entre as duas não procuramos nada.
   function ndviMarcos(t){
     var s = t.ndvi && t.ndvi.pts;
-    if (!s || s.length < 6) return null;
+    if (!s || s.length < 4) return null;
     var P = s.map(function(x){ return { das: sarDAS(t, x.d), v: x.v }; })
              .filter(function(x){ return x.das != null; });
-    if (P.length < 6) return null;
+    if (P.length < 4) return null;
     var antes = P.filter(function(x){ return x.das < 5; }).map(function(x){ return x.v; });
     var base = antes.length ? antes.sort(function(a, b){ return a - b; })[antes.length >> 1]
                             : Math.min.apply(null, P.map(function(x){ return x.v; }));
@@ -8956,6 +8962,68 @@ function run(inp){
   }
   function dur2(dv){ return (dv && dv.durs) || null; }   // derive() devolve em .durs
 
+  function ndviTentar(id, resta){
+    if (resta == null) resta = SAR_ESPERA.length;
+    return ndviAtualizar(id).catch(function(e){
+      if (!e || !e.tmp || resta <= 0) throw e;
+      var ms = SAR_ESPERA[SAR_ESPERA.length - resta];
+      return new Promise(function(r){ setTimeout(r, ms); }).then(function(){ return ndviTentar(id, resta - 1); });
+    });
+  }
+
+  // Varredura da curva em todos os talhões aptos, um de cada vez.
+  function ndviTodos(){
+    var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]); });
+    ids.sort(function(a, b){ return (talhoes[a].nome || '').localeCompare(talhoes[b].nome || '', 'pt'); });
+    if (!ids.length){ $('satImgMsg').textContent = 'Nenhum talhão com contorno e data de semeadura.'; return Promise.resolve(); }
+    var i = 0, ok = 0, ruins = [], puAntes = satPULer().pu;
+    function passo(){
+      if (i >= ids.length){
+        satPUVarr(puAntes);
+        $('satImgMsg').textContent = ok + ' de ' + ids.length + ' com curva.' + (ruins.length ? ' Falharam: ' + ruins.join('; ') : '');
+        $('satImgBox').innerHTML = ndviTabela(ids);
+        satEstadoUI();
+        return;
+      }
+      var id = ids[i++];
+      $('satImgMsg').textContent = 'Curva de ' + (talhoes[id].nome || '') + ' (' + i + ' de ' + ids.length + ')…';
+      return ndviTentar(id).then(function(pts){ if (pts && pts.length) ok++; },
+                                 function(e){ ruins.push((talhoes[id].nome || '') + ': ' + ((e && e.message) || 'erro')); })
+        .then(function(){ return new Promise(function(r){ setTimeout(r, 600); }); })
+        .then(passo);
+    }
+    return passo();
+  }
+
+  // Quadro de todos: o que a nuvem deixou medir, e o que deu para detectar.
+  function ndviTabela(ids){
+    var linhas = [];
+    ids.forEach(function(k){
+      var t = talhoes[k], nv = t.ndvi;
+      if (!nv) return;
+      var mk = ndviMarcos(t), mo = ndviModelo(t);
+      linhas.push({
+        nome: t.nome || k,
+        jan: (nv.pts || []).length + '/' + (nv.total || (nv.pts || []).length),
+        cob: mk && !mk.fraca && mk.emerg ? mk.emerg.das : null,
+        sen: mk && !mk.fraca && mk.sen ? mk.sen.das : null,
+        r6: mo && mo.ini && mo.ini.R6 != null ? Math.round(mo.ini.R6) : null
+      });
+    });
+    if (!linhas.length) return '<div class="cs">Nenhum talhão rendeu curva. A nuvem venceu nesta rodada.</div>';
+    linhas.sort(function(a, b){ return (a.sen == null) - (b.sen == null) || (a.sen - b.sen); });
+    var com = linhas.filter(function(l){ return l.sen != null; }).length;
+    var h = '<div class="cs fsnota" style="margin-bottom:6px">Janelas com dado sobre o total, e o que deu para detectar. '
+      + com + ' de ' + linhas.length + ' chegaram a mostrar senescência. "R6" é o que o modelo prevê, para comparar.</div>'
+      + '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left">'
+      + '<th>Talhão</th><th>Janelas</th><th>Cobertura</th><th>Senesc.</th><th>R6</th></tr>';
+    linhas.forEach(function(l){
+      h += '<tr><td>' + esc(l.nome) + '</td><td>' + l.jan + '</td><td>' + (l.cob == null ? '—' : l.cob)
+        + '</td><td>' + (l.sen == null ? '—' : l.sen) + '</td><td>' + (l.r6 == null ? '—' : l.r6) + '</td></tr>';
+    });
+    return h + '</table>';
+  }
+
   function ndviGraf(t, mk){
     if (!mk || !mk.pts || mk.pts.length < 3) return '';
     var P = mk.pts, W = 300, H = 120, ml = 20, mb = 14, mt = 6, mr = 4;
@@ -8984,8 +9052,12 @@ function run(inp){
 
   function ndviTexto(t, mk){
     var L = [];
-    if (!mk) return ['Poucas passagens limpas para montar a curva. Tente de novo em alguns dias.'];
-    if (mk.fraca) return ['A curva ainda não tem amplitude suficiente: o talhão mal saiu do solo nu, ou quase toda a série veio nublada.'];
+    var nv = t.ndvi || {};
+    var custo = nv.total ? nv.vazias + ' das ' + nv.total + ' janelas de 10 dias vieram sem passagem limpa o bastante.' : '';
+    if (!mk) return ['Não deu para montar a curva. ' + custo
+      + ' Em dezembro e janeiro isso é comum aqui: o óptico não atravessa nuvem. O radar não tem esse problema e continua medindo.'];
+    if (custo) L.push(custo);
+    if (mk.fraca) return L.concat(['A curva ainda não tem amplitude suficiente: o talhão mal saiu do solo nu, ou quase toda a série veio nublada.']);
     var mo = ndviModelo(t);
     L.push('Pico de NDVI em ' + fmt(mk.pico.v, 2) + ', aos ' + mk.pico.das + ' dias.');
     if (mk.emerg){
@@ -9009,7 +9081,9 @@ function run(inp){
     } else {
       L.push('Ainda não há queda clara: ou o talhão não chegou à maturação, ou a série parou antes.');
     }
-    L.push('As datas têm a precisão do passo da série, que é de 5 dias, e dependem de ter havido passagem limpa perto delas.');
+    var parc = (mk.pts || []).length ? (t.ndvi.pts || []).filter(function(x){ return (x.c || 1) < 0.6; }).length : 0;
+    if (parc) L.push(parc + (parc === 1 ? ' janela foi medida' : ' janelas foram medidas') + ' com menos de 60% do talhão livre de nuvem. Esses pontos valem menos: podem refletir só o pedaço que estava limpo.');
+    L.push('As datas têm a precisão do passo da série, que é de 10 dias, e dependem de ter havido passagem limpa perto delas.');
     L.push('— Entre a cobertura e a senescência o índice não distingue estádio: floração e formação de vagem acontecem sob um dossel que continua igual visto de cima. Nada aqui altera a projeção.');
     return L;
   }
@@ -9049,14 +9123,21 @@ function run(inp){
     var bc = $('satCicB');
     if (bc) bc.addEventListener('click', function(){
       if (satBusy) return;
-      var k = $('satTal') && $('satTal').value, t = (k && k !== '*') ? talhoes[k] : null;
+      var k = $('satTal') && $('satTal').value;
+      if (k === '*'){
+        satBusy = true; $('satImgBox').innerHTML = '';
+        Promise.resolve(ndviTodos()).then(function(){ satBusy = false; },
+          function(e){ satBusy = false; $('satImgMsg').textContent = (e && e.message) || 'Falhou.'; });
+        return;
+      }
+      var t = k ? talhoes[k] : null;
       if (!t){ $('satImgMsg').textContent = 'Escolha um talhão no seletor acima.'; return; }
       satBusy = true;
       $('satImgMsg').textContent = 'Montando a curva de NDVI da safra inteira…';
       $('satImgBox').innerHTML = '';
       ndviAtualizar(k).then(function(pts){
         var mk = ndviMarcos(t);
-        $('satImgMsg').textContent = (t.nome || '') + ' · ' + pts.length + ' janelas com dado limpo';
+        $('satImgMsg').textContent = (t.nome || '') + ' · ' + pts.length + ' de ' + (pts.total || pts.length) + ' janelas com dado';
         $('satImgBox').innerHTML = ndviGraf(t, mk)
           + '<div class="cs" style="margin-top:6px">' + ndviTexto(t, mk).map(function(x){
               return '<div style="margin-bottom:4px">' + esc(x) + '</div>'; }).join('') + '</div>';
