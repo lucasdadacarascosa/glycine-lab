@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 135</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 137</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v135</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v137</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 135 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 137 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1234,7 +1234,6 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
         <div class="field"><div class="label">Órbita</div><div class="seg" id="satOrb"><button type="button" data-v="ASCENDING">Ascendente</button><button type="button" data-v="DESCENDING">Descendente</button></div></div>
         <div class="sfoot"><button type="button" class="btn ghost" id="satGo">Buscar</button></div>
         <div id="satOut" style="margin-top:8px"></div>
-        <div id="satComp" style="margin-top:12px"></div>
         <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
           <div class="cs" style="font-weight:600">Imagem do talhão</div>
           <div class="cs fsnota">Sentinel-2. Diferente do radar, o óptico não atravessa nuvem: o app pega a cena menos nublada da janela. O NDRE enxerga dentro do dossel fechado, onde o NDVI satura.</div>
@@ -1264,7 +1263,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <div class="lhead"><div><h1 id="lName">Fazenda</h1><div class="sub" id="lSub"></div></div><div class="tact"><button type="button" class="btn ghost" id="newA" hidden>+ Área</button><button type="button" class="btn" id="newT">+ Talhão</button></div></div>
   <a class="pbig" id="pShape" hidden></a>
   <div class="ltot" id="lTot"></div>
-  <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-tab="talhoes">Talhões</button><button type="button" role="tab" data-tab="andamento">Andamento</button><button type="button" role="tab" data-tab="comparativo">Comparativo</button></div>
+  <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-tab="talhoes">Talhões</button><button type="button" role="tab" data-tab="andamento">Andamento</button><button type="button" role="tab" data-tab="comparativo">Comparativo</button><button type="button" role="tab" data-tab="satelite">Satélite</button></div>
   <div class="sync" id="lSync"></div>
   <section id="secTal"><div id="cards"></div></section>
   <section id="secAnd" hidden>
@@ -1275,6 +1274,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     <p class="note" id="andNote" style="margin:8px 0 10px"></p>
     <div class="alist" id="andList"></div>
   </section>
+  <section id="secSat" hidden><div id="satPainel"></div></section>
   <section class="rank" id="rankSec" hidden>
     <h2>Ranking de cultivares</h2>
     <p class="note" style="margin:4px 0 12px">Cada cultivar do banco é simulada em todos os talhões dele, com as mesmas condições de solo, manejo e clima de cada um, e a média é ponderada pela área. Assim a comparação não depende de qual variedade foi plantada em qual talhão. O ranking muda à medida que as condições dos talhões são atualizadas.</p>
@@ -5712,7 +5712,7 @@ function run(inp){
   function route(){
     var h = location.hash.slice(1), m;
     if (h.indexOf('t-') === 0 && talhoes[h.slice(2)]) openT(h.slice(2));
-    else if ((m = h.match(/^p-([A-Za-z0-9]+?)(?:-(andamento|comparativo))?$/)) && (projetos[m[1]] || (m[1] === SEM && projIds().indexOf(SEM) >= 0))) showProject(m[1], m[2] || 'talhoes');
+    else if ((m = h.match(/^p-([A-Za-z0-9]+?)(?:-(andamento|comparativo|satelite))?$/)) && (projetos[m[1]] || (m[1] === SEM && projIds().indexOf(SEM) >= 0))) showProject(m[1], m[2] || 'talhoes');
     else if (h === 'safras' || h === '') showSimple('viewSafras', renderSafras);
     else if (h === 'desempenho') showSimple('viewDes', renderDes);
     else if ((m = h.match(/^relatorio-(\d{4})$/))) showSimple('viewRel', function(){ renderRel(+m[1]); });
@@ -5855,7 +5855,8 @@ function run(inp){
     $('lSub').textContent = [sis, usedV.map(shortV).join(', ')].filter(Boolean).join(' · ');
     $('pEdit').hidden = pid === SEM; $('pDel').hidden = pid === SEM;
     Array.prototype.forEach.call($('tabs').children, function(b){ b.setAttribute('aria-selected', String(b.dataset.tab === curTab)); });
-    $('secTal').hidden = curTab !== 'talhoes'; $('secAnd').hidden = curTab !== 'andamento'; $('rankSec').hidden = curTab !== 'comparativo';
+    $('secTal').hidden = curTab !== 'talhoes'; $('secAnd').hidden = curTab !== 'andamento';
+    $('rankSec').hidden = curTab !== 'comparativo'; $('secSat').hidden = curTab !== 'satelite';
     var o = tot(ids);
     (function(){ var el = $('pShape'), has = ids.some(function(k){ return tCenter(talhoes[k]); }); el.hidden = !has; if (has){ el.href = '#mapa-p-' + curProj; el.innerHTML = shapeSvg(ids, 340, 150, 'shp pbsvg', true) + '<span>Esboço dos talhões · toque para abrir no mapa</span>'; } })();
     $('lTot').innerHTML = ids.length ? [
@@ -5866,6 +5867,7 @@ function run(inp){
     ].map(function(k){ return '<div><b class="num">'+k[0]+'</b><span>'+k[1]+'</span></div>'; }).join('') : '';
     if (curTab === 'talhoes') renderTalhoes(ids);
     else if (curTab === 'andamento') renderAndamento(ids);
+    else if (curTab === 'satelite'){ try { satPainelUI(ids); } catch(e){} }
     else {
       var opts = [['proj','Fazenda inteira']].concat(areasOf(pid).filter(function(a){ return areaTalhoes(a).length; }).map(function(a){ return [a, 'Dentro da área '+areas[a].nome]; }));
       if (!opts.some(function(o){ return o[0] === rScope; })) rScope = 'proj';
@@ -8425,6 +8427,101 @@ function run(inp){
       + (data ? ' <small style="opacity:.6;font-weight:400">' + data.split('-').reverse().join('/') + '</small>' : '') + '</b></div>';
   }
 
+  // ===== Aba Satélite: visão de fazenda =====
+  // Antes de ~20 dias o radar está lendo solo e palhada, não dossel: a diferença
+  // ali é umidade e rugosidade. Mandar visitar por causa disso é alarme falso.
+  var ATEN_DAS = 20;
+  function satAtencao(ids){
+    var nuvem = sarNuvem(), lin = [], novos = 0;
+    ids.forEach(function(k){
+      var t = talhoes[k];
+      if (!t || t.fora || t.plan || !sarApto(t)) return;
+      var s0 = sarGet(t), das = s0 ? sarDAS(t, s0.pts[s0.pts.length - 1].d) : null;
+      if (das != null && das < ATEN_DAS){ novos++; return; }
+      var dv = s0 ? sarDesvio(k, nuvem) : null;
+      var ims = (t.img || []).filter(function(x){ return x.idx === 'ndre'; });
+      var im = ims.length ? ims[ims.length - 1] : null;
+      var esp = im ? im.p90 - im.p10 : null;
+      if (dv == null && esp == null) return;
+      var baixo = dv != null && dv <= -1.0, manchado = esp != null && esp >= 0.12;
+      if (!baixo && !manchado) return;
+      lin.push({ id: k, nome: t.nome || k, dv: dv, esp: esp, baixo: baixo, manchado: manchado,
+                 peso: (baixo ? -dv : 0) + (manchado ? esp * 4 : 0) });
+    });
+    lin.sort(function(a, b){ return b.peso - a.peso; });
+    lin.novos = novos;
+    return lin;
+  }
+  function satPainelUI(ids){
+    var el = $('satPainel'); if (!el) return;
+    // A curva de referência é montada com todos os talhões medidos, não só os
+    // desta fazenda. Então a aba inteira usa o mesmo universo da comparação —
+    // senão "onde olhar" esconderia um talhão pior que aparece na tabela.
+    var aptos = Object.keys(talhoes).filter(function(k){
+      var t = talhoes[k]; return t && !t.fora && !t.plan && sarApto(t);
+    });
+    var daqui = ids.filter(function(k){ return aptos.indexOf(k) >= 0; }).length;
+    if (!aptos.length){
+      el.innerHTML = '<div class="ccard"><h2>Satélite</h2><div class="cs">Nenhum talhão tem data de semeadura e contorno no mapa, que é o mínimo para o satélite medir. Abra um talhão e use Desenhar contorno, ou importe um KML.</div></div>';
+      return;
+    }
+    var comSar = aptos.filter(function(k){ return sarGet(talhoes[k]); }).length;
+    var comNd = aptos.filter(function(k){ return talhoes[k].ndvi && (talhoes[k].ndvi.pts || []).length; }).length;
+    var a = sarAutoLer(), pu = satPULer();
+    var quando = a && a.d ? (a.d === localISO(new Date()) ? 'hoje' : fdt(Date.parse(a.d + 'T12:00:00Z'))) : null;
+
+    var h = '<div class="ccard"><h2>Satélite</h2>'
+      + '<div class="cs">' + (quando ? 'Última varredura ' + esc(quando) + '.' : 'Ainda não houve varredura automática.')
+      + ' ' + comSar + ' de ' + aptos.length + (aptos.length === 1 ? ' talhão com radar' : ' talhões com radar')
+      + ', ' + comNd + ' com curva de NDVI.</div>'
+      + '<div class="cs fsnota" style="margin-top:6px">Esta aba olha todas as fazendas da safra, porque a curva de referência é montada com todos os talhões medidos. '
+      + (daqui ? daqui + (daqui === 1 ? ' é desta fazenda.' : ' são desta fazenda.') : 'Nenhum é desta fazenda.') + '</div>'
+      + '<div class="cs fsnota" style="margin-top:6px">Gasto do mês: ' + fmt(pu.pu || 0, 0) + ' de ' + fmt(SAT_PU_MES, 0) + ' unidades.</div>'
+      + '<div class="sfoot" style="margin-top:10px"><button type="button" class="btn ghost" id="satVarrer">Varrer agora</button></div>'
+      + '<div class="cs" id="satVarMsg" role="status" style="margin-top:6px"></div></div>';
+
+    var at = satAtencao(aptos);
+    h += '<div class="ccard"><h2>Onde olhar</h2>';
+    if (!at.length){
+      h += '<div class="cs">' + (comSar ? 'Nenhum talhão está abaixo da curva da fazenda nem com mancha visível na imagem. Isso não quer dizer que esteja tudo bem — quer dizer que o satélite não achou nada que destoe.' : 'Sem leitura ainda. Toque em Varrer agora.') + '</div>';
+    } else {
+      h += '<div class="cs fsnota">Pior primeiro. A ordem pesa o quanto está abaixo <i>e</i> se a falta está concentrada, então nem sempre segue o dB. O satélite diz onde descer, não o que você vai achar lá.</div>'
+        + at.map(function(l){
+            var por = l.baixo && l.manchado ? 'menos dossel que a fazenda, concentrado numa parte'
+              : l.baixo ? 'menos dossel que a fazenda, parelho pelo talhão'
+              : 'média boa, mas com manchas por dentro';
+            var num = (l.baixo ? fmt(l.dv, 1) + ' dB' : '') + (l.baixo && l.manchado ? ' · ' : '')
+              + (l.manchado ? 'faixa ' + fmt(l.esp, 2) : '');
+            return '<a class="aflin" href="#t-' + esc(l.id) + '" style="text-decoration:none;color:inherit">'
+              + '<span><b>' + esc(l.nome) + '</b><br><span class="cs fsnota">' + por + '</span></span>'
+              + '<b class="num">' + num + '</b></a>';
+          }).join('');
+    }
+    if (at.novos) h += '<div class="cs fsnota" style="margin-top:10px">' + at.novos
+      + (at.novos === 1 ? ' talhão com menos de ' : ' talhões com menos de ') + ATEN_DAS
+      + (at.novos === 1 ? ' dias ficou de fora: antes disso o radar enxerga o solo, não a lavoura. Ele segue na tabela abaixo.</div>'
+                        : ' dias ficaram de fora: antes disso o radar enxerga o solo, não a lavoura. Eles seguem na tabela abaixo.</div>');
+    h += '</div><div class="ccard" id="satCompW" hidden><div id="satComp"></div></div>'
+      + '<div class="ccard" id="satNdviW" hidden><div id="satNdviT"></div></div>';
+    el.innerHTML = h;
+    try { sarCompUI(); } catch(e){}
+    try { if (comNd) $('satNdviT').innerHTML = ndviTabela(aptos); } catch(e){}
+    // cartão vazio é pior que cartão nenhum
+    $('satCompW').hidden = !$('satComp').innerHTML.trim();
+    $('satNdviW').hidden = !$('satNdviT').innerHTML.trim();
+    var b = $('satVarrer');
+    if (b) b.addEventListener('click', function(){
+      if (satBusy) return;
+      var m = $('satVarMsg'); satBusy = true; b.disabled = true;
+      if (m) m.textContent = 'Buscando…';
+      Promise.resolve(sarTodos()).then(function(){ return ndviTodos(); }).then(function(){
+        satBusy = false; if (curTab === 'satelite') satPainelUI(ids);
+      }, function(e){
+        satBusy = false; b.disabled = false;
+        if (m) m.textContent = (e && e.message) || 'Falhou. Tente de novo.';
+      });
+    });
+  }
   function sarFichaUI(){
     var el = $('sarFicha'); if (!el) return;
     var t = talhoes[curId];
@@ -9104,7 +9201,7 @@ function run(inp){
       if (i >= ids.length){
         satPUVarr(puAntes);
         $('satImgMsg').textContent = ok + ' de ' + ids.length + ' com curva.' + (ruins.length ? ' Falharam: ' + ruins.join('; ') : '');
-        $('satImgBox').innerHTML = ndviTabela(ids);
+        var alvo = $('satNdviT') || $('satImgBox'); if (alvo) alvo.innerHTML = ndviTabela(ids);
         satEstadoUI();
         return;
       }
