@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 126</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 129</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v126</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v129</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 126 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 129 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1240,7 +1240,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
           <div class="cs fsnota">Sentinel-2. Diferente do radar, o óptico não atravessa nuvem: o app pega a cena menos nublada da janela. O NDRE enxerga dentro do dossel fechado, onde o NDVI satura.</div>
           <div class="field"><div class="label">Índice</div><div class="seg" id="satIdx"><button type="button" data-v="ndre">NDRE</button><button type="button" data-v="ndvi">NDVI</button></div></div>
           <div class="field"><div class="label">Janela</div><div class="seg" id="satJan"><button type="button" data-v="10">10 dias</button><button type="button" data-v="20">20 dias</button><button type="button" data-v="45">45 dias</button></div></div>
-          <div class="sfoot"><button type="button" class="btn ghost" id="satImgB">Buscar imagem</button></div>
+          <div class="sfoot"><button type="button" class="btn ghost" id="satImgB">Buscar imagem</button><button type="button" class="btn ghost" id="satCicB">Curva do ciclo</button></div>
           <div class="cs" id="satImgMsg" role="status"></div>
           <div id="satImgBox"></div>
         </div>
@@ -8681,6 +8681,339 @@ function run(inp){
     });
   }
 
+  // ===== Leitura dos pixels =====
+  // A rampa de cor é nossa, então dá para andar de volta dela e recuperar o
+  // índice de cada pixel. Sai de graça: nenhuma chamada a mais ao Copernicus.
+  function satRampa(idx){
+    var f = IDX_FAIXA[idx], L = [];
+    for (var i = 0; i <= 100; i++){
+      var t = i / 100, v = f[0] + t * (f[1] - f[0]), c;
+      if (t < 0.25){ var u = t / 0.25; c = [0.52 + 0.33*u, 0.14 + 0.25*u, 0.14 - 0.02*u]; }
+      else if (t < 0.5){ var u2 = (t - 0.25) / 0.25; c = [0.85 + 0.12*u2, 0.39 + 0.42*u2, 0.12 + 0.17*u2]; }
+      else if (t < 0.75){ var u3 = (t - 0.5) / 0.25; c = [0.97 - 0.43*u3, 0.81 - 0.07*u3, 0.29 + 0.03*u3]; }
+      else { var u4 = (t - 0.75) / 0.25; c = [0.54 - 0.42*u4, 0.74 - 0.21*u4, 0.32 - 0.14*u4]; }
+      L.push({ v: v, r: c[0]*255, g: c[1]*255, b: c[2]*255 });
+    }
+    return L;
+  }
+
+  function satImgLer(img, idx){
+    var W = Math.min(img.naturalWidth || 760, 760), H = Math.min(img.naturalHeight || 760, 760);
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, W, H);
+    var d;
+    try { d = cx.getImageData(0, 0, W, H).data; } catch(e){ return null; }
+    var L = satRampa(idx), vals = [], nuvem = 0, dentro = 0;
+    for (var i = 0; i < d.length; i += 4){
+      if (d[i+3] < 40) continue;                       // fora do contorno
+      dentro++;
+      var r = d[i], g = d[i+1], b = d[i+2];
+      if (Math.abs(r-153) < 16 && Math.abs(g-153) < 16 && Math.abs(b-166) < 16){ nuvem++; continue; }
+      var melhor = 0, dist = 1e9;
+      for (var k = 0; k < L.length; k++){
+        var dd = (r-L[k].r)*(r-L[k].r) + (g-L[k].g)*(g-L[k].g) + (b-L[k].b)*(b-L[k].b);
+        if (dd < dist){ dist = dd; melhor = k; }
+      }
+      vals.push(L[melhor].v);
+    }
+    if (vals.length < 50) return null;
+    vals.sort(function(a, b){ return a - b; });
+    function q(f){ return vals[Math.min(vals.length - 1, Math.max(0, Math.round(f * (vals.length - 1))))]; }
+    var som = 0; vals.forEach(function(v){ som += v; });
+    return { n: vals.length, nuvem: dentro ? nuvem / dentro : 0,
+             media: som / vals.length, p10: q(0.10), p50: q(0.50), p90: q(0.90) };
+  }
+
+  // Guarda cada leitura no talhão, para a próxima poder dizer o que mudou.
+  function satImgGuardar(id, idx, st, cena){
+    var t = talhoes[id]; if (!t || !st) return;
+    var L = (t.img || []).filter(function(x){ return x.idx === idx; });
+    var reg = { d: localISO(new Date()), idx: idx, cena: (cena && cena.d) || '',
+                nuv: +(st.nuvem * 100).toFixed(0), m: +st.media.toFixed(3),
+                p10: +st.p10.toFixed(3), p90: +st.p90.toFixed(3) };
+    var tudo = (t.img || []).filter(function(x){ return x.idx !== idx || x.cena !== reg.cena; });
+    tudo.push(reg);
+    t.img = tudo.slice(-12);
+    putT(id, t);
+    return L.length ? L[L.length - 1] : null;
+  }
+
+  function satImgSintese(id, idx, st, cena, ant){
+    var t = talhoes[id], L = [];
+    var nome = idx.toUpperCase();
+    if (cena && cena.d)
+      L.push('Cena de ' + cena.d.split('-').reverse().join('/') + (cena.nuv != null ? ', com ' + fmt(cena.nuv, 0) + '% de nuvem na passagem' : '') + '.');
+    else
+      L.push('A cena escolhida foi a menos nublada dos últimos ' + SAT_JAN + ' dias.');
+
+    if (st.nuvem > 0.03)
+      L.push(fmt(st.nuvem * 100, 0) + '% do talhão está sob nuvem ou sombra e não foi medido.');
+
+    var faixa = 'Dentro do talhão o ' + nome + ' vai de ' + fmt(st.p10, 2) + ' a ' + fmt(st.p90, 2);
+    // Só vale falar da mediana quando ela cai de fato entre os extremos.
+    if (st.p50 > st.p10 + 0.005 && st.p50 < st.p90 - 0.005) faixa += ', com metade acima de ' + fmt(st.p50, 2);
+    else if (st.p50 >= st.p90 - 0.005) faixa += ', e a maior parte está na ponta de cima';
+    else if (st.p50 <= st.p10 + 0.005) faixa += ', e a maior parte está na ponta de baixo';
+    L.push(faixa + '.');
+
+    var amp = st.p90 - st.p10;
+    // Referência da própria fazenda: só vale quando houver outros talhões medidos.
+    var outros = [];
+    Object.keys(talhoes).forEach(function(k){
+      if (k === id) return;
+      ((talhoes[k].img) || []).forEach(function(x){ if (x.idx === idx) outros.push(x); });
+    });
+    var ultimos = {};
+    outros.forEach(function(x){ ultimos[x.cena + x.m] = x; });
+    var ref = Object.keys(ultimos).map(function(k){ return ultimos[k]; });
+    if (ref.length >= 3){
+      var amps = ref.map(function(x){ return x.p90 - x.p10; }).sort(function(a, b){ return a - b; });
+      var med = amps[amps.length >> 1];
+      L.push('A variação interna é de ' + fmt(amp, 2) + '. Nos outros talhões já medidos a variação típica é ' + fmt(med, 2)
+        + ', então esta é ' + (amp > med * 1.4 ? 'bem maior' : amp < med * 0.7 ? 'menor' : 'parecida') + '.');
+    } else {
+      L.push('A variação interna é de ' + fmt(amp, 2) + '. Ainda não dá para dizer se é muita ou pouca: falta medir outros talhões para servirem de régua.');
+    }
+
+    if (ant && ant.cena !== (cena && cena.d))
+      L.push('Na leitura anterior, de ' + (ant.cena || ant.d).split('-').reverse().join('/') + ', a média era ' + fmt(ant.m, 2)
+        + '; agora é ' + fmt(st.media, 2) + '. ' + (st.media > ant.m + 0.02 ? 'Subiu.' : st.media < ant.m - 0.02 ? 'Caiu.' : 'Praticamente igual.'));
+
+    // Cruzamento com o que já sabemos por outra via. Uma frase tirada de uma
+    // imagem só é opinião; conferida contra o radar e contra o estado do
+    // talhão, vira verificação — e a discordância entre as duas é informativa.
+    var pts = (t.sar && t.sar.pts) || [], dias = pts.length ? sarDAS(t, pts[pts.length - 1].d) : null;
+    var f = sarFech(t), dv = pts.length ? sarDesvio(id, sarNuvem()) : null;
+
+    if (dias != null){
+      var est = dias + ' dias após a semeadura';
+      if (f) est += ', dossel fechado aos ' + f.das;
+      else if (pts.length >= 5) est += ', dossel ainda não fechado pelo radar';
+      L.push('Para situar: ' + est + '.');
+    }
+
+    if (dv != null){
+      var baixo = dv <= -1.0, espalhado = amp >= 0.12;
+      L.push('O radar põe este talhão ' + (Math.abs(dv) < 0.5 ? 'na média da fazenda'
+        : (dv > 0 ? fmt(dv, 1) + ' dB acima' : fmt(-dv, 1) + ' dB abaixo') + ' da fazenda na mesma idade') + '.');
+      if (baixo && espalhado)
+        L.push('As duas medidas apontam junto: falta dossel, e a imagem mostra que a falta é localizada, não espalhada. É o caso mais fácil de ir conferir, porque já se sabe onde olhar.');
+      else if (baixo && !espalhado)
+        L.push('O radar vê déficit mas a imagem está uniforme: se houver problema, ele é parelho no talhão inteiro, não uma mancha. Época de semeadura, variedade ou fertilidade explicam melhor que falha localizada.');
+      else if (!baixo && espalhado)
+        L.push('O radar não vê nada de diferente, mas a imagem vê. A média do talhão está boa e esconde manchas dentro dela — exatamente o que um número por talhão não consegue mostrar.');
+      else
+        L.push('Radar e imagem concordam em não apontar nada fora do comum.');
+    } else if (amp >= 0.12){
+      L.push('Sem série de radar neste talhão não dá para cruzar as duas medidas. Rode o Buscar nele para ter a segunda opinião.');
+    }
+
+    if (amp >= 0.12)
+      L.push('Diferença desse tamanho dentro de um talhão tem três explicações comuns, e nenhuma medida daqui separa entre elas: glebas semeadas em datas diferentes, falha de estande, ou solo diferente. Quem decide é a visita.');
+
+    // Em que esta leitura se apoia, e o que ainda não dá para afirmar. Sem isto
+    // cada frase acima chega com o mesmo peso, e elas não têm o mesmo peso.
+    var minhas = ((t.img) || []).filter(function(x){ return x.idx === idx; }).length;
+    var quais = {};
+    Object.keys(talhoes).forEach(function(k){
+      if (k === id) return;
+      if (((talhoes[k].img) || []).some(function(x){ return x.idx === idx; })) quais[k] = 1;
+    });
+    var nOutros = Object.keys(quais).length;
+    var base = ['Apoiado em ' + minhas + (minhas === 1 ? ' leitura deste talhão' : ' leituras deste talhão'),
+                nOutros + (nOutros === 1 ? ' outro talhão medido' : ' outros talhões medidos')];
+    if (pts.length) base.push('radar com ' + pts.length + ' passagens');
+    var falta = [];
+    if (minhas < 3) falta.push('com 3 leituras deste talhão dá para mostrar tendência, não só a foto de hoje');
+    if (nOutros < 3) falta.push('com 3 outros talhões medidos passo a dizer se a variação interna é alta ou normal');
+    falta.push('com a colheita de junho passa a ser possível ligar estes números a sacas');
+    L.push('— ' + base.join(' · ') + '. Ainda trancado: ' + falta.join('; ') + '.');
+
+    return L;
+  }
+
+  function satCena(t){
+    var g = satGeo(t), c = satCred();
+    if (!g || !c) return Promise.resolve(null);
+    var ate = new Date(), de = new Date(ate.getTime() - SAT_JAN * 86400000);
+    return fetch(satEndereco(c.url), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-GL-Key': c.key },
+      body: JSON.stringify({ op: 'catalog', body: {
+        collections: ['sentinel-2-l2a'],
+        intersects: g,
+        datetime: satISO(de) + 'T00:00:00Z/' + satISO(ate) + 'T23:59:59Z',
+        limit: 50,
+        fields: { include: ['properties.datetime', 'properties.eo:cloud_cover'], exclude: [] }
+      } })
+    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      var fs = (j && j.features) || [];
+      if (!fs.length) return null;
+      var melhor = null;
+      fs.forEach(function(f){
+        var pr = f.properties || {}, nu = pr['eo:cloud_cover'];
+        if (nu == null) nu = 100;
+        if (!melhor || nu < melhor.nuv) melhor = { d: String(pr.datetime || '').slice(0, 10), nuv: nu };
+      });
+      return melhor;
+    }).catch(function(){ return null; });
+  }
+
+  // ===== Curva do ciclo: NDVI ao longo da safra =====
+  // O índice enxerga bem as pontas do ciclo e mal o meio: emergência e
+  // senescência mudam muito a cara do dossel, enquanto floração e formação de
+  // vagem acontecem debaixo de uma cobertura que continua igual. Então só
+  // procuramos as duas pontas, e dizemos isso na tela.
+  var NDVI_EVAL = '//VERSION=3\n'
+    + 'function setup(){ return { input: [{ bands: ["B04","B08","SCL","dataMask"] }], output: ['
+    + '{ id: "idx", bands: 1, sampleType: "FLOAT32" }, { id: "dataMask", bands: 1 } ] }; }\n'
+    + 'function evaluatePixel(s){\n'
+    + '  var ok = s.dataMask;\n'
+    + '  if (s.SCL === 0 || s.SCL === 1 || s.SCL === 3 || s.SCL === 8 || s.SCL === 9 || s.SCL === 10) ok = 0;\n'
+    + '  var v = (s.B08 - s.B04) / (s.B08 + s.B04 + 1e-6);\n'
+    + '  return { idx: [v], dataMask: [ok] };\n'
+    + '}';
+
+  function ndviSerie(t){
+    var g = satGeo(t);
+    if (!g) return Promise.reject(new Error('Esse talhão não tem contorno no mapa.'));
+    var sm = sarSowMs(t);
+    if (sm == null) return Promise.reject(new Error('Esse talhão não tem data de semeadura.'));
+    var de = new Date(sm - 20 * 864e5), ate = new Date();
+    return satPost('stats', {
+      input: {
+        bounds: { geometry: g, properties: { crs: 'http://www.opengis.net/def/crs/OGC/1.3/CRS84' } },
+        data: [{ type: 'sentinel-2-l2a', dataFilter: { maxCloudCoverage: 80 } }]
+      },
+      aggregation: {
+        timeRange: { from: satISO(de) + 'T00:00:00Z', to: satISO(ate) + 'T23:59:59Z' },
+        aggregationInterval: { of: 'P5D' },
+        resx: 0.0002, resy: 0.0002,
+        evalscript: NDVI_EVAL
+      }
+    }).then(function(j){
+      var out = [];
+      ((j && j.data) || []).forEach(function(it){
+        var o = it && it.outputs && it.outputs.idx;
+        if (!o) return;
+        var st; try { st = o.bands.B0.stats; } catch(e){ return; }
+        if (!st || !st.sampleCount) return;
+        var val = st.sampleCount - (st.noDataCount || 0);
+        if (val < st.sampleCount * 0.4) return;        // pouca área limpa: descarta a janela
+        out.push({ d: (it.interval && it.interval.from || '').slice(0, 10), v: +st.mean.toFixed(3), n: val });
+      });
+      out.sort(function(a, b){ return a.d < b.d ? -1 : 1; });
+      return out;
+    });
+  }
+
+  function ndviAtualizar(id){
+    var t = talhoes[id];
+    return ndviSerie(t).then(function(pts){
+      if (!pts.length) return pts;
+      t.ndvi = { upd: localISO(new Date()), geo: sarGeoID(t), pts: pts };
+      putT(id, t);
+      return pts;
+    });
+  }
+
+  // Emergência e começo da senescência. Entre as duas não procuramos nada.
+  function ndviMarcos(t){
+    var s = t.ndvi && t.ndvi.pts;
+    if (!s || s.length < 6) return null;
+    var P = s.map(function(x){ return { das: sarDAS(t, x.d), v: x.v }; })
+             .filter(function(x){ return x.das != null; });
+    if (P.length < 6) return null;
+    var antes = P.filter(function(x){ return x.das < 5; }).map(function(x){ return x.v; });
+    var base = antes.length ? antes.sort(function(a, b){ return a - b; })[antes.length >> 1]
+                            : Math.min.apply(null, P.map(function(x){ return x.v; }));
+    var ip = 0;
+    P.forEach(function(x, i){ if (x.v > P[ip].v) ip = i; });
+    var pico = P[ip], amp = pico.v - base;
+    if (amp < 0.15) return { base: base, pico: pico, amp: amp, fraca: true };
+    var emerg = null;
+    for (var i = 0; i < ip; i++){
+      // NDVI nao enxerga cotiledone. O primeiro desvio claro do solo nu ja e
+      // folha cobrindo chao, dias depois da emergencia de verdade.
+      if (P[i].das >= 0 && P[i].v > base + Math.max(0.05, 0.08 * amp)){ emerg = P[i]; break; }
+    }
+    var sen = null;
+    for (var j = ip + 1; j < P.length; j++){
+      if (P[j].v < pico.v - 0.20 * amp && (j + 1 >= P.length || P[j + 1].v <= P[j].v + 0.03)){ sen = P[j]; break; }
+    }
+    return { base: base, pico: pico, amp: amp, emerg: emerg, sen: sen, pts: P };
+  }
+
+  // Dias até o início de cada estádio, segundo o modelo deste talhão.
+  function ndviModelo(t){
+    try {
+      var dv = evalT(t).dv, dur = dv && dur2(dv);
+      if (!dur) return null;
+      var acc = 0, m = {};
+      STAGES.forEach(function(st, i){ m[st.k] = acc; acc += dur[i]; });
+      return { ini: m, cyc: acc };
+    } catch(e){ return null; }
+  }
+  function dur2(dv){ return (dv && dv.durs) || null; }   // derive() devolve em .durs
+
+  function ndviGraf(t, mk){
+    if (!mk || !mk.pts || mk.pts.length < 3) return '';
+    var P = mk.pts, W = 300, H = 120, ml = 20, mb = 14, mt = 6, mr = 4;
+    var x0 = Math.min.apply(null, P.map(function(o){ return o.das; }));
+    var x1 = Math.max.apply(null, P.map(function(o){ return o.das; }));
+    var y0 = Math.min.apply(null, P.map(function(o){ return o.v; }));
+    var y1 = Math.max.apply(null, P.map(function(o){ return o.v; }));
+    if (x1 === x0) x1 = x0 + 1;
+    if (y1 - y0 < 0.1){ y0 -= 0.05; y1 += 0.05; }
+    var X = function(v){ return ml + (v - x0) / (x1 - x0) * (W - ml - mr); };
+    var Y = function(v){ return mt + (1 - (v - y0) / (y1 - y0)) * (H - mt - mb); };
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;display:block;color:var(--acc,#6aa84f)" role="img" aria-label="Curva de NDVI ao longo do ciclo">';
+    [['emerg', mk.emerg], ['sen', mk.sen]].forEach(function(par){
+      var m = par[1]; if (!m) return;
+      h += '<line x1="' + nx(X(m.das)) + '" y1="2" x2="' + nx(X(m.das)) + '" y2="' + (H - mb + 2) + '" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>';
+      h += '<text x="' + nx(X(m.das) + 3) + '" y="12" font-size="8" fill="currentColor" opacity=".8">' + (par[0] === 'emerg' ? 'emergência' : 'senescência') + '</text>';
+    });
+    h += '<path d="' + P.map(function(o, i){ return (i ? 'L' : 'M') + nx(X(o.das)) + ' ' + nx(Y(o.v)); }).join(' ')
+       + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+    h += '<text x="0" y="' + (mt + 6) + '" font-size="8" fill="currentColor" opacity=".7">' + fmt(y1, 2) + '</text>';
+    h += '<text x="0" y="' + (H - mb + 2) + '" font-size="8" fill="currentColor" opacity=".7">' + fmt(y0, 2) + '</text>';
+    h += '<text x="' + ml + '" y="' + (H - 2) + '" font-size="8" fill="currentColor" opacity=".7">' + x0 + '</text>';
+    h += '<text x="' + (W - mr) + '" y="' + (H - 2) + '" font-size="8" fill="currentColor" opacity=".7" text-anchor="end">' + x1 + ' dias</text>';
+    return h + '</svg>';
+  }
+
+  function ndviTexto(t, mk){
+    var L = [];
+    if (!mk) return ['Poucas passagens limpas para montar a curva. Tente de novo em alguns dias.'];
+    if (mk.fraca) return ['A curva ainda não tem amplitude suficiente: o talhão mal saiu do solo nu, ou quase toda a série veio nublada.'];
+    var mo = ndviModelo(t);
+    L.push('Pico de NDVI em ' + fmt(mk.pico.v, 2) + ', aos ' + mk.pico.das + ' dias.');
+    if (mk.emerg){
+      var txt = 'Primeira cobertura visível aos ' + mk.emerg.das + ' dias';
+      if (mo && mo.ini.V2 != null) txt += '; o modelo põe o V2 aos ' + fmt(mo.ini.V2, 0);
+      L.push(txt + '. Não é a emergência: o satélite só vê a folha quando ela já cobre chão, alguns dias depois.');
+    }
+    if (mk.sen){
+      var t2 = 'Senescência começando por volta dos ' + mk.sen.das + ' dias';
+      if (mo && mo.ini.R6 != null){
+        var dif = mk.sen.das - mo.ini.R6;
+        // Duas estimativas, nenhuma verificada: a redação não pode dar razão a uma delas.
+        t2 += '; o modelo põe o grão cheio aos ' + fmt(mo.ini.R6, 0)
+           + (Math.abs(dif) < 5 ? ', o que bate'
+              : ' — as duas estimativas divergem em ' + fmt(Math.abs(dif), 0) + ' dias, com o satélite '
+                + (dif < 0 ? 'mais cedo' : 'mais tarde'));
+      }
+      L.push(t2 + '.');
+      if (mo && mo.ini.R6 != null && mk.sen.das < mo.ini.R6 - 7)
+        L.push('Senescência adiantada encurta o enchimento, e enchimento curto é peso de grão perdido. Vale conferir no campo antes de acreditar: amarelecimento por seca, por doença e por maturação se parecem de cima.');
+    } else {
+      L.push('Ainda não há queda clara: ou o talhão não chegou à maturação, ou a série parou antes.');
+    }
+    L.push('As datas têm a precisão do passo da série, que é de 5 dias, e dependem de ter havido passagem limpa perto delas.');
+    L.push('— Entre a cobertura e a senescência o índice não distingue estádio: floração e formação de vagem acontecem sob um dossel que continua igual visto de cima. Nada aqui altera a projeção.');
+    return L;
+  }
+
   function satImgUI(){
     var sg = $('satIdx');
     if (sg) Array.prototype.forEach.call(sg.children, function(b){
@@ -8713,6 +9046,25 @@ function run(inp){
     if (sj) Array.prototype.forEach.call(sj.children, function(b){
       b.addEventListener('click', function(){ SAT_JAN = +b.dataset.v; satImgUI(); });
     });
+    var bc = $('satCicB');
+    if (bc) bc.addEventListener('click', function(){
+      if (satBusy) return;
+      var k = $('satTal') && $('satTal').value, t = (k && k !== '*') ? talhoes[k] : null;
+      if (!t){ $('satImgMsg').textContent = 'Escolha um talhão no seletor acima.'; return; }
+      satBusy = true;
+      $('satImgMsg').textContent = 'Montando a curva de NDVI da safra inteira…';
+      $('satImgBox').innerHTML = '';
+      ndviAtualizar(k).then(function(pts){
+        var mk = ndviMarcos(t);
+        $('satImgMsg').textContent = (t.nome || '') + ' · ' + pts.length + ' janelas com dado limpo';
+        $('satImgBox').innerHTML = ndviGraf(t, mk)
+          + '<div class="cs" style="margin-top:6px">' + ndviTexto(t, mk).map(function(x){
+              return '<div style="margin-bottom:4px">' + esc(x) + '</div>'; }).join('') + '</div>';
+        satEstadoUI();
+      }).catch(function(e){
+        $('satImgMsg').textContent = (e && e.message) || 'Falhou.';
+      }).then(function(){ satBusy = false; });
+    });
     var bb = $('satImgB');
     if (bb) bb.addEventListener('click', function(){
       if (satBusy) return;
@@ -8725,10 +9077,22 @@ function run(inp){
         if (satImgURL) try { URL.revokeObjectURL(satImgURL); } catch(e){}
         satImgURL = URL.createObjectURL(bl);
         $('satImgMsg').textContent = (t.nome || '') + ' · ' + SAT_IDX.toUpperCase() + ' · ' + fmt(bl.size / 1024, 0) + ' KB';
-        $('satImgBox').innerHTML = '<img src="' + satImgURL + '" alt="Imagem ' + SAT_IDX.toUpperCase()
+        $('satImgBox').innerHTML = '<img id="satImgEl" src="' + satImgURL + '" alt="Imagem ' + SAT_IDX.toUpperCase()
           + ' do talhão" style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">'
-          + satImgLegenda();
+          + satImgLegenda() + '<div class="cs" id="satImgSin" style="margin-top:8px"></div>';
         satEstadoUI();
+        var idx = SAT_IDX, el = $('satImgEl'), cai = $('satImgSin');
+        if (cai) cai.textContent = 'Lendo a imagem…';
+        satCena(t).then(function(cena){
+          function pronto(){
+            var st = satImgLer(el, idx);
+            if (!st){ if (cai) cai.textContent = cena && cena.d ? ('Cena de ' + cena.d.split('-').reverse().join('/') + '.') : ''; return; }
+            var ant = satImgGuardar(k, idx, st, cena);
+            if (cai) cai.innerHTML = satImgSintese(k, idx, st, cena, ant)
+              .map(function(x){ return '<div style="margin-bottom:4px">' + esc(x) + '</div>'; }).join('');
+          }
+          if (el.complete && el.naturalWidth) pronto(); else el.onload = pronto;
+        });
       }).catch(function(e){
         $('satImgMsg').textContent = (e && e.message) || 'Falhou.';
       }).then(function(){ satBusy = false; });
