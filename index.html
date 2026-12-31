@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 139</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 140</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v139</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v140</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1208,7 +1208,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 139 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 140 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8502,7 +8502,13 @@ function run(inp){
       + (at.novos === 1 ? ' dias ficou de fora: antes disso o radar enxerga o solo, não a lavoura. Ele segue na tabela abaixo.</div>'
                         : ' dias ficaram de fora: antes disso o radar enxerga o solo, não a lavoura. Eles seguem na tabela abaixo.</div>');
     h += '</div><div class="ccard" id="satCompW" hidden><div id="satComp"></div></div>'
-      + '<div class="ccard" id="satNdviW" hidden><div id="satNdviT"></div></div>';
+      + '<div class="ccard" id="satNdviW" hidden><div id="satNdviT"></div></div>'
+      + '<div class="ccard">'
+      + '<details class="cbias" style="margin-top:10px"><summary class="cs" style="cursor:pointer;font-weight:600">O que é NDVI, e por que usamos</summary>'
+      + '<div class="cs" style="margin-top:8px">A folha sadia absorve quase toda a luz vermelha para fazer fotossíntese e reflete muito do infravermelho próximo, que o olho não vê. O NDVI é a diferença entre esses dois, dividida pela soma. Solo nu, palhada e folha seca refletem os dois de forma parecida e dão valor baixo; dossel verde e denso dá valor alto.</div>'
+      + '<div class="cs" style="margin-top:8px">Usamos porque é a medida mais barata de <i>quanta folha verde existe ali</i>: o Sentinel-2 passa de graça a cada cinco dias, sobre todos os seus talhões, sem ninguém ir a campo. Não mede produtividade nem estande — mede cobertura verde. É daí que sai a curva do ciclo: ela sobe enquanto a lavoura fecha, estaciona, e cai quando a folha amarelece. A queda é o que marca a senescência.</div>'
+      + '<div class="cs" style="margin-top:8px"><b>Onde ele falha.</b> Depois que o dossel fecha, o NDVI satura: mais folha já não muda o número, e dois talhões bem diferentes aparecem iguais. Por isso a imagem do talhão usa o NDRE, que troca o vermelho pela borda do vermelho e continua enxergando dentro do dossel fechado. O NDVI também não enxerga cotilédone, então o que ele chama de primeira cobertura vem depois da emergência de verdade. E, por ser óptico, nuvem cega: o radar atravessa, o NDVI não.</div>'
+      + '<div class="cs fsnota" style="margin-top:8px">Nada disto entra na projeção de produtividade. Serve para escolher onde olhar. A colheita de junho é o que vai permitir ligar estes números a sacas.</div></details>' + '</div>';
     el.innerHTML = h;
     try { sarCompUI(); } catch(e){}
     try { if (comNd) $('satNdviT').innerHTML = ndviTabela(aptos); } catch(e){}
