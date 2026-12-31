@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 125</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 126</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v125</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v126</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 125 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 126 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1235,6 +1235,15 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
         <div class="sfoot"><button type="button" class="btn ghost" id="satGo">Buscar</button></div>
         <div id="satOut" style="margin-top:8px"></div>
         <div id="satComp" style="margin-top:12px"></div>
+        <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+          <div class="cs" style="font-weight:600">Imagem do talhão</div>
+          <div class="cs fsnota">Sentinel-2. Diferente do radar, o óptico não atravessa nuvem: o app pega a cena menos nublada da janela. O NDRE enxerga dentro do dossel fechado, onde o NDVI satura.</div>
+          <div class="field"><div class="label">Índice</div><div class="seg" id="satIdx"><button type="button" data-v="ndre">NDRE</button><button type="button" data-v="ndvi">NDVI</button></div></div>
+          <div class="field"><div class="label">Janela</div><div class="seg" id="satJan"><button type="button" data-v="10">10 dias</button><button type="button" data-v="20">20 dias</button><button type="button" data-v="45">45 dias</button></div></div>
+          <div class="sfoot"><button type="button" class="btn ghost" id="satImgB">Buscar imagem</button></div>
+          <div class="cs" id="satImgMsg" role="status"></div>
+          <div id="satImgBox"></div>
+        </div>
       </div></div>
     <div class="ccard"><h2>Sobre o modelo</h2><div class="cs">Protótipo de uso pessoal. Os coeficientes de perda são ilustrativos e não foram calibrados; os ciclos seguem as fichas das cultivares e o ensaio de Fernandópolis-SP. Use os números para ver o comportamento do modelo, não para decidir manejo. Clima diário: Open-Meteo, gratuito para uso não comercial.</div></div>
   </div>
@@ -8606,6 +8615,126 @@ function run(inp){
     el.innerHTML = h + '</table>';
   }
 
+  // ===== Imagem do talhão (Sentinel-2) =====
+  var SAT_IDX = 'ndre', SAT_JAN = 20, satImgURL = null;
+
+  // Faixas fixas de propósito: adaptar a escala a cada busca tornaria duas
+  // imagens do mesmo talhão incomparáveis entre si.
+  var IDX_FAIXA = { ndre: [0.15, 0.55], ndvi: [0.25, 0.90] };
+
+  function satEval(idx){
+    var b = idx === 'ndvi' ? ['B04', 'B08'] : ['B05', 'B8A'];
+    var f = IDX_FAIXA[idx];
+    return '//VERSION=3\n'
+      + 'function setup(){ return { input: [{ bands: ["' + b[0] + '","' + b[1] + '","dataMask","SCL"] }], output: { bands: 4 } }; }\n'
+      + 'function cor(v){\n'
+      + '  var t = (v - ' + f[0] + ') / (' + (f[1] - f[0]) + ');\n'
+      + '  t = t < 0 ? 0 : t > 1 ? 1 : t;\n'
+      + '  if (t < 0.25){ var u = t / 0.25; return [0.52 + 0.33*u, 0.14 + 0.25*u, 0.14 - 0.02*u]; }\n'
+      + '  if (t < 0.5){ var u = (t - 0.25) / 0.25; return [0.85 + 0.12*u, 0.39 + 0.42*u, 0.12 + 0.17*u]; }\n'
+      + '  if (t < 0.75){ var u = (t - 0.5) / 0.25; return [0.97 - 0.43*u, 0.81 - 0.07*u, 0.29 + 0.03*u]; }\n'
+      + '  var u = (t - 0.75) / 0.25; return [0.54 - 0.42*u, 0.74 - 0.21*u, 0.32 - 0.14*u];\n'
+      + '}\n'
+      + 'function evaluatePixel(s){\n'
+      + '  if (!s.dataMask) return [0,0,0,0];\n'
+      + '  if (s.SCL === 3 || s.SCL === 8 || s.SCL === 9 || s.SCL === 10) return [0.6,0.6,0.65,0.85];\n'
+      + '  var v = (s.' + b[1] + ' - s.' + b[0] + ') / (s.' + b[1] + ' + s.' + b[0] + ' + 1e-6);\n'
+      + '  var c = cor(v); return [c[0], c[1], c[2], 1];\n'
+      + '}';
+  }
+
+  // Pede bytes, não JSON: o intermediário devolve a imagem crua.
+  function satImgBuscar(t){
+    var g = satGeo(t);
+    if (!g) return Promise.reject(new Error('Esse talhão não tem contorno no mapa.'));
+    var c = satCred();
+    if (!c || !c.url || !c.key) return Promise.reject(new Error('Preencha o intermediário primeiro.'));
+    var ate = new Date(), de = new Date(ate.getTime() - SAT_JAN * 86400000);
+    var body = {
+      input: {
+        bounds: { geometry: g, properties: { crs: 'http://www.opengis.net/def/crs/OGC/1.3/CRS84' } },
+        data: [{
+          type: 'sentinel-2-l2a',
+          dataFilter: { timeRange: { from: satISO(de) + 'T00:00:00Z', to: satISO(ate) + 'T23:59:59Z' },
+                        maxCloudCoverage: 60, mosaickingOrder: 'leastCC' }
+        }]
+      },
+      output: { width: 760, height: 760, responses: [{ identifier: 'default', format: { type: 'image/png' } }] },
+      evalscript: satEval(SAT_IDX)
+    };
+    return fetch(satEndereco(c.url), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-GL-Key': c.key },
+      body: JSON.stringify({ op: 'image', body: body })
+    }).catch(function(e){
+      var e1 = new Error('Não foi possível falar com o intermediário. ' + ((e && e.message) || '')); e1.tmp = true; throw e1;
+    }).then(function(r){
+      satPUReg(r.headers.get('X-GL-PU'));
+      var ct = r.headers.get('content-type') || '';
+      if (!r.ok || ct.indexOf('image') < 0){
+        return r.text().then(function(tx){
+          var j = null; try { j = JSON.parse(tx); } catch(e){}
+          throw new Error((j && j.erro) || ('Falhou (' + r.status + '): ' + tx.slice(0, 200)));
+        });
+      }
+      return r.blob();
+    });
+  }
+
+  function satImgUI(){
+    var sg = $('satIdx');
+    if (sg) Array.prototype.forEach.call(sg.children, function(b){
+      var m = b.dataset.v === SAT_IDX;
+      b.setAttribute('aria-pressed', m ? 'true' : 'false'); b.classList.toggle('on', m);
+    });
+    var sj = $('satJan');
+    if (sj) Array.prototype.forEach.call(sj.children, function(b){
+      var m = +b.dataset.v === SAT_JAN;
+      b.setAttribute('aria-pressed', m ? 'true' : 'false'); b.classList.toggle('on', m);
+    });
+  }
+
+  function satImgLegenda(){
+    var f = IDX_FAIXA[SAT_IDX];
+    return '<div style="display:flex;align-items:center;gap:6px;margin-top:6px">'
+      + '<span class="cs fsnota">' + fmt(f[0], 2) + '</span>'
+      + '<span style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#852424,#d9631f,#f7cf4a,#8abd52,#1e8730)"></span>'
+      + '<span class="cs fsnota">' + fmt(f[1], 2) + '</span></div>'
+      + '<div class="cs fsnota">Vermelho é pouco; verde é muito. Cinza claro é nuvem ou sombra. '
+      + 'A escala é fixa, então duas buscas do mesmo talhão podem ser comparadas.</div>';
+  }
+
+  function satImgBind(){
+    var sg = $('satIdx');
+    if (sg) Array.prototype.forEach.call(sg.children, function(b){
+      b.addEventListener('click', function(){ SAT_IDX = b.dataset.v; satImgUI(); });
+    });
+    var sj = $('satJan');
+    if (sj) Array.prototype.forEach.call(sj.children, function(b){
+      b.addEventListener('click', function(){ SAT_JAN = +b.dataset.v; satImgUI(); });
+    });
+    var bb = $('satImgB');
+    if (bb) bb.addEventListener('click', function(){
+      if (satBusy) return;
+      var k = $('satTal') && $('satTal').value, t = (k && k !== '*') ? talhoes[k] : null;
+      if (!t){ $('satImgMsg').textContent = 'Escolha um talhão no seletor acima (não serve "Todos").'; return; }
+      satBusy = true;
+      $('satImgMsg').textContent = 'Buscando a cena menos nublada dos últimos ' + SAT_JAN + ' dias…';
+      $('satImgBox').innerHTML = '';
+      satImgBuscar(t).then(function(bl){
+        if (satImgURL) try { URL.revokeObjectURL(satImgURL); } catch(e){}
+        satImgURL = URL.createObjectURL(bl);
+        $('satImgMsg').textContent = (t.nome || '') + ' · ' + SAT_IDX.toUpperCase() + ' · ' + fmt(bl.size / 1024, 0) + ' KB';
+        $('satImgBox').innerHTML = '<img src="' + satImgURL + '" alt="Imagem ' + SAT_IDX.toUpperCase()
+          + ' do talhão" style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">'
+          + satImgLegenda();
+        satEstadoUI();
+      }).catch(function(e){
+        $('satImgMsg').textContent = (e && e.message) || 'Falhou.';
+      }).then(function(){ satBusy = false; });
+    });
+  }
+
   function satMsg(tx, err){ var e = $('satMsg'); if (!e) return; e.textContent = tx || ''; e.style.color = err ? 'var(--bad, #c0392b)' : ''; }
 
   function satUI(){
@@ -8676,7 +8805,7 @@ function run(inp){
     });
   }
 
-  function renderAj(){ try { lockTotUI(); } catch(e){} try { satUI(); } catch(e){} try { sarCompUI(); } catch(e){} try { sarAutoUI(); } catch(e){} try { satEstadoUI(); } catch(e){}
+  function renderAj(){ try { lockTotUI(); } catch(e){} try { satUI(); } catch(e){} try { sarCompUI(); } catch(e){} try { sarAutoUI(); } catch(e){} try { satEstadoUI(); } catch(e){} try { satImgUI(); } catch(e){}
     try { PLANSEL = null; planCard(); } catch(e){}
     Array.prototype.forEach.call($('ajTema').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (theme || ''))); });
     var off = false; try { off = localStorage.getItem('gl-splash-off') === '1'; } catch(e){}
@@ -8686,6 +8815,7 @@ function run(inp){
   Array.prototype.forEach.call($('ajSplash').children, function(b){ b.addEventListener('click', function(){ try { localStorage.setItem('gl-splash-off', b.dataset.v === '0' ? '1' : '0'); } catch(e){} renderAj(); }); });
   $('ajVer').addEventListener('click', function(){ if (window.glSplash) window.glSplash(); });
   try { satBind(); } catch(e){}
+  try { satImgBind(); } catch(e){}
   setTimeout(function(){ try { sarAutoRodar(); } catch(e){} }, 9000);
   Array.prototype.forEach.call($('andSort').children, function(b){ b.addEventListener('click', function(){ andSort = b.dataset.v; renderProject(); }); });
   $('rScope').addEventListener('change', function(){ rScope = this.value; renderProject(); });
