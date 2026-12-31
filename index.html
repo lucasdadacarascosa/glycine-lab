@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 140</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 141</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v140</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v141</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1208,7 +1208,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 140 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 141 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1217,7 +1217,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="sfoot"><button type="button" class="btn ghost" id="lockAll">Travar todos os talhões</button><button type="button" class="vedit" id="unlockAll">Destravar todos</button></div></div>
     <div class="ccard" id="bkCard"><h2>Backup dos dados</h2><div class="cs">Exporta todas as safras, fazendas, áreas, talhões, visitas, colheitas e clima num arquivo. Importar junta o arquivo aos dados atuais (registros com o mesmo código são substituídos pelos do arquivo). Também aceita a planilha da safra (.json): você escolhe qual talhão do app é cada linha.</div>
       <div class="sfoot"><button type="button" class="btn ghost" id="bkExp">Exportar backup</button><button type="button" class="btn ghost" id="bkImpB">Importar backup ou planilha</button><input type="file" id="bkImp" accept="application/json,.json" hidden></div><div class="cs" id="bkMsg" role="status"></div></div>
-    <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
+    <div class="ccard"><h2>Conta</h2><div class="cs">Dados sincronizados pelo Firebase quando você está conectado.</div><div class="cs" id="acctMail" style="margin:6px 0;font-weight:600"></div><div id="acctUidW" hidden style="margin:8px 0"><div class="cs fsnota">Seu identificador de usuário (UID). É o que as regras do Firestore usam para reconhecer você.</div><div class="cs" id="acctUid" style="font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin:4px 0"></div><button type="button" class="btn ghost" id="acctUidC">Copiar UID</button><span class="cs fsnota" id="acctUidM" role="status" style="margin-left:8px"></span></div><button type="button" class="btn ghost" onclick="window.glLogout && window.glLogout()">Sair da conta</button></div>
     <div class="ccard" id="planCard" hidden><h2>Talhões a plantar</h2><div class="cs" id="planTx"></div>
       <div class="ocl">Toque nos que ainda não foram plantados</div>
       <div class="occh fsatal" id="planSel" role="group" aria-label="Talhões ainda não plantados"></div>
@@ -3867,13 +3867,20 @@ function run(inp){
       var fdb = firebase.firestore();
       fdb.enablePersistence({ synchronizeTabs: true }).catch(function(){});
       firebase.auth().onAuthStateChanged(function(u){
-        if (u){ document.getElementById('login').hidden = true; var am = document.getElementById('acctMail'); if (am) am.textContent = 'Conectado como ' + (u.email || 'usuário') + '. Use a mesma conta em todos os aparelhos.'; fbSubscribe(fdb); }
+        if (u){ document.getElementById('login').hidden = true; var uw = document.getElementById('acctUidW'), ue = document.getElementById('acctUid'); if (uw && ue){ ue.textContent = u.uid; uw.hidden = false; } var am = document.getElementById('acctMail'); if (am) am.textContent = 'Conectado como ' + (u.email || 'usuário') + '. Use a mesma conta em todos os aparelhos.'; fbSubscribe(fdb); }
         else if (!subscribed){ clearTimeout(loadTimer); document.getElementById('login').hidden = false; }
       });
       document.getElementById('fLogin').addEventListener('submit', function(e){
         e.preventDefault(); var em = document.getElementById('lgMail').value.trim(), pw = document.getElementById('lgPass').value, er = document.getElementById('lgErr');
         er.textContent = ''; if (!em || !pw){ er.textContent = 'Informe e-mail e senha.'; return; }
         firebase.auth().signInWithEmailAndPassword(em, pw).catch(function(x){ er.textContent = /network/i.test(x.code || '') ? 'Sem internet: o primeiro login precisa de conexão.' : 'E-mail ou senha incorretos.'; });
+      });
+      var uc = document.getElementById('acctUidC');
+      if (uc) uc.addEventListener('click', function(){
+        var t = document.getElementById('acctUid').textContent, m = document.getElementById('acctUidM');
+        function aviso(ok){ if (m){ m.textContent = ok ? 'Copiado.' : 'Não deu para copiar: selecione e copie à mão.'; setTimeout(function(){ m.textContent = ''; }, 2500); } }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ aviso(true); }, function(){ aviso(false); });
+        else aviso(false);
       });
       document.getElementById('lgLocal').addEventListener('click', function(){ document.getElementById('login').hidden = true; startLocal('Salvando só neste aparelho (sem login).'); });
     } catch(err){ clearTimeout(loadTimer); startLocal('Firebase não iniciou: salvando só neste aparelho.'); }
