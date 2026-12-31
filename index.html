@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 123</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 124</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -831,6 +831,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
   <div class="mpleg" id="mpLeg"></div>
   <p class="cs" id="mpMsg" style="margin-top:8px"></p>
 </div>
+<div class="dlg" id="dlgKml" hidden><div class="dbox hbox"><div class="hhead"><h2>Colar KML</h2><button type="button" class="btn ghost" id="kmlX">Fechar</button></div><div class="cs">Abra o arquivo, selecione tudo e cole aqui. O texto precisa começar em &lt;?xml e terminar em &lt;/kml&gt;.</div><textarea id="kmlTxt" rows="8" autocapitalize="off" autocomplete="off" spellcheck="false" style="width:100%;min-height:150px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace"></textarea><div class="cs" id="kmlInfo" role="status"></div><div class="fbtn"><button type="button" class="btn" id="kmlOk">Importar</button></div></div></div>
 <div class="dlg" id="dlgImp" hidden><div class="dbox hbox"><div class="hhead"><h2>Importar contornos</h2><button type="button" class="btn ghost" data-mp="impx">Fechar</button></div>
   <div class="cs">Escolha a qual talhão cada contorno do arquivo pertence. Nomes iguais já vêm ligados. O centro do contorno passa a ser a coordenada do talhão.</div>
   <div id="impList"></div><div class="fbtn"><button type="button" class="btn" data-mp="impok">Importar</button></div></div></div>
@@ -1082,7 +1083,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v123</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v124</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1177,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 123 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 124 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -4695,11 +4696,29 @@ function run(inp){
   $('catBusca').addEventListener('input', function(){ catQ = this.value; renderCatList(); });
   $('aplFiltro').addEventListener('change', function(){ aplTal = this.value; renderAplList(); window.scrollTo(0, 0); });
   $('sanNewM').addEventListener('click', function(){ if (safraFechada(curSafra)) return; fsMOpen(sanFoco || sanIds()[0] || '', null, null); });
+  // prompt() do iOS corta texto longo sem avisar, e foi isso que comeu os
+  // polígonos finais nas importações anteriores. Caixa de texto não tem esse teto.
+  function kmlConf(){
+    var t = ($('kmlTxt').value || '').trim(), e = $('kmlInfo');
+    if (!t){ e.textContent = ''; return; }
+    var n = (t.match(/<Polygon/gi) || []).length, fim = /<\/kml>$/i.test(t);
+    e.textContent = n + (n === 1 ? ' polígono' : ' polígonos') + ' · ' + t.length + ' caracteres · '
+      + (fim ? 'termina em </kml>, está inteiro' : 'NÃO termina em </kml>: o texto foi cortado');
+    e.style.color = fim && n ? '' : 'var(--bad, #c0392b)';
+  }
   $('mpColar').addEventListener('click', function(){
-    var txt = prompt('Cole aqui o conteúdo do arquivo KML (abra o arquivo, selecione tudo e copie):', '');
-    if (!txt || !txt.trim()) return;
+    $('kmlTxt').value = ''; $('kmlInfo').textContent = '';
+    $('dlgKml').hidden = false;
+    setTimeout(function(){ try { $('kmlTxt').focus(); } catch(e){} }, 60);
+  });
+  $('kmlX').addEventListener('click', function(){ $('dlgKml').hidden = true; });
+  $('kmlTxt').addEventListener('input', kmlConf);
+  $('kmlOk').addEventListener('click', function(){
+    var txt = $('kmlTxt').value || '';
+    if (!txt.trim()){ $('kmlInfo').textContent = 'Cole o texto primeiro.'; return; }
     try { mpImp = kmlParse(txt); } catch(e){ mpImp = []; }
-    if (!mpImp.length){ alert('Não achei nenhum polígono no texto colado. Confira se copiou o arquivo inteiro, do <?xml até o </kml>.'); return; }
+    if (!mpImp.length){ $('kmlInfo').textContent = 'Não achei nenhum polígono no texto.'; $('kmlInfo').style.color = 'var(--bad, #c0392b)'; return; }
+    $('dlgKml').hidden = true;
     mpImpShow();
   });
   $('mpMais').addEventListener('click', function(){
