@@ -772,7 +772,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 122</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 123</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -800,6 +800,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
     </div>
   </div>
   <div class="mpbot" id="mpBot">
+    <div class="mpcard" id="mpCard" hidden></div>
     <div class="mpmed" id="mpMedBox" hidden></div><div class="mpocbar"><button type="button" class="btn" data-mp="med" id="mpMedB2">📏 Medir e dividir área</button><button type="button" class="btn ghost" data-mp="ntmap" id="mpNtB">+ Talhão no mapa</button><button type="button" class="btn ghost" data-mp="nthere">+ Talhão onde estou</button><button type="button" class="btn ghost" data-mp="oc" id="mpOcB">+ Ocorrência no mapa</button><button type="button" class="btn ghost" data-mp="ochere">Ocorrência onde estou</button><button type="button" class="btn ghost" data-mp="dl" id="mpDl">Baixar para offline</button></div>
     <div class="mphere mpnav" id="mpNav" hidden></div>
     <div class="mphere" id="mpHere" hidden></div>
@@ -828,7 +829,6 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="cancel">Cancelar</button><button type="button" class="btn" data-mp="save">Salvar contorno</button></div></div>
   </div>
   <div class="mpleg" id="mpLeg"></div>
-  <div class="mpcard" id="mpCard" hidden></div>
   <p class="cs" id="mpMsg" style="margin-top:8px"></p>
 </div>
 <div class="dlg" id="dlgImp" hidden><div class="dbox hbox"><div class="hhead"><h2>Importar contornos</h2><button type="button" class="btn ghost" data-mp="impx">Fechar</button></div>
@@ -1082,7 +1082,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v122</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v123</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1176,7 +1176,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 122 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 123 · 30/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8036,6 +8036,16 @@ function run(inp){
 
   function sarSowMs(t){ var i = (t && t.inputs) || {}; return i.sow == null ? null : DAY0 + (+i.sow) * 864e5; }
   function sarDAS(t, iso){ var m = sarSowMs(t); return m == null ? null : Math.round((isoToMs(iso) - m) / 864e5); }
+  // Impressao digital do contorno. Se ela muda, a serie guardada foi medida
+  // sobre outro poligono e nao vale mais: refaz a janela inteira em vez de
+  // emendar passagens novas em cima de medidas de outra area.
+  function sarGeoID(t){
+    var ps = tParts(t) || [], n = 0, la = 0, lo = 0;
+    ps.forEach(function(q){ q.forEach(function(ll){ n++; la += +ll[0]; lo += +ll[1]; }); });
+    if (!n) return '';
+    return ps.length + ':' + n + ':' + (la / n).toFixed(5) + ':' + (lo / n).toFixed(5);
+  }
+
   function sarGet(t){ return (t && t.sar && t.sar.pts && t.sar.pts.length) ? t.sar : null; }
   function sarApto(t){ return t && !t.fora && !t.plan && (tParts(t) || []).length > 0 && sarSowMs(t) != null; }
 
@@ -8043,7 +8053,10 @@ function run(inp){
   function sarAtualizar(id){
     var t = talhoes[id];
     if (!t) return Promise.reject(new Error('Talhão não encontrado.'));
-    var s = t.sar, orb = (s && s.orb) || satOrb, dias = SAR_JAN;
+    var s = t.sar, orb = (s && s.orb) || satOrb, dias = SAR_JAN, gid = sarGeoID(t);
+    // Sem impressao digital a serie e de versao anterior: nao da para provar
+    // que foi medida neste contorno, entao tambem se refaz.
+    if (s && s.geo !== gid) s = null;
     if (s && s.pts && s.pts.length){
       var ult = isoToMs(s.pts[s.pts.length - 1].d);
       dias = Math.max(12, Math.ceil((Date.now() - ult) / 864e5) + 6);
@@ -8056,7 +8069,7 @@ function run(inp){
       });
       var pts = Object.keys(m).sort().map(function(k){ return m[k]; });
       if (!pts.length) return pts;   // nada a guardar: talhão sem passagem nessa órbita
-      t.sar = { orb: orb, upd: localISO(new Date()), pts: pts };
+      t.sar = { orb: orb, upd: localISO(new Date()), geo: gid, pts: pts };
       putT(id, t);
       return pts;
     });
@@ -8365,6 +8378,7 @@ function run(inp){
   function sarVelho(t){
     var s = sarGet(t);
     if (!s) return true;
+    if (s.geo !== sarGeoID(t)) return true;   // contorno redesenhado, ou serie de versao anterior
     return (Date.now() - isoToMs(s.pts[s.pts.length - 1].d)) > 6.5 * 864e5;
   }
 
@@ -9414,6 +9428,12 @@ function run(inp){
 #viewMapa.mapfull .mpbot > *{pointer-events:auto}
 #viewMapa.mapfull .mpbot .mpocbar{background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border-radius:14px;padding:8px;gap:8px;overflow-x:auto}
 #viewMapa.mapfull .mpbot .mpmed{background:rgba(18,18,18,.9);backdrop-filter:blur(8px);border-radius:14px;padding:10px;color:#fff;max-height:42vh;overflow:auto}
+/* A ficha do talhao vira painel sobreposto na tela cheia. Sem isto ela e
+   montada normalmente mas fica fora da area visivel, cortada pelo overflow. */
+#viewMapa.mapfull .mpcard{margin:0;max-height:52vh;overflow:auto;background:rgba(18,18,18,.93);backdrop-filter:blur(8px);color:#fff;border-color:rgba(255,255,255,.18)}
+#viewMapa.mapfull .mpcard dt{color:rgba(255,255,255,.62)}
+#viewMapa.mapfull .mpcard .cs{color:rgba(255,255,255,.72)}
+#viewMapa.mapfull .mpcard .mpx{color:#fff;border-color:rgba(255,255,255,.28)}
 #viewMapa.mapfull .mpbot .mphere{background:rgba(18,18,18,.86);backdrop-filter:blur(8px);border-radius:14px;padding:8px 10px;color:#fff}
 .mptopbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .mptitle{color:#fff;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
