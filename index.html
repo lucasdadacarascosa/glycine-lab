@@ -645,6 +645,15 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 .mpcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:13.5px}.mpcard dt{color:var(--muted)}.mpcard dd{margin:0}
 .mpbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mpbt .btn{min-height:44px;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .mpdraw{margin-top:8px;border:2px solid var(--good);border-radius:14px;padding:10px 12px;display:grid;gap:8px}.mpdh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mptr{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.mptrh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.mptrg{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:center}
+.mptrpad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:2px;justify-content:center}
+.mptrpad button{min-height:40px;padding:0;font-size:18px}
+.mptrpad button[data-mp="trN"]{grid-area:1/2}.mptrpad button[data-mp="trO"]{grid-area:2/1}
+.mptrpad button[data-mp="trL"]{grid-area:2/3}.mptrpad button[data-mp="trS"]{grid-area:3/2}
+.mptrsl{display:grid;gap:6px}.mptrsl label{display:grid;gap:2px}.mptrsl input[type=range]{width:100%}
+@media(max-width:380px){.mptrg{grid-template-columns:1fr}}
 .mpdb{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.mpdb .btn{min-height:44px;font-size:13.5px;padding:0 8px}
 .plg{margin:14px 0 2px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.plrow{padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}.plrow b{display:block}.plrow .pls{font-size:12px;color:var(--muted)}.plrow select,.plrow input[type=date]{min-height:40px;font:inherit;width:100%}.plrow .pld{font-size:12px;color:var(--text);background:var(--bg);border-radius:8px;padding:6px 8px}.plrow label.plc{display:flex;gap:6px;align-items:center;font-size:13px}.plrow .plq{font-size:12px;display:grid;gap:4px}
 .improw{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.improw b{display:block}.improw span{font-size:12px;color:var(--muted)}.improw select{min-height:40px;font:inherit}
@@ -772,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 124</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 125</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -824,6 +833,24 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="reuse" id="mpReuseB">Reusar contorno de outra safra</button></div>
       <div class="mpreuse" id="mpReuse" hidden></div>
       <div class="mpparts" id="mpParts"></div>
+      <div class="mptr" id="mpTr" hidden>
+        <div class="mptrh"><b>Mover e girar o contorno inteiro</b><span class="cs" id="mpTrInfo"></span></div>
+        <div class="mptrg">
+          <div class="mptrpad">
+            <button type="button" class="btn ghost" data-mp="trN" aria-label="Mover para o norte">↑</button>
+            <button type="button" class="btn ghost" data-mp="trO" aria-label="Mover para oeste">←</button>
+            <button type="button" class="btn ghost" data-mp="trL" aria-label="Mover para leste">→</button>
+            <button type="button" class="btn ghost" data-mp="trS" aria-label="Mover para o sul">↓</button>
+          </div>
+          <div class="mptrsl">
+            <label class="cs">Passo <span class="seg" id="mpTrPasso"><button type="button" data-v="1">1 m</button><button type="button" data-v="5">5 m</button><button type="button" data-v="25">25 m</button></span></label>
+            <label class="cs">Giro <span id="mpTrAngV">0,0°</span><input type="range" id="mpTrAng" min="-45" max="45" step="0.5" value="0"></label>
+            <label class="cs">Tamanho <span id="mpTrEscV">100%</span><input type="range" id="mpTrEsc" min="80" max="125" step="0.5" value="100"></label>
+          </div>
+        </div>
+        <div class="mpdb"><button type="button" class="btn ghost" data-mp="trZero">Voltar ao original</button></div>
+      </div>
+      <div class="mpdb"><button type="button" class="btn ghost" data-mp="trAb" id="mpTrB">Mover e girar tudo</button></div>
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="undo">Apagar último ponto</button><button type="button" class="btn ghost" data-mp="delsel" id="mpDelSel" hidden>Apagar ponto marcado</button><button type="button" class="btn ghost" data-mp="here">Ponto onde estou</button></div>
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="delpart" id="mpDelPart">Apagar este polígono</button></div>
       <div class="mpdb"><button type="button" class="btn ghost" data-mp="cancel">Cancelar</button><button type="button" class="btn" data-mp="save">Salvar contorno</button></div></div>
@@ -1083,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v124</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v125</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1177,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 124 · 30/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 125 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -4712,6 +4739,11 @@ function run(inp){
     setTimeout(function(){ try { $('kmlTxt').focus(); } catch(e){} }, 60);
   });
   $('kmlX').addEventListener('click', function(){ $('dlgKml').hidden = true; });
+  $('mpTrAng').addEventListener('input', function(){ if (MP.draw && MP.draw.tr){ MP.draw.tr.ang = +this.value; mpTrAplicar(); } });
+  $('mpTrEsc').addEventListener('input', function(){ if (MP.draw && MP.draw.tr){ MP.draw.tr.esc = (+this.value) / 100; mpTrAplicar(); } });
+  Array.prototype.forEach.call($('mpTrPasso').children, function(b){
+    b.addEventListener('click', function(){ TR_PASSO = +b.dataset.v; mpTrUI(); });
+  });
   $('kmlTxt').addEventListener('input', kmlConf);
   $('kmlOk').addEventListener('click', function(){
     var txt = $('kmlTxt').value || '';
@@ -7071,6 +7103,7 @@ function run(inp){
         dragV = -1; if (MP.newT){ var pq = mpScr(MP.newT.lat, MP.newT.lon); if (Math.hypot(pq[0] - L[0][0], pq[1] - 18 - L[0][1]) < 34) dragV = 998; }
         if (MP.move){ var ps = mpScr(MP.move.lat, MP.move.lon); if (Math.hypot(ps[0] - L[0][0], ps[1] - 18 - L[0][1]) < 34) dragV = 999; }
         if (MP.draw) MP.draw.parts[MP.draw.cur].forEach(function(q, i){ var s = m3Lab(mpScr(q[0], q[1])); if (Math.hypot(s[0] - L[0][0], s[1] - L[0][1]) < 24) dragV = i; });
+        if (MP.draw && dragV >= 0 && dragV < 900) mpTrFixar();
         dragM = -1; if (MP.med){ var bm = 26; MP.med.pts.forEach(function(q, i){ var s = m3Lab(mpScr(q.lat, q.lon)), d = Math.hypot(s[0] - L[0][0], s[1] - L[0][1]); if (d < bm){ bm = d; dragM = i; } }); } }
       else if (L.length === 2){ pinch = { d: Math.hypot(L[0][0] - L[1][0], L[0][1] - L[1][1]), z: MP.z, ang: Math.atan2(L[1][1] - L[0][1], L[1][0] - L[0][0]), yaw: M3.yaw }; if (start) start.moved = true; }
     });
@@ -7245,13 +7278,81 @@ function run(inp){
   // desenho
   function mpStartDraw(k){
     var t = talhoes[k]; if (!t) return; MP.sel = k; var ps = tParts(t).map(function(P){ return P.map(function(q){ return q.slice(); }); });
-    MP.draw = { id: k, parts: ps.length ? ps : [[]], cur: 0, sel: -1 };
+    MP.draw = { id: k, parts: ps.length ? ps : [[]], cur: 0, sel: -1,
+                base: (ps.length ? ps : [[]]).map(function(P){ return P.map(function(q){ return q.slice(); }); }),
+                tr: { dx: 0, dy: 0, ang: 0, esc: 1 }, trOn: false };
     if (ps.length) mpFit([k], 50); else { var c = tCenter(t); if (c){ MP.lat = c[0]; MP.lon = c[1]; MP.z = Math.max(MP.z, 16); } }
     $('mpDraw').hidden = false; $('mpCard').hidden = true; $('mpModes').hidden = true; $('mpDrawT').textContent = 'Contorno de ' + t.nome;
     var mt = $('mpMap').getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: Math.max(0, mt), behavior: 'smooth' });
     $('mpDrawHint').textContent = 'Toque nos cantos em ordem. Arraste um ponto para mover; toque num ponto para marcá-lo e apagar. Para outra gleba do mesmo talhão, use + Novo polígono.';
     var inh = !tOwnParts(t).length && tInhSrc(t); $('mpInhNote').hidden = !inh; if (inh) $('mpInhNote').textContent = 'Este contorno veio da safra ' + safraNome(tSafra(inh.t)) + '. Se a área mudou, edite e salve: a mudança vale desta safra em diante, sem alterar a anterior.';
-    $('mpReuse').hidden = true; $('mpReuseB').hidden = !reuseList(k).length; mpRender();
+    $('mpReuse').hidden = true; $('mpReuseB').hidden = !reuseList(k).length; mpTrUI(); mpRender();
+  }
+
+  // ===== Mover e girar o contorno inteiro =====
+  // Quando o contorno vem de um mapa de terceiros, ele pode estar certo em si
+  // e assentado fora da imagem. Aqui o conjunto todo se desloca, gira e ajusta
+  // de tamanho sobre a base original, sem mexer na forma relativa das partes.
+  var TR_PASSO = 5;
+
+  function mpTrCentro(){
+    var b = MP.draw && MP.draw.base; if (!b) return null;
+    var n = 0, la = 0, lo = 0;
+    b.forEach(function(P){ P.forEach(function(q){ n++; la += q[0]; lo += q[1]; }); });
+    return n ? [la / n, lo / n] : null;
+  }
+
+  function mpTrAplicar(){
+    var d = MP.draw; if (!d || !d.base || !d.tr) return;
+    var c = mpTrCentro(); if (!c) return;
+    var ky = 110540, kx = 111320 * Math.cos(c[0] * Math.PI / 180);
+    var a = d.tr.ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), e = d.tr.esc;
+    d.parts = d.base.map(function(P){
+      return P.map(function(q){
+        var x = (q[1] - c[1]) * kx, y = (q[0] - c[0]) * ky;
+        var rx = (x * ca - y * sa) * e, ry = (x * sa + y * ca) * e;
+        return [c[0] + (ry + d.tr.dy) / ky, c[1] + (rx + d.tr.dx) / kx];
+      });
+    });
+    mpTrUI(); mpRender();
+  }
+
+  // Qualquer edição ponto a ponto congela o que já foi transformado.
+  function mpTrFixar(){
+    var d = MP.draw; if (!d || !d.tr) return;
+    d.base = d.parts.map(function(P){ return P.map(function(q){ return q.slice(); }); });
+    d.tr = { dx: 0, dy: 0, ang: 0, esc: 1 };
+    mpTrUI();
+  }
+
+  function mpTrUI(){
+    var d = MP.draw, box = $('mpTr'); if (!box) return;
+    var on = !!(d && d.tr && d.trOn);
+    box.hidden = !on;
+    var b = $('mpTrB'); if (b) b.textContent = on ? 'Fechar mover e girar' : 'Mover e girar tudo';
+    if (!on || !d) return;
+    var t = d.tr;
+    $('mpTrAng').value = t.ang; $('mpTrAngV').textContent = fmt(t.ang, 1) + '°';
+    $('mpTrEsc').value = t.esc * 100; $('mpTrEscV').textContent = fmt(t.esc * 100, 1) + '%';
+    var pr = [];
+    if (t.dx) pr.push(fmt(Math.abs(t.dx), 0) + ' m para ' + (t.dx > 0 ? 'leste' : 'oeste'));
+    if (t.dy) pr.push(fmt(Math.abs(t.dy), 0) + ' m para ' + (t.dy > 0 ? 'norte' : 'sul'));
+    if (t.ang) pr.push(fmt(Math.abs(t.ang), 1) + '° para a ' + (t.ang > 0 ? 'esquerda' : 'direita'));
+    if (Math.abs(t.esc - 1) > 0.0005) pr.push('tamanho ' + fmt(t.esc * 100, 1) + '%');
+    $('mpTrInfo').textContent = pr.length ? pr.join(' · ') : 'sem alteração';
+    var sg = $('mpTrPasso');
+    if (sg) Array.prototype.forEach.call(sg.children, function(x){
+      var m = +x.dataset.v === TR_PASSO;
+      x.setAttribute('aria-pressed', m ? 'true' : 'false'); x.classList.toggle('on', m);
+    });
+  }
+
+  function mpTrLigar(){
+    var d = MP.draw; if (!d) return;
+    if (!d.base) d.base = d.parts.map(function(P){ return P.map(function(q){ return q.slice(); }); });
+    if (!d.tr) d.tr = { dx: 0, dy: 0, ang: 0, esc: 1 };
+    d.trOn = !d.trOn;
+    mpTrUI();
   }
 
   // Reusar contorno: contornos desenhados em outras safras na mesma fazenda (um por talhão de origem)
@@ -7474,6 +7575,17 @@ function run(inp){
     else if (a === 'mvsave') mpEndMove(true);
     else if (a === 'mvcancel') mpEndMove(false);
     else if (a === 'mvhere') mpLocate(function(m){ if (m && MP.move){ MP.move.lat = m[0]; MP.move.lon = m[1]; MP.lat = m[0]; MP.lon = m[1]; mpRender(); } });
+    else if (a === 'trAb'){ mpTrLigar(); return; }
+    else if (a === 'trN' || a === 'trS' || a === 'trL' || a === 'trO'){
+      var d = MP.draw; if (!d || !d.tr) return;
+      if (a === 'trN') d.tr.dy += TR_PASSO; else if (a === 'trS') d.tr.dy -= TR_PASSO;
+      else if (a === 'trL') d.tr.dx += TR_PASSO; else d.tr.dx -= TR_PASSO;
+      mpTrAplicar(); return;
+    }
+    else if (a === 'trZero'){
+      var dz = MP.draw; if (!dz || !dz.tr) return;
+      dz.tr = { dx: 0, dy: 0, ang: 0, esc: 1 }; mpTrAplicar(); return;
+    }
     else if (a === 'save') mpEndDraw(true);
     else if (a === 'cancel') mpEndDraw(false);
     else if (a === 'impok') mpImpSave();
