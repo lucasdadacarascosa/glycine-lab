@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 131</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 132</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v131</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v132</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 131 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 132 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8941,11 +8941,20 @@ function run(inp){
     for (var i = 0; i < ip; i++){
       // NDVI nao enxerga cotiledone. O primeiro desvio claro do solo nu ja e
       // folha cobrindo chao, dias depois da emergencia de verdade.
-      if (P[i].das >= 0 && P[i].v > base + Math.max(0.05, 0.08 * amp)){ emerg = P[i]; break; }
+      if (P[i].das >= 0 && P[i].v > base + Math.max(0.05, 0.08 * amp)){
+        // Sem janela limpa logo antes, a data e teto, nao medida: a cobertura
+        // pode ter comecado dentro da lacuna que a nuvem deixou.
+        var ant = i > 0 ? P[i - 1].das : null;
+        emerg = { das: P[i].das, v: P[i].v, teto: (ant == null ? P[i].das > 15 : P[i].das - ant > 15) };
+        break;
+      }
     }
     var sen = null;
     for (var j = ip + 1; j < P.length; j++){
-      if (P[j].v < pico.v - 0.20 * amp && (j + 1 >= P.length || P[j + 1].v <= P[j].v + 0.03)){ sen = P[j]; break; }
+      if (P[j].v < pico.v - 0.20 * amp && (j + 1 >= P.length || P[j + 1].v <= P[j].v + 0.03)){
+        sen = { das: P[j].das, v: P[j].v, teto: P[j].das - P[j - 1].das > 15 };
+        break;
+      }
     }
     return { base: base, pico: pico, amp: amp, emerg: emerg, sen: sen, pts: P };
   }
@@ -9006,20 +9015,30 @@ function run(inp){
         nome: t.nome || k,
         jan: (nv.pts || []).length + '/' + (nv.total || (nv.pts || []).length),
         cob: mk && !mk.fraca && mk.emerg ? mk.emerg.das : null,
+        cobT: !!(mk && mk.emerg && mk.emerg.teto),
         sen: mk && !mk.fraca && mk.sen ? mk.sen.das : null,
+        senT: !!(mk && mk.sen && mk.sen.teto),
+        das: (t.sar && t.sar.pts && t.sar.pts.length) ? sarDAS(t, t.sar.pts[t.sar.pts.length - 1].d) : null,
         r6: mo && mo.ini && mo.ini.R6 != null ? Math.round(mo.ini.R6) : null
       });
     });
     if (!linhas.length) return '<div class="cs">Nenhum talhão rendeu curva. A nuvem venceu nesta rodada.</div>';
     linhas.sort(function(a, b){ return (a.sen == null) - (b.sen == null) || (a.sen - b.sen); });
     var com = linhas.filter(function(l){ return l.sen != null; }).length;
+    // Nenhuma senescencia significa duas coisas muito diferentes: a lavoura ainda
+    // nao chegou la, ou a nuvem apagou o sinal. A tabela tem de separar as duas.
+    var chegou = linhas.filter(function(l){ return l.das != null && l.r6 != null && l.das >= l.r6; }).length;
+    var nota;
+    if (com) nota = com + ' de ' + linhas.length + ' chegaram a mostrar senescência.';
+    else if (!chegou) nota = 'Nenhum mostrou senescência, e não deveria mesmo: nenhum chegou ao R6 ainda. Esta coluna só passa a valer quando a idade do talhão ultrapassar a coluna R6.';
+    else nota = 'Nenhum mostrou senescência, mas ' + chegou + ' já passaram do R6 previsto. Ou a nuvem apagou a queda, ou o ciclo está mais longo que o cadastrado.';
     var h = '<div class="cs fsnota" style="margin-bottom:6px">Janelas com dado sobre o total, e o que deu para detectar. '
-      + com + ' de ' + linhas.length + ' chegaram a mostrar senescência. "R6" é o que o modelo prevê, para comparar.</div>'
+      + nota + ' "R6" é o que o modelo prevê, para comparar. O sinal \u2264 marca data que é teto, porque as janelas anteriores vieram nubladas.</div>'
       + '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left">'
       + '<th>Talhão</th><th>Janelas</th><th>Cobertura</th><th>Senesc.</th><th>R6</th></tr>';
     linhas.forEach(function(l){
-      h += '<tr><td>' + esc(l.nome) + '</td><td>' + l.jan + '</td><td>' + (l.cob == null ? '—' : l.cob)
-        + '</td><td>' + (l.sen == null ? '—' : l.sen) + '</td><td>' + (l.r6 == null ? '—' : l.r6) + '</td></tr>';
+      h += '<tr><td>' + esc(l.nome) + '</td><td>' + l.jan + '</td><td>' + (l.cob == null ? '—' : (l.cobT ? '\u2264' : '') + l.cob)
+        + '</td><td>' + (l.sen == null ? '—' : (l.senT ? '\u2264' : '') + l.sen) + '</td><td>' + (l.r6 == null ? '—' : l.r6) + '</td></tr>';
     });
     return h + '</table>';
   }
@@ -9061,12 +9080,13 @@ function run(inp){
     var mo = ndviModelo(t);
     L.push('Pico de NDVI em ' + fmt(mk.pico.v, 2) + ', aos ' + mk.pico.das + ' dias.');
     if (mk.emerg){
-      var txt = 'Primeira cobertura visível aos ' + mk.emerg.das + ' dias';
+      var txt = 'Primeira cobertura visível ' + (mk.emerg.teto ? 'em algum momento até os ' : 'aos ') + mk.emerg.das + ' dias';
+      if (mk.emerg.teto) txt += ' — as janelas anteriores vieram nubladas, então essa data é um teto, não uma medida';
       if (mo && mo.ini.V2 != null) txt += '; o modelo põe o V2 aos ' + fmt(mo.ini.V2, 0);
       L.push(txt + '. Não é a emergência: o satélite só vê a folha quando ela já cobre chão, alguns dias depois.');
     }
     if (mk.sen){
-      var t2 = 'Senescência começando por volta dos ' + mk.sen.das + ' dias';
+      var t2 = 'Senescência começando ' + (mk.sen.teto ? 'em algum momento até os ' : 'por volta dos ') + mk.sen.das + ' dias';
       if (mo && mo.ini.R6 != null){
         var dif = mk.sen.das - mo.ini.R6;
         // Duas estimativas, nenhuma verificada: a redação não pode dar razão a uma delas.
