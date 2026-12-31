@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 132</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 134</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v132</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v134</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 132 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 134 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8399,31 +8399,108 @@ function run(inp){
     return h + '</svg>';
   }
 
+  // ===== Leitura por satélite, na ficha do talhão =====
+  // Tudo o que o app sabe por sensoriamento, num lugar só e a partir do que já
+  // está guardado: sem depender de botão, com a conclusão em cima e o detalhe
+  // embaixo. Os Ajustes ficam com configuração e com as tabelas de conjunto.
+
+  function satFrase(t, id, fe, dv, mk, im){
+    var p = [];
+    var baixo = dv != null && dv <= -1.0;
+    var manchado = im && (im.p90 - im.p10) >= 0.12;
+    if (dv == null && !mk && !im) return 'Ainda sem leitura. Toque em Atualizar para o app buscar.';
+    if (baixo && manchado) return 'Há menos dossel aqui do que na média da fazenda, e a imagem mostra a falta concentrada numa parte — vale uma visita, já se sabe onde olhar.';
+    if (baixo) return 'Há menos dossel aqui do que na média da fazenda, e de forma parelha pelo talhão todo.';
+    if (manchado) return 'Na média o talhão está bem, mas a imagem mostra manchas dentro dele que a média esconde.';
+    if (dv != null) return 'Nada fora do comum: o talhão acompanha a fazenda na mesma idade.';
+    return 'Leitura parcial. Falta dado para comparar com os outros talhões.';
+  }
+
+  function satLinha(rot, val, data){
+    return '<div class="aflin"><span>' + rot + '</span><b>' + val
+      + (data ? ' <small style="opacity:.6;font-weight:400">' + data.split('-').reverse().join('/') + '</small>' : '') + '</b></div>';
+  }
+
   function sarFichaUI(){
     var el = $('sarFicha'); if (!el) return;
     var t = talhoes[curId];
-    if (!t || t.fora || t.plan || !sarGet(t)){ el.innerHTML = ''; return; }
-    var f = sarFech(t), ab = sarAbert(t), dv = sarDesvio(curId, sarNuvem()), s = t.sar;
-    var h = '<div class="ccard"><h2>Radar do satélite</h2>'
-      + '<div class="cs">Sentinel-1, órbita ' + (s.orb === 'ASCENDING' ? 'ascendente' : 'descendente') + ' · ' + s.pts.length + ' passagens · atualizado em ' + (s.upd || '').split('-').reverse().join('/') + '</div>'
-      + sarSpark(t)
-      + '<div class="afic" style="margin-top:8px">'
-      + '<div class="aflin"><span>Fechamento do dossel</span><b>' + (f ? f.das + ' dias' : '—') + '</b></div>'
-      + '<div class="aflin"><span>Oscilação das 3 últimas</span><b>' + (ab == null ? '—' : fmt(ab, 1) + ' dB') + '</b></div>'
-      + '<div class="aflin"><span>Diferença para a fazenda</span><b>' + (dv == null ? '—' : (dv > 0 ? '+' : '') + fmt(dv, 1) + ' dB') + '</b></div>'
-      + '</div>';
-    if (dv == null)
-      h += '<div class="cs fsnota" style="margin-top:6px">A comparação com a fazenda precisa de pelo menos ' + SAR_MIN + ' talhões com série na mesma idade. Atualize mais talhões nos Ajustes.</div>';
-    h += '<div class="cs fsnota" style="margin-top:6px">Estes números não entram na projeção de produtividade. O radar satura quando o dossel fecha, e ainda não há colheita para calibrar a conversão. Servem para comparar talhões e para a calibração depois da safra.</div>'
-      + '<div class="sfoot"><button type="button" class="btn ghost" id="sarUpd">Atualizar este talhão</button></div>'
-      + '<div class="cs" id="sarMsg" role="status"></div></div>';
+    if (!t || t.fora || t.plan || !sarApto(t)){ el.innerHTML = ''; return; }
+
+    var fe = sarFech(t), ab = sarAbert(t), dv = sarGet(t) ? sarDesvio(curId, sarNuvem()) : null;
+    var mk = t.ndvi ? ndviMarcos(t) : null, mo = ndviModelo(t);
+    var ims = (t.img || []).filter(function(x){ return x.idx === 'ndre'; });
+    var im = ims.length ? ims[ims.length - 1] : null;
+
+    var h = '<div class="ccard"><h2>Leitura por satélite</h2>'
+      + '<div class="cs" style="font-weight:600;margin-bottom:8px">' + esc(satFrase(t, curId, fe, dv, mk, im)) + '</div>';
+
+    if (sarGet(t)){
+      h += '<div class="cs fsnota" style="margin-top:6px">Radar · ' + t.sar.pts.length + ' passagens</div>'
+        + sarSpark(t) + '<div class="afic">'
+        + satLinha('Fechamento do dossel', fe ? fe.das + ' dias' : 'ainda não')
+        + satLinha('Oscilação das 3 últimas', ab == null ? '—' : fmt(ab, 1) + ' dB')
+        + satLinha('Diferença para a fazenda', dv == null ? '—' : (dv > 0 ? '+' : '') + fmt(dv, 1) + ' dB')
+        + '</div>';
+    }
+
+    if (mk && !mk.fraca){
+      h += '<div class="cs fsnota" style="margin-top:10px">Curva do ciclo · NDVI · '
+        + (t.ndvi.pts || []).length + ' de ' + (t.ndvi.total || (t.ndvi.pts || []).length) + ' janelas</div>'
+        + '<div class="afic">'
+        + satLinha('Primeira cobertura', mk.emerg ? (mk.emerg.teto ? '≤' : '') + mk.emerg.das + ' dias' : '—')
+        + satLinha('Senescência', mk.sen ? (mk.sen.teto ? '≤' : '') + mk.sen.das + ' dias' : 'ainda não')
+        + satLinha('R6 pelo modelo', mo && mo.ini.R6 != null ? fmt(mo.ini.R6, 0) + ' dias' : '—')
+        + '</div>';
+    } else if (t.ndvi){
+      h += '<div class="cs fsnota" style="margin-top:10px">Curva do ciclo: a nuvem não deixou montar.</div>';
+    }
+
+    if (im){
+      h += '<div class="cs fsnota" style="margin-top:10px">Imagem NDRE</div><div class="afic">'
+        + satLinha('Faixa dentro do talhão', fmt(im.p10, 2) + ' a ' + fmt(im.p90, 2), im.cena)
+        + satLinha('Sob nuvem', im.nuv + '%')
+        + '</div>';
+    }
+
+    h += '<div class="cs fsnota" style="margin-top:10px">Nada disto entra na projeção de produtividade: o radar satura e ainda não há colheita para calibrar. Serve para escolher onde olhar.</div>'
+      + '<div class="sfoot"><button type="button" class="btn ghost" id="sarUpd">Atualizar leitura</button>'
+      + '<button type="button" class="btn ghost" id="sarImgB">Ver imagem</button></div>'
+      + '<div class="cs" id="sarMsg" role="status"></div><div id="sarImgW"></div></div>';
     el.innerHTML = h;
+
     var b = $('sarUpd');
     if (b) b.addEventListener('click', function(){
       if (satBusy) return; satBusy = true;
-      $('sarMsg').textContent = 'Buscando passagens novas…';
-      sarAtualizar(curId).then(function(){ satBusy = false; sarFichaUI(); })
-        .catch(function(e){ satBusy = false; var m = $('sarMsg'); if (m) m.textContent = (e && e.message) || 'Falhou.'; });
+      var m = $('sarMsg'); if (m) m.textContent = 'Buscando radar e curva…';
+      sarTentar(curId)
+        .then(function(){ return ndviTentar(curId).catch(function(){}); })
+        .then(function(){ satBusy = false; sarFichaUI(); })
+        .catch(function(e){ satBusy = false; var q = $('sarMsg'); if (q) q.textContent = (e && e.message) || 'Falhou.'; });
+    });
+
+    var bi = $('sarImgB');
+    if (bi) bi.addEventListener('click', function(){
+      if (satBusy) return; satBusy = true;
+      var m = $('sarMsg'); if (m) m.textContent = 'Buscando a cena menos nublada…';
+      var idx = 'ndre', k = curId;
+      satImgBuscar(t).then(function(bl){
+        if (satImgURL) try { URL.revokeObjectURL(satImgURL); } catch(e){}
+        satImgURL = URL.createObjectURL(bl);
+        if (m) m.textContent = '';
+        $('sarImgW').innerHTML = '<img id="sarImgEl" src="' + satImgURL + '" alt="Imagem NDRE do talhão" '
+          + 'style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">' + satImgLegenda();
+        var el2 = $('sarImgEl');
+        satCena(t).then(function(cena){
+          function pronto(){
+            var st = satImgLer(el2, idx); if (!st) return;
+            satImgGuardar(k, idx, st, cena);
+            sarFichaUI();
+          }
+          if (el2.complete && el2.naturalWidth) pronto(); else el2.onload = pronto;
+        });
+      }).catch(function(e){
+        if (m) m.textContent = (e && e.message) || 'Falhou.';
+      }).then(function(){ satBusy = false; });
     });
   }
 
@@ -8522,6 +8599,15 @@ function run(inp){
     return (Date.now() - isoToMs(s.pts[s.pts.length - 1].d)) > 6.5 * 864e5;
   }
 
+  // A curva de NDVI muda bem mais devagar que a serie de radar: cena nova a
+  // cada 5 a 10 dias, e so quando o ceu abre. Semanal basta e poupa cota.
+  function ndviVelho(t){
+    var nv = t.ndvi;
+    if (!nv || !nv.pts || !nv.pts.length) return true;
+    if (nv.geo !== sarGeoID(t)) return true;
+    return (Date.now() - isoToMs(nv.upd)) > 7 * 864e5;
+  }
+
   function sarAutoUI(){
     var el = $('satAuto'); if (!el) return;
     var a = sarAutoLer();
@@ -8529,7 +8615,10 @@ function run(inp){
     var dia = String(a.d || '').split('-').reverse().join('/');
     if (a.rodando){ el.textContent = 'Coleta automática em andamento… ' + (a.msg || ''); return; }
     if (a.erro){ el.textContent = 'Coleta automática em ' + dia + ': falhou. ' + a.erro; return; }
-    el.textContent = 'Coleta automática em ' + dia + ': ' + (a.ok ? a.ok + (a.ok === 1 ? ' talhão atualizado' : ' talhões atualizados') : 'nada a buscar, as séries já estavam em dia')
+    var p = [];
+    if (a.ok) p.push(a.ok + (a.ok === 1 ? ' talhão de radar' : ' talhões de radar'));
+    if (a.nd) p.push(a.nd + (a.nd === 1 ? ' curva de NDVI' : ' curvas de NDVI'));
+    el.textContent = 'Coleta automática em ' + dia + ': ' + (p.length ? p.join(' · ') : 'nada a buscar, tudo já estava em dia')
       + (a.falhas ? ' · ' + a.falhas + ' falharam' : '') + '.';
   }
 
@@ -8540,18 +8629,13 @@ function run(inp){
     var hoje = localISO(new Date()), a = sarAutoLer();
     if (a && a.d === hoje && !a.erro) return;          // já rodou hoje
     var ids = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]) && sarVelho(talhoes[k]); });
-    if (!ids.length){ sarAutoGravar({ d: hoje, ok: 0, falhas: 0 }); return; }
+    // Radar sem pendencia nao encerra a coleta: as curvas de NDVI vem depois.
     satBusy = true;
     var i = 0, ok = 0, falhas = 0, erro = '', puAntes = satPULer().pu;
     sarAutoGravar({ d: hoje, rodando: 1, msg: '0 de ' + ids.length });
     function passo(){
       if (i >= ids.length){
-        satBusy = false;
-        satPUVarr(puAntes);
-        sarAutoGravar({ d: hoje, ok: ok, falhas: falhas, erro: (!ok && erro) ? erro : '' });
-        try { sarCompUI(); } catch(e){} try { satEstadoUI(); } catch(e){}
-        try { if (curView === 'viewDetail') sarFichaUI(); } catch(e){}
-        return;
+        return curvas();
       }
       var id = ids[i++];
       sarAutoGravar({ d: hoje, rodando: 1, msg: i + ' de ' + ids.length });
@@ -8559,6 +8643,27 @@ function run(inp){
         .then(function(){ return new Promise(function(r){ setTimeout(r, 600); }); })
         .then(passo);
     }
+
+    // Depois do radar, as curvas de NDVI vencidas.
+    var cid = Object.keys(talhoes).filter(function(k){ return sarApto(talhoes[k]) && ndviVelho(talhoes[k]); });
+    var ci = 0, nd = 0;
+    function curvas(){
+      if (ci >= cid.length){
+        satBusy = false;
+        satPUVarr(puAntes);
+        sarAutoGravar({ d: hoje, ok: ok, nd: nd, falhas: falhas, erro: (!ok && !nd && erro) ? erro : '' });
+        try { sarCompUI(); } catch(e){} try { satEstadoUI(); } catch(e){}
+        try { if (curView === 'viewDetail') sarFichaUI(); } catch(e){}
+        return;
+      }
+      var id = cid[ci++];
+      sarAutoGravar({ d: hoje, rodando: 1, msg: 'curva ' + ci + ' de ' + cid.length });
+      return ndviTentar(id).then(function(pts){ if (pts && pts.length) nd++; },
+                                 function(e){ falhas++; erro = (e && e.message) || 'erro'; })
+        .then(function(){ return new Promise(function(r){ setTimeout(r, 600); }); })
+        .then(curvas);
+    }
+
     passo();
   }
 
