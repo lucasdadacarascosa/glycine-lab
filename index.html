@@ -781,7 +781,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 134</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 135</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,7 +1110,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v134</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v135</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
@@ -1204,7 +1204,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 134 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 135 · 31/12/2026</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8404,6 +8404,10 @@ function run(inp){
   // está guardado: sem depender de botão, com a conclusão em cima e o detalhe
   // embaixo. Os Ajustes ficam com configuração e com as tabelas de conjunto.
 
+  // A imagem fica presa ao talhão, e não ao desenho: atualizar os números
+  // redesenha o cartão, e antes disso levava a imagem junto.
+  var satFichaImg = null;
+
   function satFrase(t, id, fe, dv, mk, im){
     var p = [];
     var baixo = dv != null && dv <= -1.0;
@@ -8468,6 +8472,11 @@ function run(inp){
       + '<div class="cs" id="sarMsg" role="status"></div><div id="sarImgW"></div></div>';
     el.innerHTML = h;
 
+    if (satFichaImg && satFichaImg.id === curId){
+      $('sarImgW').innerHTML = '<img src="' + satFichaImg.url + '" alt="Imagem NDRE do talhão" '
+        + 'style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">' + satImgLegenda('ndre');
+    }
+
     var b = $('sarUpd');
     if (b) b.addEventListener('click', function(){
       if (satBusy) return; satBusy = true;
@@ -8484,17 +8493,17 @@ function run(inp){
       var m = $('sarMsg'); if (m) m.textContent = 'Buscando a cena menos nublada…';
       var idx = 'ndre', k = curId;
       satImgBuscar(t).then(function(bl){
-        if (satImgURL) try { URL.revokeObjectURL(satImgURL); } catch(e){}
-        satImgURL = URL.createObjectURL(bl);
+        if (satFichaImg) try { URL.revokeObjectURL(satFichaImg.url); } catch(e){}
+        satFichaImg = { id: k, url: URL.createObjectURL(bl) };
         if (m) m.textContent = '';
-        $('sarImgW').innerHTML = '<img id="sarImgEl" src="' + satImgURL + '" alt="Imagem NDRE do talhão" '
-          + 'style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">' + satImgLegenda();
+        $('sarImgW').innerHTML = '<img id="sarImgEl" src="' + satFichaImg.url + '" alt="Imagem NDRE do talhão" '
+          + 'style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">' + satImgLegenda('ndre');
         var el2 = $('sarImgEl');
         satCena(t).then(function(cena){
           function pronto(){
-            var st = satImgLer(el2, idx); if (!st) return;
-            satImgGuardar(k, idx, st, cena);
-            sarFichaUI();
+            var st = satImgLer(el2, idx);
+            if (st) satImgGuardar(k, idx, st, cena);
+            if (curId === k) sarFichaUI();   // a imagem volta sozinha no redesenho
           }
           if (el2.complete && el2.naturalWidth) pronto(); else el2.onload = pronto;
         });
@@ -9226,8 +9235,8 @@ function run(inp){
     });
   }
 
-  function satImgLegenda(){
-    var f = IDX_FAIXA[SAT_IDX];
+  function satImgLegenda(idx){
+    var f = IDX_FAIXA[idx || SAT_IDX];
     return '<div style="display:flex;align-items:center;gap:6px;margin-top:6px">'
       + '<span class="cs fsnota">' + fmt(f[0], 2) + '</span>'
       + '<span style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#852424,#d9631f,#f7cf4a,#8abd52,#1e8730)"></span>'
@@ -9285,7 +9294,7 @@ function run(inp){
         $('satImgMsg').textContent = (t.nome || '') + ' · ' + SAT_IDX.toUpperCase() + ' · ' + fmt(bl.size / 1024, 0) + ' KB';
         $('satImgBox').innerHTML = '<img id="satImgEl" src="' + satImgURL + '" alt="Imagem ' + SAT_IDX.toUpperCase()
           + ' do talhão" style="width:100%;border-radius:12px;display:block;background:#111;margin-top:8px">'
-          + satImgLegenda() + '<div class="cs" id="satImgSin" style="margin-top:8px"></div>';
+          + satImgLegenda(SAT_IDX) + '<div class="cs" id="satImgSin" style="margin-top:8px"></div>';
         satEstadoUI();
         var idx = SAT_IDX, el = $('satImgEl'), cai = $('satImgSin');
         if (cai) cai.textContent = 'Lendo a imagem…';
