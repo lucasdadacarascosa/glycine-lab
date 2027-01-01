@@ -607,6 +607,15 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 .rmm{min-height:42px;font:inherit;font-size:16px;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;background:transparent;color:inherit}
 .rinf{grid-column:1/-1;font-size:12px;color:var(--muted)}.rinf b{color:var(--ink)}
 .cbias{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.035)}
+.gmkw{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.gmkw>summary{cursor:pointer;padding:13px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;box-sizing:border-box}
+.gmkw>summary::-webkit-details-marker{display:none}
+.gmkw>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-right:4px;flex:none}
+.gmkw[open]>summary::after{transform:rotate(-135deg)}
+.gmkw>summary .gcount{font-weight:400;color:var(--muted);margin-left:auto}
+.gmkw>*:not(summary){padding:0 12px 12px}
+#gandMkW .mkbox{border:0;background:none;padding:0;margin:0}
+#gandMkW .mkh{display:none}
 .lhead .verb{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 @keyframes swl{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-36px);opacity:.4}to{transform:none;opacity:1}}
 .lv.swl{animation:swl .24s ease-out}.lv.swr{animation:swr .24s ease-out}
@@ -781,7 +790,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 141</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 142</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1110,29 +1119,27 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v141</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v142</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
+  <div id="gandJan"></div>
+  <details class="gmkw" id="gandMkW" style="margin-top:10px"><summary id="gandMkS">Próximos marcos</summary><div id="gandMk"></div></details>
   <button type="button" class="btn ghost" data-rain="1" id="pRain" style="width:100%;min-height:46px;margin-top:10px">Lançar chuva dos pluviômetros</button>
   <div class="psrch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pSearch" placeholder="Buscar talhão, fazenda ou cultivar" aria-label="Buscar talhão, fazenda ou cultivar" autocomplete="off" enterkeyhint="search"><button type="button" id="pSearchX" aria-label="Limpar busca" hidden>✕</button></div>
   <div class="sres" id="pRes" hidden></div>
   <div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por cultivar"></div>
   <div class="cards" id="pCards"></div>
+  <details class="gmkw" id="gandListW" style="margin-top:12px"><summary id="gandListS">Todos os talhões em ordem</summary>
+    <div class="andctl">
+      <div class="sortp" id="gandBy"><button type="button" data-v="talhao">Talhão</button><button type="button" data-v="area">Fazenda</button><button type="button" data-v="variedade">Variedade</button></div>
+      <div class="sortp" id="gandSort"><button type="button" data-v="fase">Fase</button><button type="button" data-v="prod">Produtividade</button></div>
+    </div>
+    <p class="note" id="gandNote" style="margin:10px 0"></p>
+    <div class="alist" id="gandList"></div>
+  </details>
+  <div id="gandCol" style="margin-top:12px"></div>
   <button type="button" class="newp" id="newP" style="margin-top:12px">+ Nova fazenda</button>
   <div class="ccard" id="pClose" style="margin-top:12px"><div><h2 id="pCloseT">Encerrar a safra</h2><span class="cs" id="pCloseS"></span></div>
     <div class="sclose" id="pCloseB"></div></div>
-</div>
-
-<div class="lv" id="viewAnd" hidden>
-  <div class="lhead"><div><h1>Andamento</h1><div class="sub">Todos os talhões, de todas as fazendas</div></div></div>
-  <div class="andctl">
-    <div class="sortp" id="gandBy"><button type="button" data-v="talhao">Talhão</button><button type="button" data-v="area">Fazenda</button><button type="button" data-v="variedade">Variedade</button></div>
-    <div class="sortp" id="gandSort"><button type="button" data-v="fase">Fase</button><button type="button" data-v="prod">Produtividade</button></div>
-  </div>
-  <div id="gandCol"></div>
-  <div id="gandJan"></div>
-  <div id="gandMk"></div>
-  <p class="note" id="gandNote" style="margin:10px 0"></p>
-  <div class="alist" id="gandList"></div>
 </div>
 
 <div class="lv" id="viewSat" hidden>
@@ -1208,7 +1215,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 141 · 31/12/2026</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 142 · 01/01/2027</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -1255,7 +1262,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <nav class="bnav" id="bnav" aria-label="Navegação principal" hidden>
   <a href="#projetos" data-v="viewProj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg><span class="bl">Fazendas</span></a>
-  <a href="#andamento" data-v="viewAnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span class="bl">Andamento</span></a>
+  
   <a href="#mapa" data-v="viewMapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span class="bl">Mapa</span></a>
   <a href="#satelite" data-v="viewSat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M12 5.6a6.4 6.4 0 0 1 6.4 6.4M12 2a10 10 0 0 1 10 10"/><path d="M12 18.4A6.4 6.4 0 0 1 5.6 12M12 22A10 10 0 0 1 2 12"/></svg><span class="bl">Satélite</span></a>
   <a href="#sanidade" data-v="viewSan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4-2.5 7-6 7-10V5l-7-2-7 2v6c0 4 3 7.5 7 10z"/><path d="M12 8v7M9 11h6"/></svg><span class="bl">Sanidade</span></a>
@@ -3901,7 +3908,7 @@ function run(inp){
   //  - da borda esquerda: fecha a janela aberta ou volta, como antes.
   (function(){
     // A aba Mapa fica fora do deslizar (o mapa usa os próprios gestos); nela só se troca de aba pelo menu de baixo.
-    var TABS = [['viewProj','projetos'],['viewAnd','andamento'],['viewVar','variedades'],['viewClima','clima'],['viewAj','ajustes']];
+    var TABS = [['viewProj','projetos'],['viewVar','variedades'],['viewClima','clima'],['viewAj','ajustes']];
     var sx = 0, sy = 0, st = 0, edge = false, ok = false;
     function blocked(el){ return !!(el && el.closest && el.closest('input,select,textarea,button.seg,.seg,.pfilt,.rsec,.rtab,table,.cols,.chart,.slider,[data-noswipe],#mpMap,.mpdraw,.dlg:not([hidden]),#sheet:not([hidden])')); }
     function curTab(){ for (var i = 0; i < TABS.length; i++) if (!$(TABS[i][0]).hidden) return i; return -1; }
@@ -3952,11 +3959,11 @@ function run(inp){
     document.body.classList.toggle('mapfullon', !!on);
     if (on) setTimeout(function(){ try { mpRender(); } catch(e){} }, 60);
   }
-  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewAnd: 0, viewVar: 0, viewSat: 0, viewClima: 0, viewSan: 0, viewCol: 1, viewJan: 1, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
+  var VDEPTH = { viewMapa: 0, viewRel: 1, viewDes: 0, viewSafras: -1, viewProj: 0, viewVar: 0, viewSat: 0, viewClima: 0, viewSan: 0, viewCol: 1, viewJan: 1, viewAj: 0, viewList: 1, viewDetail: 2 }, curView = null;
   function show(view){
     if (view !== 'viewMapa') try { mapFull(false); } catch(e){}
     var dir = curView == null || curView === view ? 0 : VDEPTH[view] > VDEPTH[curView] ? 1 : VDEPTH[view] < VDEPTH[curView] ? -1 : 0;
-    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewAnd','viewVar','viewSat','viewClima','viewSan','viewCol','viewJan','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
+    ['viewDes','viewSafras','viewProj','viewList','viewDetail','viewVar','viewSat','viewClima','viewSan','viewCol','viewJan','viewAj','viewRel','viewMapa'].forEach(function(v){ $(v).hidden = v !== view; });
     var nav = view !== 'viewDetail' && view !== 'viewRel', top = view === 'viewList' || view === 'viewSafras' || view === 'viewDes' ? 'viewProj' : view;
     $('bnav').hidden = !nav; document.body.classList.toggle('hasnav', nav);
     Array.prototype.forEach.call($('bnav').children, function(a){ if (a.dataset.v === top) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -3966,7 +3973,7 @@ function run(inp){
     curView = view;
   }
   // De onde o talhão foi aberto, para o botão de voltar devolver no mesmo lugar.
-  var VBACK = { viewAnd: ['andamento', 'Andamento'], viewSan: ['sanidade', 'Sanidade'], viewClima: ['clima', 'Clima'],
+  var VBACK = { viewSan: ['sanidade', 'Sanidade'], viewClima: ['clima', 'Clima'],
     viewMapa: ['mapa', 'Mapa'], viewVar: ['variedades', 'Variedades'], viewSat: ['satelite', 'Satélite'], viewCol: ['colheita', 'Colheita'], viewJan: ['plantio', 'Janela de plantio'] };
   var tFrom = null;
   function openT(id){
@@ -4027,7 +4034,7 @@ function run(inp){
         c.mkLog[a[1]] = { fase: x ? x.m[1] : a[1], prev: x ? isoOfMs(x.ms) : null, visto: state.today, dap: x ? Math.round((x.ms - sow) / 864e5) : null, cal: !!(x && x.anc) }; }
       else { delete c.mkDesc[a[1]]; delete c.mkLog[a[1]]; }
       putT(a[0], c); });
-    try { updMkBadge(); } catch(e){} if (!$('viewAnd').hidden) renderGAnd();
+    try { updMkBadge(); } catch(e){} if (!$('viewProj').hidden) renderGAnd();
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-mkdesc],[data-mkdescall],[data-mkundo],[data-mkshow]'); if (!b) return; e.preventDefault();
@@ -4038,12 +4045,12 @@ function run(inp){
   });
   function updMkBadge(){
     var n = 0; try { n = marcos(MK_DAYS).length; } catch(e){}
-    var a = document.querySelector('#bnav a[data-v="viewAnd"]'); if (!a) return; var b = a.querySelector('.bdgn');
+    var a = document.querySelector('#bnav a[data-v="viewProj"]'); if (!a) return; var b = a.querySelector('.bdgn');
     if (n && !b){ b = document.createElement('span'); b.className = 'bdgn'; a.appendChild(b); }
     if (b){ if (n) b.textContent = n > 9 ? '9+' : String(n); else b.remove(); }
-    a.setAttribute('aria-label', 'Andamento' + (n ? ': ' + n + (n === 1 ? ' marco' : ' marcos') + ' nos próximos ' + MK_DAYS + ' dias' : ''));
+    a.setAttribute('aria-label', 'Fazendas' + (n ? ': ' + n + (n === 1 ? ' marco' : ' marcos') + ' nos próximos ' + MK_DAYS + ' dias' : ''));
     // aviso na abertura do app (uma vez por dia)
-    try { var key = 'gl-mk-' + state.today; if (n && !localStorage.getItem(key) && $('viewAnd').hidden){ localStorage.setItem(key, '1'); var L = marcos(MK_DAYS), x = L[0];
+    try { var key = 'gl-mk-' + state.today; if (n && !localStorage.getItem(key) && $('viewProj').hidden){ localStorage.setItem(key, '1'); var L = marcos(MK_DAYS), x = L[0];
       var tt = $('mkToast'); tt.innerHTML = '<b>'+x.m[1]+' '+(x.dd === 0 ? 'hoje' : x.dd === 1 ? 'amanhã' : 'em '+x.dd+' dias')+'</b> · '+esc(shortV(x.vi))+' ('+esc(x.nome)+')'+(n > 1 ? ' e mais '+(n-1) : '')+'<span>Ver</span>';
       tt.hidden = false; clearTimeout(tt._t); tt._t = setTimeout(function(){ tt.hidden = true; }, 7000); } } catch(e){}
   }
@@ -4072,7 +4079,7 @@ function run(inp){
     saveNow(); closeSheet(true); curId = null; curProj = pid; curTab = tab || 'talhoes'; pDisarm();
     show('viewList'); renderProject(); window.scrollTo(0, 0);
   }
-  function refresh(){ if (!$('viewSafras').hidden){ renderSafras(); return; } try { if (!$('bnav').hidden) updBadge(); } catch(e){} if (!$('viewSat').hidden) { try { satPainelUI([]); } catch(e){} } else if (!$('viewVar').hidden) renderVar(); else if (!$('viewCol').hidden) renderColheita(); else if (!$('viewSan').hidden) renderSan(); else if (!$('viewAnd').hidden) renderGAnd(); else if (!$('viewClima').hidden) renderClima(); else if (!$('viewProj').hidden) renderProjects(); else if (!$('viewList').hidden){ if (curProj !== SEM && !projetos[curProj]) location.hash = 'projetos'; else renderProject(); } }
+  function refresh(){ if (!$('viewSafras').hidden){ renderSafras(); return; } try { if (!$('bnav').hidden) updBadge(); } catch(e){} if (!$('viewSat').hidden) { try { satPainelUI([]); } catch(e){} } else if (!$('viewVar').hidden) renderVar(); else if (!$('viewCol').hidden) renderColheita(); else if (!$('viewSan').hidden) renderSan(); else if (!$('viewClima').hidden) renderClima(); else if (!$('viewProj').hidden) renderProjects(); else if (!$('viewList').hidden){ if (curProj !== SEM && !projetos[curProj]) location.hash = 'projetos'; else renderProject(); } }
   // ===== Sanidade: pragas e doenças =====
   var sanTab = 'mon', sanFoco = null, FSM = null, FSA = null, FSP = null, catQ = '';
   var FSST = ['fs-ok', 'fs-warn', 'fs-crit'], FSSTN = ['dentro do nível', 'atenção', 'acima do nível'];
@@ -5727,7 +5734,7 @@ function run(inp){
     else if (h === 'safras' || h === '') showSimple('viewSafras', renderSafras);
     else if (h === 'desempenho') showSimple('viewDes', renderDes);
     else if ((m = h.match(/^relatorio-(\d{4})$/))) showSimple('viewRel', function(){ renderRel(+m[1]); });
-    else if (h === 'andamento') showSimple('viewAnd', renderGAnd);
+    else if (h === 'andamento') showSimple('viewProj', renderProjects);
     else if (h === 'mapa') showSimple('viewMapa', function(){ renderMapa(); });
     else if ((m = h.match(/^mapa-t-(.+)$/)) && talhoes[m[1]]) showSimple('viewMapa', function(){ renderMapa({ t: m[1] }); });
     else if ((m = h.match(/^mapa-p-(.+)$/))) showSimple('viewMapa', function(){ renderMapa({ p: m[1] }); });
@@ -5767,7 +5774,7 @@ function run(inp){
     (function wait(){ if (curId === id && !$('viewDetail').hidden){ openVisit(); setTimeout(function(){ var f = $('fVSt'); var fs = f.closest('label') || f; fs.scrollIntoView({ block: 'center' }); fs.classList.add('mkhl'); setTimeout(function(){ fs.classList.remove('mkhl'); }, 2200); f.focus(); }, 80); }
       else if (tries++ < 30) setTimeout(wait, 50); })();
   });
-  $('mkToast').addEventListener('click', function(){ $('mkToast').hidden = true; location.hash = 'andamento'; });
+  $('mkToast').addEventListener('click', function(){ $('mkToast').hidden = true; location.hash = 'projetos'; });
   var MAPI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
   var pFilt = 'all';
   document.addEventListener('click', function(e){ var c = e.target.closest && e.target.closest('[data-pclose]'); if (!c) return; e.preventDefault();
@@ -5793,7 +5800,7 @@ function run(inp){
       g += '<text x="'+cx.toFixed(1)+'" y="'+(cy + 4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">'+esc(o.nm)+'</text>'; }); }
     return '<svg class="'+(cls || 'shp')+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Esboço do contorno">'+g+'</svg>';
   }
-  function renderProjects(){ try { updBadge(); } catch(e){} setTimeout(function(){ try { if ($('pSearch').value !== PQ) $('pSearch').value = PQ; renderBusca(); } catch(e){} }, 0);
+  function renderProjects(){ try { updBadge(); } catch(e){} try { renderGAnd(); } catch(e){} setTimeout(function(){ try { if ($('pSearch').value !== PQ) $('pSearch').value = PQ; renderBusca(); } catch(e){} }, 0);
     $('pRain').hidden = safraFechada(curSafra) || !Object.keys(talhoes).length;
     autoWx(null, function(){ try { updBadge(); } catch(e){} });
     (function(){ var ids = Object.keys(talhoes), nC = ids.filter(function(k){ return talhoes[k].colheita; }).length, fe = safraFechada(curSafra);
@@ -5957,7 +5964,7 @@ function run(inp){
     var items;
     if (andBy === 'talhao'){
       items = rows.map(function(x){ var tp = talhoes[x.id], pl = !!(tp && tp.plan);
-        return { key: x.id, link: 't-'+x.id, t: x.nome, plan: pl, m: shortV(x.vi)+' · '+fmt(x.a,1)+' ha', pct: pl ? 0 : x.pct, y: x.y, ret: x.ret, sc: x.y*x.a,
+        return { key: x.id, link: 't-'+x.id, t: x.nome, plan: pl, m: (andSort === 'prod' ? fmt(x.a,1)+' ha' : ''), pct: pl ? 0 : x.pct, y: x.y, ret: x.ret, sc: x.y*x.a,
         si: pl ? -1 : (x.phase === 'curso' ? x.st : x.phase === 'fim' ? 10 : -1),
         fora: !!(tp && tp.fora),
         stage: (tp && tp.fora) ? 'fora da safra' : pl ? 'a semear' : (x.phase === 'antes' ? '—' : x.phase === 'fim' ? 'Fim' : STAGES[x.st].k),
@@ -5989,11 +5996,12 @@ function run(inp){
       var inner = '<span class="apos">'+(i+1)+'º</span>' + (x.si >= 0 ? '<span class="aico">'+icoSvg(ST_ICO[x.si])+'</span>' : '')
         + '<span class="amain"><span class="ahead"><b>'+esc(x.t)+'</b>'+(x.plan ? '<span class="aplant">a plantar</span>' : '')+'<span class="aval num">'+(prod ? fmt(x.y,1)+' <small>sc/ha</small>' : esc(x.stage))+'</span></span>'
         + '<span class="atrack'+(prod ? ' state-'+lv : '')+'"><i style="width:'+((prod ? Math.max(0,Math.min(100,x.ret)) : x.pct*100).toFixed(1))+'%"></i></span>'
-        + '<small class="cmeta">'+esc(x.m)+' · '+(prod ? fmt(x.ret,0)+'% do potencial · '+fmt(x.sc,0)+' sc' : esc(x.fs))+'</small></span>';
+        + '<small class="cmeta">'+(x.m ? esc(x.m)+' · ' : '')+(prod ? fmt(x.ret,0)+'% do potencial · '+fmt(x.sc,0)+' sc' : esc(x.fs))+'</small></span>';
       return x.link ? '<a class="arow'+(x.fora ? ' arow-fora' : x.plan ? ' arow-plan' : '')+'" href="#'+x.link+'">'+inner+'</a>' : '<div class="arow">'+inner+'</div>';
     }).join('');
   }
   Array.prototype.forEach.call($('andBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderProject(); }); });
+  $('gandMkW').addEventListener('toggle', function(){ this.dataset.tocado = '1'; });
   Array.prototype.forEach.call($('gandBy').children, function(b){ b.addEventListener('click', function(){ andBy = b.dataset.v; renderGAnd(); }); });
   Array.prototype.forEach.call($('gandSort').children, function(b){ b.addEventListener('click', function(){ andSort = b.dataset.v; renderGAnd(); }); });
   // ===== Mapa em 3D: o satélite e os contornos deitam em perspectiva (CSS) e as plantas ficam de pé (canvas por cima) =====
@@ -7687,7 +7695,26 @@ function run(inp){
     }
     $('dlgS').hidden = true; setSafra(y); renderSafras();
   });
-  function renderGAnd(){ $('mkToast').hidden = true; try { trajTick(); } catch(e){} try { colCard(); } catch(e){} try { janCard(); } catch(e){} try { $('gandMk').innerHTML = marcosHTML(marcos(MK_DAYS)); } catch(e){ $('gandMk').innerHTML = ''; } renderAndamento(Object.keys(talhoes), 'g'); }
+  function renderGAnd(){
+    $('mkToast').hidden = true;
+    try { trajTick(); } catch(e){} try { colCard(); } catch(e){} try { janCard(); } catch(e){}
+    var nMk = 0;
+    try { var L = marcos(MK_DAYS); nMk = L.length; $('gandMk').innerHTML = marcosHTML(L); } catch(e){ $('gandMk').innerHTML = ''; }
+    var w = $('gandMkW');
+    if (w){
+      // seção vazia é ruído: some em vez de anunciar que não tem nada
+      w.hidden = !$('gandMk').innerHTML.trim();
+      $('gandMkS').innerHTML = 'Próximos marcos<span class="gcount">'
+        + (nMk ? nMk + (nMk === 1 ? ' marco em até ' : ' marcos em até ') + MK_DAYS + ' dias' : 'nenhum') + '</span>';
+      // o que é de hoje não fica atrás de um toque; o resto fica recolhido
+      var hj = 0; try { hj = L.filter(function(x){ return x.dd === 0; }).length; } catch(e){}
+      if (!w.dataset.tocado) w.open = hj > 0;
+    }
+    renderAndamento(Object.keys(talhoes), 'g');
+    var n = 0; for (var k in talhoes){ var t = talhoes[k]; if (t && !t.fora) n++; }
+    var ls = $('gandListS');
+    if (ls) ls.innerHTML = 'Todos os talhões em ordem<span class="gcount">' + n + '</span>';
+  }
 
   // ===== Chuva dos pluviômetros em lote (checklist por local de clima) =====
   // c.pt[data] = quando a leitura daquela data foi gravada (para avisar antes de substituir)
