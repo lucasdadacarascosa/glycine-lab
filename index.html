@@ -650,7 +650,11 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 .mpleg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px;font-size:12.5px}.mpleg[hidden]{display:none}.mpleg button{display:inline-flex;align-items:center;gap:2px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:var(--surface);font:inherit;font-size:12.5px;color:inherit}.mpleg button b{margin-left:4px;color:var(--muted);font-weight:600}.mpleg button[aria-pressed="true"]{outline:2px solid var(--ink,#123321)}.mplegh{width:100%;font-size:11.5px;color:var(--muted)}.mplegp{width:100%;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:2px}.mplegp span{display:inline-flex;align-items:center}
 .mp3tip{position:absolute;left:8px;top:8px;z-index:3;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 8px;border-radius:8px;pointer-events:none}.mpleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 .mpcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;background:var(--surface)}
-.mpch{display:flex;align-items:center;justify-content:space-between}.mpch b{font-size:16px}.mpx{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.mpch{display:flex;align-items:center;gap:8px;min-width:0}.mpch b{font-size:16px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.mpcr{display:none;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75;font-size:13px}
+.mpcard.min>*:not(.mpch){display:none}
+.mpcard.min .mpcr{display:block}
+.mpcard.min{max-height:none;overflow:visible}.mpx{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:20px;cursor:pointer}
 .mpcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:13.5px}.mpcard dt{color:var(--muted)}.mpcard dd{margin:0}
 .mpbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mpbt .btn{min-height:44px;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .mpdraw{margin-top:8px;border:2px solid var(--good);border-radius:14px;padding:10px 12px;display:grid;gap:8px;max-width:100%;box-sizing:border-box;overflow-x:hidden}.mpdh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start;min-width:0}
@@ -800,7 +804,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 146</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 147</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1130,7 +1134,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v146</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v147</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <div id="pRef" style="margin-top:8px"></div>
   <div id="gandJan"></div>
@@ -1227,7 +1231,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 146 · 01/01/2027</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 147 · 01/01/2027</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -7405,6 +7409,15 @@ function run(inp){
     MP.med.pts = []; MP.med.k = k; MP.med.nome = ''; mpMedUI(); render();
   }
   // ficha do talhão escolhido
+  var mpCardMin = false;
+  function mpCardMinUI(){
+    var box = $('mpCard'); if (!box) return;
+    box.classList.toggle('min', mpCardMin);
+    var b = box.querySelector('[data-mp="cardmin"]');
+    if (b){ b.textContent = mpCardMin ? 'Abrir' : 'Recolher';
+      b.setAttribute('aria-expanded', mpCardMin ? 'false' : 'true');
+      b.setAttribute('aria-label', mpCardMin ? 'Abrir a ficha do talhão' : 'Recolher a ficha para ver o mapa'); }
+  }
   function mpCard(){
     var box = $('mpCard'), k = MP.sel; if (!k || !talhoes[k] || MP.draw || MP.move || MP.med){ box.hidden = true; return; }
     var I = mpInfoT(k), t = I.t, s = I.s, dv = I.dv, sow = DAY0 + s.sow * 864e5, harv = sow + dv.cyc * 864e5, pi = multiInfo(tParts(t)), c = tCenter(t), nb = null, x = mpNextMk(k);
@@ -7421,11 +7434,20 @@ function run(inp){
       sib.length ? ['Mesmo clima', sib.map(function(q){ return talhoes[q].nome; }).join(', ')] : null,
       ['Última visita', lastV ? fdt(lastV) : 'nenhuma']
     ].filter(Boolean);
-    box.innerHTML = '<div class="mpch"><b>' + esc(t.nome) + '</b><button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
+    // mesma regra da linha Fase da ficha, para não inventar um segundo jeito de dizer
+    var resumo = (t.colheita ? 'colhido · ' + fmt(+t.colheita.sc, 1) + ' sc/ha'
+      : (dv.phase === 'antes' ? 'a semear'
+         : dv.phase === 'fim' ? 'ciclo concluído'
+         : STAGES[s.stage].k + ' · dia ' + (Math.floor(dv.das) + 1) + ' de ' + Math.round(dv.cyc))
+        + ' · ' + fmt(I.r.yield, 1) + ' sc/ha');
+    box.innerHTML = '<div class="mpch"><b>' + esc(t.nome) + '</b>'
+      + '<span class="mpcr">' + esc(resumo) + '</span>'
+      + '<button type="button" class="mpmin" data-mp="cardmin" aria-expanded="true" aria-label="Recolher a ficha para ver o mapa">Recolher</button>'
+      + '<button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
       + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
       + '<div class="mpimg" id="mpImgDt">' + imgDtTxt(c) + '</div>'
       + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (t.semLoc ? '' : '<button type="button" class="btn ghost" data-mp="nav">Ir até o talhão</button>') + '<button type="button" class="btn ghost" data-mp="t3">Ver em 3D</button>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button><button type="button" class="btn ghost mpmv" data-mp="move">Mover localização</button>') + '</div>';
-    box.hidden = false; if (c) imgDtLoad(c, function(){ var el = $('mpImgDt'); if (el && MP.sel === k) el.innerHTML = imgDtTxt(c); });
+    box.hidden = false; mpCardMinUI(); if (c) imgDtLoad(c, function(){ var el = $('mpImgDt'); if (el && MP.sel === k) el.innerHTML = imgDtTxt(c); });
   }
   // desenho
   function mpStartDraw(k){
@@ -7705,6 +7727,7 @@ function run(inp){
     if (b.dataset.tomap){ e.preventDefault(); e.stopPropagation(); location.hash = b.dataset.tomap; return; }
     if (b.dataset.mm){ MP.legF = null; MP.mode = b.dataset.mm; try { localStorage.setItem('gl-mp-mode', MP.mode); } catch(err){} renderMapa(); return; }
     var a = b.dataset.mp;
+    if (a === 'cardmin'){ mpCardMin = !mpCardMin; mpCardMinUI(); mpRender(); return; }
     if (a === 'close'){ MP.sel = null; mpCard(); mpAreasUI(); mpRender(); }
     else if (a === 'draw' && MP.sel) mpStartDraw(MP.sel);
     else if (a === 'zin') { MP.z = Math.min(19.5, MP.z + 1); mpRender(); }
