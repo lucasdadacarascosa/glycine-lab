@@ -651,6 +651,8 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 .mp3tip{position:absolute;left:8px;top:8px;z-index:3;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 8px;border-radius:8px;pointer-events:none}.mpleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 .mpcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;background:var(--surface)}
 .mpch{display:flex;align-items:center;gap:8px;min-width:0}.mpch b{font-size:16px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.mpab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mpab .btn{min-height:38px;font-size:13px;padding:6px 12px}
 .mpcr{display:none;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75;font-size:13px}
 .mpcard.min>*:not(.mpch){display:none}
 .mpcard.min .mpcr{display:block}
@@ -804,7 +806,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 148</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 149</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1134,7 +1136,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v148</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v149</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <div id="pRef" style="margin-top:8px"></div>
   <div id="gandJan"></div>
@@ -1231,7 +1233,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 148 · 01/01/2027</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 149 · 01/01/2027</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -7443,7 +7445,21 @@ function run(inp){
       ['Semeadura', sowLbl(s, state.today).replace('Semeadura em ', '').replace('Semeadura ', '')], ['Colheita prevista', '~' + fdt(harv)],
       ['Potencial', fmt(I.rt, 0) + '% · ' + fmt(I.r.yield, 1) + ' sc/ha'],
       x ? ['Próximo marco', x.m[1] + ' ' + (x.dd === 0 ? 'hoje' : x.dd === 1 ? 'amanhã' : 'em ' + x.dd + ' dias') + ' (' + fdt(x.ms) + ')'] : null,
-      ['Área', fmt(+t.area || 0, 1) + ' ha cadastrados' + (pi ? ' · ' + fmt(pi.ha, 1) + ' ha ' + (pi.n > 1 ? 'em ' + pi.n + ' polígonos' : 'no contorno') + (Math.abs(pi.ha - (+t.area || 0)) > Math.max(1, 0.1 * (+t.area || 0)) ? ' ⚠' : '') : ' · sem contorno')],
+      ['Área', (function(){
+        var cad = +t.area || 0, fr = sojaFrac(t), mei = isMeio(t);
+        if (!pi) return fmt(cad, 1) + ' ha cadastrados · sem contorno';
+        var dif = Math.abs(pi.ha - cad) > Math.max(1, 0.1 * cad);
+        var h = '<b>' + fmt(cad, 1) + ' ha</b> no cadastro · ' + fmt(pi.ha, 1) + ' ha '
+          + (pi.n > 1 ? 'em ' + pi.n + ' polígonos' : 'no contorno');
+        if (fr != null && dif) h += '<br><span class="cs">' + esc(fracTxt(fr)) + (mei ? ' — o resto é cana' : '') + '</span>';
+        if (mei && dif) h += '<br><span class="cs fsnota">Meiosi: o cadastro é a área de soja e o contorno é a gleba inteira. São diferentes de propósito — não iguale os dois.</span>';
+        else if (dif) h += '<div class="mpab">'
+          + '<button type="button" class="btn ghost" data-mp="areamapa">Usar a do mapa (' + fmt(pi.ha, 1) + ' ha)</button>'
+          + (t.areaAnt != null ? '<button type="button" class="btn ghost" data-mp="areavolta">Voltar para ' + fmt(+t.areaAnt, 1) + ' ha</button>' : '')
+          + '</div>';
+        else if (t.areaAnt != null) h += '<div class="mpab"><button type="button" class="btn ghost" data-mp="areavolta">Voltar para ' + fmt(+t.areaAnt, 1) + ' ha</button></div>';
+        return h;
+      })(), 1],
       nb ? ['Vizinho mais próximo', nb.n + ' a ' + (nb.d < 1 ? fmt(nb.d * 1000, 0) + ' m' : fmt(nb.d, 1) + ' km')] : null,
       sib.length ? ['Mesmo clima', sib.map(function(q){ return talhoes[q].nome; }).join(', ')] : null,
       ['Última visita', lastV ? fdt(lastV) : 'nenhuma']
@@ -7458,7 +7474,7 @@ function run(inp){
       + '<span class="mpcr">' + esc(resumo) + '</span>'
       + '<button type="button" class="mpmin" data-mp="cardmin" aria-expanded="true" aria-label="Recolher a ficha para ver o mapa">Recolher</button>'
       + '<button type="button" class="mpx" data-mp="close" aria-label="Fechar ficha">×</button></div>'
-      + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'
+      + '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + (r[2] === 1 ? r[1] : esc(r[1])) + '</dd>'; }).join('') + '</dl>'
       + '<div class="mpimg" id="mpImgDt">' + imgDtTxt(c) + '</div>'
       + '<div class="mpbt"><a class="btn" href="#t-' + esc(k) + '">Abrir talhão</a>' + (t.semLoc ? '' : '<button type="button" class="btn ghost" data-mp="nav">Ir até o talhão</button>') + '<button type="button" class="btn ghost" data-mp="t3">Ver em 3D</button>' + (safraFechada(curSafra) ? '' : '<button type="button" class="btn ghost" data-mp="draw">' + (tParts(t).length ? 'Editar contorno' : 'Desenhar contorno') + '</button><button type="button" class="btn ghost mpmv" data-mp="move">Mover localização</button>') + '</div>';
     box.hidden = false; mpCardMinUI(); if (c) imgDtLoad(c, function(){ var el = $('mpImgDt'); if (el && MP.sel === k) el.innerHTML = imgDtTxt(c); });
@@ -7741,6 +7757,24 @@ function run(inp){
     if (b.dataset.tomap){ e.preventDefault(); e.stopPropagation(); location.hash = b.dataset.tomap; return; }
     if (b.dataset.mm){ MP.legF = null; MP.mode = b.dataset.mm; try { localStorage.setItem('gl-mp-mode', MP.mode); } catch(err){} renderMapa(); return; }
     var a = b.dataset.mp;
+    if (a === 'areamapa' && MP.sel && talhoes[MP.sel]){
+      var tk = talhoes[MP.sel], pim = multiInfo(tParts(tk));
+      if (pim && pim.ha){
+        var u = clone(tk); u.areaAnt = +tk.area || 0; u.area = +pim.ha.toFixed(2);
+        u.atualizado = new Date().toISOString(); putT(MP.sel, u);
+        mpCard(); mpRender(); render();
+      }
+      return;
+    }
+    if (a === 'areavolta' && MP.sel && talhoes[MP.sel]){
+      var tv = talhoes[MP.sel];
+      if (tv.areaAnt != null){
+        var u2 = clone(tv); u2.area = +tv.areaAnt; delete u2.areaAnt;
+        u2.atualizado = new Date().toISOString(); putT(MP.sel, u2);
+        mpCard(); mpRender(); render();
+      }
+      return;
+    }
     if (a === 'cardmin'){ mpCardMin = !mpCardMin; mpCardMinUI(); mpRender(); return; }
     if (a === 'close'){ MP.sel = null; mpCard(); mpAreasUI(); mpRender(); }
     else if (a === 'draw' && MP.sel) mpStartDraw(MP.sel);
@@ -8420,11 +8454,25 @@ function run(inp){
   // passados do fechamento. É a régua que separa "plano porque o dossel fechou"
   // de "plano porque não choveu" — solo nu numa quinzena seca também fica plano.
   // Devolve null enquanto a amostra for pequena demais para servir de régua.
+  // Quanto da gleba desenhada é soja de fato. Em Meiosi o resto é cana, e o
+  // satélite não separa: num pixel de 20 m as faixas se misturam.
+  var FRAC_OK = 0.90;
+  function sojaFrac(t){
+    if (!t) return null;
+    var pi = multiInfo(tParts(t)), cad = +t.area || 0;
+    if (!pi || !pi.ha || !cad) return null;
+    return cad / pi.ha;
+  }
+  function fracTxt(f){ return f == null ? '' : fmt(f * 100, 0) + '% de soja no contorno'; }
   function sarNivel(){
     var v = [], quais = {};
     Object.keys(talhoes).forEach(function(k){
       var t = talhoes[k], sr = sarGet(t);
       if (!sr || sarSowMs(t) == null) return;
+      // Gleba com muita cana dentro puxa o nível para baixo e faria o app
+      // achar que talhão nenhum fechou o dossel.
+      var fr = sojaFrac(t);
+      if (fr != null && fr < FRAC_OK) return;
       sr.pts.forEach(function(x){
         var d = sarDAS(t, x.d);
         if (d != null && d >= SAR_MADURO){ v.push(x.vh); quais[k] = 1; }
@@ -8611,6 +8659,9 @@ function run(inp){
 
   function satFrase(t, id, fe, dv, mk, im){
     var p = [];
+    var fr = sojaFrac(t);
+    if (fr != null && fr < FRAC_OK) return 'Leitura misturada: só ' + fmt(fr * 100, 0)
+      + '% do contorno é soja, o resto é cana. Num pixel de 20 m as faixas não se separam, então este número não se compara com talhão solteiro.';
     var baixo = dv != null && dv <= -1.0;
     var manchado = im && (im.p90 - im.p10) >= 0.12;
     if (dv == null && !mk && !im) return 'Ainda sem leitura. Toque em Atualizar para o app buscar.';
@@ -8631,12 +8682,16 @@ function run(inp){
   // ali é umidade e rugosidade. Mandar visitar por causa disso é alarme falso.
   var ATEN_DAS = 20;
   function satAtencao(ids){
-    var nuvem = sarNuvem(), lin = [], novos = 0;
+    var nuvem = sarNuvem(), lin = [], novos = 0, mist = 0;
     ids.forEach(function(k){
       var t = talhoes[k];
       if (!t || t.fora || t.plan || !sarApto(t)) return;
       var s0 = sarGet(t), das = s0 ? sarDAS(t, s0.pts[s0.pts.length - 1].d) : null;
       if (das != null && das < ATEN_DAS){ novos++; return; }
+      // Meiosi com muita cana no polígono lê baixo por construção: seria
+      // mandar visitar um talhão por causa da cana do vizinho de fileira.
+      var fr0 = sojaFrac(t);
+      if (fr0 != null && fr0 < FRAC_OK){ mist++; return; }
       var dv = s0 ? sarDesvio(k, nuvem) : null;
       var ims = (t.img || []).filter(function(x){ return x.idx === 'ndre'; });
       var im = ims.length ? ims[ims.length - 1] : null;
@@ -8648,7 +8703,7 @@ function run(inp){
                  peso: (baixo ? -dv : 0) + (manchado ? esp * 4 : 0) });
     });
     lin.sort(function(a, b){ return b.peso - a.peso; });
-    lin.novos = novos;
+    lin.novos = novos; lin.mist = mist;
     return lin;
   }
   function satPainelUI(ids){
@@ -8692,6 +8747,9 @@ function run(inp){
               + '<b class="num">' + num + '</b></a>';
           }).join('');
     }
+    if (at.mist) h += '<div class="cs fsnota" style="margin-top:10px">' + at.mist
+      + (at.mist === 1 ? ' talhão Meiosi ficou de fora' : ' talhões Meiosi ficaram de fora')
+      + ': menos de ' + fmt(FRAC_OK * 100, 0) + '% do contorno é soja, e o satélite não separa a soja da cana dentro do pixel. A leitura existe, mas não é comparável com talhão solteiro.</div>';
     if (at.novos) h += '<div class="cs fsnota" style="margin-top:10px">' + at.novos
       + (at.novos === 1 ? ' talhão com menos de ' : ' talhões com menos de ') + ATEN_DAS
       + (at.novos === 1 ? ' dias ficou de fora: antes disso o radar enxerga o solo, não a lavoura. Ele segue na tabela abaixo.</div>'
