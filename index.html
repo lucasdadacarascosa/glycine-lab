@@ -806,7 +806,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 149</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 150</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1136,7 +1136,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v149</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v150</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <div id="pRef" style="margin-top:8px"></div>
   <div id="gandJan"></div>
@@ -1233,7 +1233,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 149 · 01/01/2027</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 150 · 01/01/2027</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -8682,7 +8682,7 @@ function run(inp){
   // ali é umidade e rugosidade. Mandar visitar por causa disso é alarme falso.
   var ATEN_DAS = 20;
   function satAtencao(ids){
-    var nuvem = sarNuvem(), lin = [], novos = 0, mist = 0;
+    var nuvem = sarNuvem(), lin = [], novos = 0, mist = 0, largo = 0;
     ids.forEach(function(k){
       var t = talhoes[k];
       if (!t || t.fora || t.plan || !sarApto(t)) return;
@@ -8691,7 +8691,7 @@ function run(inp){
       // Meiosi com muita cana no polígono lê baixo por construção: seria
       // mandar visitar um talhão por causa da cana do vizinho de fileira.
       var fr0 = sojaFrac(t);
-      if (fr0 != null && fr0 < FRAC_OK){ mist++; return; }
+      if (fr0 != null && fr0 < FRAC_OK){ if (isMeio(t)) mist++; else largo++; return; }
       var dv = s0 ? sarDesvio(k, nuvem) : null;
       var ims = (t.img || []).filter(function(x){ return x.idx === 'ndre'; });
       var im = ims.length ? ims[ims.length - 1] : null;
@@ -8703,7 +8703,7 @@ function run(inp){
                  peso: (baixo ? -dv : 0) + (manchado ? esp * 4 : 0) });
     });
     lin.sort(function(a, b){ return b.peso - a.peso; });
-    lin.novos = novos; lin.mist = mist;
+    lin.novos = novos; lin.mist = mist; lin.largo = largo;
     return lin;
   }
   function satPainelUI(ids){
@@ -8750,6 +8750,10 @@ function run(inp){
     if (at.mist) h += '<div class="cs fsnota" style="margin-top:10px">' + at.mist
       + (at.mist === 1 ? ' talhão Meiosi ficou de fora' : ' talhões Meiosi ficaram de fora')
       + ': menos de ' + fmt(FRAC_OK * 100, 0) + '% do contorno é soja, e o satélite não separa a soja da cana dentro do pixel. A leitura existe, mas não é comparável com talhão solteiro.</div>';
+    // Contorno largo não é Meiosi: a causa é outra e a mensagem tem de dizer qual.
+    if (at.largo) h += '<div class="cs fsnota" style="margin-top:10px">' + at.largo
+      + (at.largo === 1 ? ' talhão ficou de fora por contorno maior que a área cadastrada' : ' talhões ficaram de fora por contorno maior que a área cadastrada')
+      + ': o polígono pega terreno que não é do talhão, então a leitura vem puxada para baixo. Redesenhe o contorno por dentro da lavoura e a série se refaz sozinha.</div>';
     if (at.novos) h += '<div class="cs fsnota" style="margin-top:10px">' + at.novos
       + (at.novos === 1 ? ' talhão com menos de ' : ' talhões com menos de ') + ATEN_DAS
       + (at.novos === 1 ? ' dias ficou de fora: antes disso o radar enxerga o solo, não a lavoura. Ele segue na tabela abaixo.</div>'
