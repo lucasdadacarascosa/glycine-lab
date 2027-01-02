@@ -804,7 +804,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 <g transform="translate(80 31)"><path class="lf l3" d="M0 0 C-12 -10 -12 -32 0 -42 C12 -32 12 -10 0 0Z" fill="#74c35a"/></g>
 </g>
 <g class="sd"><ellipse cx="80" cy="122" rx="7.5" ry="5.6" fill="#e6d197"/><path d="M76.5 121.5 Q80 119.5 83.5 121.5" fill="none" stroke="#8a6a3c" stroke-width="1.3" stroke-linecap="round"/></g>
-</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 147</div></div>
+</svg><div class="sw">Glycine Lab</div><div class="st">Potencial da soja, talhão a talhão</div><div class="sv">versão 148</div></div>
 <div class="lv" id="viewSafras" hidden>
   <div class="brand"><span class="glogo" style="width:38px;height:38px"></span><b>Glycine Lab</b></div>
   <div class="lhead"><div><h1>Safras</h1><div class="sub">Cada safra guarda os talhões, o clima e os resultados daquele ano</div></div></div>
@@ -1134,7 +1134,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 
 <div class="lv" id="viewProj" hidden>
   <a href="#safras" class="sback" id="pSafraLink"></a>
-  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v147</span></div>
+  <div class="lhead"><div><h1>Fazendas</h1><div class="sub" id="pSum">Potencial da soja, talhão a talhão</div></div><span class="verb" aria-label="Versão do app">v148</span></div>
   <div class="sync" id="pSync" style="margin-top:6px"></div>
   <div id="pRef" style="margin-top:8px"></div>
   <div id="gandJan"></div>
@@ -1231,7 +1231,7 @@ body.dlgon{position:fixed;left:0;right:0;width:100%}.hhead{display:flex;justify-
 </div>
 
 <div class="lv" id="viewAj" hidden>
-  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 147 · 01/01/2027</span></div></div></div>
+  <div class="lhead"><div><h1>Ajustes</h1><div class="sub">Glycine Lab · <span id="appVer">versão 148 · 01/01/2027</span></div></div></div>
   <div class="aj">
     <div class="ccard"><h2>Tema</h2><div class="cs">O tema escuro ajuda a ler no sol da lavoura.</div><div class="seg" id="ajTema"><button type="button" data-v="">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div></div>
     <div class="ccard"><h2>Abertura</h2><div class="cs">A animação do logo aparece sempre que o app é aberto. Um toque nela pula a animação.</div><div class="seg" id="ajSplash"><button type="button" data-v="1">Mostrar</button><button type="button" data-v="0">Não mostrar</button></div><button type="button" class="btn ghost" id="ajVer">Ver a abertura agora</button></div>
@@ -7286,6 +7286,7 @@ function run(inp){
     document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
     document.addEventListener('wheel', function(e){ if (!e.target.closest || !e.target.closest('#mpMap')) return; e.preventDefault(); var l = local(e); zoomAt(MP.z - e.deltaY / 300, l[0], l[1]); }, { passive: false });
   })();
+  var mpTap2 = null;
   function mpDrawUI(){
     var Dr = MP.draw; if (!Dr) return; var D = Dr.parts[Dr.cur], pi = polyInfo(D), tot = multiInfo(Dr.parts.filter(function(p){ return p.length >= 3; }));
     $('mpDrawInfo').textContent = (Dr.parts.length > 1 ? 'Polígono ' + (Dr.cur + 1) + ': ' : '') + D.length + (D.length === 1 ? ' ponto' : ' pontos') + (pi ? ' · ' + fmt(pi.ha, 2) + ' ha' : '')
@@ -7361,7 +7362,20 @@ function run(inp){
     if (MP.move){ var tl = mpFromScr(sx, sy); MP.move.lat = tl[0]; MP.move.lon = tl[1]; mpRender(); return; }
     if (MP.draw){ var D = MP.draw.parts[MP.draw.cur], near = -1;
       D.forEach(function(q, i){ var s = mpScr(q[0], q[1]); if (Math.hypot(s[0] - sx, s[1] - sy) < 22) near = i; });
-      if (near >= 0) MP.draw.sel = MP.draw.sel === near ? -1 : near;
+      if (near >= 0){
+        // Dois toques no mesmo ponto apagam. Um toque só marca, como antes —
+        // quem errar o segundo toque não perde nada.
+        var ag = Date.now();
+        if (mpTap2 && mpTap2.i === near && ag - mpTap2.t < 450){
+          D.splice(near, 1); MP.draw.sel = -1; mpTap2 = null;
+          var m = $('mpDrawHint');
+          if (m){ m.dataset.base = m.dataset.base || m.textContent; m.textContent = 'Ponto apagado.';
+            clearTimeout(m._t); m._t = setTimeout(function(){ m.textContent = m.dataset.base; }, 1400); }
+          mpRender(); return;
+        }
+        mpTap2 = { i: near, t: ag };
+        MP.draw.sel = MP.draw.sel === near ? -1 : near;
+      }
       else { // com 3+ pontos, o novo ponto entra no lado do polígono mais próximo (não cruza as linhas)
         var np = mpFromScr(sx, sy), at = D.length;
         if (D.length >= 3){ var S = D.map(function(q){ return mpScr(q[0], q[1]); }), best = 1e12; for (var i = 0; i < S.length; i++){ var A = S[i], B = S[(i + 1) % S.length], c = Math.hypot(A[0] - sx, A[1] - sy) + Math.hypot(B[0] - sx, B[1] - sy) - Math.hypot(A[0] - B[0], A[1] - B[1]); if (c < best){ best = c; at = i + 1; } } }
@@ -7460,7 +7474,7 @@ function run(inp){
     $('mpDraw').classList.remove('min');
     if ($('mpDrawMin')){ $('mpDrawMin').textContent = 'Recolher'; $('mpDrawMin').setAttribute('aria-expanded','true'); }
     var mt = $('mpMap').getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: Math.max(0, mt), behavior: 'smooth' });
-    $('mpDrawHint').textContent = 'Toque nos cantos em ordem. Arraste um ponto para mover; toque num ponto para marcá-lo e apagar. Para outra gleba do mesmo talhão, use + Novo polígono.';
+    $('mpDrawHint').textContent = 'Toque nos cantos em ordem. Arraste um ponto para mover; toque duas vezes num ponto para apagar. Para outra gleba do mesmo talhão, use + Novo polígono.';
     var inh = !tOwnParts(t).length && tInhSrc(t); $('mpInhNote').hidden = !inh; if (inh) $('mpInhNote').textContent = 'Este contorno veio da safra ' + safraNome(tSafra(inh.t)) + '. Se a área mudou, edite e salve: a mudança vale desta safra em diante, sem alterar a anterior.';
     $('mpReuse').hidden = true; $('mpReuseB').hidden = !reuseList(k).length; mpTrUI(); mpRender();
   }
